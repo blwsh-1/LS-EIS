@@ -888,10 +888,26 @@ EARLY_MIN_STARTS = 4      # 至少跑这么多个起点才允许停
 EARLY_STOP_RWP = 0.03
 
 
-def _rwp_of_cost(cost, z):
-    """least_squares 的 cost（0.5·Σ|r|²）→ 相对残差 Rwp（无量纲）。"""
-    den = float(np.sum(np.abs(z) ** 2))
-    return float(np.sqrt(max(2.0 * float(cost), 0.0) / max(den, 1e-30)))
+def _rwp_of_cost(cost, wsum2):
+    """least_squares 的 cost（0.5·Σ|r|²）→ 加权相对残差，与 rwp_w 同源。
+
+    resid 就是 (Zm−Z)·wt，所以 Σ|e·wt|² = 2·cost。而
+        rwp_w = sqrt(mean|e·wt|²) / sqrt(mean|Z·wt|²)
+              = sqrt(Σ|e·wt|² / Σ|Z·wt|²)        （同乘 N，分子分母抵消）
+    故 rwp_w = sqrt(2·cost / wsum2)，wsum2 = Σ|Z·wt|² = Σ max(1, |Z|/floor)²。
+
+    ---- 为什么不再用 Σ|Z|² 当分母（2026-12-12 修）----
+    旧式 `sqrt(2·cost / Σ|Z|²)` 的分母与优化目标不同源：cost 里除了 wt²
+    （=1/max(|Z|,floor)²，量级 1e-2~1e-6），分母又是 Σ|Z|²（1e2~1e6），
+    双重压低。实测 5 类真实 EIS 形状里 4 类恒 < 0.03：
+        普通单弧 0.0245%（真值 7.06%）、高阻 0.0002%（真值 588%）、
+        多弧三支路 0.0063%（真值 11.29%）、扩散 W 0.0245%（真值 7.06%）
+    ⇒ EARLY_STOP_RWP=0.03 这道门从未生效，早停实际只看「best 领先次优 2%」。
+
+    新式与 rwp_w 只差分母：wsum2 ≥ Σ wt²（因 wt ≤ 1/floor），所以本函数
+    ≥ rwp_w，是**保守**方向——宁可多跑起点，不会在残差还大时误停。
+    """
+    return float(np.sqrt(max(2.0 * float(cost), 0.0) / max(float(wsum2), 1e-30)))
 
 
 # ---------------------------------------------------------------------------
@@ -1104,6 +1120,8 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
     b = m['bounds'](w, z) if callable(m['bounds']) else m['bounds']
     lo = np.array(b[0]); hi = np.array(b[1])
     wt = _weights_for_z(z)
+    # wsum2=Σ|Z·wt|²，供 _rwp_of_cost 用，保证早停门槛与 rwp_w / BIC 同源。
+    _wsum2 = float(np.sum(np.abs(z * wt) ** 2))
     # 2026-12-11：正参数默认进 log10 空间优化（见 _param_transform 注释）。
     # 对外口径不变：p、warm 解都存解码后的物理参数，只有优化器内部看到编码向量。
     tf = _param_transform(m, lo, hi, enabled=LOGSPACE_FIT)
@@ -1227,7 +1245,7 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
             if (others is not None
                     and best.cost <= (1.0 + EARLY_STOP_TOL)*others
                     # 残差还大就别停：这只说明起点们一起掉进了坏盆地
-                    and _rwp_of_cost(best.cost, z) < EARLY_STOP_RWP):
+                    and _rwp_of_cost(best.cost, _wsum2) < EARLY_STOP_RWP):
                 break
     if best is None:                    # 全部起点异常：退回初值
         raise RuntimeError(f'{model} 所有起点优化失败')
