@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.6
+
+# 可选
+# openpyxl>=3.1     # 导出 xlsx
+# pywebview>=4.0    # launcher.py 的应用窗口模式（不装则退回浏览器）

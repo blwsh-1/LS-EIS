@@ -1,0 +1,20 @@
+# 运行时：284 MB 嵌入式 Python，不入库
+runtime/
+
+# 会话数据、日志、导出图（运行时生成）
+data/
+
+# 面板会话状态（运行时生成，server.py 启动时自动 mkdir）
+app/panel/workspace/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑期备份
+*.bak-*
+*.orig
+
+# 打包产物
+dist/
+build/
