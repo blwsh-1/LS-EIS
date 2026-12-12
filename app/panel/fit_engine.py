@@ -1194,7 +1194,7 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
     # 收敛判据：1e-9 与 1e-11 的 Rwp 差 <1e-5 个百分点（实测），
     # 但 nfev 少一半以上。1e-11 已在双精度极限附近空转。
     nfev_cap = int(min(3000, max(800, 160*m['nparam'])))
-    best = None; costs = []; conv_flags = []
+    best = None; best_conv = None; costs = []; conv_flags = []
     # 每个起点用的扰动尺度（0 = 结构化初值，算作精修）。frac_best 只用「精修」
     # 那批统计：N/P 族混了 1.8/2.6 的大尺度探索起点，它们的职责是去别的盆地
     # 找解，到不了最优是正常的。算进去会让 BIC 第一的候选被「多起点不稳」误杀
@@ -1234,6 +1234,14 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
         # 与收敛解无区别地参与排名和采纳。
         conv_flags.append(bool(getattr(sol, 'success', True))
                           and int(getattr(sol, 'status', 1)) != 0)
+        # best 选择：收敛解优先（阶段 3 修复）。
+        # 旧代码只看 sol.cost，未收敛解（max_nfev 用尽、参数贴界）可能以
+        # 假性小残差抢占 best，导致下游 adopt_gate / BIC 全被污染。
+        # 新逻辑：有收敛解时只在收敛解里选最低 cost；全未收敛时才退回未收敛。
+        _is_conv = bool(getattr(sol, 'success', True)) \
+                   and int(getattr(sol, 'status', 1)) != 0
+        if _is_conv and (best_conv is None or sol.cost < best_conv.cost):
+            best_conv = sol
         if best is None or sol.cost < best.cost:
             best = sol
         # --- 提前停止：见 EARLY_STOP_TOL 注释 ---
@@ -1249,6 +1257,11 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
                 break
     if best is None:                    # 全部起点异常：退回初值
         raise RuntimeError(f'{model} 所有起点优化失败')
+    # 阶段 3：有收敛解时，用收敛解替换 best（即使未收敛解 cost 更低）。
+    # 未收敛解的 cost 是 max_nfev 用尽时的"途中值"，不反映真实最优；
+    # 收敛解的 cost 才是优化器真正找到的极小值。
+    if best_conv is not None and best is not best_conv:
+        best = best_conv
     costs = np.array(costs)
     opt = dict(converged=bool(getattr(best, 'success', True))
                and int(getattr(best, 'status', 1)) != 0,
