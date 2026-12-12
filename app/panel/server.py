@@ -994,7 +994,13 @@ def _adopt_of(rec):
                 band_of[nm] = _band_resid_rows(f, zm, z)
     except Exception:
         band_of = {}
-    return adopt_gate(ch, {f.get('model'): f.get('rwp_w') for f in fits},
+    # 与 decide() 的 adopt_pool 同口径：未收敛候选不参与「全池最优」基准。
+    # 否则一个未收敛链的假性小残差会把 chosen 连累成"不可采纳"。
+    conv_fits = [f for f in fits
+                 if not (f.get('params') or {}).get('unconverged')]
+    if not conv_fits:          # 全部未收敛：退回全池（兜底，不让 chosen 裸奔）
+        conv_fits = fits
+    return adopt_gate(ch, {f.get('model'): f.get('rwp_w') for f in conv_fits},
                       band_by_model=band_of)
 
 
