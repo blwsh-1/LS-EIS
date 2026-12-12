@@ -62,13 +62,13 @@ python app/launcher.py
 
 ## 打包
 
-需要 Inno Setup 6。`packaging/ls_fit_installer.iss` 引用了 `SetupIconFile=ls_fit.ico`，
-图标是二进制、未直接入库，还原即可：
+需要 Inno Setup 6：
 
 ```bash
-base64 -d packaging/ls_fit.ico.b64 > packaging/ls_fit.ico
 ISCC.exe packaging\ls_fit_installer.iss
 ```
+
+图标 `packaging/ls_fit.ico` 已随仓库提供（二进制，`.gitattributes` 里标了 `binary`，不做换行转换）。
 
 ## 数据位置
 
