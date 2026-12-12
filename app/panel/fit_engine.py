@@ -2022,7 +2022,8 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
     # 所以先照常选（弧尾不参与选择），选完再按 chosen 的 τ 决定「轻度超窗」
     # （保留 + 标注）还是「真外推」（NONE）。
     arc_closed = (f_peak is None) or (f_peak > 0.15)
-    ok = [m for m in order if not diag[m]['hard']]
+    ok = [m for m in order if not diag[m]['hard']
+          and np.isfinite(fits[m].get('bic', np.nan))]
     if not ok:
         # 全部候选都被硬门拦下：不给假答案。winner（BIC 最优）照常返回——
         # 前端在「不可采纳」时本来就用 winner 画拟合线（模型下拉的
