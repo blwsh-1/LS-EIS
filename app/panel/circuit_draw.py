@@ -247,14 +247,14 @@ def draw_circuit(ax, model, params=None, stem="", show_values=True):
 
     show_values=True 且 params 非空时，在图下方按「符号=数值」列出所有元件值。
 
-    自定义电路（params 里带 'spec'）不再按模型名硬画，改走 `_draw_custom`
-    的通用布局 —— 按模型名那套只认 V 族/n-a 族的固定形状，CUSTOM 会被当成
-    「1 个弧 + W」，并联支路里的 R+RL 整块丢掉（实测过的错图）。
+    电路串优先从 `params['result_meta']['circuit_spec']` 读取；旧结果退回
+    `params['spec']`。不再从模型名猜 X 特殊弧位置——X 换序后位置由 spec 决定。
     """
     import ls_circuit as C
 
     params = _norm_params(model, params or {})
-    spec = str(params.get("spec") or "").strip()
+    meta = params.get("result_meta") or {}
+    spec = str(meta.get("circuit_spec") or params.get("spec") or "").strip()
     if spec and _draw_custom(ax, spec, params, stem=stem,
                              show_values=show_values):
         return
