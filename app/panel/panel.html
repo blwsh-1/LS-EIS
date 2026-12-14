@@ -1227,15 +1227,19 @@ const FAMILY_NOTES={
   NA:'N 嵌套骨架：R + (Q | (R + (Q | (R + … + 分支 + 扩散))))，每个节点只有两条支路，层层往里套。T17 单层 / T16 两层 / T18 三层梯形，加 4 条扩展：nested-1 挂弧内 W / Ws / Wo（这就是文献里的 R+(Q|(R+W))，模板的 R+ARC+W 是串在弧外，做不出这个），以及 nested-2 最内层换裸 CPE（低频 45° 尾巴，三级 ladder 的常见写法）。单层/三层是二层的可辨识性对照，噪声下易过拟合，作候选比较、不作默认物理结论；单值不可辨识，只报 G / L_ad。',
   MIX:'跨族混池：S 串联（弧与扩散串在主干上）与 N 嵌套（梯形层层内套）同时进入同一 BIC 排序。BIC/残差可同池比较，但两族参数口径不同，胜出不等于机制证据；门禁按各自模型名生效。仅最小二乘可用。',
   P:'P 并列骨架：R + (支路₁ | … | 支路ₙ)，一个节点挂三条以上支路，支路内部还能再嵌套。adr（T15，Qw∥Rct∥RL 三条平铺）是最简的 P；另有三条文献电路：三支路（弧 + 弧 + 感抗）、吸附模型（内层三支路含 R+L）、四支路（两段感抗）。S 和 N 每个节点只允许两条支路，画不出这些形状——所以这三条在 S/N 池里只能「退化拟合」：串联 R+L 的感抗被同节点 CPE 短路，残差看着差不多，但拓扑是错的。',
-  ALL:'全池：S 串联 18 + N 嵌套 7 + P 并列 4 = 29 条同池比 BIC。识别率最高（9 条文献电路合成谱 7 条认对），代价是每条谱约 15 s（S 单族约 3 s）。含感抗的谱仍由 detect_L 自动补 V-K*-L。',
+  X:'X 弧内扩散骨架：沿用 V 的 K=1–4 ZARC 弧骨架，但只有第 1 个弧是扩散耦合弧，其余 K-1 弧仍是普通 ZARC。三种连接拓扑 PALL（扩散并联跨弧）/ QSER（Q 与扩散串联支路）/ RSER（扩散与 R 串联支路）× W/Ws/Wo × K1–4 = 36 个模型。特殊弧的 τ_form=(R1·Q1)^(1/n1) 不是标准 ZARC 时间常数，不进弧间 τ 间距门。RWP 最低不等于机理成立。',
+  VX:'V+X 同池对照：V 的弧外扩散 K 扫描模型与 X 的 36 个弧内扩散模型在同一份数据、同一权重下竞争；不同拓扑的 R1 与 τ 口径不同，不可直接当同一参数解释。',
+  ALL:'全池：S 串联 18 + N 嵌套 7 + P 并列 4 + X 弧内扩散 36 = 65 条同池比 BIC。X 只作候选；含感抗的谱仍由 detect_L 自动补 V-K*-L（X 不自动补 L）。',
   custom:'跨族自选全部模型。三族可同池比较 BIC，但参数口径不同，机制解释需外部证据。'
 };
 // 三族自由勾选：S 串联 / N 嵌套 / P 并列。勾几个就同时进池，候选列表 = 并集。
-const FAM_ORDER=['V','NA','P'];
+const FAM_ORDER=['V','NA','P','X','VX'];
 const FAM_SHORT={
   V:'S 串联：R + Σ[弧] + [扩散] + [L]，弧与扩散串在主干上',
   NA:'N 嵌套：R + (Q | (R + (Q | (R + …))))，每节点两条支路层层内套',
-  P:'P 并列：R + (支路₁ | … | 支路ₙ)，同节点三条以上支路、支路内可再嵌套'
+  P:'P 并列：R + (支路₁ | … | 支路ₙ)，同节点三条以上支路、支路内可再嵌套',
+  X:'X 弧内扩散：PALL/QSER/RSER × W/Ws/Wo × K1–4',
+  VX:'V+X 同池：弧外扩散 vs 弧内扩散'
 };
 function famChecked(){
   return [...document.querySelectorAll('#fambox input.famck:checked')].map(i=>i.value);
@@ -1263,7 +1267,7 @@ function fillModels(){
   }
   const shown=models.filter(m=>order.includes(m.name));
   $('models').innerHTML=shown.map(m=>{
-    const tag=m.family==='NA'?'[N]':(m.family==='P'?'[P]':(m.family==='LIB'?'[库]':'[S]'));
+    const tag=m.family==='NA'?'[N]':(m.family==='P'?'[P]':(m.family==='X'?'[X]':(m.family==='LIB'?'[库]':'[S]')));
     // 框内只留显示名（V 族=模型名；n/a 族=服务端给的 label），描述与电路串
     // 进下方提示行，否则 250px 的下拉框里整行被截断。
     const nm=m.label||m.name;
