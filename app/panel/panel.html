@@ -111,15 +111,33 @@ table.tbl.ptbl{min-width:0;width:100%}
    早先试过用 grid-row 显式定位，但右侧那张长表要跨两行，grid 会把行高按
    它的高度撑开，左列两块中间就空出一大片。改成左列一个 flex 容器就没这问题。 */
 .col-left{display:flex;flex-direction:column;gap:12px;min-width:0}
-
 /* 02 拟合与 KK：左侧批量拟合，右侧候选电路，下方 KK 检验 */
 .fit-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:12px;align-items:stretch}
 .fit-left>.card{flex:1;display:flex;flex-direction:column}
 .fit-left .progline,.fit-left .bar{margin-top:auto}
 .fit-left{display:flex;flex-direction:column;gap:12px;min-width:0}
-.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-items:start}
+.fit-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:10px 22px;align-items:start}
+/* 全自动档左列（族/候选）整体收起，右列独占整行，别留半张空白 */
 .fit-cols.one{grid-template-columns:1fr}
-@media(max-width:1240px){.fit-cols{grid-template-columns:1fr}}
+/* 两列各是一张浅底描边的小面板：族勾选/候选列表在左、引擎/噪声/起点在右，不再散成两列无分隔的控件。
+   内容区够宽（≥1400px，即浏览器宽 ≥1572：172 侧栏 + 340 左卡 + 留白）才分两列；否则上下排、单列更整齐，避免半栏下换行横出挤在一起。 */
+.fit-cols>div{min-width:0;border:1px solid var(--bd);border-radius:10px;padding:10px 12px 12px;background:var(--surface-3)}
+@media(max-width:1400px){
+  .fit-cols{grid-template-columns:1fr}
+  .fit-cols>div{padding:8px 10px 10px}
+  .fit-cols select[multiple]{min-height:132px}
+}
+/* 功能区小标题：把「电路族 / 候选电路 / 引擎」分段，勾选与下拉不再交叉成两行 */
+.fit-sec{font-size:11px;font-weight:600;color:var(--pri);letter-spacing:.04em;margin:2px 0 4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fit-sec::after{content:"";flex:1;height:1px;background:var(--bd)}
+.fit-sec:not(:first-child){margin-top:10px}
+.fit-cols .fld{margin:4px 0}
+.fit-cols .row{margin:5px 0}
+.fit-cols .fambox{gap:6px 14px;padding:0 0 2px}
+/* 族勾选项做成等高小 chip：图标/文字对齐，换行也不打架 */
+.fit-cols .fambox label{border:1px solid var(--bd);border-radius:6px;padding:3px 8px;background:var(--card);line-height:1.4}
+.fit-cols .fambox label:has(input:checked){border-color:var(--pri);background:var(--pri-soft2);color:var(--pri)}
+.fit-cols select[multiple]{min-height:168px}
 @media(max-width:980px){.fit-grid{grid-template-columns:1fr}}
 .runbox{border:1px solid var(--bd);background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:12px;display:flex;gap:18px;flex-wrap:wrap;color:var(--mut)}
 .runbox b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
@@ -557,20 +575,26 @@ table.candtbl td:nth-child(14).num{font-size:12px}
           <div class="fit-cols">
             <div id="colpick">
               <div id="pickbox">
-              <div class="fld" style="margin-top:0">
-                <label>电路族（可多选，勾几个就同时跑几个）</label>
+              <div class="fit-sec">电路族</div>
+              <div class="fld hide" style="margin-top:0" id="familyfld">
+                <label for="family">电路族（bmdrt 引擎）</label>
+                <select id="family"></select>
+              </div>
+              <div id="famfld">
                 <div class="fambox" id="fambox"></div>
               </div>
-              <div class="msg note" id="familynote" style="margin:2px 0 8px"></div>
-              <div class="row"><label>候选电路（可多选，列表 = 勾选三族的并集）</label></div>
+              <div class="msg note" id="familynote" style="margin:2px 0 6px"></div>
+              <div class="fit-sec">候选电路</div>
+              <div class="row" style="margin:0 0 4px"><label title="最小二乘 = 勾选各族的并集；Ctrl/Shift 可多选">可多选；最小二乘 = 勾选各族的并集</label></div>
               <select id="models" multiple></select>
-              <div class="msg note" id="modelnote" style="margin:2px 0 8px"></div>
+              <div class="msg note" id="modelnote" style="margin:2px 0 6px"></div>
               </div>
               <div id="custombox">
-              <div class="fld" style="margin-top:6px">
+              <div class="fit-sec">自定义</div>
+              <div class="fld" style="margin-top:4px">
                 <label for="customspec" title="留空 = 不用自定义。填了就会作为额外候选 CUSTOM 参与同一轮拟合，可与上面勾选的模板同池比较 BIC">自定义电路</label>
                 <input id="customspec" placeholder="R + (R|Q) + W" style="min-width:0;font-family:Consolas,monospace">
-                <div class="msg note" id="customhint" style="margin:2px 0 0"></div>
+                <div class="msg note" id="customhint" style="margin:2px 0 0;grid-column:1/-1"></div>
               </div>
               <div class="row" style="margin:4px 0">
                 <button type="button" class="mini" id="cbbuild" title="可视化搭建：点选串联/并联，自动生成电路串，不用记括号">可视化搭建</button>
@@ -579,23 +603,20 @@ table.candtbl td:nth-child(14).num{font-size:12px}
               <div class="msg note" id="customnote" style="margin:0 0 8px">语法：<b>+</b> 串联、<b>|</b> 并联、括号分组；元件 <b>R C Q Qw W Wo Ws L RL</b>，缩写 ARC=(R|Q)。例：<code>R + (Q|(R + (Q|R))) + R + L</code></div>
               </div>
             </div>
-            <div>
-              <div class="fld" style="margin-top:0">
-                <label for="engine">拟合引擎</label>
-                <select id="engine">
-                  <option value="ls">最小二乘（快，BIC/门判据）</option>
-                </select>
-              </div>
-              <div class="row" id="decidebox" style="margin:6px 0">
+            <div id="colengine">
+              <div class="fit-sec">拟合引擎</div>
+              <div class="msg note" style="margin:2px 0 4px">LS 绿色版仅支持<b>最小二乘</b>：加权复数最小二乘 + 多起点 + BIC/门判据</div>
+              <div class="row" id="decidebox" style="margin:6px 0 2px">
                 <span id="nstartbox"><label for="nstart">起点数</label><input type="number" id="nstart" value="0" min="0" max="40" style="width:64px" title="仅最小二乘：随机初值重跑次数。0 = 自适应（4 参 12 / 7 参 9 / 10+ 参 8），实测与原 16 起点同精度、耗时约 1/4"></span>
                 <label><input type="checkbox" id="auto" checked> 自动决策</label>
                 <label title="弧尾超窗时仍按 BIC 采纳候选模型，τ/Rct 为外推值"><input type="checkbox" id="allowextra"> 超窗也采纳</label>
               </div>
-              <div class="row" style="margin:6px 0">
-                <label for="bayessig">噪声口径</label><select id="bayessig" title="LS 固定用 1/|Z| 加权；这里只作口径说明"><option value="modulus" selected>逐点 |Z| 加权（1/|Z|）</option></select>
-                <span class="msg note" id="sighelp" style="margin-left:6px">LS 固定 1/|Z| 权重；无采样噪声口径</span>
+              <div class="fit-sec">噪声口径</div>
+              <div class="row" style="margin:5px 0">
+                <label for="bayessig">噪声</label><select id="bayessig" title="最小二乘：逐点 |Z| 加权（1/|Z|）"><option value="modulus" selected>逐点 |Z| 加权（1/|Z|）</option></select>
               </div>
-              <div class="msg note" id="enginenote" style="margin-top:2px">拟合引擎：加权复数最小二乘 + 多起点 + BIC/门判据；起点数=随机初值重跑次数</div>
+              <div class="msg note" id="sighelp" style="margin:2px 0 6px">逐点 |Z| 加权：残差按 1/|Z| 加权（σ=k·|Z|）</div>
+              <div class="msg note" id="enginenote" style="margin-top:2px">拟合引擎：加权复数最小二乘 + 多起点 + BIC/门判据　｜　噪声：逐点 |Z|（权重 1/|Z|）</div>
             </div>
           </div>
         </div>
@@ -824,7 +845,7 @@ table.candtbl td:nth-child(14).num{font-size:12px}
             <button id="canddraw" class="pri" title="把勾选的候选曲线叠在一张 Nyquist 图上">绘制所选</button>
             <button id="candbottom" title="滚动到候选模型表格底部">↓ 到底部</button>
             <label style="font-size:12px;color:var(--mut)">排序</label>
-            <select id="candsort" title="默认按加权残差 Rwp_w 排（「谁贴得更准」）；第二项「采纳优先」与出图工具栏的「模型」下拉完全一致（「引擎采纳了谁」），其余按拟合引擎自己的口径补齐（最小二乘=加权 BIC、）。两者顺序不同不代表排错：不加权的 RMSE 与加权的 BIC/Rwp_w 本就可能给出相反的先后">
+            <select id="candsort" title="默认按加权残差 Rwp_w 排（「谁贴得更准」）；第二项「采纳优先」与出图工具栏的「模型」下拉完全一致（「引擎采纳了谁」），其余按拟合引擎自己的口径补齐（最小二乘=加权 BIC、bmdrt 全自动=ELPD、贝叶斯混池=RMSE）。两者顺序不同不代表排错：不加权的 RMSE 与加权的 BIC/Rwp_w 本就可能给出相反的先后">
               <option value="rwp">加权残差 Rwp_w（默认）</option>
               <option value="sel">采纳优先 · BIC 递进</option>
               <option value="bic">BIC</option>
@@ -1221,30 +1242,59 @@ function syncPickUI(){
   updatePickCount();
 }
 const FAMILY_NOTES={
-  V:'S 串联骨架：R + Σ[弧] + [扩散] + [L]，弧与扩散全部串在一条主干上。K=1–4 个 ZARC（R‖CPE）× 扩散 {无, W 半无限, Ws 有限长透射 tanh, Wo 有限长阻挡 coth} 共 16 个，另加 2 个纯电容变体 V-K1-RC / V-K2-RC——数据本来就是理想电容时 CPE 的 n 会顶到 1.000 被「指数贴界」判掉，这两条让那种谱有个 n 不参与的等价模型可走。若 detect_L 判出感抗（高频 Im Z>0，或 KK 自由拟合的 L 在 f_max 处 ωL≥2% |Z|），自动补 4 个 V-K*-ZARC-L。注意这里的扩散是「串在弧外」（R + ARC + W）；文献常见的「串在弧内」（R+(Q|(R+W))）在 N 族里。选 K 口径：BIC 近优集合内简约优先、峰位出窗只记录不淘汰；残差更好但参数病态（强相关/多起点不稳/CPE 贴界）的候选会被剔除，并在「理由」里点名。',
-  'V:kscan':'S 串联骨架的全部扩散档：K=1–4 × {无, W, Ws(tanh 透射), Wo(coth 阻挡)}，16 个；同样按 detect_L 自动补 -L。频窗不足时 Ws/Wo 不可分，慎用。',
+  V:'S 串联骨架：R + Σ[弧] + [扩散] + [L]，弧与扩散全部串在一条主干上。K=1–4 个 ZARC（R‖CPE，即 bmdrt zeta=1 基底）× 扩散 {无, W 半无限, Ws 有限长透射 tanh, Wo 有限长阻挡 coth} 共 16 个，另加 2 个纯电容变体 V-K1-RC / V-K2-RC——数据本来就是理想电容时 CPE 的 n 会顶到 1.000 被「指数贴界」判掉，这两条让那种谱有个 n 不参与的等价模型可走。若 detect_L 判出感抗（高频 Im Z>0，或 KK 自由拟合的 L 在 f_max 处 ωL≥2% |Z|），自动补 4 个 V-K*-ZARC-L。注意这里的扩散是「串在弧外」（R + ARC + W）；文献常见的「串在弧内」（R+(Q|(R+W))）在 N 族里。选 K 走 bmdrt 口径：BIC 近优集合内简约优先、峰位出窗只记录不淘汰；残差更好但参数病态（强相关/多起点不稳/CPE 贴界）的候选会被剔除，并在「理由」里点名。',
+  'V:kscan':'S 串联骨架的全部扩散档：K=1–4 × {无, W, Ws(tanh 透射), Wo(coth 阻挡)}，16 个；同样按 detect_L 自动补 -L。Ws/Wo 与 bmdrt bm_diff 同式；频窗不足时 Ws/Wo 不可分，慎用。',
   'V:all':'S 串联骨架全部：K 扫描 34 个（含全部 L 变体与 2 条 RC）+ 旧模板中结构独有者 4 个，共 38 个。与 V-K* 电路重复的旧模板（M1/M3/M4、T03–T06、T08–T11、T13、T02_RC）已剔除，只保留在旧结果对照里。',
   NA:'N 嵌套骨架：R + (Q | (R + (Q | (R + … + 分支 + 扩散))))，每个节点只有两条支路，层层往里套。T17 单层 / T16 两层 / T18 三层梯形，加 4 条扩展：nested-1 挂弧内 W / Ws / Wo（这就是文献里的 R+(Q|(R+W))，模板的 R+ARC+W 是串在弧外，做不出这个），以及 nested-2 最内层换裸 CPE（低频 45° 尾巴，三级 ladder 的常见写法）。单层/三层是二层的可辨识性对照，噪声下易过拟合，作候选比较、不作默认物理结论；单值不可辨识，只报 G / L_ad。',
   MIX:'跨族混池：S 串联（弧与扩散串在主干上）与 N 嵌套（梯形层层内套）同时进入同一 BIC 排序。BIC/残差可同池比较，但两族参数口径不同，胜出不等于机制证据；门禁按各自模型名生效。仅最小二乘可用。',
   P:'P 并列骨架：R + (支路₁ | … | 支路ₙ)，一个节点挂三条以上支路，支路内部还能再嵌套。adr（T15，Qw∥Rct∥RL 三条平铺）是最简的 P；另有三条文献电路：三支路（弧 + 弧 + 感抗）、吸附模型（内层三支路含 R+L）、四支路（两段感抗）。S 和 N 每个节点只允许两条支路，画不出这些形状——所以这三条在 S/N 池里只能「退化拟合」：串联 R+L 的感抗被同节点 CPE 短路，残差看着差不多，但拓扑是错的。',
-  X:'X 弧内扩散骨架：沿用 V 的 K=1–4 ZARC 弧骨架，但只有第 1 个弧是扩散耦合弧，其余 K-1 弧仍是普通 ZARC。三种连接拓扑 PALL（扩散并联跨弧）/ QSER（Q 与扩散串联支路）/ RSER（扩散与 R 串联支路）× W/Ws/Wo × K1–4 = 36 个模型。特殊弧的 τ_form=(R1·Q1)^(1/n1) 不是标准 ZARC 时间常数，不进弧间 τ 间距门。RWP 最低不等于机理成立。',
-  VX:'V+X 同池对照：V 的弧外扩散 K 扫描模型与 X 的 36 个弧内扩散模型在同一份数据、同一权重下竞争；不同拓扑的 R1 与 τ 口径不同，不可直接当同一参数解释。',
-  ALL:'全池：S 串联 18 + N 嵌套 7 + P 并列 4 + X 弧内扩散 36 = 65 条同池比 BIC。X 只作候选；含感抗的谱仍由 detect_L 自动补 V-K*-L（X 不自动补 L）。',
+  X:'X 弧内扩散骨架：沿用 V 的 K=1–4 ZARC 弧骨架，但只有第 1 个弧是扩散耦合弧，其余 K-1 弧仍是普通 ZARC。三种连接拓扑 PALL（扩散并联跨弧）/ QSER（Q 与扩散串联支路）/ RSER（扩散与 R 串联支路）× W/Ws/Wo × K1–4 = 36 个模型。注意：特殊弧的 τ_form=(R1·Q1)^(1/n1) 不是标准 ZARC 时间常数，不进弧间 τ 间距门；_register_vk 的 τ 先验只用于普通弧。该族必须经合成谱恢复与真实谱验证才可当物理候选，RWP 最低不等于机理成立。',
+  VX:'V+X 同池对照：V 的 18 个 K 扫描模型（16 个 ZARC + 2 个 RC）与 X 的 36 个弧内扩散模型在同一份数据、同一权重、同一参数预算下竞争。仅用于弧外/弧内拓扑比较；不同拓扑的 R1 与 τ 口径不同，不可直接当同一参数解释。',
+  ALL:'全池：S 串联 18 + N 嵌套 8 + P 并列 4 + X 弧内扩散 36 = 66 条同池比 BIC。X 只作候选；识别率与耗时不再等于旧版 29 条。含感抗的谱仍由 detect_L 自动补 V-K*-L（X 不自动补 L）。',
   custom:'跨族自选全部模型。三族可同池比较 BIC，但参数口径不同，机制解释需外部证据。'
 };
+// bmdrt 只分 V 族 / n/a 族，V 族是 voigt K 分量，不是那 17 个模板电路
+const BMD_FAMILIES=[
+  {key:'BMD_V', label:'V 族 · bmdrt voigt（K 分量）',
+   models:[['V','V 族（voigt K 分量；K 由扫描/贝叶斯设置决定）']]},
+  {key:'BMD_NA', label:'n/a 族 · bmdrt（T15–T18）',
+   models:[['T15_bmdrt_adr','adr（T15）· Qw∥Rct∥R∥L'],
+           ['T16_bmdrt_nested2','nested-2（T16）· 两层梯形'],
+           ['T17_bmdrt_nested1','nested-1（T17）· 单层梯形'],
+           ['T18_bmdrt_nested3','nested-3（T18）· 三层梯形（仅最小二乘）']]},
+  {key:'BMD_MIX', label:'跨族 · V + 并联（自动判族）',
+   models:[['V','V 族（voigt K 分量；K 由扫描/贝叶斯设置决定）'],
+           ['T15_bmdrt_adr','adr（T15）· Qw∥Rct∥R∥L'],
+           ['T16_bmdrt_nested2','nested-2（T16）· 两层梯形'],
+           ['T17_bmdrt_nested1','nested-1（T17）· 单层梯形']]}
+];
+const BMD_NOTES={
+  BMD_V:'bmdrt V 族 = 串联 voigt（K 个 R‖CPE/HN 弧，可加 W/Wo/L），K 不是从 17 个模板里挑，而是连续 K 扫描出来的；最小二乘才用 M1/M3/M4/T01–T14 那套固定电路。',
+  BMD_NA:'bmdrt n/a 族 = 递归并联 node(i)=Q_i ∥ (R_i+node(i+1))；全自动档自动跑 T15/T16/T17 并按后验 RMSE 取优，T18 三层只支持最小二乘。',
+  BMD_MIX:'跨族自动判族：默认先用结构预检 + LS 快筛预判族，只跑判到的那一支（无低频感抗⇒V；有低频感抗且 n/a 的 LS rmse 低 10% 以上⇒n/a；判不出才两族都跑）。关闭「LS 预判族」则 V 族（K 由扫描决定）与并联 T15–T17 都跑，按后验中位曲线 RMSE 同池取优。注意两支原生判据不同（V 走 ELPD+门禁、n/a 走 RMSE），RMSE 只是共同可比的曲线指标；胜出不等于机制证据。T18 三层不支持贝叶斯/全自动。'
+};
+function isBmdEngine(){
+  // LS 绿色版只有最小二乘；保留函数以兼容其他调用点
+  return false;
+}
 // 三族自由勾选：S 串联 / N 嵌套 / P 并列。勾几个就同时进池，候选列表 = 并集。
+// bmdrt 引擎的「族」是 voigt K 分量 / 递归并联，内核只认单族或跨族自动判族，
+// 没有可自由组合的空间，所以那一档仍走原来的下拉。
 const FAM_ORDER=['V','NA','P','X','VX'];
 const FAM_SHORT={
   V:'S 串联：R + Σ[弧] + [扩散] + [L]，弧与扩散串在主干上',
   NA:'N 嵌套：R + (Q | (R + (Q | (R + …))))，每节点两条支路层层内套',
   P:'P 并列：R + (支路₁ | … | 支路ₙ)，同节点三条以上支路、支路内可再嵌套',
-  X:'X 弧内扩散：PALL/QSER/RSER × W/Ws/Wo × K1–4',
-  VX:'V+X 同池：弧外扩散 vs 弧内扩散'
+  X:'X 弧内扩散：PALL/QSER/RSER × W/Ws/Wo × K1–4（36）',
+  VX:'VX 同池：V 弧外 16 + X 弧内 36（弧外 vs 弧内）'
 };
 function famChecked(){
   return [...document.querySelectorAll('#fambox input.famck:checked')].map(i=>i.value);
 }
 function fillFamilies(){
+  const bmd=isBmdEngine();
+  if($('familyfld'))$('familyfld').classList.toggle('hide',!bmd);
+  if($('famfld'))$('famfld').classList.toggle('hide',bmd);
   const box=$('fambox'); if(!box)return;
   const list=(families||[]).filter(f=>FAM_ORDER.includes(f.key));
   if(!list.length)return;
@@ -1258,7 +1308,23 @@ function fillFamilies(){
   }
   fillModels();
 }
+// LS 绿色版：没有全自动/贝叶斯档，预算与判族控件已删除，以下为兼容保留的空实现
+function syncAutoBudgetInputs(){}
+function syncFamilyRouteControl(){}
 function fillModels(){
+  const key=$('family').value;
+  if(isBmdEngine()){
+    const fam=BMD_FAMILIES.find(f=>f.key===key)||BMD_FAMILIES[0];
+    // T18 三层 bmdrt 不支持（只有最小二乘），置灰不默认选
+    $('models').innerHTML=fam.models.map(([v,t])=>{
+      const off=(v==='T18_bmdrt_nested3');
+      return `<option value="${v}"${off?' disabled':' selected'}>${t}</option>`;
+    }).join('');
+    $('familynote').textContent=BMD_NOTES[fam.key]||'';
+    syncFamilyRouteControl();
+    updateModelNote();updateRunSummary();
+    return;
+  }
   const picked=new Set(famChecked());
   const order=[];
   for(const f of (families||[])){
@@ -1283,7 +1349,7 @@ function fillModels(){
 let csValid=null;   // 自定义电路校验结果：null=还没校验/为空，true/false=校验过
 function updateRunSummary(){
   const el=$('runsummary'); if(!el)return;
-  const eng=$('engine');
+  const fam=$('family');
   // 自定义电路算一个额外候选，但摘要里要点名：只写「候选电路 19 个」时，多出来
   // 的那个看着像模板，其实是右栏「自定义电路」里的串（常常是编辑到一半的残句）
   const nCustom=$('customspec').value.trim()?1:0;
@@ -1291,11 +1357,14 @@ function updateRunSummary(){
   const n=[...$('models').selectedOptions].length+(nCustom-nBadCustom);
   const done=new Set(results.map(r=>r.id));
   const todo=specs.filter(s=>!$('onlynew').checked||!done.has(s.id)).length;
-  const famText=famChecked().map(k=>(FAM_SHORT[k]||k).split('：')[0]).join(' + ')||'—';
-  const engText=((eng.options[eng.selectedIndex]||{}).textContent||'—').split('（')[0];
+  const famText=isBmdEngine()
+    ? (((fam.options[fam.selectedIndex]||{}).textContent)||'—').split('（')[0]
+    : (famChecked().map(k=>(FAM_SHORT[k]||k).split('：')[0]).join(' + ')||'—');
+  const engText='最小二乘';
+  const full=false;
   el.innerHTML=`<span>待拟合 <b>${todo}</b> 条谱${todo===0&&results.length?'（全部已有结果）':''}</span>`
     +`<span>电路族 <b>${esc(famText)}</b></span>`
-    +`<span>候选电路 <b>${n}</b> 个${nCustom&&!nBadCustom?'（含自定义 1）':''}${nBadCustom?'（自定义串无效，未计入）':''}</span>`
+    +(full?'':`<span>候选电路 <b>${n}</b> 个${nCustom&&!nBadCustom?'（含自定义 1）':''}${nBadCustom?'（自定义串无效，未计入）':''}</span>`)
     +`<span>引擎 <b>${esc(engText)}</b></span>`;
 }
 // 02 页「单条重拟合」下拉：列出全部谱，标出哪些已有结果（重拟合会覆盖）
@@ -1358,18 +1427,23 @@ fetch('/api/models').then(r=>r.json()).then(d=>{
   NAME_LABEL={}; (d.models||[]).forEach(m=>{if(m.label)NAME_LABEL[m.name]=m.label});
   fillFamilies();
 });
+$('family').onchange=fillModels;
+// 三族勾选框：勾/取消一个就重算候选并集（勾选框是动态生成的，用事件委托）
 if($('pickbox'))$('pickbox').addEventListener('change',e=>{
-  if(e.target.classList.contains('famck'))fillModels();
+  if(e.target.classList&&e.target.classList.contains('famck'))fillModels();
 });
 function updateEngine(){
+  // LS 绿色版只有最小二乘：无条件显示族/候选/自定义，起点与决策常驻
+  if($('pickbox'))$('pickbox').classList.remove('hide');
+  if($('custombox'))$('custombox').classList.remove('hide');
   const fc=document.querySelector('.fit-cols');
   if(fc)fc.classList.remove('one');
   if($('colpick'))$('colpick').classList.remove('hide');
-  if($('pickbox'))$('pickbox').classList.remove('hide');
-  if($('custombox'))$('custombox').classList.remove('hide');
-  $('nstartbox').classList.remove('hide');
-  if($('decidebox'))$('decidebox').classList.remove('hide');
   let note='拟合引擎：加权复数最小二乘 + 多起点 + BIC/门判据；起点数=随机初值重跑次数';
+  const sm=($('bayessig')&&$('bayessig').value)||'modulus';
+  note += sm==='modulus'
+    ? '　｜　噪声：逐点 |Z|（权重 1/|Z|）'
+    : '　｜　噪声：自由 σ（LS 无采样噪声概念，仍为 1/|Z| 权重）';
   const cs=($('customspec')&&$('customspec').value.trim())||'';
   if(cs) note+='　｜　已填自定义电路：作为额外候选 CUSTOM，与勾选的模板同池比较';
   $('enginenote').textContent=note;
@@ -1420,8 +1494,9 @@ if($('customspec')){
   if($('customadv'))$('customadv').addEventListener('change',customHint);
 }
 if($('onlynew'))$('onlynew').addEventListener('change',updateRunSummary);
-$('engine').onchange=()=>{updateEngine();fillFamilies();};
+syncAutoBudgetInputs();
 if($('bayessig'))$('bayessig').addEventListener('change',updateEngine);
+
 updateEngine();
 let lastSpecSig='', lastResSig='';
 // 服务端一旦把 inf/nan 写进 JSON（字面量 Infinity/NaN），JSON.parse 会整段拒绝，
@@ -1586,7 +1661,7 @@ function submitFit(idsOverride){
   if(!ids.length)return msg($('fmsg'),'没有待拟合的谱；取消“只拟合未出结果”可重算全部',true);
   msg($('fmsg'),`提交 ${ids.length} 条…`);
   const engine='ls';
-  const bayes={};
+  const bayes={sigma:$('bayessig')?$('bayessig').value:'modulus'};
   fetch('/api/fit',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({ids:ids,models:chosen,n_starts:+$('nstart').value,
       auto:$('auto').checked,allow_extrapolate:$('allowextra').checked,
@@ -1598,7 +1673,7 @@ function submitFit(idsOverride){
     // 自己填的，静默丢掉等于让他以为它跑了。用警告色，别和「整批失败」的红字混了。
     if(d.warn){$('fmsg').className='msg warn';$('fmsg').textContent='⚠ '+d.warn;}
     else msg($('fmsg'),'拟合中…');
-    startFit(); poll(d.id);
+    startFit(engine); poll(d.id);
   });
 }
 $('fit').onclick=()=>submitFit();
@@ -1652,9 +1727,10 @@ $('picknone').onclick=()=>{
   updateBackToPlot();
 };
 // 拟合进度：服务端报真值（/api/job 的 done + sub），前端只做平滑插值。
-// 旧版是「完成条数 + 一条 400 ms 涨 0.5% 的假爬升」：单条谱要跑十几秒，
-// 假爬升 72 s 才到 90%，看着就是卡死；现在 sub 由拟合线程每跑完一个起点
-// 就写一次，进度条跟着真实计算走。
+// 旧版是「完成条数 + 一条固定节拍的假爬升」：LS 档 400 ms 涨 0.5%（72 s 才到
+// 90%）、bmdrt 档 900 ms 涨 0.18%，单条谱跑十几秒时进度条几乎不动，看着像
+// 卡死。现在 sub 由拟合线程每跑完一个起点就写一次，进度条跟着真实计算走；
+// 贝叶斯/bmdrt 全自动档没有起点循环可挂，退回按时间兜底（见 fitEaseTick）。
 let fitPct=0, fitTarget=0, fitEase=null, fitCap=100, fitLastMove=0;
 function setFitBar(p){
   fitPct=Math.max(0,Math.min(100,p));
@@ -1671,11 +1747,14 @@ function fitEaseTick(){
   if(Math.abs(d)<0.05){if(d>0)setFitBar(fitTarget);return;}
   setFitBar(fitPct+d*0.25);
 }
-function startFit(){
+function startFit(engine){
   clearInterval(fitEase);
+  const slow=String(engine||'').startsWith('bmdrt');
   fitTarget=0;fitCap=100;fitPct=0;setFitBar(0);
   fitLastMove=Date.now();
-  $('progtxt').textContent='拟合中…（准备候选）';
+  $('progtxt').textContent=slow
+    ?'bmdrt 全自动拟合中…（K 扫描 + 贝叶斯，较慢）'
+    :'拟合中…（准备候选）';
   fitEase=setInterval(fitEaseTick,80);
 }
 function stopFit(){
@@ -1702,6 +1781,12 @@ function poll(id){
         if(selectedIds().length)show('compare');
       });
       return;
+    }
+    if(j.state==='cancelled'){
+      stopFit();$('progtxt').textContent=`已取消（完成 ${j.done}/${j.total} 条）`;
+      msg($('fmsg'),`已取消：完成 ${j.done}/${j.total} 条`+((j.errors||[]).length?'；'+j.errors.join(' | '):''),true);
+      $('st').textContent='就绪';
+      refresh();return;
     }
     if(j.state==='error'){
       stopFit();$('progtxt').textContent='拟合失败';
@@ -2374,7 +2459,7 @@ function loadPeaks(q){
     });
     $('peakrows').innerHTML=rows.join('');
     msg($('peaksig'),`${d.rows.length} 条谱`);
-    $('peaknote').textContent='判据：峰面积≠Rct，物理归属需独立证据。λ 敏感性由 λ/2 与 2λ 重算判定（漂移>0.1 dec 或峰高变化>20% 为敏感）；窗口边缘=峰落在 RBF 网格端点或数据频窗外，勿当独立过程。本结果为非负 Tikhonov 点估计，不提供可信区间，不等同 BHT/DOP/DCT。';
+    $('peaknote').textContent='判据：峰面积≠Rct，物理归属需独立证据。λ 敏感性由 λ/2 与 2λ 重算判定（漂移>0.1 dec 或峰高变化>20% 为敏感）；窗口边缘=峰落在 RBF 网格端点或数据频窗外，勿当独立过程。本结果为非负 Tikhonov 点估计，不提供贝叶斯可信区间，不等同 BHT/DOP/DCT。';
     box.classList.remove('hide');
   }).catch(e=>msg($('peaksig'),'峰表请求失败',true));
 }
@@ -2701,6 +2786,7 @@ function loadCand(){
   jget('/api/candidates?id='+encodeURIComponent(id)).then(d=>{
     if(!d.ok)throw new Error(d.error||'读取失败');
     candRows=d.rows||[];
+    // 排序项按该谱实际拟合引擎的口径改名，别把 bmdrt 的 ELPD 说成 BIC
     if($('candsort')&&candRows.length){
       const m=String(candRows[0].sel_metric||'BIC').toUpperCase();
       $('candsort').options[1].textContent='采纳优先 · '+m+' 递进';
@@ -2708,10 +2794,13 @@ function loadCand(){
       // rmse 不加权、BIC 与 Rwp_w 加权，三者可以合法地给出相反的先后。
       const mn=(d.metric_note||'').trim();
       $('candsort').title='第二项与出图工具栏「模型」下拉一致：采纳模型置顶，'
-        +'其余按拟合引擎自己的口径（'+m+'）补齐；最小二乘=加权 BIC'
+        +'其余按拟合引擎自己的口径（'+m+'）补齐；最小二乘=加权 BIC、'
+        +'bmdrt 全自动=ELPD、贝叶斯混池=RMSE'
         +(mn?'\n'+mn:'')
         +'\n注意：表格默认排序（加权残差）与「采纳优先」的顺序不同是正常的，'
         +'前者回答「谁贴得更准」，后者回答「引擎采纳了谁」。';
+      // bmdrt 全自动默认就按采纳优先：ELPD 只用于候选间相对排序，
+      // 采纳行是该引擎按三层门禁+配对 LOO 选出的，放第一行更符合阅读顺序。
       if(m==='ELPD' && $('candsort').value==='rwp')$('candsort').value='sel';
     }
     $('ncand').textContent=candRows.length;updateNavProgress();
@@ -3270,10 +3359,6 @@ function cbClose(){$('cbmask').classList.add('hide');}
   },true);
 })();
 
-// ---------- 01 左栏：原始数据点编辑表 ----------
-// 三个端点：GET /api/points 取点，POST /api/set_points 覆盖或新建。
-// 数值按 12 位有效数字回显——直接 String(v) 会把 1.2e-4 打成
-// 0.00011999999999999999，看着像被改过。
 let ptId=null;
 const PT_NUM=v=>{const x=Number(v);return Number.isFinite(x)?String(Number(x.toPrecision(12))):String(v)};
 function ptFill(f,zre,zim){
@@ -3337,15 +3422,7 @@ $('ptnew').onclick=()=>{
      lastSpecSig='';refresh();loadPoints(d.id);
    }).catch(e=>msg($('ptmsg'),'新建失败：'+e.message,true));
 };
-
 refresh();snapList();setInterval(refresh,5000);
-// 关掉面板窗口时连带结束后台 Python 服务；刷新页面不触发。
-window.addEventListener('pagehide',function(e){
-  if(e.persisted)return;
-  const nav=(performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null);
-  if(nav&&nav.type==='reload')return;
-  try{navigator.sendBeacon('/api/shutdown','1');}catch(_){}
-});
 </script>
 </body>
 </html>
