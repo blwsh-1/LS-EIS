@@ -6,7 +6,7 @@
 ;   1) AppId 是新 GUID，两个软件可共存，互不覆盖；
 ;   2) 只走 sidecar 形态：runtime\pythonw.exe + app\launcher.py；
 ;   3) 不打包绿色版的 data\（里面有测试残留），安装后数据放
-;      %LOCALAPPDATA%\ls_fit，由 installed.flag 切换；
+;      %LOCALAPPDATA%\ls_fit，由 installed.flag 切换（bat 也识别该 flag）；
 ;   4) 不能用 Excludes: "data\*"——recursesubdirs 下它会删掉嵌套的
 ;      site-packages 里的 data 目录（2026-12-07 arviz 事故）。这里用
 ;      多条 Source 精确取目录，根本不需要 Excludes。
@@ -62,11 +62,17 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; （bat 会把 BMDRT_FIT_HOME 指回安装目录，安装版应直接走 launcher.py）。
 ; app 只取 *.py + panel.html：不把编辑备份(*.bak*/ *.orig)、__pycache__、
 ; app\panel\workspace（开发机 state.json）、app\results 等运行残留打进安装包。
-Source: "..\app\*.py"; DestDir: "{app}\app"; Flags: ignoreversion recursesubdirs createallsubdirs
+; 不用 createallsubdirs：它会把空的 __pycache__/workspace 目录也建出来；
+; recursesubdirs 会按实际匹配到的 .py 自动建 panel 子目录。
+Source: "..\app\*.py"; DestDir: "{app}\app"; Flags: ignoreversion recursesubdirs
 Source: "..\app\panel\panel.html"; DestDir: "{app}\app\panel"; Flags: ignoreversion
 Source: "..\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "ls_fit.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
+; 安装目录也放 bat（双模：见 installed.flag 则数据走 %LOCALAPPDATA%\ls_fit，
+; 否则绿色版走 data\）。以前安装版只有开始菜单快捷方式，用户找不到 bat。
+Source: "..\LS拟合.bat"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LS拟合_debug.bat"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\runtime\pythonw.exe"; Parameters: """{app}\{#AppLauncher}"""; WorkingDir: "{app}"; IconFilename: "{app}\ls_fit.ico"
