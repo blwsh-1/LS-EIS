@@ -68,8 +68,16 @@ ROOT = PANEL.parent
 _HOME = os.environ.get('BMDRT_FIT_HOME')
 WS = (Path(_HOME) / 'workspace') if _HOME else PANEL / 'workspace'
 WS.mkdir(parents=True, exist_ok=True)
-# 会话快照默认写数据根 results/，和拟合结果放一起；目录不存在时自动建。
-SNAP_DIR = (Path(_HOME) / 'results') if _HOME else ROOT / 'results'
+# 会话快照目录：launcher 用 BMDRT_FIT_RESULTS 指定（安装版 <安装目录>/app/results，
+# 绿色版 <绿色版目录>/data/results）；没设时沿用旧口径（数据根 results/，
+# 再没有就 ROOT/results）。目录不存在时自动建。
+_SNAP_ENV = os.environ.get('BMDRT_FIT_RESULTS')
+if _SNAP_ENV:
+    SNAP_DIR = Path(_SNAP_ENV)
+elif _HOME:
+    SNAP_DIR = Path(_HOME) / 'results'
+else:
+    SNAP_DIR = ROOT / 'results'
 SNAP_DIR.mkdir(parents=True, exist_ok=True)
 SNAP_PREFIX = 'session_'
 SNAP_RE = re.compile(r'^session_(\d{8}_\d{6})_(\d+)sp_(\d+)res(?:_(.+))?\.json$')
@@ -365,9 +373,29 @@ def _snap_name(nsp, nres):
             f'_{nsp}sp_{nres}res.json')
 
 
+def _snap_dirs():
+    """扫描的快照目录：SNAP_DIR 优先，其次旧口径 <数据根>\\results（只读）。"""
+    ds = [SNAP_DIR]
+    if _HOME:
+        old = Path(_HOME) / 'results'
+        try:
+            if old.resolve() != SNAP_DIR.resolve() and old.is_dir():
+                ds.append(old)
+        except OSError:
+            pass
+    return ds
+
+
 def _snap_rows():
     rows = []
-    for p in sorted(SNAP_DIR.glob(SNAP_PREFIX + '*.json'), reverse=True):
+    seen = set()
+    cand = []
+    for d in _snap_dirs():
+        cand += list(d.glob(SNAP_PREFIX + '*.json'))
+    for p in sorted(cand, key=lambda q: q.name, reverse=True):
+        if p.name in seen:
+            continue
+        seen.add(p.name)
         m = SNAP_RE.match(p.name)
         if not m:
             continue
@@ -3861,6 +3889,8 @@ def main():
     port = int(os.environ.get('EIS_PANEL_PORT', 8766))
     srv = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     _SERVER = srv
+    print(f'[panel] results={SNAP_DIR} ({len(list(SNAP_DIR.glob(SNAP_PREFIX + "*.json")))} 份快照) '
+          f'state={_STATE_FILE}', flush=True)
     print(f'EIS 批量拟合面板：http://127.0.0.1:{port}', flush=True)
     try:
         srv.serve_forever()

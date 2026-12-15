@@ -7,8 +7,8 @@ if not exist "%HERE%runtime\pythonw.exe" (
   pause
   exit /b 1
 )
-rem Installed build (installed.flag) keeps data in %LOCALAPPDATA%\ls_fit via
-rem launcher.py; portable build stores data in this folder's data\
-if not exist "%HERE%installed.flag" set "BMDRT_FIT_HOME=%HERE%data"
+rem Data (workspace, results snapshots, figures, logs) stays in this folder's
+rem data\ for both portable and installed builds - never %LOCALAPPDATA%.
+set "BMDRT_FIT_HOME=%HERE%data"
 start "" "%HERE%runtime\pythonw.exe" "%HERE%app\launcher.py" %*
 exit /b 0

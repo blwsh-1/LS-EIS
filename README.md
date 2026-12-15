@@ -73,13 +73,18 @@ ISCC.exe packaging\ls_fit_installer.iss
 ## 数据位置
 
 - 绿色版：`data/`（相对本目录）
-- 安装版：`%LOCALAPPDATA%\ls_fit`（由 `installed.flag` 决定）
+- 安装版：`<安装目录>/data/`（与绿色版同一套，不再写 `%LOCALAPPDATA%\ls_fit`；
+  旧版留在 `%LOCALAPPDATA%\ls_fit` 的数据由 `launcher.migrate_legacy()` 在首次启动时
+  自动复制到 `data/` 与 `app/results/`，只拷不删）
+- 会话快照：安装版 `<安装目录>/app/results/`（与旧版 `D:/EIS/LSFit/app/results` 同一位置），
+  绿色版 `<绿色版目录>/data/app/results/`；由 launcher 通过 `BMDRT_FIT_RESULTS` 指定。
 
 ```
 data/workspace/   会话状态
-data/results/     拟合结果、快照
+data/results/     拟合结果
 data/figures/     导出图片
 data/logs/        panel.log
+app/results/      会话快照 session_*.json
 ```
 
 整个目录可拷走；删掉 `data/` 等于清空谱和结果。

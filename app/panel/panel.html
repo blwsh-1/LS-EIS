@@ -597,8 +597,8 @@ table.candtbl td:nth-child(14).num{font-size:12px}
           </div>
           <div class="msg" id="imsg" role="status" aria-live="polite"></div>
           <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
-            <button id="snapsave" title="把当前所有谱和拟合结果原样存成 JSON，写到项目的 results/ 目录">保存快照</button>
-            <select id="snaplist" title="results/ 目录里的 JSON 快照" style="max-width:230px"><option value="">（results 中尚无快照）</option></select>
+            <button id="snapsave" title="把当前所有谱和拟合结果原样存成 JSON，写到数据目录的 results/（安装目录或绿色版目录下）">保存快照</button>
+            <select id="snaplist" title="数据目录 results/ 里的 JSON 快照" style="max-width:230px"><option value="">（results 中尚无快照）</option></select>
             <button id="snapload" title="把所选快照里的谱和结果合并回当前会话，同 id 以快照为准">载入快照</button>
             <button id="snapupload" title="从本地选一个 JSON 快照载入">从文件载入…</button>
             <input type="file" id="snapfile" accept=".json,application/json" class="hide">
@@ -1725,6 +1725,8 @@ function snapList(){
       ? fs.map(f=>`<option value="${esc(f.name)}">${esc(f.name)} · ${f.n_spectra}谱/${f.n_results}结果</option>`).join('')
       : '<option value="">（results 中尚无快照）</option>';
     if([...$('snaplist').options].some(o=>o.value===cur))$('snaplist').value=cur;
+    const tip=$('snaplist');
+    if(d.dir){tip.title='快照目录：'+d.dir;if(!fs.length)tip.options[0].textContent='（'+d.dir+' 中尚无快照）';}
     return fs;
   }).catch(e=>{msg($('snapmsg'),'读快照列表失败：'+e.message,true);return [];});
 }

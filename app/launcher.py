@@ -28,6 +28,8 @@ from pathlib import Path
 APP_NAME = "ls_fit"
 VERSION = "0.1.0"
 DEFAULT_PORT = 8766
+SNAP_PREFIX = "session_"
+MIGRATED_MARK = ".migrated_from_localappdata"
 
 
 # ---------------------------------------------------------------- 路径
@@ -60,19 +62,127 @@ def data_root() -> Path:
         base = os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")
         return Path(base) / APP_NAME
     here = Path(__file__).resolve().parent
-    # 安装版：installer.iss 在 {app}\ 下写 installed.flag，数据放 LOCALAPPDATA
-    if (here.parent / "installed.flag").exists():
+    # sidecar 版：<root>/app/launcher.py + <root>/runtime/python.exe
+    # 2026-12-15：绿色版与安装版统一把数据放 <root>/data（workspace 状态、
+    # results、figures、logs）；会话快照在 <root>/app/results（与旧版
+    # D:/EIS/LSFit/app/results 同一位置），见 session_dir()。不再写
+    # %LOCALAPPDATA%\ls_fit；只有老安装目录（只有 installed.flag、没有
+    # runtime）才回落到 LOCALAPPDATA。
+    root = here.parent
+    if (root / "runtime" / "python.exe").exists():
+        return root / "data"
+    if (root / "installed.flag").exists():
         base = os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")
         return Path(base) / APP_NAME
-    # sidecar 便携版：<root>/app/launcher.py + <root>/runtime/python.exe
-    if (here.parent / "runtime" / "python.exe").exists():
-        return here.parent / "data"
-    return here.parent
+    return root
 
 
-def prepare_home(home: Path) -> None:
+def legacy_home() -> Path | None:
+    """旧版安装的数据根 %LOCALAPPDATA%\\ls_fit（仅当当前数据根不是它时返回）。"""
+    base = os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")
+    old = Path(base) / APP_NAME
+    try:
+        if old.resolve() == data_root().resolve():
+            return None
+    except OSError:
+        pass
+    return old if old.is_dir() else None
+
+
+def migrate_legacy(old: Path, home: Path, root: Path | None = None) -> list[str]:
+    """把旧版 %LOCALAPPDATA%\\ls_fit 的状态/快照/图片拷进 home。
+
+    只在 home 里还没有 state.json 时做（不覆盖新数据）；只复制不删除，
+    旧目录原样保留。返回迁移了什么（写进日志）。"""
+    notes = []
+    if not old.is_dir():
+        return notes
+    try:
+        if (old.resolve() == home.resolve()):
+            return notes
+    except OSError:
+        return notes
+    if (home / "workspace" / "state.json").exists():
+        return notes
+    import shutil                      # 局部导入：data_root() 被打包脚本单独导入
+    old_state = old / "workspace" / "state.json"
+    dst_state = home / "workspace" / "state.json"
+    if (old_state.exists()
+            and (not dst_state.exists()
+                 or old_state.stat().st_size > dst_state.stat().st_size)):
+        shutil.copy2(old_state, dst_state)
+        notes.append(f"state.json ← {old_state}")
+    # 快照：旧版在 <old>\results\，新版在 session_dir(home, root)
+    dst_snap = session_dir(home, root)
+    for src_dir in (old / "results",):
+        if src_dir.is_dir():
+            for src in sorted(src_dir.glob("session_*.json")):
+                if src.is_file() and not (dst_snap / src.name).exists():
+                    shutil.copy2(src, dst_snap / src.name)
+                    notes.append(f"app/results/{src.name} ← {src}")
+    src_dir = old / "figures"
+    if src_dir.is_dir():
+        for src in sorted(src_dir.glob("*")):
+            if src.is_file() and not (home / "figures" / src.name).exists():
+                shutil.copy2(src, home / "figures" / src.name)
+                notes.append(f"figures/{src.name} ← {src}")
+    return notes
+
+
+def migrate_from_root(old_root: Path, home: Path, root: Path | None = None) -> list[str]:
+    """把同一安装目录里旧版留下的数据（<root>/app/results 快照、
+    <root>/app/panel/workspace/state.json）拷进 <root>/data。只拷不删、
+    不覆盖已有文件。"""
+    notes = []
+    if not old_root.is_dir() or old_root.resolve() == home.resolve():
+        return notes
+    import shutil
+    dst = session_dir(home, root or old_root)
+    src_snap = old_root / "app" / "results"
+    if src_snap.is_dir():
+        for src in sorted(src_snap.glob("session_*.json")):
+            if src.is_file() and not (dst / src.name).exists():
+                shutil.copy2(src, dst / src.name)
+                notes.append(f"app/results/{src.name} ← {src}")
+    for cand in (old_root / "app" / "panel" / "workspace" / "state.json",
+                 old_root / "workspace" / "state.json"):
+        if cand.exists():
+            dst_state = home / "workspace" / "state.json"
+            if (not dst_state.exists()
+                    or cand.stat().st_size > dst_state.stat().st_size):
+                shutil.copy2(cand, dst_state)
+                notes.append(f"state.json ← {cand}")
+            break
+    return notes
+
+
+def app_root(home: Path) -> Path:
+    """安装目录（= launcher.py 所在 app/ 的上一级）。"""
+    return Path(__file__).resolve().parent.parent
+
+
+def session_dir(home: Path, root: Path | None = None) -> Path:
+    """会话快照目录：安装版 <安装目录>/app/results，绿色版 <绿色版目录>/data/results。
+
+    2026-12-15 用户的期望：“像旧版 D:/EIS/LSFit/app/results 一样有个 results
+    文件夹”。能拿到 app/ 的真实位置时直接用它上一级 + app/results
+    （D:/LSFit/app/results、绿色版/数据目录 results）；拿不到（被测试直接
+    调）就退化为 <数据根>/results。
+    """
+    if root is None:
+        root = app_root(home)
+    try:
+        if (root / "app").is_dir():
+            return root / "app" / "results"
+    except OSError:
+        pass
+    return home / "results"
+
+
+def prepare_home(home: Path, root: Path | None = None) -> None:
     for sub in ("workspace", "workspace/results", "results", "figures", "logs"):
         (home / sub).mkdir(parents=True, exist_ok=True)
+    session_dir(home, root).mkdir(parents=True, exist_ok=True)
 
 
 def setup_logging(home: Path) -> None:
@@ -255,9 +365,34 @@ def main(argv: list[str] | None = None) -> int:
 
     # 先落日志再 print：窗口模式下 sys.stdout 是 None，先 print 会崩。
     home = data_root()
+    root = app_root(home)
+    snaps = session_dir(home, root)
     os.environ["BMDRT_FIT_HOME"] = str(home)
-    prepare_home(home)
+    os.environ["BMDRT_FIT_RESULTS"] = str(snaps)
+    prepare_home(home, root)
     setup_logging(home)
+    # 旧安装版数据在 %LOCALAPPDATA%\ls_fit：只在此 home 还没有状态时
+    # 拷一份过来（不删旧目录），免得升级后 15 条谱和快照"凭空消失"。
+    # 同目录旧版（<root>/app/results、<root>/app/panel/workspace）→ <root>/data
+    try:
+        moved_same = migrate_from_root(root, home, root)
+    except Exception as exc:                         # noqa: BLE001
+        moved_same = []
+        print(f"[ls_fit] 迁移同目录旧数据失败：{exc!r}", flush=True)
+    for m in moved_same:
+        print(f"[ls_fit] 迁移旧数据：{m}", flush=True)
+    old = legacy_home()
+    if old is not None and not (home / MIGRATED_MARK).exists():
+        try:
+            moved = migrate_legacy(old, home, root)
+            for m in moved:
+                print(f"[ls_fit] 迁移旧数据：{m}", flush=True)
+            # 迁移完成（含"旧目录没有可迁的"）后落一个标记：以后旧目录里哪怕
+            # 又被别的东西写了新快照，也不会再自动拷进来。
+            (home / MIGRATED_MARK).write_text(f"from={old}\n" + "\n".join(moved),
+                                              encoding="utf-8")
+        except Exception as exc:                     # noqa: BLE001
+            print(f"[ls_fit] 迁移旧数据失败：{exc!r}", flush=True)
 
     if argv and argv[0] in ("--version", "-V"):
         print(f"{APP_NAME} {VERSION}")
@@ -293,6 +428,9 @@ def main(argv: list[str] | None = None) -> int:
     port = free_port(port)
     os.environ["EIS_PANEL_PORT"] = str(port)
     print(f"[{APP_NAME}] home={home} port={port}", flush=True)
+    print(f"[{APP_NAME}] results={snaps} "
+          f"({len(list(snaps.glob(SNAP_PREFIX + '*.json')))} 份快照)",
+          flush=True)
 
     try:
         import server                                # panel/server.py

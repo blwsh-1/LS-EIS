@@ -5,8 +5,12 @@
 ; 与 bmdrt_fit 的区别：
 ;   1) AppId 是新 GUID，两个软件可共存，互不覆盖；
 ;   2) 只走 sidecar 形态：runtime\pythonw.exe + app\launcher.py；
-;   3) 不打包绿色版的 data\（里面有测试残留），安装后数据放
-;      %LOCALAPPDATA%\ls_fit，由 installed.flag 切换（bat 也识别该 flag）；
+;   3) 不打包绿色版的 data\（里面有测试残留），安装后数据放安装目录
+;      下的 data\（workspace 状态、results、figures、logs），会话快照在
+;      安装目录的 app\results\（与旧版 D:/EIS/LSFit/app/results 同一
+;      位置）。2026-12-15 起不再写 %LOCALAPPDATA%\ls_fit；旧版留在
+;      LOCALAPPDATA 的数据由 launcher 首次启动时自动拷到 data\ 与
+;      app\results\（只拷不删）；
 ;   4) 不能用 Excludes: "data\*"——recursesubdirs 下它会删掉嵌套的
 ;      site-packages 里的 data 目录（2026-12-07 arviz 事故）。这里用
 ;      多条 Source 精确取目录，根本不需要 Excludes。
@@ -58,8 +62,7 @@ Name: "chinesesimplified"; MessagesFile: "ChineseSimplified.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-; 精确取目录：app / runtime / 图标 / 说明。绿色版 data\ 与 bat 都不进安装包
-; （bat 会把 BMDRT_FIT_HOME 指回安装目录，安装版应直接走 launcher.py）。
+; 精确取目录：app / runtime / 图标 / 说明。绿色版 data\ 不进安装包。
 ; app 只取 *.py + panel.html：不把编辑备份(*.bak*/ *.orig)、__pycache__、
 ; app\panel\workspace（开发机 state.json）、app\results 等运行残留打进安装包。
 ; 不用 createallsubdirs：它会把空的 __pycache__/workspace 目录也建出来；
@@ -69,8 +72,8 @@ Source: "..\app\panel\panel.html"; DestDir: "{app}\app\panel"; Flags: ignorevers
 Source: "..\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "ls_fit.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
-; 安装目录也放 bat（双模：见 installed.flag 则数据走 %LOCALAPPDATA%\ls_fit，
-; 否则绿色版走 data\）。以前安装版只有开始菜单快捷方式，用户找不到 bat。
+; 安装目录也放 bat（与绿色版同一套：数据固定在本目录 data\，快照在
+; data\results\）。以前安装版只有开始菜单快捷方式，用户找不到 bat。
 Source: "..\LS拟合.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LS拟合_debug.bat"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -83,7 +86,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\runtime\pythonw.exe"; Paramet
 Filename: "{app}\runtime\pythonw.exe"; Parameters: """{app}\{#AppLauncher}"""; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; 只清安装目录的运行时残留；用户数据在 %LOCALAPPDATA%\ls_fit，默认保留。
+; 只清安装目录的运行时残留；用户数据在本目录 data\，卸载时保留。
 Type: filesandordirs; Name: "{app}\data"
 Type: filesandordirs; Name: "{app}\logs"
 Type: files; Name: "{app}\installed.flag"
@@ -106,15 +109,12 @@ begin
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-var
-  DataDir: String;
 begin
   if CurUninstallStep = usPostUninstall then
   begin
-    DataDir := ExpandConstant('{localappdata}\ls_fit');
-    if DirExists(DataDir) then
-      if MsgBox('是否同时删除用户数据（导入的谱、拟合结果、会话快照）？' + #13#10 + DataDir,
-                mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
-        DelTree(DataDir, True, True, True);
+    if DirExists(ExpandConstant('{app}\data')) then
+      if MsgBox('是否同时删除安装目录里的用户数据（导入的谱、拟合结果、会话快照）？' + #13#10
+                + ExpandConstant('{app}\data'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
+        DelTree(ExpandConstant('{app}\data'), True, True, True);
   end;
 end;
