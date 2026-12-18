@@ -1,99 +1,117 @@
 # LS-EIS
 
-电化学阻抗谱（EIS）等效电路拟合面板：加权复数最小二乘引擎 + 浏览器界面。
+电化学阻抗谱（EIS）等效电路批量拟合面板：**加权复数最小二乘引擎 + 浏览器界面**，绿色免安装形态。
 
-绿色版（portable）形态，双击 `LS拟合.bat` 启动，浏览器自动打开 `http://127.0.0.1:8766`（端口占用时顺延，以日志为准）。
+双击 `LS拟合.bat` 启动，浏览器自动打开 `http://127.0.0.1:8766`（端口被占用时自动顺延，以日志为准）。
+
+本仓库只含最小二乘引擎，**不含**贝叶斯 NUTS / bmdrt 全自动档，也不依赖 jax / numpyro / arviz。
 
 ## 功能
 
-- **三族电路骨架**：V（串联 K 个 ZARC 弧 × 扩散档）、NA（n/a 梯形嵌套）、P（并列多支路，支路内可再嵌套）
+- **三族电路骨架**：V（串联 K 个 ZARC 弧 × 扩散档 W/Ws/Wo）、NA（n/a 梯形嵌套）、P（并列多支路，支路内可再嵌套）
 - **任意电路串**：`R+(Q|(R+(Q|R))|(R+L))` 这类表达式可直接编译成参数化模型并拟合
 - **多起点 + 早停**：多个初值并行，收敛到同一盆地即提前停止
 - **BIC 选模 + 硬门**：可辨识性体检（参数标准误、条件数、CPE 指数贴界、弧尾外推），不可采纳时返回 BIC 最优但标记剔除原因
 - **DRT / Lin-KK**：Gaussian-RBF 弛豫时间分布、线性 Kramers-Kronig 残差校验
-- **导出**：Bode / Nyquist / 残差 / DRT / KK 图，CSV / xlsx / zip
-
-本仓库只含最小二乘引擎，不含贝叶斯 NUTS / bmdrt 全自动档。
+- **可视化电路搭建器**：预设芯片、分支编号、撤销/重做、实时合法性检查、SVG 导出
+- **导出**：Nyquist / Bode / 残差 / DRT / KK 图与逐点数据，CSV / xlsx / zip；会话快照 JSON 可保存与载入
 
 ## 目录
 
 ```
-app/                     源码
-  launcher.py              启动器（起服务、开窗口）
-  spectrum_io.py           谱文件读写
-  ls_circuit.py            电路串编译
-  ls_topo.py               拓扑树与求值
-  ls_kk.py                 Lin-KK 残差校验
-  ls_diff.py               扩散元件（W / Ws / Wo）
-  panel/
-    server.py                HTTP 服务与 API
-    fit_engine.py            拟合引擎（多起点 LS、BIC、硬门）
-    circuit_builder.py       电路串 → 参数化模型
-    circuit_draw.py          电路示意图
-    na_family.py             n/a 族骨架注册
-    lit_lib.py               文献电路库
-    drt_gaussian.py          DRT
-    export_data.py           批量导出
-    figstyle.py              绘图样式
-    panel.html               单页面板
-packaging/               Inno Setup 打包脚本
-data/                    会话数据（运行时生成，不入库）
-runtime/                 嵌入式 Python 3.10（不入库，见下）
+LS-EIS/
+├── LS拟合.bat            绿色版启动入口（需要 runtime\ 嵌入式 Python）
+├── LS拟合_debug.bat      同上，保留控制台便于排查
+├── portable.flag         绿色版标记
+├── requirements.txt
+├── app/                  全部源码
+│   ├── launcher.py           启动器：数据目录、旧数据迁移、起服务、开窗口
+│   ├── spectrum_io.py        谱文件读写与格式识别
+│   ├── ls_circuit.py         电路串编译
+│   ├── ls_topo.py            拓扑树与求值
+│   ├── ls_kk.py              Lin-KK 残差校验
+│   ├── ls_diff.py            扩散元件（W / Ws / Wo）
+│   └── panel/
+│       ├── server.py             HTTP 服务与 API
+│       ├── fit_engine.py         拟合引擎（多起点 LS、BIC、硬门）
+│       ├── circuit_builder.py    电路串 → 参数化模型
+│       ├── circuit_draw.py       电路示意图（ZView 风格）
+│       ├── na_family.py          n/a 族骨架注册
+│       ├── x_family.py           x 族骨架注册
+│       ├── per_arc_decision_v2.py 逐弧决策
+│       ├── zarc_rc_reduction_integration.py  ZARC→R+CPE 归约
+│       ├── register_mixed_models.py 跨族混合模型注册
+│       ├── lit_lib.py            文献电路库
+│       ├── drt_gaussian.py       DRT（Gaussian-RBF）
+│       ├── export_data.py        批量导出
+│       ├── figstyle.py           绘图样式
+│       └── panel.html            单页前端
+└── packaging/            Inno Setup 打包脚本
+    ├── ls_fit_installer.iss
+    ├── ChineseSimplified.isl
+    └── ls_fit.ico
 ```
 
-## 依赖
+## 运行
 
-Python 3.10+。核心：
+### 绿色版（推荐）
 
-```
-pip install -r requirements.txt
-```
+把本目录连同 `runtime\`（嵌入式 Python 3.10，不入库，约 284 MB）放在一起，双击 `LS拟合.bat`。
 
-可选：
+### 源码运行
 
-- `openpyxl` — 导出 xlsx
-- `pywebview` — `launcher.py` 的应用窗口模式；不装则退回浏览器
-
-`runtime/` 是打包用的嵌入式 Python（284 MB），不纳入仓库。本地运行直接用自己的 Python：
+需要 Python 3.10+：
 
 ```bash
+pip install -r requirements.txt   # numpy / scipy / matplotlib
 python app/launcher.py
 ```
 
-## 打包
+可选依赖：
 
-需要 Inno Setup 6：
+- `openpyxl` — 导出 xlsx
+- `pywebview` — `launcher.py` 的原生窗口模式；不装则用 Edge/Chrome `--app` 窗口或默认浏览器
 
-```bash
-ISCC.exe packaging\ls_fit_installer.iss
-```
-
-图标 `packaging/ls_fit.ico` 已随仓库提供（二进制，`.gitattributes` 里标了 `binary`，不做换行转换）。
+常用参数：`--port 8800` 指定端口，`--no-browser` 只起服务，`--default-browser` 走默认浏览器。
 
 ## 数据位置
 
-- 绿色版：`data/`（相对本目录）
-- 安装版：`<安装目录>/data/`（与绿色版同一套，不再写 `%LOCALAPPDATA%\ls_fit`；
-  旧版留在 `%LOCALAPPDATA%\ls_fit` 的数据由 `launcher.migrate_legacy()` 在首次启动时
-  自动复制到 `data/` 与 `app/results/`，只拷不删）
-- 会话快照：安装版 `<安装目录>/app/results/`（与旧版 `D:/EIS/LSFit/app/results` 同一位置），
-  绿色版 `<绿色版目录>/data/app/results/`；由 launcher 通过 `BMDRT_FIT_RESULTS` 指定。
+绿色版与安装版统一把数据放在程序目录内，不写 `%LOCALAPPDATA%`：
 
 ```
-data/workspace/   会话状态
+data/workspace/   会话状态 state.json
 data/results/     拟合结果
 data/figures/     导出图片
 data/logs/        panel.log
 app/results/      会话快照 session_*.json
 ```
 
-整个目录可拷走；删掉 `data/` 等于清空谱和结果。
+整个目录可拷走，谱和快照跟着走；删掉 `data\` 等于清空谱和结果。旧版写在
+`%LOCALAPPDATA%\ls_fit` 的数据会在首次启动时自动复制一份过来（只拷不删）。
 
 ## 关闭
 
-关浏览器窗口不会结束后台服务。请结束 `runtime\pythonw.exe` 进程（或任务管理器里对应的 Python 进程）后再启动。
+关浏览器窗口不会结束后台服务。请用面板里的关闭按钮（会触发 `/api/shutdown`），
+或在任务管理器中结束对应的 `pythonw.exe` 进程后再重新启动。
+
+## 打包
+
+需要 Inno Setup 6 与 `runtime\` 嵌入式 Python：
+
+```bash
+ISCC.exe packaging\ls_fit_installer.iss
+```
+
+安装包只携带 `app\` 下的 `*.py` 与 `panel.html`（不含备份、缓存与运行数据），
+图标 `packaging\ls_fit.ico` 已随仓库提供（`.gitattributes` 中标为 binary，不做换行转换）。
 
 ## 备注
 
 `app/ls_kk.py` 作为库导入不依赖外部模块；直接当 CLI 跑（`python app/ls_kk.py x.csv`）
 需要 `fit_store.load_spectrum_csv`，该模块不在本仓库。
+
+## 说明
+
+本仓库是 [bmdrt_fit](https://github.com/blwsh-1/bmdrt_fit)（MIT 许可）的最小二乘子集：
+去掉了贝叶斯引擎与开发期的分析/报告产物，只保留可运行的面板程序与打包脚本。
+需要贝叶斯 NUTS / bmdrt 全自动档请使用上游仓库。
