@@ -25,7 +25,8 @@ import spectrum_io
 from circuit_builder import build_circuit
 from fit_engine import (MODEL_NAMES, MODEL_DESC, MODELS,
                         FAMILY_MODELS, FAMILY_LABELS, FAMILY_VISIBLE,
-                        expand_models, adopt_note, mid_flank_note)
+                        expand_models, adopt_note, mid_flank_note,
+                        result_state)
 from panel_state import (
     _HOME, WS, SNAP_DIR, SNAP_PREFIX, SNAP_RE,
     STATE, LOCK, TRASH_MAX,
@@ -469,6 +470,16 @@ def _api_results(h, u, q, body):
             cv = _infer_current(it.get('name') or '')
             if np.isfinite(cv):
                 it['current_mA'] = float(cv)
+    for it in items:                       # 四态/候选集合：旧结果补算（只读）
+        if it.get('state'):
+            continue
+        try:
+            _rs = result_state(it)
+        except Exception:
+            continue
+        it.update(_rs)
+        if it.get('unsampled_families') is None:
+            it['unsampled_families'] = []
     return h._json({'ok': True, 'results': items})
 
 

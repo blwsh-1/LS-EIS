@@ -38,7 +38,7 @@ from fit_models import (
     V_LEGACY_UNIQUE, VK_SCAN, VK_NO_L, V_ALL, FAMILY_MODELS, FAMILY_VISIBLE,
     FAMILY_LABELS, NA_LABELS, _T18, _T18_NUTS_NOTE, _CAND_META, _CAND_PARAM_RE,
     n_free_params, _fallback_for, expand_models, _auto_starts, _k_of, _DIFF_LABEL,
-    _diff_label,
+    _diff_label, unsampled_families, KNOWN_FAMILIES, FAMILY_CN,
 )
 
 from fit_core import (
@@ -56,7 +56,7 @@ from fit_decide import (
     USURP_GAMMA, USURP_TAUDEC, _tau_clusters, _family_key, _tau_d_by_model, _base_K_of,
     _usurp_diagnose, _kaggr_decide, adopt_gate, adopt_note, mid_flank_note, decide,
     _decide_classic, _arc_layout, _warm_split, _drt_peaks, _drt_p0, _apply_mask,
-    _de_check_top,
+    _de_check_top, result_state, STATE_LABELS, STATE_EQUIV_DBIC,
 )
 
 from fit_pipeline import (

@@ -102,6 +102,38 @@ def _f(v):
     return x if math.isfinite(x) else None
 
 
+#: 导出包固定声明（README.txt 与 xlsx「说明」页共用）。按专家评审建议补的
+#: 口径说明：权重、噪声、参数不确定度、四态与物理解释边界——每次导出都带，
+#: 不依赖用户是否记得在报告里写。
+REPORT_NOTES = [
+    'EIS 拟合导出声明（口径说明）',
+    '1) 权重：最小二乘按模量加权，残差=(Z−Zfit)/|Z|；Rwp_w 为加权相对残差，'
+    'rmse 为未加权值，两者口径不同；模型比较以 BIC / Rwp_w 为主。',
+    '2) 噪声假设：LS 噪声底由加权残差估计；贝叶斯路径的 σ 口径（自由 σ 或'
+    '逐点模量 k·|Z|）写在结果 reason 里。',
+    '3) 参数不确定度：rel_se 列为相对标准误（如 R1:63% 表示 ±63%），由局部 '
+    'Jacobian 协方差估计，不等于完整置信区间；CI 越界 / 强相关 / 贴界的参数'
+    '不可单独引用。',
+    '4) 结果四态 state：A 唯一可采纳 / B 多个候选等价 / C 拟合最优但不可采纳 / '
+    'D 模型库无法解释；adoptable=0 时 fit_model 自动改用 winner，参数不要引用。',
+    '5) 物理解释：等效电路参数是给定模型、频率范围与测量条件下的有效描述参数；'
+    '拟合优度高不等于机理正确，其解释需结合独立实验验证。DRT 峰数、弧数 K 与'
+    '电路拓扑不是一一对应关系。',
+]
+
+
+def _relse_text(rel):
+    """把逐参数相对标准误 dict 压成 'R1:63%,Q1:12%' 文本列（None/空 → ''）。"""
+    if not isinstance(rel, dict) or not rel:
+        return ''
+    out = []
+    for k, v in rel.items():
+        fv = _f(v)
+        if fv is not None:
+            out.append(f'{k}:{100 * fv:.0f}%')
+    return ','.join(out)
+
+
 def _sample(rec):
     return Path(str(rec.get('name') or rec.get('id') or '')).stem
 
@@ -468,7 +500,8 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                'n_points', 'n_masked', 'opt_status', 'Rs_ohm', 'Rpol_ohm',
                'f_peak_Hz',
                'Rwp_pct', 'Rwp_w_pct', 'rmse', 'BIC', 'ACF',
-               'n_candidates', 'reason'] + list(META_FIELDS)
+               'n_candidates', 'reason', 'state', 'state_note'
+               ] + list(META_FIELDS)
         rows = []
         for r in recs:
             sp = specs.get(r.get('id')) or {}
@@ -477,6 +510,16 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                                           (r.get('fits') or [{}])[0].get('model'))
             fm = _fit_model(r, fit_model) or ''
             q = _fit_row(r, fm or mm) or {}
+            # 旧结果没有 state：只读补算（与 /api/results 同口径）
+            _st, _stnote = r.get('state') or '', r.get('state_note') or ''
+            if not _st:
+                try:
+                    from fit_engine import result_state
+                    _rs = result_state(r)
+                    _st, _stnote = _rs.get('state') or '', \
+                        _stnote or (_rs.get('state_note') or '')
+                except Exception:
+                    pass
             # adoptable=0：要么没有采纳（弧尾超窗），要么采纳的只是「唯一过了
             # 数值门的候选」、残差已超门槛（fit_engine.ADOPT_RATIO）——这种
             # 模型的 Rct/τ 不能引用，汇总表里必须能一眼筛掉。
@@ -497,6 +540,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                 _f(q.get('rwp')), _f(q.get('rwp_w')), _f(q.get('rmse')),
                 _f(q.get('bic')), _f(q.get('acf')),
                 len(r.get('fits') or []), r.get('reason') or '',
+                _st, _stnote,
             ] + [str(_meta.get(k) or '') for k in META_FIELDS])
         add('summary', '结果汇总', '结果汇总', hdr, rows)
 
@@ -504,7 +548,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
         hdr = ['sample', 'potential_V', 'model', 'family', 'is_chosen',
                'is_winner', 'is_fitline', 'gate', 'opt_status', 'opt_msg',
                'rmse', 'BIC', 'Rwp_pct',
-               'Rwp_w_pct', 'ACF'] + list(META_FIELDS) + pnames
+               'Rwp_w_pct', 'ACF', 'rel_se'] + list(META_FIELDS) + pnames
         rows = []
         for r in recs:
             ch = r.get('chosen')
@@ -531,6 +575,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                     gates.get(mname, ''), _os[0], _os[1],
                     _f(q.get('rmse')), _f(q.get('bic')),
                     _f(q.get('rwp')), _f(q.get('rwp_w')), _f(q.get('acf')),
+                    _relse_text(q.get('rel_se')),
                 ] + [str(_meta.get(k) or '') for k in META_FIELDS] \
                   + [_f(pa.get(k)) for k in pnames])
         add('params', '拟合参数', '拟合参数', hdr, rows)
@@ -779,6 +824,8 @@ def to_zip(datasets, meta=None):
         lines.append('对比图没有单独文件：它就是 Nyquist 的多谱叠加，')
         lines.append('把多个 Nyquist 数据文件拖进同一图层即可。')
         lines.append('CSV 为 UTF-8 with BOM（Excel 双击不乱码）。')
+        lines.append('')
+        lines.extend(REPORT_NOTES)
         z.writestr('README.txt', '\n'.join(lines).encode('utf-8-sig'))
     return buf.getvalue()
 
@@ -808,6 +855,9 @@ def to_xlsx(datasets, meta=None):
         ws0.append([f"{t['sheet']}（{t['title']}）", len(t['rows']), t['note']])
     ws0.append([])
     ws0.append(['对比图不单独出：即 Nyquist 的多谱叠加。'])
+    ws0.append([])
+    for _ln in REPORT_NOTES:
+        ws0.append([_ln])
     ws0.column_dimensions['A'].width = 30
     ws0.column_dimensions['B'].width = 10
     ws0.column_dimensions['C'].width = 96

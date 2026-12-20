@@ -376,6 +376,17 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                               (round(float(out['dec']['dbic']), 2)
                                if np.isfinite(out['dec']['dbic']) else None)),
                         adopt=(out['dec'].get('adopt') or None),
+                        # 结果四态（纯展示层）：A 唯一可采纳 / B 多候选等价 /
+                        # C 拟合最优但不可采纳 / D 模型库无法解释。
+                        # admissible=过数值硬门的候选，equivalent=与 chosen 的
+                        # |ΔBIC|<6 的等价候选，unsampled_families=本次未采样的族。
+                        state=out['dec'].get('state'),
+                        state_label=out['dec'].get('state_label'),
+                        state_note=out['dec'].get('state_note'),
+                        admissible=(list(out['dec'].get('admissible') or [])),
+                        equivalent=(list(out['dec'].get('equivalent') or [])),
+                        unsampled_families=(list(
+                            out['dec'].get('unsampled_families') or [])),
                         # 低频可靠性只读诊断（2026-12-09）：reliable/near_edge/
                         # extrapolated，不参与判型，仅提示参数是否靠外推。
                         low_f_reliability=out['dec'].get('low_f_reliability'),

@@ -7,6 +7,9 @@ let lastKind=null;
 let kkCap=null;
 let snapCap=null;   // 会话快照 / 回收站接口（旧进程没有）
 let lastDeleted=null;
+// 结果四态（服务端 fit_decide.result_state）：A 唯一可采纳 / B 多候选等价 /
+// C 拟合最优但不可采纳 / D 模型库无法解释。只做标记与提示，不改 chosen/winner。
+const STATE_BADGE={A:['A',''],B:['B',' b'],C:['C',' r'],D:['D',' r']};
 function msg(el,t,err){el.textContent=t;el.className='msg'+(err?' err':'');}
 // 与 figstyle.PALETTES 保持一致：取色器显示的颜色必须和图上实际颜色一样。
 // 以前这里钉死 tab10，选 npg 时取色器显示蓝、图上却是红，很容易误判。
@@ -248,7 +251,7 @@ const FAMILY_NOTES={
   'V:all':'S 串联骨架全部：K 扫描 34 个（含全部 L 变体与 2 条 RC）+ 旧模板中结构独有者 4 个，共 38 个。与 V-K* 电路重复的旧模板（M1/M3/M4、T03–T06、T08–T11、T13、T02_RC）已剔除，只保留在旧结果对照里。',
   NA:'N 嵌套骨架：R + (Q | (R + (Q | (R + … + 分支 + 扩散))))，每个节点只有两条支路，层层往里套。T17 单层 / T16 两层 / T18 三层梯形，加 4 条扩展：nested-1 挂弧内 W / Ws / Wo（这就是文献里的 R+(Q|(R+W))，模板的 R+ARC+W 是串在弧外，做不出这个），以及 nested-2 最内层换裸 CPE（低频 45° 尾巴，三级 ladder 的常见写法）。单层/三层是二层的可辨识性对照，噪声下易过拟合，作候选比较、不作默认物理结论；单值不可辨识，只报 G / L_ad。',
   MIX:'跨族混池：S 串联（弧与扩散串在主干上）与 N 嵌套（梯形层层内套）同时进入同一 BIC 排序。BIC/残差可同池比较，但两族参数口径不同，胜出不等于机制证据；门禁按各自模型名生效。仅最小二乘可用。',
-  P:'P 文献库（PPT 电路）：三族骨架之外，收并列、弧内 RL、无弧直扩散三类。①并列骨架 R + (支路₁ | … | 支路ₙ)，一个节点挂三条以上支路，支路内还能再嵌套：adr（T15，Qw∥Rct∥RL 三条平铺）是最简的 P，另有 PPT 第 8/9/10 页的三支路（弧 + 弧 + 感抗）、吸附模型（内层三支路含 R+L）、四支路（两段感抗）。②弧内 RL（PPT 第 5/15/10/42 页）：R+(Q|R)+(Q|(R+L)) 与三弧版 R+(Q|R)+(Q|R)+(Q|(R+L))，L 在弧自己的并联支路里（V 的 -L 只能串主干）；注意只有 R/(2πL) 低于弧峰时才有真的感抗回环。③无弧直扩散（PPT 第 20 页）：R+W。S 和 N 每节点只允许两条支路且 L 只能串主干，画不出这些形状——在 S/N 池里只能「退化拟合」：串联 R+L 的感抗被同节点 CPE 短路，残差看着差不多，但拓扑是错的。',
+  P:'P 文献库（PPT 电路）：三族骨架之外，收并列、弧内感性支路、无弧直扩散三类。①并列骨架 R + (支路₁ | … | 支路ₙ)，一个节点挂三条以上支路，支路内还能再嵌套：adr（T15，Qw∥Rct∥RL 三条平铺）是最简的 P，另有 PPT 第 8/9/10 页的三支路（弧 + 弧 + 感抗）、文献称吸附模型（内层三支路含 R+L）、四支路（两段感抗）。②弧内感性支路（PPT 第 5/15/10/42 页；报告用「弧内感性支路模型」，不直接归因吸附机理）：R+(Q|R)+(Q|(R+L)) 与三弧版 R+(Q|R)+(Q|R)+(Q|(R+L))，L 在弧自己的并联支路里（V 的 -L 只能串主干）；注意只有 R/(2πL) 低于弧峰时才有真的感抗回环。③无弧直扩散（PPT 第 20 页）：R+W。S 和 N 每节点只允许两条支路且 L 只能串主干，画不出这些形状——在 S/N 池里只能「退化拟合」：串联 R+L 的感抗被同节点 CPE 短路，残差看着差不多，但拓扑是错的。',
   X:'X 弧内扩散骨架：沿用 V 的 K=1–4 ZARC 弧骨架，但只有第 1 个弧是扩散耦合弧，其余 K-1 弧仍是普通 ZARC。三种连接拓扑 PALL（扩散并联跨弧）/ QSER（Q 与扩散串联支路）/ RSER（扩散与 R 串联支路）× W/Ws/Wo × K1–4 = 36 个模型。注意：特殊弧的 τ_form=(R1·Q1)^(1/n1) 不是标准 ZARC 时间常数，不进弧间 τ 间距门；_register_vk 的 τ 先验只用于普通弧。该族必须经合成谱恢复与真实谱验证才可当物理候选，RWP 最低不等于机理成立。',
   VX:'V+X 同池对照：V 的 18 个 K 扫描模型（16 个 ZARC + 2 个 RC）与 X 的 36 个弧内扩散模型在同一份数据、同一权重、同一参数预算下竞争。仅用于弧外/弧内拓扑比较；不同拓扑的 R1 与 τ 口径不同，不可直接当同一参数解释。',
   ALL:'全池：S 串联 18 + N 嵌套 8 + P 文献 7 + X 弧内扩散 36 = 69 条同池比 BIC。X 只作候选；识别率与耗时不再等于旧版 29 条。含感抗的谱仍由 detect_L 自动补 V-K*-L（X 不自动补 L）。',
@@ -285,7 +288,7 @@ const FAM_ORDER=['V','NA','P','X','VX'];
 const FAM_SHORT={
   V:'S 串联：R + Σ[弧] + [扩散] + [L]，弧与扩散串在主干上',
   NA:'N 嵌套：R + (Q | (R + (Q | (R + …))))，每节点两条支路层层内套',
-  P:'P 文献：并列支路 + 弧内 RL + R+W（7）',
+  P:'P 文献：并列支路 + 弧内感性支路 + R+W（7）',
   X:'X 弧内扩散：PALL/QSER/RSER × W/Ws/Wo × K1–4（36）',
   VX:'VX 同池：V 弧外 16 + X 弧内 36（弧外 vs 弧内）'
 };
@@ -568,7 +571,9 @@ function refresh(){
         // T05-T07：拟合期间谱被删/替换/改坏点时服务端标 stale，结果行必须
         // 显式过期，不能长得像当前输入的可信结果。
         const stale=r.stale?`<span class="tag r" title="${esc('过期结果：'+r.stale+'。请重新拟合')}">⏳过期</span> `:'';
-        return `<tr data-id="${esc(r.id)}"><td><input type="checkbox" class="pickres" value="${esc(r.id)}" aria-label="勾选 ${esc(r.name)} 用于出图"${checkedIds.has(r.id)?' checked':''}></td><td>${esc(r.name)}</td><td class="num">${esc(r.potential_V??'—')}</td><td class="num">${esc(r.current_mA??'—')}</td><td>${stale}<span class="tag${ad?' r':''}" title="${esc(adTip||modelTip(r.chosen))}">${ad?'⚠ ':''}${esc(NAME_LABEL[r.chosen]||r.chosen)}</span></td><td>${rankCell(r)}</td><td class="num">${esc(r.Rs_hf)}</td><td class="num">${esc(r.Rpol)}</td><td class="num">${esc(r.f_peak)}</td><td class="num">${f.rwp!=null?f.rwp+' / '+(f.rwp_w??'—'):'—'}</td><td class="reason"><div class="resreason${resExpanded.has(r.id)?' expanded':''}" title="${esc(r.reason||'')}">${esc(r.reason)}</div><button type="button" class="reason-toggle" aria-label="展开或收起理由全文" aria-expanded="${resExpanded.has(r.id)?'true':'false'}">${resExpanded.has(r.id)?'收起':'展开'}</button></td><td style="text-align:center"><button class="mini exone" data-id="${esc(r.id)}" title="只导出这一条谱（汇总/参数/数据点/拟合曲线，xlsx）">↓</button></td></tr>`;
+        const st=(r.state&&STATE_BADGE[r.state])?r.state:'';
+        const stTag=st?`<span class="tag${STATE_BADGE[st][1]}" title="${esc((r.state_label||'')+(r.state_note?'：'+r.state_note:'')+((r.unsampled_families&&r.unsampled_families.length)?'；未采样族：'+r.unsampled_families.join('/'):''))}">${st}</span> `:'';
+        return `<tr data-id="${esc(r.id)}"><td><input type="checkbox" class="pickres" value="${esc(r.id)}" aria-label="勾选 ${esc(r.name)} 用于出图"${checkedIds.has(r.id)?' checked':''}></td><td>${esc(r.name)}</td><td class="num">${esc(r.potential_V??'—')}</td><td class="num">${esc(r.current_mA??'—')}</td><td>${stale}${stTag}<span class="tag${ad?' r':''}" title="${esc(adTip||modelTip(r.chosen))}">${ad?'⚠ ':''}${esc(NAME_LABEL[r.chosen]||r.chosen)}</span></td><td>${rankCell(r)}</td><td class="num">${esc(r.Rs_hf)}</td><td class="num">${esc(r.Rpol)}</td><td class="num">${esc(r.f_peak)}</td><td class="num">${f.rwp!=null?f.rwp+' / '+(f.rwp_w??'—'):'—'}</td><td class="reason"><div class="resreason${resExpanded.has(r.id)?' expanded':''}" title="${esc(r.reason||'')}">${esc(r.reason)}</div><button type="button" class="reason-toggle" aria-label="展开或收起理由全文" aria-expanded="${resExpanded.has(r.id)?'true':'false'}">${resExpanded.has(r.id)?'收起':'展开'}</button></td><td style="text-align:center"><button class="mini exone" data-id="${esc(r.id)}" title="只导出这一条谱（汇总/参数/数据点/拟合曲线，xlsx）">↓</button></td></tr>`;
       }).join('')||'<tr><td colspan=12>尚无结果，先导入并拟合</td></tr>';      renderStyleEditor();
       uniModelOptions();
       renderPlotPick();

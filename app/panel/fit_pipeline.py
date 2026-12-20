@@ -16,13 +16,31 @@ from fit_models import (
     _T18, _T18_NUTS_NOTE, _auto_starts, _diff_label, _fallback_for,
     _gate_attribution, _k_of, _na_failure_note, _row_verdict,
     detect_spectrum_family, expand_models, gate_candidate_rows,
-    n_free_params, name_family,
+    n_free_params, name_family, unsampled_families,
 )
 from fit_core import _lookahead_stop, _result_meta, fit_one
 from fit_decide import (
     _acf_note, _apply_mask, _band_resid, _de_check_top, _drt_p0,
-    _drt_peaks, _resid_quality, _warm_split, decide,
+    _drt_peaks, _resid_quality, _warm_split, decide, result_state,
 )
+
+
+def _attach_state(dec, models_arg=None, unsampled=None):
+    """给判决 dec 补四态（A/B/C/D）与未采样族声明。纯展示层，异常不阻断拟合。"""
+    if not isinstance(dec, dict):
+        return dec
+    try:
+        dec.update(result_state(dec))
+    except Exception:
+        pass
+    if unsampled is not None:
+        dec['unsampled_families'] = list(unsampled)
+    elif models_arg is not None:
+        try:
+            dec['unsampled_families'] = unsampled_families(models_arg)
+        except Exception:
+            pass
+    return dec
 
 
 def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
@@ -43,6 +61,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
       候选不跑，frac 会跳一格，这是对的——它确实没花时间。
       贝叶斯/bmdrt 全自动档没有起点循环可挂，不转发（前端退回按时间兜底）。
     """
+    _models_arg = models            # 未展开/未补 fb 的原始请求（未采样族声明用）
     if engine == 'bayes':
         return fit_spectrum_bayes(f, zre, zim, models=models,
                                   zim_sign=zim_sign, cfg=bayes or {},
@@ -345,7 +364,8 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             progress(1.0, '', 0, 0)
         except Exception:
             pass
-    return dict(f=f, z=z, fits=fits, dec=dec, chosen=chosen,
+    return dict(f=f, z=z, fits=fits, dec=_attach_state(dec, _models_arg),
+                chosen=chosen,
                 result_meta=top_meta,
                 Rs_hf=float(np.median(z.real[-3:])),
                 Rpol=float(z.real[0]-np.median(z.real[-3:])),
@@ -1041,6 +1061,7 @@ def fit_spectrum_bayes(f, zre, zim, models=None, zim_sign=1, cfg=None,
     dec = dict(chosen=chosen, reason=note, winner=chosen, dbic=None,
                selection_status=samp_status,
                ranking=ranking, keep=keep, diffusion_resolution=wo_dres)
+    dec = _attach_state(dec, models)
     return dict(f=f, fplot=fplot, z=z, fits=fits, dec=dec, chosen=chosen,
                 Rs_hf=float(np.median(z.real[-3:])),
                 Rpol=float(z.real[0]-np.median(z.real[-3:])),
@@ -1317,7 +1338,10 @@ def _merge_bmdrt_families(out_v, f, z, na_models, cfg):
     if _conflict_note:
         note += _conflict_note
     dec = dict(chosen=chosen, reason=note, winner=chosen, dbic=None,
-               ranking=ranking, keep=keep)
+               ranking=ranking, keep=keep,
+               selection_status=('rejected' if _all_rejected else 'converged'))
+    dec = _attach_state(dec, unsampled=(out_v.get('dec') or {}).get(
+        'unsampled_families'))
     return dict(out_v, fits=fits, dec=dec, chosen=chosen)
 
 
@@ -1818,6 +1842,7 @@ def fit_spectrum_bmdrt_auto(f, zre, zim, models=None, zim_sign=1, cfg=None,
     dec = dict(chosen=name, reason=note, winner=name, dbic=None,
                ranking=ranking, keep=keep,
                family_route=(route or ('V only' if not na_models else 'both')))
+    dec = _attach_state(dec, models)
     out = dict(f=f, fplot=f_plot, z=z, fits=fits, dec=dec, chosen=name,
                Rs_hf=float(np.median(z.real[-3:])),
                Rpol=float(z.real[0]-np.median(z.real[-3:])),

@@ -522,7 +522,7 @@ VK_MODELS = _register_vk(MODELS) + _register_rc(MODELS)
 # 独立注册函数，不改 V 的定义/边界/默认池；族键见 FAMILY_MODELS。
 X_MODELS = register_x_models(MODELS, build_circuit)
 # P 族（PPT 文献电路库，见 lit_lib）：并列骨架（同一节点挂三条以上支路）+
-# 弧内 RL 串联弧（V 的 -L 只能串主干）+ 无弧直扩散 R+W。
+# 弧内感性支路（V 的 -L 只能串主干）+ 无弧直扩散 R+W。
 P_MODELS = register_p(MODELS, build_circuit)
 # adr 是最简的 P（三支路平铺在一个节点），归 P 池；N 池只留真正的梯形。
 MODELS['T15_bmdrt_adr']['family'] = 'P'
@@ -671,7 +671,7 @@ FAMILY_LABELS = {
     'NA': 'N 嵌套 · 梯形 + 弧内扩散（%d）' % len(NA_NESTED),
     'NA:all': 'N 嵌套 · 全部（%d）' % len(NA_NESTED),
     'MIX': '跨族 · S + N（同池比较）',
-    'P': 'P 文献 · 并列/弧内 RL/直扩散（%d）' % len(P_POOL),
+    'P': 'P 文献 · 并列/弧内感性支路/直扩散（%d）' % len(P_POOL),
     'X': 'X 弧内扩散 · PALL/QSER/RSER（%d）' % len(X_MODELS),
     'VX': 'VX 对照 · V 弧外 + X 弧内（%d）' % len(FAMILY_MODELS['VX']),
     'ALL': '全池 · S + N + P + X（%d）'
@@ -800,6 +800,31 @@ def expand_models(tokens):
         else:
             out.append(tok)
     return list(dict.fromkeys(out))
+
+
+#: 结果页「未采样族」提示用的已知族（顺序即展示顺序）。
+KNOWN_FAMILIES = ('V', 'NA', 'P', 'X')
+FAMILY_CN = {'V': 'S 串联（V）', 'NA': 'N 嵌套（NA）',
+             'P': 'P 文献', 'X': 'X 弧内扩散'}
+
+
+def unsampled_families(models=None):
+    """本次拟合**没有采样**的已知族（只读声明，纯展示层）。
+
+    `models` 与 fit_spectrum 同口径：'V' / ['V','NA','P'] / 'ALL' / 'VX' …
+    默认（None 或 ['V']）会返回 ['NA','P','X']。只用于结果里写「哪些族未参与
+    比较」，避免把「没跑」读成「跑了但输了」。
+    """
+    try:
+        base = expand_models(models if models is not None else ['V'])
+    except Exception:
+        return []
+    have = set()
+    for m in base:
+        f = name_family(m)
+        if f in KNOWN_FAMILIES:
+            have.add(f)
+    return [f for f in KNOWN_FAMILIES if f not in have]
 
 
 def _auto_starts(nparam):

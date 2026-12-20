@@ -683,6 +683,154 @@ def mid_flank_note(mf):
             f'仍缺；{mf["model"]} 是更能描述结构的拓扑（数值上是否可辨识另判）')
 
 
+# --------------------------------------------------------------------------
+# 结果四态（2026-12-20）：把一次判决的「可采纳性」写成显式枚举，供结果表、
+# 导出与前端直接展示。**纯展示层**：只读 dec，不改 chosen/winner/排名。
+#
+#   A 唯一可采纳      chosen 通过全部门禁，且没有 ΔBIC<6 的其它可用候选
+#   B 多个候选等价    chosen 可采纳，但与至少一个可用候选 ΔBIC<6（简约优先取它）
+#   C 拟合最优但不可采纳  chosen 被采纳门槛拦（Rwp 超 1.5×/中段侧翼）或被硬门
+#                     全部剔除（弧尾超窗/参数不可辨识）——winner/BIC 最优照常
+#                      返回，但参数不能引用
+#   D 模型库无法解释  没有任何可用候选（连 BIC 最优都没有）
+#
+# 与 adopt_gate 的关系：adopt 只比较「chosen 与全池 rwp 最优」；四态在此之上
+# 再纳入「软硬门之后的可用候选集合」与「近优等价集合」。与专家建议的 Q19
+# 四状态一一对应，但沿用我们已有的门禁口径，不新增阈值。
+# --------------------------------------------------------------------------
+STATE_LABELS = {
+    'A': '唯一可采纳',
+    'B': '多个候选等价',
+    'C': '拟合最优但不可采纳',
+    'D': '模型库无法解释',
+}
+STATE_EQUIV_DBIC = 6.0
+
+
+def result_state(dec):
+    """dec（或 /api/results 的一行旧结果）→ 四态 + 候选集合。只读，不改判决。
+
+    返回 dict(state, state_label, state_note, admissible, equivalent)：
+      · admissible：通过数值硬门（无 gates.hard；旧结果看 ranking.verdict）
+        且有 BIC/排序值的候选，按 BIC 升序（贝叶斯路径按 RMSE）
+      · equivalent：state=B 的依据——除 chosen 外，与 chosen 的 |ΔBIC|<6 的
+        可用候选（仅 BIC 口径路径计算；贝叶斯 RMSE 口径不做 ΔBIC 等价）
+    """
+    dec = dec or {}
+    chosen = dec.get('chosen')
+    if chosen in ('NONE', '', None):
+        chosen = None
+    winner = dec.get('winner')
+    if winner in ('NONE', ''):
+        winner = None
+    adopt = dec.get('adopt')
+    adopt_failed = isinstance(adopt, dict) and adopt.get('ok') is False
+    # 贝叶斯路径：selection_status 非 converged 表示采样门禁未过
+    sel = dec.get('selection_status')
+    samp_failed = bool(sel) and str(sel) != 'converged'
+    gates = dec.get('gates') if isinstance(dec.get('gates'), dict) else {}
+    rows = [r for r in (dec.get('ranking') or [])
+            if isinstance(r, dict) and r.get('model')]
+
+    def _num(r):
+        for k in ('value', 'bic'):
+            v = r.get(k)
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if np.isfinite(fv):
+                return fv
+        return None
+
+    def _hard(m, r):
+        g = gates.get(m)
+        if isinstance(g, dict):
+            return bool(g.get('hard'))
+        return str(r.get('verdict') or '').startswith(('剔除', '回退', '未收敛'))
+
+    metric = str((rows[0].get('metric') if rows else '') or 'BIC')
+    adm = []
+    for r in rows:
+        m = r.get('model')
+        v = _num(r)
+        if _hard(m, r) or v is None:
+            continue
+        adm.append((v, m))
+    adm.sort(key=lambda t: (t[0], str(t[1])))
+    admissible = [m for _, m in adm]
+
+    ch_ok = bool(chosen) and not adopt_failed and not samp_failed
+    if chosen:
+        g = gates.get(chosen)
+        if isinstance(g, dict) and g.get('hard'):
+            ch_ok = False
+    row_ch = None
+    if chosen:
+        row_ch = next((r for r in rows if r.get('model') == chosen), None)
+        if row_ch is not None and str(row_ch.get('verdict') or '').startswith(
+                ('剔除', '回退')):
+            ch_ok = False
+        if rows and chosen not in admissible:
+            ch_ok = False
+
+    equivalent = []
+    if ch_ok and chosen and row_ch is not None and metric.upper() == 'BIC':
+        b_ch = _num(row_ch)
+        if b_ch is not None:
+            for v, m in adm:
+                if m != chosen and abs(v - b_ch) < STATE_EQUIV_DBIC:
+                    equivalent.append(m)
+
+    if ch_ok:
+        state = 'B' if equivalent else 'A'
+    elif rows or winner or chosen:
+        state = 'C'
+    else:
+        state = 'D'
+
+    # ---- 人话说明（只用于展示，不写回 reason）----
+    if state == 'A':
+        nxt = next((m for _, m in adm if m != chosen), None)
+        gap = ''
+        b_ch = _num(row_ch) if row_ch is not None else None
+        b2 = next((v for v, m in adm if m == nxt), None) \
+            if nxt is not None else None
+        if b_ch is not None and b2 is not None:
+            gap = f'（与次优可用候选 {nxt} 的 ΔBIC={b2 - b_ch:.1f}）'
+        note = f'唯一可采纳：{chosen} 通过全部门禁{gap}'
+    elif state == 'B':
+        eq = '、'.join(equivalent[:4]) + ('…' if len(equivalent) > 4 else '')
+        note = (f'多个候选等价：{chosen} 与 {eq} 的 ΔBIC<'
+                f'{STATE_EQUIV_DBIC:g}，当前数据无法区分（当前按简约优先取 {chosen}）')
+    elif state == 'C':
+        if adopt_failed:
+            note = (f'拟合最优但不可采纳：{adopt.get("model") or chosen} 未过采纳门槛'
+                    f'（加权 Rwp {adopt.get("rwp_w")}% vs 池最优 '
+                    f'{adopt.get("best")}%，{adopt.get("ratio")}×）；'
+                    '参数不要引用，建议扩池或检查数据质量')
+        elif samp_failed:
+            note = (f'拟合最优但不可采纳：{chosen} 采样门禁未过'
+                    f'（selection_status={sel}）；参数不要引用，'
+                    '建议加预算重跑或扩池')
+        elif chosen:
+            _hs = ((gates.get(chosen) or {}).get('hard')
+                   if isinstance(gates.get(chosen), dict) else None) or []
+            note = (f'拟合最优但不可采纳：{chosen} 被门禁剔除'
+                    f'（{"/".join(map(str, _hs)) or "见理由"}）；'
+                    '建议扩池或检查数据质量')
+        else:
+            _r = str(dec.get('reason') or '').strip()
+            note = ('拟合最优但不可采纳：'
+                    + (_r[:80] if _r else '无候选通过门禁')
+                    + '；建议扩池或检查数据质量')
+    else:
+        note = '当前模型库无法解释：没有可用的候选结果'
+
+    return dict(state=state, state_label=STATE_LABELS[state],
+                state_note=note, admissible=admissible, equivalent=equivalent)
+
+
 def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
            allow_extrapolate=False, style='bmdrt', f=None):
     """模型决策。
