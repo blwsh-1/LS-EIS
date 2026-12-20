@@ -656,14 +656,19 @@ FAMILY_MODELS = {
     # 含感抗的谱由 auto_L 在 detect_L 命中时补 V-K*-L，效果一样但只在该补时补。
     # ALL 现在显式含 X；默认族仍是 V，ALL 仍不是默认入口。
     'ALL': list(dict.fromkeys(VK_SCAN + NA_NESTED + P_POOL + X_MODELS)),
+    # 指纹路由（2026-12-21）：不是一组固定模型，而是按 f/z 指纹给候选短名单
+    # （首轮 1–2 族），证据不足时自动扩到 V+NA+P。见 fit_route.py。
+    # 令牌保持 ['AUTO']，由 fit_spectrum 在展开前拦截；不进入默认 V 池。
+    'AUTO': ['AUTO'],
 }
 # UI 下拉：S 串联（默认，key 仍叫 V，老脚本/会话快照都按这个 key 取）/ N 嵌套 /
 # 跨族 / P 文献 / X 弧内扩散 / VX 弧外对弧内 / 全池。
 # key 不改是为了兼容已存结果与旧脚本，只改显示名。
-FAMILY_VISIBLE = ('V', 'NA', 'MIX', 'P', 'X', 'VX', 'ALL')
+FAMILY_VISIBLE = ('AUTO', 'V', 'NA', 'MIX', 'P', 'X', 'VX', 'ALL')
 # 下拉框只有一行的宽度：标签只留「骨架 + 规模」，细节在框下面的 FAMILY_NOTES 里
 # （原来把整句说明塞进 option，右侧被截成半句，看着像文字出框）。
 FAMILY_LABELS = {
+    'AUTO': '指纹路由 · 自动选候选（证据不足自动扩池）',
     'V': 'S 串联 · K=1–4 · 扩散四档 + RC',
     'V:kscan': 'S 串联 · 全扩散 K×4',
     'V:all': 'S 串联 · 全部（含旧模板 %d）' % len(V_LEGACY_UNIQUE),
@@ -816,7 +821,12 @@ def unsampled_families(models=None):
     比较」，避免把「没跑」读成「跑了但输了」。
     """
     try:
-        base = expand_models(models if models is not None else ['V'])
+        _toks = ([models] if isinstance(models, str)
+                 else list(models) if models is not None else ['V'])
+        if any(str(t).strip().upper() == 'AUTO' for t in _toks):
+            # 指纹路由只在 V/NA/P 内选候选与扩池，X 族始终未采样
+            return [f for f in KNOWN_FAMILIES if f == 'X']
+        base = expand_models(_toks)
     except Exception:
         return []
     have = set()

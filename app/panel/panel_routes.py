@@ -338,18 +338,25 @@ def _api_health(h, u, q, body):
 def _api_models(h, u, q, body):
     from fit_engine import (MODEL_CIRCUIT, ALIAS, MODELS as _MODELS,
                             K_SCAN_MAX, NA_LABELS, name_family)
+    models_out = [dict(name=n,
+                       label=(NA_LABELS.get(n) or _MODELS[n].get('label')),
+                       desc=MODEL_DESC.get(n, ''),
+                       circuit=MODEL_CIRCUIT.get(n, ''),
+                       alias=ALIAS.get(n),
+                       K=_MODELS[n].get('K'),
+                       diffusion=_MODELS[n].get('diffusion'),
+                       with_L=_MODELS[n].get('with_L'),
+                       family=(name_family(n) or 'V'))
+                  for n in MODEL_NAMES]
+    if 'AUTO' in FAMILY_MODELS:
+        # 指纹路由是伪模型令牌（不是固定电路），让前端候选列表能把它当一项勾选
+        models_out.append(dict(
+            name='AUTO', label='指纹路由（自动选候选）',
+            desc='按 f/z 指纹给候选短名单；状态 C/D 或 Rwp 超噪声阈值自动扩池到 V+NA+P',
+            circuit='', alias=None, K=None, diffusion=None, with_L=None,
+            family='AUTO'))
     return h._json({'ok': True,
-                       'models': [dict(name=n,
-                                       label=(NA_LABELS.get(n)
-                                              or _MODELS[n].get('label')),
-                                       desc=MODEL_DESC.get(n, ''),
-                                       circuit=MODEL_CIRCUIT.get(n, ''),
-                                       alias=ALIAS.get(n),
-                                       K=_MODELS[n].get('K'),
-                                       diffusion=_MODELS[n].get('diffusion'),
-                                       with_L=_MODELS[n].get('with_L'),
-                                       family=(name_family(n) or 'V'))
-                                  for n in MODEL_NAMES],
+                       'models': models_out,
                        'families': [dict(key=k, label=FAMILY_LABELS.get(k, k),
                                          models=FAMILY_MODELS[k])
                                     for k in FAMILY_VISIBLE],

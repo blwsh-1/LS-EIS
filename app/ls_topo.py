@@ -74,6 +74,25 @@ def _l_init(w, z):
     return float(np.clip(np.median(z.imag[top][pos] / w[top][pos]), 1e-10, 1e-2))
 
 
+def _l_init_par(k, w, z):
+    """并联 (L|R) 支路的 L 初值（拓扑感知，2026-12-21）。
+
+    原 `_l_init` 用高频段 Im Z/ω 估串联 L；L∥R 在高频被 R 分流，Im/ω 比
+    真值小几个数量级（实测 G09/P41 真值 0.0955 H，旧初值给 1e-9，池内只能
+    靠随机起点撞好盆地，seed 一变 rwp 从 0.35% 掉到 2.5%）。L∥R 的 Im 峰
+    在 ω≈R/L 附近，取中频 ω_mid 与支路电阻估计 R≈ptp(Re Z)/2 给
+    L≈R/ω_mid（与 R 元件的初值 `_r_init` 同口径）。
+    """
+    w = np.asarray(w, float)
+    z = np.asarray(z, complex)
+    span = float(np.ptp(z.real))
+    if span > 1e-9 and np.all(np.isfinite(w)) and w.min() > 0:
+        omid = float(np.sqrt(float(np.max(w)) * float(np.min(w))))
+        r_guess = max(span / 2.0, 1e-3)
+        return float(np.clip(r_guess / max(omid, 1e-12), 1e-10, 1e2))
+    return _l_init(w, z)   # k 不使用：初值只依赖 w,z（与其余元件同口径）
+
+
 ELEMENTS = {
     'R':  dict(names=lambda k: [f'R{k}'],
                bounds=[(1e-3, 1e7)],
@@ -241,7 +260,7 @@ def assign_params(root: Node, overrides=None, names=None):
         q_seq += 1
         return f'Q{q_seq}', f'n{q_seq}'
 
-    def walk(node):
+    def walk(node, parent=None):
         if node.kind == 'elem':
             t = node.elem
             k = counters.get(t, 0) + 1
@@ -280,13 +299,20 @@ def assign_params(root: Node, overrides=None, names=None):
                         lambda w, z: 1.0 / max(float(w[0]), 1e-12))]
             else:
                 fn = ELEMENTS[t]['init']
+                if t == 'L' and parent is not None \
+                        and parent.kind == 'parallel' \
+                        and any(c.kind == 'elem' and c.elem == 'R'
+                                for c in parent.children):
+                    # (L|R) 并联支路的初值不能按串联 L 估（R 分流会低估几个
+                    # 数量级），见 _l_init_par。
+                    fn = _l_init_par
                 raw = [(pn, bd[0], bd[1], (lambda w, z, f=fn, kk=k: f(kk, w, z)))
                        for pn, bd in zip(pnames, bounds)]
             node.params = raw
             auto.extend(raw)
         else:
             for c in node.children:
-                walk(c)
+                walk(c, node)
 
     walk(root)
     if names is not None:

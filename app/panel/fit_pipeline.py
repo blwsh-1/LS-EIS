@@ -61,6 +61,19 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
       候选不跑，frac 会跳一格，这是对的——它确实没花时间。
       贝叶斯/bmdrt 全自动档没有起点循环可挂，不转发（前端退回按时间兜底）。
     """
+    # 指纹路由（AUTO 族）：models 里带 'AUTO' 令牌时走 fit_route：
+    # 先按 f/z 指纹给短名单，状态 C/D 或 Rwp 超噪声阈值再扩池到 V+NA+P（见 fit_route）。
+    if models is not None:
+        try:
+            from fit_route import has_auto_token, fit_spectrum_auto
+        except Exception:
+            has_auto_token = None
+        if has_auto_token is not None and has_auto_token(models):
+            return fit_spectrum_auto(
+                f, zre, zim, models, n_starts=n_starts, auto=auto,
+                zim_sign=zim_sign, f_phase_deg=f_phase_deg, engine=engine,
+                bayes=bayes, allow_extrapolate=allow_extrapolate,
+                auto_L=auto_L, custom=custom, mask=mask, progress=progress)
     _models_arg = models            # 未展开/未补 fb 的原始请求（未采样族声明用）
     if engine == 'bayes':
         return fit_spectrum_bayes(f, zre, zim, models=models,
@@ -84,7 +97,13 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     # 只补「无扩散档」的 -L（V-K*-ZARC-L），不补 -W-L：串联 L 已够吃掉高频，
     # 再叠扩散对 BIC 无益，且候选数从 4 涨到 8。
     auto_L_hit = False
-    if auto_L and base and all(m in VK_NO_L for m in base):
+    # 2026-12-21 修混合池盲区：旧条件 `all(m in VK_NO_L for m in base)` 只在
+    # 「池里清一色无 L 的 V-K*」时触发；一旦用户勾了 P / NA / ALL 或指纹路由
+    # 给出混合短名单，detect_L 永远不跑，含感抗谱就没有 V-K*-L 候选
+    # （38 池实测 K1L 谱 32% 落 C 态，加上 -L 后 0.985% A 态）。
+    # 改为：池里只要有 V-K* 无 L 成员，且还没有任何带 L 的模型，就允许补。
+    if auto_L and base and any(m in VK_NO_L for m in base) and not any(
+            MODELS.get(m, {}).get('with_L') for m in base):
         auto_L_hit = _detect_L(f, z)
         if auto_L_hit:
             extra = [m + '-L' for m in base

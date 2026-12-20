@@ -387,6 +387,9 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                         equivalent=(list(out['dec'].get('equivalent') or [])),
                         unsampled_families=(list(
                             out['dec'].get('unsampled_families') or [])),
+                        # 指纹路由（AUTO 族）过程记录：首轮候选、flags、是否扩池
+                        # 与扩池原因；普通手动选族时为 None。
+                        route=(out['dec'].get('route') or None),
                         # 低频可靠性只读诊断（2026-12-09）：reliable/near_edge/
                         # extrapolated，不参与判型，仅提示参数是否靠外推。
                         low_f_reliability=out['dec'].get('low_f_reliability'),
