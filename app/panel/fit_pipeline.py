@@ -418,13 +418,37 @@ def _from_bmd_diff(d):
 
 
 def _detect_L(f, z):
-    """要不要串联 L：只读调用 bmdrt 的 bm_real.detect_L（KK 的 L_fit + 高频
-    Im Z>0 两条判据）。任何异常都按 False——没有 L 只是拟合略差，不能因判据
-    崩掉整条谱。LS 路径与贝叶斯路径共用这一个入口。"""
+    """要不要串联 L：优先 bmdrt 的 bm_real.detect_L（KK 的 L_fit + 高频 Im Z>0）。
+
+    独立版（本仓库）不带 bmdrt 的 bm_real，`import bm_real` 必失败；此前直接
+    `except: return False`，导致 auto_L 在独立版里**永远不触发**——强感抗谱
+    （如 9 条复杂谱 #8 R+L+(Q|R)）的 V 池里根本没有 V-K*-L 候选，只能拿无 L
+    模型硬拟合（Rwp 51%）或全池被 Rs 偏差门剔光。这里补 ls_kk 同口径回退：
+      1) 最高 3 个频点里 Im Z>0 过半；
+      2) 否则 Lin-KK 自由拟合的 L_fit 在 f_max 处 ωL ≥ 2%·|Z(f_max)|。
+    任何异常仍按 False——没有 L 只是拟合略差，不能因判据崩掉整条谱。
+    """
+    f = np.asarray(f, float)
+    z = np.asarray(z, complex)
+    if f.size < 3:
+        return False
     _ensure_bmd_root()
     try:
         import bm_real
         return bool(bm_real.detect_L(f, z))
+    except Exception:
+        pass
+    try:
+        o = np.argsort(f)
+        f, z = f[o], z[o]
+        if int(np.sum(z[-3:].imag > 0)) >= 2:
+            return True
+        import ls_kk
+        g = ls_kk.lin_kk(f, z)
+        lf = (g or {}).get('L_fit')
+        if lf is None or not np.isfinite(lf) or lf <= 0:
+            return False
+        return bool(2 * np.pi * float(f[-1]) * float(lf) >= 0.02 * abs(z[-1]))
     except Exception:
         return False
 

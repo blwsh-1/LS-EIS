@@ -26,6 +26,13 @@ from x_family import (
     x_feature_diag as _x_feature_diag,
 )
 
+#: Rs 高频参考偏差门（%）：模型 Rs 与 rs_hf=median(Re z[-3:]) 的偏差。
+#: >RS_DEV_HARD 硬剔、>RS_DEV_WARN 告警。抽成模块常量是为了研究脚本
+#: (research/tools/rs_gate_impact.py) 能在不改默认行为的前提下把硬门临时
+#: 降级为告警做同池对比；默认值即历史阈值，行为不变。
+RS_DEV_HARD = 25.0
+RS_DEV_WARN = 10.0
+
 
 def _acf_max(x, lags=(1, 2, 3, 4, 5)):
     """残差自相关的最大绝对值（滞后 1–5），与 bmdrt `bm_experiments.acf_max` 同式。
@@ -845,8 +852,12 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
       2) 峰位出窗**只记录不淘汰**（bmdrt 2026-11-06 审查意见）：
          一个分量峰位在窗口外，仍可能对窗口内阻抗有显著贡献；它改由
          ranking 里的 peak_out 字段单独标注，不由它否决 K。
-      3) Rs 门改为**告警**：高频有电感尾巴时截距偏高，bmdrt 的 R∞ 本身
-         就允许低于 Rs_hf；只在偏差 >25% 时才视为不可用。
+      3) Rs 门：基准 rs_hf=median(Re z[-3:])。高频有电感尾巴时截距偏高，
+         bmdrt 的 R∞ 本身就允许低于 Rs_hf；偏差 >25% 才视为不可用。
+         **2026-12-20 修正**：若最高 3 个频点里 Im Z>0 过半（高频感抗端），
+         rs_hf 本身已被 ωL 抬高、不能当 Rs 参考——此时 Rs 偏差降级为告警，
+         不再整池硬剔（9 条复杂谱 #8 的 V-K1-ZARC-L 曾因此被全池剔光，改成
+         告警后选中真值模型 rwp_w 0.38%）。其它 Rs 门（贴下界/标准误）不变。
       4) τ 间距门：只在两弧**几乎重合**（<0.5 dec）时判退化；间距大是
          正常的（例：530 Hz 电荷转移弧 + 0.03 Hz 的 Warburg 近似弧，
          间距 4.2 dec，bmdrt 合法选 K=2）。
@@ -866,6 +877,14 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
         rs_hf = float(np.median(z.real[-3:]))
     f_lo = float(np.min(f)) if f is not None else None
     f_hi = float(np.max(f)) if f is not None else None
+    # 高频感抗端 ⇒ rs_hf 参考不可靠：最高 3 点 Im Z>0 过半时，median(Re z[-3:])
+    # 被 ωL 抬高数倍（如 R+L+(Q|R) 在 1 MHz 的 Re z ≈ ωL），拿它当 Rs 基准会把
+    # 正确模型整池硬剔（V-K1-ZARC-L 也 >25%）。此时 Rs 偏差只告警不硬剔；
+    # 贴下界 / R 标准误等其它 Rs 相关硬门保持原样。
+    _zf = np.asarray(z)
+    if f is not None:
+        _zf = _zf[np.argsort(np.asarray(f, float))]
+    _rs_ref_bad = bool(_zf.size >= 3 and int(np.sum(_zf[-3:].imag > 0)) >= 2)
     # 弧尾是否闭合（数据自身的 -Z'' 峰位）。贴着最低频 = 弧没闭合，
     # 此时「最慢那个过程的峰位离窗口多远」决定 R/τ 是不是纯外推。
     arc_closed = (f_peak is None) or (f_peak > 0.15)
@@ -895,9 +914,13 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
         else:
             rs = p.get('Rs', np.nan)
         rs_dev = 100*(rs-rs_hf)/rs_hf if rs_hf else np.nan
-        if np.isfinite(rs_dev) and abs(rs_dev) > 25:
-            hard.append(f'Rs 偏差 {rs_dev:+.1f}% >25%')
-        elif np.isfinite(rs_dev) and abs(rs_dev) > 10:
+        if np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_HARD:
+            if _rs_ref_bad:
+                warn.append(f'高频感抗端：Rs 偏差 {rs_dev:+.1f}%（rs_hf 参考可能'
+                            '被 ωL 抬高，降级为告警，不硬剔）')
+            else:
+                hard.append(f'Rs 偏差 {rs_dev:+.1f}% >{RS_DEV_HARD:g}%')
+        elif np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_WARN:
             warn.append(f'Rs 偏差 {rs_dev:+.1f}%')
         # 自定义拓扑：逐参数看是否贴上/下界。文献电路照抄过来最常见的失败
         # 就是「多出来的那一支」被优化器推到 1e7（开路）或 1e-3（短路），
