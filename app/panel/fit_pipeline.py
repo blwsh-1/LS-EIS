@@ -21,7 +21,8 @@ from fit_models import (
 from fit_core import _lookahead_stop, _result_meta, fit_one
 from fit_decide import (
     _acf_note, _apply_mask, _band_resid, _de_check_top, _drt_p0,
-    _drt_peaks, _resid_quality, _warm_split, decide, result_state,
+    _drt_p0_p, _drt_p_layout, _drt_peaks, _resid_quality, _warm_split,
+    decide, result_state,
 )
 
 
@@ -163,7 +164,10 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     look_note_x = {}               # X 分组 → 对应的前瞻说明
     # DRT 引导：峰表算一次，所有 V-K* 模型共用（面板同款 Gaussian-RBF DRT）
     peaks = None
-    if any(m.startswith('V-K') for m in seq):
+    if any(m.startswith('V-K') for m in seq) or any(
+            _drt_p_layout(m) for m in seq):
+        # V-K* 用 (R,Q,n) 布局的 DRT 起点；P 弧内 L 模型（Q,n,R + L1）另走
+        # _drt_p0_p，需要同一份峰表，纯 P 池也要算一次
         peaks = _drt_peaks(f, z)
     # DRT 成功时省掉一部分随机起点——好初值在手，盲目撒点收益很低。
     # 实测 1 个 DRT 起点即可达盲扫最优，这里留 4–8 个兜底。
@@ -226,10 +230,16 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             prune_notes.append(f'K{kk}（{_tag}）')
             _nskip += 1
             continue
+        _p_struct = False
         if peaks:
             dp = _drt_p0(m, f, z, peaks)
             if dp is not None:
                 p0x.append(dp)
+            else:
+                dps = _drt_p0_p(m, f, z, peaks)
+                if dps:
+                    p0x.extend(dps)
+                    _p_struct = True
         if _pkey in warm:
             src, psrc = warm[_pkey]
             sp = _warm_split(src, m, psrc)
@@ -241,7 +251,13 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             # 「DRT 好初值在手，盲目撒点收益低」这条只对拿到 DRT 起点的候选成立。
             # n/a 与 P 族拿不到（_drt_p0 的三元组校验会拒掉），不能跟着打折——
             # 否则它们既没初值又少起点，实测直接落到坏局部极小。
-            nsi = (int(max(4, _auto_starts(md.get('nparam', 6)) - 4))
+            # P 弧内 L 的结构化起点（4 个 L 尺度）按全自动起点数给预算：
+            # 前 4 个一致时早停照常生效，不一致时还有 base/随机起点兜底；
+            # 不能按「有初值就减 4」把 n_tot 压到 4——那样结构化假设不成立时
+            # 连兜底随机起点都没有。
+            nsi = (_auto_starts(md.get('nparam', 6))
+                   if _p_struct
+                   else int(max(4, _auto_starts(md.get('nparam', 6)) - 4))
                    if p0x else _auto_starts(md.get('nparam', 6)))
         # 子进度：把「第 i 个候选 × 起点比例」折算成谱内 0–1 比例。
         # 用默认参数把 i/_m 绑住，避免闭包在循环里被后续迭代改写；_nskip 故意

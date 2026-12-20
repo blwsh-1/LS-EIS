@@ -1651,6 +1651,72 @@ def _drt_p0(model, f, z, peaks):
     return np.array(q, float)
 
 
+def _drt_p_layout(model):
+    """P 族「串行弧 + 末弧内 R+L」参数布局的弧编号表；不匹配返回 None。
+
+    匹配布局：`[Rs, Q1, n1, R1, …, QK, nK, RK, L1]`——P-arcRL
+    `R+(Q|R)+(Q|(R+L))`、P-3arcRL `R+(Q|R)+(Q|R)+(Q|(R+L))`、P-arcRL1
+    `R+(Q|(R+L))`。注意 P 族参数顺序是 Q/n/R（tree 里 (Q|R) 先 Q 后 R），
+    与 V-K* 的 [Rs, R,Q,n…] 不同，所以不能复用 `_drt_p0`。
+    """
+    pn = (MODELS.get(model) or {}).get('param_names') or []
+    if len(pn) < 5 or pn[0] != 'Rs' or pn[-1] != 'L1':
+        return None
+    body = list(pn[1:-1])
+    if len(body) % 3:
+        return None
+    ks = []
+    for i in range(0, len(body), 3):
+        a, b, c = body[i:i + 3]
+        if not (a.startswith('Q') and b.startswith('n')
+                and c.startswith('R')):
+            return None
+        if not (a[1:] == b[1:] == c[1:] and a[1:].isdigit()):
+            return None
+        ks.append(int(a[1:]))
+    return ks or None
+
+
+def _drt_p0_p(model, f, z, peaks):
+    """给 P 弧内 RL 模型生成 DRT 结构化起点列表（2026-12-21）。
+
+    为什么需要：P-3arcRL 等模型的 L 初值取 `_l_init`（高频 Im/ω）→ 弧内
+    L 被同节点 Q 短路，初值落到 ~1e-9；base 的 R/Q/n 也离真值远，拟合只剩
+    随机扰动起点按 seed 撞盆地（140 条里 P-3arcRL 在生产 38 池 seed 下
+    0.9–2.1%，oracle 的另一个 seed 0.43%；arc3RL 0/9 达标）。
+
+    两个关键点（实测 20 条 arcRL/arc3RL 全部到噪声底或优于 oracle）：
+      1. 谐波峰按 τ **降序** 赋给弧 1..K：最后一条弧挂 L，实测/合成谱里
+         弧内 L 的最优解对应最高频弧；按 τ 升序会把 L 挂到慢弧上，12 个
+         起点全落坏盆地（S079 0.91% vs 0.39%）；
+      2. 沿 L 给 4 个对数尺度起点（1e-3…0.2 H），n 固定 0.85 由优化器修；
+         峰不足时用中频占位弧（与 `_drt_p0` 同口径）。
+    """
+    ks = _drt_p_layout(model)
+    pn = (MODELS.get(model) or {}).get('param_names') or []
+    if not ks or not peaks:
+        return None
+    n_arc = len(ks)
+    sel = sorted(peaks, key=lambda p: -p[1])[:n_arc]
+    if len(sel) < n_arc:
+        mid_tau = float(np.exp(np.mean(np.log(np.maximum(f, 1e-12))))) / (2 * np.pi)
+        mid_r = max(0.1 * float(np.ptp(np.real(z))), 1e-6)
+        sel += [(mid_tau, mid_r)] * (n_arc - len(sel))
+    sel.sort(key=lambda p: -p[0])          # 慢弧在前，L 所在高频弧放最后
+    rs = max(float(np.median(np.real(z[-3:]))), 1e-9)
+    out = []
+    for nn, Lg in ((0.85, 1e-3), (0.85, 1e-2), (0.85, 5e-2), (0.85, 0.2)):
+        d = {'Rs': rs, 'L1': float(Lg)}
+        for k, (tau, R) in zip(ks, sel):
+            R = max(float(R), 1e-9)
+            tau = max(float(tau), 1e-12)
+            d[f'Q{k}'] = tau ** nn / R
+            d[f'n{k}'] = nn
+            d[f'R{k}'] = R
+        out.append(np.array([d.get(n, 1.0) for n in pn], float))
+    return out
+
+
 def _apply_mask(f, z, mask):
     """坏点屏蔽：mask 是**导入序**的 0 基下标列表，与 rec['f'] 对齐。
 
