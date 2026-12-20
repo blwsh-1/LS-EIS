@@ -15,6 +15,7 @@ _MEIPASS 里写。本文件负责设置该变量。
 """
 from __future__ import annotations
 
+import json
 import os
 import socket
 import subprocess
@@ -228,23 +229,44 @@ def hide_own_console() -> None:
 # ---------------------------------------------------------------- 端口
 
 def _serving(port: int, timeout: float = 0.6) -> bool:
-    """该端口上已经有本面板在跑吗（判 /api/health 而不是只看端口占用）。"""
+    """该端口上已经有本面板在跑吗（判 /api/health 的服务标记，不只看 200：
+    别的程序恰好占这个端口也返回 200 时，不能误判成「本面板已在运行」）。"""
     try:
         with urllib.request.urlopen(
                 f"http://127.0.0.1:{port}/api/health", timeout=timeout) as r:
-            return r.status == 200
+            if r.status != 200:
+                return False
+            try:
+                info = json.loads(r.read(4096).decode("utf-8", "replace"))
+            except Exception:
+                return False
+            return isinstance(info, dict) and info.get("service") == "eis-batch-panel"
     except Exception:
         return False
 
 
+def _running_panel_port(preferred: int, span: int = 20):
+    """在 preferred..preferred+span 范围内找已在运行的本面板。
+
+    上一实例可能因 preferred 端口被占而漂移到 +1/+2；只查 preferred 会在
+    「旧实例漂走了」时再起一个新进程，两个进程共享同一 data/workspace/state.json，
+    互相覆盖对方的保存。"""
+    for p in range(preferred, preferred + span):
+        if 1 <= p <= 65535 and _serving(p, 0.25):
+            return p
+    return None
+
+
 def free_port(preferred: int, span: int = 20) -> int:
     for p in range(preferred, preferred + span):
+        if not (1 <= p <= 65535):
+            continue
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 s.bind(("127.0.0.1", p))
                 return p
-            except OSError:
+            except (OSError, OverflowError):
                 continue
     raise SystemExit(f"[{APP_NAME}] {preferred}..{preferred + span} 全被占用")
 
@@ -408,6 +430,9 @@ def main(argv: list[str] | None = None) -> int:
         except (IndexError, ValueError):
             print(f"[{APP_NAME}] --port 需要一个整数")
             return 2
+        if not (1 <= port <= 65535):
+            print(f"[{APP_NAME}] --port 需在 1..65535 之间（收到 {port}）")
+            return 2
 
     os.chdir(home)                                  # 兜底：仍用相对路径的旧代码
     sys.path.insert(0, str(resource_root()))
@@ -415,10 +440,12 @@ def main(argv: list[str] | None = None) -> int:
     hide_own_console()
 
     # 单实例：已经在跑就只开一个窗口，不重复起服务。
-    if _serving(port):
-        print(f"[{APP_NAME}] 已在运行：http://127.0.0.1:{port}", flush=True)
+    # 端口可能已从 preferred 漂移，整个候选区间都要找（见 _running_panel_port）。
+    run_port = _running_panel_port(port)
+    if run_port is not None:
+        print(f"[{APP_NAME}] 已在运行：http://127.0.0.1:{run_port}", flush=True)
         if want_browser:
-            url = f"http://127.0.0.1:{port}"
+            url = f"http://127.0.0.1:{run_port}"
             if use_webview:
                 open_pywebview(url)
             elif not (app_window and _open_app_window(url)):

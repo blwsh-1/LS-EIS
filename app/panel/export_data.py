@@ -24,7 +24,7 @@
     DRT/01_<样品>_gamma.csv         tau, gamma（两列）
     KK/01_<样品>_残差.csv           f, Re%, Im%, 建议屏蔽, 已屏蔽
     KK/01_<样品>_重建.csv           f, 实测 Zre/-Zim, KK 重建 Zre/-Zim
-    Rpol/Rpol伪Tafel.csv            E, Rpol, log10(1/Rpol)（多谱一张）
+    Rpol/Rpol.csv                   E, Rpol, log10(1/Rpol)（多谱一张）
     峰表/DRT峰表.csv
     参数/拟合参数.csv
     汇总/结果汇总.csv
@@ -87,7 +87,7 @@ GROUP_DESC = {
           '重建文件=实测 vs KK 重建的 Nyquist，两组点差一个残差，所以不必'
           '单独再导「KK 重建」——它就在这个文件里。',
     'Rpol': '模型无关量 Rpol = Zre(0.1 Hz) − Rs(高频三点中位数)。'
-            'Rpol 图取 Rpol_0p1Hz_ohm，伪 Tafel 取 log10_1_over_Rpol。',
+            'Rpol 表给出 Rpol_0p1Hz_ohm，并附 log10(1/Rpol) 换算列。',
 }
 
 
@@ -208,7 +208,10 @@ def _model_at(rec, model, f, models):
     """
     if not model:
         return None
-    if models and model in models and len(f):
+    # n/a 族（T15–T18）实际拟合可能带 detect_L 补的 L，但 param_names 不含 L：
+    # 不能按 MODELS 正演（会丢掉 L），直接落到下面用落盘的 zfits。
+    _na = str(model).startswith(('T15_', 'T16_', 'T17_', 'T18_'))
+    if models and model in models and len(f) and not _na:
         row = _fit_row(rec, model)
         if row and row.get('params'):
             try:
@@ -219,24 +222,60 @@ def _model_at(rec, model, f, models):
             except Exception:
                 pass
     zf = (rec.get('zfits') or {}).get(model)
-    if zf and len(zf[0]) == len(f):
-        return np.asarray(zf[0], float) + 1j * np.asarray(zf[1], float)
-    return None
+    if not zf:
+        return None
+    try:
+        zfa = (np.asarray(zf[0], float).ravel()
+               + 1j * np.asarray(zf[1], float).ravel())
+        fa = np.asarray(f, float).ravel()
+    except (TypeError, ValueError, IndexError):
+        return None
+    ff = np.asarray(rec.get('f') or [], float).ravel()
+    if not zfa.size or zfa.size != ff.size or not fa.size:
+        return None
+    if zfa.size == fa.size and np.allclose(ff, fa):
+        return zfa
+    # 频点不一致（含被屏蔽点的全量 f vs 拟合输入 f）：按 log f 插值，范围外 NaN。
+    o = np.argsort(ff)
+    lf, la = np.log10(ff[o]), np.log10(fa)
+    out = np.full(fa.size, np.nan + 1j*np.nan)
+    ok = (la >= lf[0]) & (la <= lf[-1])
+    out[ok] = (np.interp(la[ok], lf, zfa[o].real)
+               + 1j * np.interp(la[ok], lf, zfa[o].imag))
+    return out
 
 
 def _fit_curve(rec, model, spec, models, n_grid=1200):
     """拟合曲线（频率, Zre, Zim）；与 _plot_data 同一套回落逻辑。"""
     zfr = zfi = None
-    fp = rec.get('fplot') or []
-    if model and (rec.get('zfits_plot') or {}).get(model):
-        zfr, zfi = rec['zfits_plot'][model]
-    if zfr is None and model and (rec.get('zfits') or {}).get(model):
-        zfr, zfi = rec['zfits'][model]
-        fp = rec.get('f') or []
+    fp = np.asarray(rec.get('fplot') or [], float).ravel()
+    _zp = (rec.get('zfits_plot') or {}).get(model) if model else None
+    if isinstance(_zp, (list, tuple)) and len(_zp) == 2:
+        try:
+            _a = np.asarray(_zp[0], float).ravel()
+            _b = np.asarray(_zp[1], float).ravel()
+        except (TypeError, ValueError):
+            _a = _b = np.array([])
+        # 密网格曲线必须有等长 fplot 才能配成 (x, y)，缺/错长不能硬塞。
+        if _a.size and _a.size == _b.size == fp.size:
+            zfr, zfi = _a, _b
+    if zfr is None and model:
+        _z = (rec.get('zfits') or {}).get(model)
+        if isinstance(_z, (list, tuple)) and len(_z) == 2:
+            try:
+                _a = np.asarray(_z[0], float).ravel()
+                _b = np.asarray(_z[1], float).ravel()
+                _ff = np.asarray(rec.get('f') or [], float).ravel()
+            except (TypeError, ValueError):
+                _a = _b = _ff = np.array([])
+            if _a.size and _a.size == _b.size == _ff.size:
+                zfr, zfi, fp = _a, _b, _ff
     if zfr is None:
         return None
-    # 旧结果只存 400 点：按已拟合参数在 1200 点重算，只影响线的顺滑度
-    if len(zfr) < 800 and model in (models or {}):
+    # 旧结果只存 400 点：按已拟合参数在 1200 点重算，只影响线的顺滑度。
+    # n/a 族 param_names 不含运行时 detect_L 的 L，绝不重算（与 _plot_data 同）。
+    _na = str(model).startswith(('T15_', 'T16_', 'T17_', 'T18_'))
+    if not _na and len(zfr) < 800 and model in (models or {}):
         row = _fit_row(rec, model)
         if row and row.get('params'):
             try:
@@ -250,17 +289,32 @@ def _fit_curve(rec, model, spec, models, n_grid=1200):
                     return fd, zm.real, zm.imag
             except Exception:
                 pass
-    return np.asarray(fp, float), np.asarray(zfr, float), np.asarray(zfi, float)
+    zr = np.asarray(zfr, float).ravel()
+    zi = np.asarray(zfi, float).ravel()
+    if not fp.size or not (fp.size == zr.size == zi.size):
+        return None
+    return fp, zr, zi
 
 
 def _spec_arrays(rec, spec):
-    """实测点（全部，含坏点）+ 屏蔽集合。"""
-    f = spec.get('f') or rec.get('f_all') or rec.get('f') or []
-    zre = spec.get('zre') or rec.get('z_all') or rec.get('z') or []
-    zim = spec.get('zim') or rec.get('zi_all') or rec.get('zi') or []
-    mk = set(int(i) for i in (spec.get('mask') or []))
-    return (np.asarray(f, float), np.asarray(zre, float),
-            np.asarray(zim, float), mk)
+    """实测点（全部，含坏点）+ 屏蔽集合。三列按最短长度截齐，mask 越界
+    下标忽略——旧/手工记录长度不齐时不让整个导出 500。"""
+    f = np.asarray(spec.get('f') or rec.get('f_all') or rec.get('f') or [],
+                   float).ravel()
+    zre = np.asarray(spec.get('zre') or rec.get('z_all') or rec.get('z') or [],
+                     float).ravel()
+    zim = np.asarray(spec.get('zim') or rec.get('zi_all') or rec.get('zi') or [],
+                     float).ravel()
+    n = min(f.size, zre.size, zim.size)
+    mk = set()
+    for i in (spec.get('mask') or []):
+        try:
+            ii = int(i)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= ii < n:
+            mk.add(ii)
+    return f[:n], zre[:n], zim[:n], mk
 
 
 def _real_drt(spec, kw):
@@ -435,7 +489,9 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                 0 if (ch == 'NONE' or _unadoptable(r)) else 1,
                 str(r.get('stale') or ''), mm or '', fm,
                 len(sp.get('f') or r.get('f') or []),
-                int(r.get('nmask') or len(sp.get('mask') or [])),
+                (int(r['nmask']) if isinstance(r.get('nmask'), (int, float))
+                 and not isinstance(r.get('nmask'), bool)
+                 else len(sp.get('mask') or [])),
                 '｜'.join(x for x in _os if x),
                 _f(r.get('Rs_hf')), _f(r.get('Rpol')), _f(r.get('f_peak')),
                 _f(q.get('rwp')), _f(q.get('rwp_w')), _f(q.get('rmse')),
@@ -546,9 +602,12 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
             if zm is not None:
                 rows = []
                 for i, (fi, zz, zf) in enumerate(zip(f, z, zm)):
-                    err = (zz - zf) / abs(zf) if abs(zf) else 0j
-                    rows.append([float(fi), float(err.real * 100),
-                                 float(err.imag * 100)]
+                    bad = not (np.isfinite(zf.real) and np.isfinite(zf.imag)) \
+                        or abs(zf) == 0
+                    err = (zz - zf) / abs(zf) if not bad else None
+                    rows.append([float(fi),
+                                 (float(err.real * 100) if err is not None else None),
+                                 (float(err.imag * 100) if err is not None else None)]
                                 + ([1 if i in mk else 0] if mk else []))
                 add('resid', f'{stem} {model}', 'ReIm',
                     ['f_Hz', 'resid_re_pct', 'resid_im_pct']
@@ -619,7 +678,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                          (_f(math.log10(1.0 / rp)) if rp and rp > 0 else None),
                          _f(r.get('f_peak')), _f(r.get('Rs_hf')),
                          _picked_model(r) or ''])
-        add('rpol', 'Rpol / 伪Tafel', 'Rpol伪Tafel', hdr, rows)
+        add('rpol', 'Rpol', 'Rpol', hdr, rows)
 
     if 'peaks' in want:
         hdr = ['sample', 'potential_V', 'peak', 'tau_s', 'f_Hz', 'R_ohm',

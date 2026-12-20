@@ -63,12 +63,14 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; 精确取目录：app / runtime / 图标 / 说明。绿色版 data\ 不进安装包。
-; app 只取 *.py + panel.html：不把编辑备份(*.bak*/ *.orig)、__pycache__、
+; app 只取 *.py + panel.html + panel.css + panel.js：不把编辑备份(*.bak*/ *.orig)、__pycache__、
 ; app\panel\workspace（开发机 state.json）、app\results 等运行残留打进安装包。
 ; 不用 createallsubdirs：它会把空的 __pycache__/workspace 目录也建出来；
 ; recursesubdirs 会按实际匹配到的 .py 自动建 panel 子目录。
 Source: "..\app\*.py"; DestDir: "{app}\app"; Flags: ignoreversion recursesubdirs
 Source: "..\app\panel\panel.html"; DestDir: "{app}\app\panel"; Flags: ignoreversion
+Source: "..\app\panel\panel.css"; DestDir: "{app}\app\panel"; Flags: ignoreversion
+Source: "..\app\panel\panel.js"; DestDir: "{app}\app\panel"; Flags: ignoreversion
 Source: "..\runtime\*"; DestDir: "{app}\runtime"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "ls_fit.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
