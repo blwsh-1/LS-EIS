@@ -163,7 +163,13 @@ def production_fit_adapter(
         # 1. 构建电路表达式
         arc_types = '-'.join(topology)
         K = len(topology)
-        circuit = f"V-K{K}-{arc_types}"
+        # 全 RC 的既有模型名是 V-Kn-RC（不是 V-Kn-RC-RC…）；全 ZARC 同理
+        if all(a == 'RC' for a in topology):
+            circuit = f"V-K{K}-RC"
+        elif all(a == 'ZARC' for a in topology):
+            circuit = f"V-K{K}-ZARC"
+        else:
+            circuit = f"V-K{K}-{arc_types}"
         
         # 2. 检查模型是否存在
         if circuit not in fe.MODELS:

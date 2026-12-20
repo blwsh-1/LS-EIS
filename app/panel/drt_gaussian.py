@@ -32,6 +32,8 @@ from scipy.optimize import nnls, minimize_scalar
 from scipy.signal import find_peaks
 
 LOG2PI = np.log(2 * np.pi)
+#: NumPy 2.0 起才叫 trapezoid；requirements 下限 numpy>=1.24 时仍是 trapz
+_TRAPEZOID = getattr(np, 'trapezoid', None) or np.trapz
 
 
 def _validate(f, Z):
@@ -51,12 +53,16 @@ def _grid(f, mode, shape_coeff, fast_dec, slow_dec):
     n = len(f)
     logs = -np.log(f)                     # ln(1/f)，与 DRTtools-Lite 同
     spacing = (logs[-1] - logs[0]) / (n - 1)
+    if not (np.isfinite(spacing) and spacing > 0):
+        raise ValueError('DRT 频率跨度必须 > 0（频点不能全部相同）')
+    if not (np.isfinite(shape_coeff) and shape_coeff > 0):
+        raise ValueError(f'shapeCoeff 必须 > 0（实际 {shape_coeff!r}）')
     epsilon = 2 * shape_coeff * np.sqrt(np.log(2)) / spacing
     if mode == 'pyDRTtools':
         return logs, epsilon
     if mode == 'padded':
-        nf = int(np.ceil(fast_dec * np.log(10) / spacing))
-        ns = int(np.ceil(slow_dec * np.log(10) / spacing))
+        nf = max(0, int(np.ceil(fast_dec * np.log(10) / spacing)))
+        ns = max(0, int(np.ceil(slow_dec * np.log(10) / spacing)))
         if nf + ns + n > 256:
             raise ValueError(f'padded 模式基函数超过 256（n={n}, fast={nf}, slow={ns}）')
         before = logs[0] - np.arange(nf, 0, -1) * spacing
@@ -131,6 +137,12 @@ def build_system(f, Z, mode='pyDRTtools', shape_coeff=0.5,
     """
     f, Z = _validate(f, Z)
     n = len(f)
+    if n < 2:
+        raise ValueError(f'DRT 至少需要 2 个频点（实际 {n} 个）')
+    if not (np.all(np.isfinite(f)) and np.all(f > 0)):
+        raise ValueError('DRT 频率必须全是有限正数')
+    if not (np.all(np.isfinite(Z))):
+        raise ValueError('DRT 阻抗含 NaN/Inf')
     offset = 2 if include_L else 1
 
     if str(basis).lower() in ('pwl', 'piecewise', 'piecewise_linear'):
@@ -140,8 +152,10 @@ def build_system(f, Z, mode='pyDRTtools', shape_coeff=0.5,
         # PWL 的端点只有半个 hat，不补点会把拟合不掉的尾巴堆成边缘伪峰。
         if str(mode).lower() == 'padded' and len(log_c) > 1:
             spacing = (log_c[-1] - log_c[0]) / (len(log_c) - 1)
-            nf = int(np.ceil(fast_dec * np.log(10) / spacing))
-            ns = int(np.ceil(slow_dec * np.log(10) / spacing))
+            if not (np.isfinite(spacing) and spacing > 0):
+                raise ValueError('DRT 频率跨度必须 > 0（频点不能全部相同）')
+            nf = max(0, int(np.ceil(fast_dec * np.log(10) / spacing)))
+            ns = max(0, int(np.ceil(slow_dec * np.log(10) / spacing)))
             before = log_c[0] - np.arange(nf, 0, -1) * spacing
             after = log_c[-1] + np.arange(1, ns + 1) * spacing
             log_c = np.concatenate([before, log_c, after])
@@ -248,6 +262,7 @@ def _hat_trace_resid(A, M, b, lam):
 
 def _cv_folds(n, k=3):
     """交错三折：每折都覆盖整个频段，避免连续分块让某折只剩高频或低频。"""
+    k = max(1, int(k))                    # k<=0 时下面取模会 ZeroDivisionError
     return [(np.where(np.arange(n) % k == j)[0],
              np.where(np.arange(n) % k != j)[0]) for j in range(k)]
 
@@ -284,6 +299,12 @@ def select_lambda_cv1se(system, k=3, grid=None, robust=False):
     ~1e-5 并让长 τ 边界伪峰成为主峰，1-SE 选到 1e-2、主峰回到 1.77 ms。
     """
     A, M, b = system['A'], system['M'], system['b']
+    try:
+        k = int(k)
+    except (TypeError, ValueError, OverflowError):
+        k = 3
+    # 折数必须在 [2, n]：0 会取模除零，1 的训练集为空、>n 会有空折
+    k = min(max(k, 2), max(2, int(system['n'])))
     if grid is None:
         # 上限到 1e2：原 1e1 常让 1-SE 选到边界 λ=10（失去「在区间内选」的意义）。
         grid = np.logspace(-7, 2, 51)
@@ -315,7 +336,13 @@ def select_lambda(system, lambda_method='gcv', lam=1e-3,
                   cv_k=3, cv_robust=False):
     A, M, b = system['A'], system['M'], system['b']
     if lambda_method == 'manual':
-        return float(lam), dict(method='manual')
+        try:
+            lv = float(lam)
+        except (TypeError, ValueError):
+            lv = 1e-3
+        if not (np.isfinite(lv) and lv > 0):
+            lv = 1e-3
+        return lv, dict(method='manual')
     if str(lambda_method).lower() in ('cv1se', 'cv-1se', 'cv_1se', '1se'):
         return select_lambda_cv1se(system, k=cv_k, robust=cv_robust)
     amp = max(float(np.max(np.abs(b))), 1e-300)
@@ -438,7 +465,10 @@ def _relative_noise(f, Z, res, noise='auto', noise_rel=None):
     f = np.asarray(f, float)
     Z = np.asarray(Z, complex)
     if noise_rel is not None:
-        return float(noise_rel), 'manual', ''
+        k = float(noise_rel)
+        if not (np.isfinite(k) and k > 0):
+            raise ValueError(f'noise_rel 必须是正的有限数（实际 {noise_rel!r}）')
+        return k, 'manual', ''
     if str(noise).lower() in ('kk', 'auto'):
         try:
             import ls_kk
@@ -467,8 +497,9 @@ def drt_persistence(f, Z, n_mc=50, noise='auto', noise_rel=None,
                     delta_dex=0.15, seed=0, lam=1e-3,
                     mode='pyDRTtools', lambda_method='manual',
                     derivative_order=1, shape_coeff=0.5, include_L=False,
-                    fast_dec=2, slow_dec=1, basis='gaussian',
-                    rel_prom=0.03, curve_size=None, return_replicas=False):
+                    fast_dec=2, slow_dec=1, cv_k=3, cv_robust=False,
+                    basis='gaussian', rel_prom=0.03, curve_size=None,
+                    return_replicas=False):
     """MC 峰持久性：给定噪声模型下，每个 DRT 峰在重采样中的重现率。
 
     做法（与 ADAPT-ECM 的 `monte_carlo_persistence` 同思路，口径自定）：
@@ -495,7 +526,8 @@ def drt_persistence(f, Z, n_mc=50, noise='auto', noise_rel=None,
                           include_L=include_L, fast_dec=fast_dec,
                           slow_dec=slow_dec, basis=basis)
     A, M, b = system['A'], system['M'], system['b']
-    chosen, sel = select_lambda(system, lambda_method, lam)
+    chosen, sel = select_lambda(system, lambda_method, lam,
+                                cv_k=int(cv_k), cv_robust=bool(cv_robust))
     amp = max(float(np.max(np.abs(b))), 1e-300)
     H = A.T @ A + chosen * M
     x0 = _solve_nn(H, A.T @ (b / amp)) * amp
@@ -680,7 +712,7 @@ def analyze_peaks(f, Z, lam=1e-3, mode='pyDRTtools',
             a -= 1
         while b < b_floor and g[b + 1] <= g[b]:
             b += 1
-        r_pk = float(np.trapezoid(g[a:b + 1], lg[a:b + 1]))
+        r_pk = float(_TRAPEZOID(g[a:b + 1], lg[a:b + 1]))
         tau = float(res['tau'][i])
         height = float(g[i])
 

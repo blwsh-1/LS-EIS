@@ -229,6 +229,7 @@ def apply_theme(name='screen', palette=None):
     ThreadingHTTPServer，两个请求同时出图会互相改样式。
     """
     theme = THEMES.get(name) or THEMES['screen']
+    old_theme = _CURRENT['theme']
     old_pal = _CURRENT['palette']
     _CURRENT['theme'] = name if name in THEMES else 'screen'
     if palette:
@@ -237,6 +238,9 @@ def apply_theme(name='screen', palette=None):
         with mpl.rc_context(rc=copy.deepcopy(theme)):
             yield
     finally:
+        # 主题与配色都是全局态：rcParams 已由 rc_context 还原，_CURRENT 也必须
+        # 一起还原，否则退出 with 后 C()/decorate() 仍按旧主题取色（第五轮）。
+        _CURRENT['theme'] = old_theme
         _CURRENT['palette'] = old_pal
 
 
@@ -475,13 +479,18 @@ def save(fig, path, w_mm=None, h_mm=None, dpi=600, formats=None,
     排版时对不齐。改用固定画幅 + 约束布局。
     """
     path = Path(path)
-    if w_mm:
-        w = w_mm * MM
-        if h_mm:
-            h = h_mm * MM
-        else:  # 保持原宽高比
-            fw, fh = fig.get_size_inches()
+    if w_mm or h_mm:
+        # w_mm / h_mm 可以只给一个：只给宽按原宽高比推高，只给高按原比例推宽；
+        # 两者都给则固定物理尺寸。以前外层包在 if w_mm: 里，只给 h_mm 会被静默忽略。
+        fw, fh = fig.get_size_inches()
+        if w_mm and h_mm:
+            w, h = w_mm * MM, h_mm * MM
+        elif w_mm:
+            w = w_mm * MM
             h = w * fh / fw
+        else:
+            h = h_mm * MM
+            w = h * fw / fh
         fig.set_size_inches(w, h)
     if fig.get_layout_engine() is None:
         fig.set_layout_engine('constrained')

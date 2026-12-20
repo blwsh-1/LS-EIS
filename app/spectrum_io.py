@@ -423,9 +423,11 @@ def _detect_delimiter(rows: list[list[Any]], pre_split: bool):
                     for r in cells[:500])
         if (score, total) > best_key:
             best, best_key = d, (score, total)
-    if best_key[0] < 5:
-        raise ValueError("找不到含 ≥3 个数字的数据行（前 500 行）："
-                         "分隔符不被支持，或文件里没有谱数据")
+    # 最少 4 个数据行：与导入/拟合/派生/快照统一的下限一致。此前写 < 5，
+    # 只有 4 个频点的合法谱会被切成「找不到数据行」。
+    if best_key[0] < 4:
+        raise ValueError("找不到至少 4 行含 ≥3 个数字的数据行（前 500 行）："
+                         "分隔符不被支持，或文件里没有足够谱数据")
     return best
 
 

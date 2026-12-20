@@ -141,7 +141,7 @@ def _q_init(w, z, n=0.85):
     """
     w = np.asarray(w, float)
     zmax = max(float(np.max(np.abs(z))), 1e-9)
-    wr = float(np.sqrt(np.min(w) * np.max(w)))
+    wr = max(float(np.sqrt(np.min(w) * np.max(w))), 1e-12)
     return float(np.clip(1.0 / (zmax * wr ** n), 1e-12, 1e2))
 
 

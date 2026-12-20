@@ -651,6 +651,16 @@ def try_zarc_to_rc_reduction(
         }
 
     candidates = generate_candidate_topologies(K, eligible_arcs)
+    # 只保留混合拓扑（至少一条 RC、至少一条 ZARC）：
+    #   · 全 ZARC 是原始基线，evaluate_all_topologies 会直接把 baseline 标成
+    #     accepted；若混在 accepted_results 里，会被 min(BIC) 选中并拿
+    #     "V-Kn-ZARC-…-ZARC" 这种不存在的名字去重拟合，真降维反而被回退掉。
+    #   · 全 RC 有独立模型名 V-Kn-RC（不是 V-Kn-RC-RC），且主流程前面已有
+    #     全 RC 替代分支，这里不重复处理（K=1 时全 RC 名 V-K1-RC 合法，保留）。
+    if K > 1:
+        candidates = [t for t in candidates
+                      if any(m == 'RC' for m in t)
+                      and any(m == 'ZARC' for m in t)]
 
     # ================================================================
     # Phase 2: V2 全候选拓扑评估 + 统一判决
@@ -666,7 +676,8 @@ def try_zarc_to_rc_reduction(
         bic_threshold=6.0,
     )
 
-    accepted_results = [r for r in eval_results if r.accepted]
+    accepted_results = [r for r in eval_results
+                        if r.accepted and any(m == 'RC' for m in r.topology)]
 
     if not accepted_results:
         return {
@@ -695,7 +706,12 @@ def try_zarc_to_rc_reduction(
     final_topology = best_result.topology
     arcs_to_reduce_final = [i for i, model in enumerate(final_topology) if model == "RC"]
     arc_types = '-'.join(final_topology)
-    target_model_final = f"V-K{K}-{arc_types}"
+    if all(a == 'RC' for a in final_topology):
+        target_model_final = f"V-K{K}-RC"
+    elif all(a == 'ZARC' for a in final_topology):
+        target_model_final = f"V-K{K}-ZARC"
+    else:
+        target_model_final = f"V-K{K}-{arc_types}"
 
     # ================================================================
     # Phase 3: 最终拓扑真实重新拟合
@@ -737,6 +753,14 @@ def try_zarc_to_rc_reduction(
                 rwp_valid, rwp_error, validity_errors = _validate_and_complete_rwp(final_raw, z)
                 
                 if rwp_valid and not validity_errors:
+                    # 与 fit_spectrum 落盘口径一致：补 band，否则新采纳行的
+                    # 中段残差/侧翼对照为空（_cand_rows 与 adopt_gate 都要用）。
+                    try:
+                        _zm = final_raw.get('zmodel')
+                        if _zm is not None:
+                            final_raw['band'] = fe._band_resid(f, _zm, z)
+                    except Exception:
+                        pass
                     # 检查模型名冲突
                     if target_model_final not in fits:
                         fits[target_model_final] = final_raw
