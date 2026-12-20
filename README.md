@@ -8,7 +8,7 @@
 
 ## 功能
 
-- **三族电路骨架**：V（串联 K 个 ZARC 弧 × 扩散档 W/Ws/Wo）、NA（n/a 梯形嵌套）、P（并列多支路，支路内可再嵌套）
+- **三族电路骨架**：V（串联 K 个 ZARC 弧 × 扩散档 W/Ws/Wo）、NA（n/a 梯形嵌套）、P（文献电路库：并列多支路、弧内 RL、无弧直扩散 R+W）
 - **任意电路串**：`R+(Q|(R+(Q|R))|(R+L))` 这类表达式可直接编译成参数化模型并拟合
 - **多起点 + 早停**：多个初值并行，收敛到同一盆地即提前停止
 - **BIC 选模 + 硬门**：可辨识性体检（参数标准误、条件数、CPE 指数贴界、弧尾外推），不可采纳时返回 BIC 最优但标记剔除原因
@@ -32,8 +32,18 @@ LS-EIS/
 │   ├── ls_kk.py              Lin-KK 残差校验
 │   ├── ls_diff.py            扩散元件（W / Ws / Wo）
 │   └── panel/
-│       ├── server.py             HTTP 服务与 API
-│       ├── fit_engine.py         拟合引擎（多起点 LS、BIC、硬门）
+│       ├── server.py             HTTP 服务入口与路由表
+│       ├── panel_routes.py       HTTP 端点、快照与回收站
+│       ├── panel_state.py        状态持久化/瘦身/启动恢复
+│       ├── panel_meta.py         结果元数据、候选与 adopt 判定
+│       ├── panel_plot.py         出图与样式辅助
+│       ├── panel_fitjob.py       上传解析与后台拟合任务
+│       ├── panel_cache.py        按数据版本失效的出图/分析缓存
+│       ├── fit_engine.py         拟合引擎兼容入口（原公开/私有名全部 re-export）
+│       ├── fit_models.py         模型注册、族辅助与公共常量
+│       ├── fit_core.py           数值配置、结果元数据与加权最小二乘
+│       ├── fit_decide.py         残差诊断、采纳门与 BIC 排名
+│       ├── fit_pipeline.py       拟合流水线与入口
 │       ├── circuit_builder.py    电路串 → 参数化模型
 │       ├── circuit_draw.py       电路示意图（ZView 风格）
 │       ├── na_family.py          n/a 族骨架注册
@@ -45,7 +55,9 @@ LS-EIS/
 │       ├── drt_gaussian.py       DRT（Gaussian-RBF）
 │       ├── export_data.py        批量导出
 │       ├── figstyle.py           绘图样式
-│       └── panel.html            单页前端
+│       ├── panel.html            单页前端（结构）
+│       ├── panel.css             面板样式
+│       └── panel.js              面板脚本
 └── packaging/            Inno Setup 打包脚本
     ├── ls_fit_installer.iss
     ├── ChineseSimplified.isl
@@ -102,7 +114,7 @@ app/results/      会话快照 session_*.json
 ISCC.exe packaging\ls_fit_installer.iss
 ```
 
-安装包只携带 `app\` 下的 `*.py` 与 `panel.html`（不含备份、缓存与运行数据），
+安装包只携带 `app\` 下的 `*.py`、`panel.html`、`panel.css`、`panel.js`（不含备份、缓存与运行数据），
 图标 `packaging\ls_fit.ico` 已随仓库提供（`.gitattributes` 中标为 binary，不做换行转换）。
 
 ## 备注
