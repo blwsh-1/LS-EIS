@@ -63,7 +63,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
       贝叶斯/bmdrt 全自动档没有起点循环可挂，不转发（前端退回按时间兜底）。
     """
     # 指纹路由（AUTO 族）：models 里带 'AUTO' 令牌时走 fit_route：
-    # 先按 f/z 指纹给短名单，状态 C/D 或 Rwp 超噪声阈值再扩池到 V+NA+P（见 fit_route）。
+    # 先按 f/z 指纹给短名单，状态 C/D 或 Rwp 超噪声阈值再扩到二档筛选池（见 fit_route）。
     if models is not None:
         try:
             from fit_route import has_auto_token, fit_spectrum_auto

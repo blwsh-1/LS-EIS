@@ -352,7 +352,7 @@ def _api_models(h, u, q, body):
         # 指纹路由是伪模型令牌（不是固定电路），让前端候选列表能把它当一项勾选
         models_out.append(dict(
             name='AUTO', label='指纹路由（自动选候选）',
-            desc='按 f/z 指纹给候选短名单；状态 C/D 或 Rwp 超噪声阈值自动扩池到 V+NA+P',
+            desc='按 f/z 指纹给候选短名单；状态 C/D 或 Rwp 超噪声阈值扩到二档筛选池重拟',
             circuit='', alias=None, K=None, diffusion=None, with_L=None,
             family='AUTO'))
     return h._json({'ok': True,

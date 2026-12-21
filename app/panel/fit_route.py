@@ -8,9 +8,12 @@
   2. 规则只产出**候选短名单**（一两个族内的少数模型），最终选谁仍由
      `fit_spectrum` 的 `decide` 证据裁决，不改任何判决阈值；
   3. 首轮候选由 `fit_spectrum(models=['AUTO'])` 跑完后，若四态为 C/D/未知
-     （不可采纳）或 Rwp 高于 `max(0.95·noise_est, 0.5)`，自动扩池到 V+NA+P
-     混合全池重拟一次（先小池、证据不足才扩池）；路由过程写进 dec['route']
-     与 reason。
+     （不可采纳）或 Rwp 高于 `max(0.95·noise_est, 0.5)`，只扩到「二档筛选池」
+     重拟一次：P 族全部（含不可辨识的弧内 L 族）+ 少量 V/NA 核心
+     （核心 20 个模型；首轮已跑候选会并入，通常扩到 20–25 个）；指纹明确显示
+     阻塞/电容尾时剔除要求 Warburg 尾的 P 模型。
+     不自动跑 39 模型全族；二档仍 C/D 就保留 C/D 状态与说明。路由过程写进
+     dec['route'] 与 reason。
 
 规则来源与验证：`research/tools/routing_v2.py` 在 140 条合成谱上的 140×UNION14
 oracle 拟合评估（`research/reports/FINGERPRINT_ROUTING_V2_2026-12-21.md`）：
@@ -19,7 +22,9 @@ oracle 拟合评估（`research/reports/FINGERPRINT_ROUTING_V2_2026-12-21.md`）
 相对 v2 研究版的生产差异：
   - 显式补 V-K3-ZARC-L（v2 验证并集缺它；生产有 K1–K4-L）；
   - 混合池 `auto_L` 盲区已修（fit_pipeline），路由仍显式给 -L，双保险；
-  - 扩池目标 = V+NA+P 全池（含本轮新补入的 5 个 P 模型，共 38 模型）。
+  - 扩池目标 = 二档筛选池（P 族 + V-K1-ZARC-W + NA 核心 6 个，封顶 20 个），
+    不是 V+NA+P 全族 39 个；仅证据矛盾才剔除（无回环/无感抗特征的弧内 L 模型
+    不可辨识但必须保留），二档不足时不自动再扩全族。
 """
 from __future__ import annotations
 
@@ -229,30 +234,63 @@ def route_models(f, z, universe=None):
     return sel, why, flags, ft
 
 
-def escalation_pool(extra=None):
-    """首轮证据不足时的扩池目标：V + NA + P 混合全池（不扩到 X，X 是独立对照）。"""
-    from fit_models import FAMILY_MODELS
+def escalation_pool(extra=None, ft=None):
+    """首轮证据不足时的「二档筛选池」：核心 20 个，并入首轮候选后约 20–25 个；
+    不自动跑 V+NA+P 全族 39 个。
+
+    设计（2026-12-21）：
+      - 保留 P 族全部 13 个：并列支路、弧内串联 RL、末端 L∥R、弧内 L∥R、
+        吸附/多支路；其中弧内 L 在 fc>fp 时没有回环指纹，属**不可辨识**，
+        不能因为“指纹没触发”就排除；
+      - 保留已观测能兜住首轮漏网的少量 V/NA 核心：V-K1-ZARC-W、T16/T17、
+        N-nested1-W/Ws/Wo、N-nested2-R（v2 审计 27 条首轮失败恢复所用）；
+      - 只按**证据矛盾**剔除：指纹明确是阻塞/电容尾（blocked）时，要求
+        Warburg 尾的 P-RW / P-2arc-Win / P-par2-W 明显不对，剔除；
+        “没触发 W 特征”不等于明显不对（合成审计里存在被噪声淹没尾部的
+        V-K1-ZARC-W/N-nested1-W 仍是真值），不据此剔除；
+      - 不扩到 X 族；其余 V 扩散组合/K4/RC 与未列 NA 模型留给用户显式勾选，
+        二档仍 C/D 时保留 C/D 状态，不再自动扩全族；
+      - `extra`（首轮短名单/调用者附带模型）并入池，避免丢掉首轮已跑候选。
+    """
+    from fit_models import MODELS
+    blocked = bool((ft or {}).get('blocked'))
+    core = [
+        # P 族 13：不可辨识的弧内 L 族全部保留
+        'P-3branch', 'P-ads', 'P-4branch', 'P-arcRL', 'P-3arcRL',
+        'P-arcRL1', 'P-2arc-LR', 'P-arcRL-mix', 'P-arcLpar',
+        'T15_bmdrt_adr',
+        # W 类：仅当指纹明确阻塞/电容尾时剔除（明显矛盾才排除）
+        'P-RW', 'P-2arc-Win', 'P-par2-W',
+        # V/NA 核心（首轮漏网的已知兜底，不随 W 标志剔除）
+        'V-K1-ZARC-W', 'T16_bmdrt_nested2', 'T17_bmdrt_nested1',
+        'N-nested1-W', 'N-nested1-Ws', 'N-nested1-Wo', 'N-nested2-R',
+    ]
+    w_models = {'P-RW', 'P-2arc-Win', 'P-par2-W'}
     pool = []
-    for key in ('V', 'NA', 'P'):
-        for m in FAMILY_MODELS.get(key) or []:
-            if m not in pool:
-                pool.append(m)
+    for m in core:
+        if m in w_models and blocked:
+            continue
+        if m in MODELS and m not in pool:
+            pool.append(m)
     for m in extra or []:
-        if m not in pool:
+        if m in MODELS and m not in pool:
             pool.append(m)
     return pool
 
 
 def need_escalate(res, ft):
-    """首轮后是否扩池。
+    """首轮后是否扩到二档筛选池。
 
-    触发条件（140 条审计里「CD 或 Rwp>阈值」在 k=0.95/floor=0.5 时触发
-    78/140、有效覆盖 0.992；旧 1.25/0.55 触发 52/140 覆盖 0.975）：
-      - 四态 C / D / 未知；或无可采纳候选；
-      - Rwp_w > max(0.95·noise_est, 0.5)：二阶差分噪声估计对合成谱中位高估
-        1.6×（真噪声 0.3%/1% 时估成约 0.5%/1.6%），0.95×估计≈1.5×真噪声。
-    不再对 B 态（多候选等价）额外设 0.7×阈值触发：floor=0.5 时 0.7×阈值=0.35%
-    会把 K1 这类真噪声底（Rwp 0.35%）的谱全部拉去跑 38 模型全池。
+    触发条件（保持 2026-12-21 校准值）：
+      - 四态 C / D / 未知（不可采纳）；或无可采纳候选；
+      - Rwp_w > max(0.95·noise_est, 0.5)。
+    乘子曾试改 1.25 想少扩池（47 条分层里 13 次已近 oracle 的 A/B 谱不再重拟，
+    首轮+二档后均耗时 27.5s）；但实测缺口谱 G14_p28_3（首轮 0.596% vs 真 0.400%）
+    和 G15_p06（0.730% vs 0.471%）也被放过，覆盖从 20/20 掉到 18/20、反超旧基线
+    +49%/+55%。原因是噪声估计对光滑低噪谱高估 1.6–2.5×（G14 ne=0.49%、
+    G15 ne=0.76%，真实噪声 0.3%），单靠阈值分不开“高噪声已到噪声底”与
+    “低噪声但结构还差”。故保持 0.95×，少跑族的收益改由二档筛选池（~23 vs 39
+    模型）与既有 BIC / C4 剪枝获得，不再放宽阈值。
     """
     dec = res.get('dec') or {}
     fits = res.get('fits') or {}
@@ -329,17 +367,20 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                                           esc_meta['rwp'])
                              + dec['reason'])
         return res
-    # 扩池：混合全池重拟一次（结果等价于用户手动勾满 V+NA+P，但只在证据不足时）
-    pool = escalation_pool(extra)
+    # 扩到二档筛选池重拟一次（P 族 + 少量 V/NA 核心；不自动跑 39 模型全族）
+    pool = escalation_pool(sel + extra, ft=ft)
     res2 = fit_spectrum(f, zre, zim, models=pool, **kw2)
     dec2 = res2.get('dec') or {}
-    route.update(escalated=True, esc_pool_n=len(pool),
+    route.update(escalated=True, esc_pool_n=len(pool), esc_policy='screened',
                  esc_chosen=res2.get('chosen'),
                  esc_state=(dec2.get('state')))
     dec2['route'] = route
     if dec2.get('reason'):
-        dec2['reason'] = ('指纹路由：首轮 %d 候选（%s）→ %s → 扩池到 %d 模型重拟。'
-                          % (len(sel), '、'.join(sel), '、'.join(esc_why),
-                             len(pool))
-                          + dec2['reason'])
+        dec2['reason'] = (
+            '指纹路由：首轮 %d 候选（%s）→ %s → 扩到二档筛选池 %d 模型重拟'
+            '%s。'
+            % (len(sel), '、'.join(sel), '、'.join(esc_why), len(pool),
+               '（仍为 %s，不自动跑全族）' % (dec2.get('state') or '?')
+               if dec2.get('state') in ('C', 'D', None) else '')
+            + dec2['reason'])
     return res2
