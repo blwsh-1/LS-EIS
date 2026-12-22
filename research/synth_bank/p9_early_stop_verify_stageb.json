@@ -1,0 +1,2332 @@
+{
+ "S029_K3_v8": {
+  "id": "S029_K3_v8",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.3546,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.3546,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 8.1346,
+    "bic": -428.66,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 9.3187,
+    "bic": -419.59,
+    "hard": [
+     "Rs 偏差 -26.7% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 62.1785,
+    "bic": -125.95,
+    "hard": [
+     "Rs 偏差 +31.0% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 8.5629,
+    "bic": -433.47,
+    "hard": [
+     "Rwo 标准误 ±76%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S065_arcRL_v4": {
+  "id": "S065_arcRL_v4",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.6735,
+  "full_state": "B",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.6735,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 3.3093,
+    "bic": -576.16,
+    "hard": [
+     "R1 标准误 ±172293%（该电阻不可辨识）",
+     "R3 标准误 ±153751%（该电阻不可辨识）",
+     "R4 标准误 ±310873%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 3.4167,
+    "bic": -584.14,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 79.5858,
+    "bic": -85.47,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 3.3047,
+    "bic": -589.61,
+    "hard": [
+     "Rwo 标准误 ±31408%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S007_K1_v6": {
+  "id": "S007_K1_v6",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL1",
+  "b1_rwp": 0.4093,
+  "full_state": "B",
+  "full_chosen": "P-arcRL1",
+  "full_rwp": 0.4093,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 5.8318,
+    "bic": -734.74,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.4114,
+    "bic": -1396.09,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 78.0617,
+    "bic": -135.39,
+    "hard": [
+     "Rs 偏差 +44.8% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.4111,
+    "bic": -1396.27,
+    "hard": [
+     "Rwo 标准误 ±192%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S057_K1L_v6": {
+  "id": "S057_K1L_v6",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "V-K1-ZARC-L",
+  "b1_rwp": 1.3372,
+  "full_state": "A",
+  "full_chosen": "V-K1-ZARC-L",
+  "full_rwp": 1.3372,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 48.5289,
+    "bic": -217.74,
+    "hard": [
+     "R1 标准误 ±3419355%（该电阻不可辨识）",
+     "R2 标准误 ±5203%（该电阻不可辨识）",
+     "R3 标准误 ±191859%（该电阻不可辨识）",
+     "R4 标准误 ±813%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 48.6491,
+    "bic": -231.55,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 55.016,
+    "bic": -220.76,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 48.6303,
+    "bic": -231.65,
+    "hard": [
+     "Rwo 标准误 ±1640%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S052_K1L_v1": {
+  "id": "S052_K1L_v1",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "V-K1-ZARC-L",
+  "b1_rwp": 0.8373,
+  "full_state": "A",
+  "full_chosen": "V-K1-ZARC-L",
+  "full_rwp": 0.8373,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 49.8315,
+    "bic": -211.28,
+    "hard": [
+     "R2 标准误 ±200%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 49.9019,
+    "bic": -225.35,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 70.6395,
+    "bic": -159.77,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 49.8996,
+    "bic": -225.36,
+    "hard": [
+     "Rwo 标准误 ±770%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S063_arcRL_v2": {
+  "id": "S063_arcRL_v2",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.4008,
+  "full_state": "A",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.4008,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 6.2797,
+    "bic": -716.68,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 10.3152,
+    "bic": -610.0,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 81.4444,
+    "bic": -125.04,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 10.2454,
+    "bic": -611.65,
+    "hard": [
+     "Rwo 标准误 ±68416%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S032_K1W_v1": {
+  "id": "S032_K1W_v1",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "V-K1-ZARC-W",
+  "b1_rwp": 0.4277,
+  "full_state": "A",
+  "full_chosen": "V-K1-ZARC-W",
+  "full_rwp": 0.4277,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 5.2414,
+    "bic": -760.78,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 4.1027,
+    "bic": -834.96,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 40.2204,
+    "bic": -297.19,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.612,
+    "bic": -1299.19,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S072_arc3RL_v1": {
+  "id": "S072_arc3RL_v1",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.3955,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.3955,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.6596,
+    "bic": -926.32,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 10.5653,
+    "bic": -604.15,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 77.7736,
+    "bic": -136.29,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.8477,
+    "bic": -621.31,
+    "hard": [
+     "Rwo 标准误 ±83%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S071_arc3RL_v0": {
+  "id": "S071_arc3RL_v0",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-3branch",
+  "b1_rwp": 0.3795,
+  "full_state": "B",
+  "full_chosen": "P-3branch",
+  "full_rwp": 0.3795,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 6.3187,
+    "bic": -470.09,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 2.299,
+    "bic": -649.12,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 57.0777,
+    "bic": -139.99,
+    "hard": [
+     "Rs 偏差 +25.4% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 2.2955,
+    "bic": -649.37,
+    "hard": [
+     "Rwo 标准误 ±168%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S068_arcRL_v7": {
+  "id": "S068_arcRL_v7",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.7412,
+  "full_state": "B",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.7412,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 9.8399,
+    "bic": -607.1,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 3.9933,
+    "bic": -841.56,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 42.8846,
+    "bic": -281.54,
+    "hard": [
+     "Rs 偏差 +47.9% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 4.4157,
+    "bic": -817.02,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S069_arcRL_v8": {
+  "id": "S069_arcRL_v8",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 1.2157,
+  "full_state": "A",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 1.2157,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 4.7785,
+    "bic": -515.91,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 9.1498,
+    "bic": -422.59,
+    "hard": [
+     "Rs 偏差 -38.9% >25%",
+     "Rct 标准误 ±69%（该电阻不可辨识）",
+     "R_ad 标准误 ±78%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 73.1929,
+    "bic": -99.2,
+    "hard": [
+     "Rs 偏差 +35.7% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.1627,
+    "bic": -422.36,
+    "hard": [
+     "Rs 偏差 -38.8% >25%"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S073_arc3RL_v2": {
+  "id": "S073_arc3RL_v2",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.428,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.428,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 11.0066,
+    "bic": -579.76,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 8.8933,
+    "bic": -646.19,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 76.2863,
+    "bic": -141.0,
+    "hard": [
+     "Rs 偏差 +30.5% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 7.58,
+    "bic": -685.18,
+    "hard": [
+     "Rwo 标准误 ±52%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S074_arc3RL_v3": {
+  "id": "S074_arc3RL_v3",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.7802,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.7802,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 8.3785,
+    "bic": -646.33,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 10.721,
+    "bic": -600.58,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 79.8108,
+    "bic": -129.98,
+    "hard": [
+     "Rs 偏差 +42.1% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 8.6854,
+    "bic": -651.96,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S076_arc3RL_v5": {
+  "id": "S076_arc3RL_v5",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.4655,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.4655,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 16.213,
+    "bic": -485.25,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 5.6938,
+    "bic": -754.99,
+    "hard": [
+     "Rs 偏差 -27.5% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 50.4266,
+    "bic": -242.01,
+    "hard": [
+     "Rs 偏差 +56.6% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 6.142,
+    "bic": -736.51,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S078_arc3RL_v7": {
+  "id": "S078_arc3RL_v7",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.4101,
+  "full_state": "A",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.4101,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 13.5659,
+    "bic": -528.75,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 6.6877,
+    "bic": -715.74,
+    "hard": [
+     "Rs 偏差 -91.5% >25%",
+     "Rs 标准误 ±59%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 81.7779,
+    "bic": -124.04,
+    "hard": [
+     "Rs 偏差 +71.5% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 6.5461,
+    "bic": -720.96,
+    "hard": [
+     "Rs 偏差 -88.9% >25%",
+     "Rwo 标准误 ±137%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S067_arcRL_v6": {
+  "id": "S067_arcRL_v6",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 1.2712,
+  "full_state": "B",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 1.2712,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.6476,
+    "bic": -927.41,
+    "hard": [
+     "R1 标准误 ±135473%（该电阻不可辨识）",
+     "R3 标准误 ±14079%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 17.3023,
+    "bic": -483.8,
+    "hard": [
+     "R_ad 标准误 ±93%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 57.5952,
+    "bic": -209.58,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 17.3216,
+    "bic": -483.52,
+    "hard": [
+     "Rwo 标准误 ±1388%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S079_arc3RL_v8": {
+  "id": "S079_arc3RL_v8",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.4298,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.4298,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 8.3535,
+    "bic": -424.31,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 9.371,
+    "bic": -418.68,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 79.03,
+    "bic": -86.62,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.1568,
+    "bic": -422.47,
+    "hard": [
+     "Rwo 标准误 ±178%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S077_arc3RL_v6": {
+  "id": "S077_arc3RL_v6",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.875,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.875,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 6.0843,
+    "bic": -724.4,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 8.0078,
+    "bic": -671.78,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 60.8587,
+    "bic": -196.13,
+    "hard": [
+     "Rs 偏差 +34.6% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 7.8114,
+    "bic": -677.84,
+    "hard": [
+     "Rwo 标准误 ±126%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S075_arc3RL_v4": {
+  "id": "S075_arc3RL_v4",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.8604,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.8604,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 3.7463,
+    "bic": -555.82,
+    "hard": [
+     "R1 标准误 ±69231%（该电阻不可辨识）",
+     "R4 标准误 ±382%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 18.0669,
+    "bic": -311.02,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 82.718,
+    "bic": -79.14,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 16.4611,
+    "bic": -326.28,
+    "hard": [
+     "Rwo 标准误 ±95%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S081_nested1_v0": {
+  "id": "S081_nested1_v0",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "V-K1-ZARC",
+  "b1_rwp": 1.5286,
+  "full_state": "B",
+  "full_chosen": "V-K1-ZARC",
+  "full_rwp": 1.5286,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.7626,
+    "bic": -679.47,
+    "hard": [
+     "R1 标准误 ±610%（该电阻不可辨识）",
+     "R3 标准误 ±96462%（该电阻不可辨识）",
+     "R4 标准误 ±50062%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.5286,
+    "bic": -716.05,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 61.8146,
+    "bic": -126.91,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.5286,
+    "bic": -716.05,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S080_arc3RL_v9": {
+  "id": "S080_arc3RL_v9",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.3933,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.3933,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 17.5102,
+    "bic": -466.47,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 10.1914,
+    "bic": -612.94,
+    "hard": [
+     "Rs 偏差 -46.7% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 76.6312,
+    "bic": -139.9,
+    "hard": [
+     "Rs 偏差 +69.6% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.8152,
+    "bic": -622.12,
+    "hard": [
+     "Rs 偏差 -42.0% >25%",
+     "Rwo 标准误 ±110%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S082_nested1_v1": {
+  "id": "S082_nested1_v1",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "V-K1-ZARC",
+  "b1_rwp": 1.3299,
+  "full_state": "B",
+  "full_chosen": "V-K1-ZARC",
+  "full_rwp": 1.3299,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 6.1432,
+    "bic": -722.05,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.3299,
+    "bic": -1109.83,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 36.1392,
+    "bic": -323.3,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.3295,
+    "bic": -1109.91,
+    "hard": [
+     "Rwo 标准误 ±290%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S088_nested1_v7": {
+  "id": "S088_nested1_v7",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "V-K1-ZARC",
+  "b1_rwp": 0.8291,
+  "full_state": "B",
+  "full_chosen": "V-K1-ZARC",
+  "full_rwp": 0.8291,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.2332,
+    "bic": -1113.85,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.8291,
+    "bic": -1225.14,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 43.217,
+    "bic": -279.66,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.8291,
+    "bic": -1225.14,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S097_p03_v6": {
+  "id": "S097_p03_v6",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "N-nested2-R",
+  "b1_rwp": 0.4296,
+  "full_state": "A",
+  "full_chosen": "N-nested2-R",
+  "full_rwp": 0.4296,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 17.5161,
+    "bic": -466.39,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.9304,
+    "bic": -1197.0,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 41.3219,
+    "bic": -290.6,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.946,
+    "bic": -1192.96,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S084_nested1_v3": {
+  "id": "S084_nested1_v3",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL1",
+  "b1_rwp": 0.8054,
+  "full_state": "B",
+  "full_chosen": "P-arcRL1",
+  "full_rwp": 0.8054,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 3.297,
+    "bic": -873.89,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.9703,
+    "bic": -1186.75,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 41.1259,
+    "bic": -291.76,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.8873,
+    "bic": -1208.59,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S101_p39_v0": {
+  "id": "S101_p39_v0",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.871,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.871,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.0222,
+    "bic": -768.83,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 8.7782,
+    "bic": -429.39,
+    "hard": [
+     "R_ad 标准误 ±419%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 70.7708,
+    "bic": -104.72,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 8.779,
+    "bic": -429.38,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S103_p39_v2": {
+  "id": "S103_p39_v2",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.4111,
+  "full_state": "A",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.4111,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 5.5663,
+    "bic": -746.11,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 10.5865,
+    "bic": -603.66,
+    "hard": [
+     "Rs 偏差 -32.2% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 85.1089,
+    "bic": -114.3,
+    "hard": [
+     "Rs 偏差 +80.1% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 10.5864,
+    "bic": -603.67,
+    "hard": [
+     "Rs 偏差 -32.1% >25%",
+     "Rwo 标准误 ±919%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S102_p39_v1": {
+  "id": "S102_p39_v1",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.8691,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.8691,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 11.6657,
+    "bic": -565.57,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 13.2543,
+    "bic": -548.83,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 47.1122,
+    "bic": -258.6,
+    "hard": [
+     "Rs 偏差 +26.9% >25%"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 13.7017,
+    "bic": -540.73,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S105_p39_v4": {
+  "id": "S105_p39_v4",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.3705,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.3705,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 11.132,
+    "bic": -377.21,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 12.5486,
+    "bic": -370.79,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 51.303,
+    "bic": -157.48,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 13.3086,
+    "bic": -361.15,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S106_p39_v5": {
+  "id": "S106_p39_v5",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.4302,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.4302,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.5329,
+    "bic": -938.22,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 9.0321,
+    "bic": -642.41,
+    "hard": [
+     "Rct 标准误 ±64%（该电阻不可辨识）",
+     "R_ad 标准误 ±473%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 54.8282,
+    "bic": -221.59,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.0325,
+    "bic": -642.4,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S113_p40_v2": {
+  "id": "S113_p40_v2",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.4514,
+  "full_state": "B",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.4514,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.7978,
+    "bic": -913.95,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.378,
+    "bic": -1101.17,
+    "hard": [
+     "Rct 标准误 ±70%（该电阻不可辨识）",
+     "R_ad 标准误 ±78%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 68.0959,
+    "bic": -168.71,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.3792,
+    "bic": -1100.95,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S107_p39_v6": {
+  "id": "S107_p39_v6",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.4086,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.4086,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.3201,
+    "bic": -959.64,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 30.7148,
+    "bic": -343.76,
+    "hard": [
+     "R_ad 标准误 ±50%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 66.0388,
+    "bic": -176.2,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 30.808,
+    "bic": -343.02,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S110_p39_v9": {
+  "id": "S110_p39_v9",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.4387,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.4387,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.98,
+    "bic": -898.56,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 30.4001,
+    "bic": -346.28,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 64.4733,
+    "bic": -182.05,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 39.1709,
+    "bic": -284.43,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S114_p40_v3": {
+  "id": "S114_p40_v3",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.4277,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.4277,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 0.8225,
+    "bic": -1212.67,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 6.5331,
+    "bic": -721.44,
+    "hard": [
+     "R_ad 标准误 ±322%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 78.2139,
+    "bic": -134.91,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 6.5337,
+    "bic": -721.42,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S109_p39_v8": {
+  "id": "S109_p39_v8",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "T17_bmdrt_nested1",
+  "b1_rwp": 0.3884,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.3884,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.6708,
+    "bic": -688.24,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 12.1454,
+    "bic": -376.15,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 45.0073,
+    "bic": -178.95,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 13.8588,
+    "bic": -354.5,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S117_p40_v6": {
+  "id": "S117_p40_v6",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-ads",
+  "b1_rwp": 0.8455,
+  "full_state": "A",
+  "full_chosen": "P-ads",
+  "full_rwp": 0.8455,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.6578,
+    "bic": -926.48,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 3.7116,
+    "bic": -859.4,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 46.2014,
+    "bic": -263.36,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 3.7616,
+    "bic": -856.14,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S108_p39_v7": {
+  "id": "S108_p39_v7",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.439,
+  "full_state": "B",
+  "full_chosen": "T17_bmdrt_nested1",
+  "full_rwp": 0.439,
+  "chosen_changed": true,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 0.8157,
+    "bic": -1214.69,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 16.532,
+    "bic": -494.91,
+    "hard": [
+     "R_ad 标准误 ±1204%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 82.9127,
+    "bic": -120.68,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 16.5321,
+    "bic": -494.91,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S119_p40_v8": {
+  "id": "S119_p40_v8",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcRL",
+  "b1_rwp": 0.4307,
+  "full_state": "A",
+  "full_chosen": "P-arcRL",
+  "full_rwp": 0.4307,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.0413,
+    "bic": -765.78,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.4789,
+    "bic": -721.47,
+    "hard": [
+     "Rct 标准误 ±89%（该电阻不可辨识）",
+     "R_ad 标准误 ±115%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 58.0633,
+    "bic": -137.18,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.48,
+    "bic": -721.35,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S124_p3branch_v3": {
+  "id": "S124_p3branch_v3",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.4078,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.4078,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 0.5869,
+    "bic": -1295.03,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 23.6042,
+    "bic": -408.01,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 45.0227,
+    "bic": -269.67,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 23.7289,
+    "bic": -406.73,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S125_p3branch_v4": {
+  "id": "S125_p3branch_v4",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.908,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.908,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.1838,
+    "bic": -744.75,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 34.6143,
+    "bic": -204.39,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 61.1097,
+    "bic": -128.79,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 34.9115,
+    "bic": -202.98,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S120_p40_v9": {
+  "id": "S120_p40_v9",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3arcRL",
+  "b1_rwp": 0.941,
+  "full_state": "A",
+  "full_chosen": "P-3arcRL",
+  "full_rwp": 0.941,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 8.7606,
+    "bic": -635.44,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 13.2515,
+    "bic": -548.88,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 62.5832,
+    "bic": -189.31,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 12.7909,
+    "bic": -557.51,
+    "hard": [
+     "Rwo 标准误 ±115%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S122_p3branch_v1": {
+  "id": "S122_p3branch_v1",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.779,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.779,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.3163,
+    "bic": -1097.93,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 2.776,
+    "bic": -930.28,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 59.9218,
+    "bic": -199.92,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 2.7759,
+    "bic": -930.28,
+    "hard": [
+     "Rwo 标准误 ±1362%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S121_p3branch_v0": {
+  "id": "S121_p3branch_v0",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.4267,
+  "full_state": "A",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.4267,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.0811,
+    "bic": -759.64,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.9164,
+    "bic": -799.97,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 49.3345,
+    "bic": -163.9,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.8662,
+    "bic": -809.21,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S126_p3branch_v5": {
+  "id": "S126_p3branch_v5",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.3852,
+  "full_state": "A",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.3852,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 0.5249,
+    "bic": -1322.26,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.1147,
+    "bic": -1152.91,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 34.9992,
+    "bic": -331.12,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.1147,
+    "bic": -1152.91,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S123_p3branch_v2": {
+  "id": "S123_p3branch_v2",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.428,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.428,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 0.4734,
+    "bic": -1347.46,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 11.8763,
+    "bic": -575.61,
+    "hard": [
+     "R_ad 标准误 ±57%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 32.9024,
+    "bic": -346.19,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 11.8974,
+    "bic": -575.18,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S128_p3branch_v7": {
+  "id": "S128_p3branch_v7",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 1.3664,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 1.3664,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.4156,
+    "bic": -1080.18,
+    "hard": [
+     "R2 标准误 ±388%（该电阻不可辨识）",
+     "R3 标准误 ±78%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 3.0488,
+    "bic": -907.4,
+    "hard": [
+     "R_ad 标准误 ±764%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 30.5448,
+    "bic": -364.33,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 3.0489,
+    "bic": -907.4,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S133_pads_v2": {
+  "id": "S133_pads_v2",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-3branch",
+  "b1_rwp": 0.3815,
+  "full_state": "A",
+  "full_chosen": "P-3branch",
+  "full_rwp": 0.3815,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 6.0033,
+    "bic": -727.67,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.2381,
+    "bic": -1127.3,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 52.8172,
+    "bic": -230.71,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.1816,
+    "bic": -1138.68,
+    "hard": [
+     "Rwo 标准误 ±25005%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S130_p3branch_v9": {
+  "id": "S130_p3branch_v9",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.7338,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.7338,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 2.4773,
+    "bic": -943.64,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 3.6419,
+    "bic": -864.03,
+    "hard": [
+     "R_ad 标准误 ±163%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 35.3193,
+    "bic": -328.9,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 3.6433,
+    "bic": -863.94,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ },
+ "S131_pads_v0": {
+  "id": "S131_pads_v0",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.7438,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.7438,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 7.2159,
+    "bic": -448.31,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 0.9285,
+    "bic": -797.81,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 0.7948,
+    "bic": -823.31,
+    "hard": [
+     "Rwo 标准误 ±15429%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S129_p3branch_v8": {
+  "id": "S129_p3branch_v8",
+  "note": "early-stopped",
+  "b1_state": "A",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 0.4247,
+  "full_state": "A",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 0.4247,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": 0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 3.8495,
+    "bic": -551.36,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 8.3197,
+    "bic": -438.19,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 49.4394,
+    "bic": -163.55,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 8.3152,
+    "bic": -438.28,
+    "hard": [
+     "Rwo 标准误 ±176%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   }
+  ]
+ },
+ "S135_pads_v4": {
+  "id": "S135_pads_v4",
+  "note": "early-stopped",
+  "b1_state": "B",
+  "b1_chosen": "P-arcLpar",
+  "b1_rwp": 1.2743,
+  "full_state": "B",
+  "full_chosen": "P-arcLpar",
+  "full_rwp": 1.2743,
+  "chosen_changed": false,
+  "state_changed": false,
+  "rwp_gain": -0.0,
+  "batch2": [
+   {
+    "model": "P-4branch",
+    "rwp_w": 1.4832,
+    "bic": -707.77,
+    "hard": [
+     "R1 标准误 ±6897%（该电阻不可辨识）",
+     "R2 标准误 ±229%（该电阻不可辨识）",
+     "R3 标准误 ±15618%（该电阻不可辨识）",
+     "R4 标准误 ±8786%（该电阻不可辨识）"
+    ],
+    "skipped": false
+   },
+   {
+    "model": "T15_bmdrt_adr",
+    "rwp_w": 1.5761,
+    "bic": -711.03,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "P-RW",
+    "rwp_w": 47.8559,
+    "bic": -168.89,
+    "hard": [],
+    "skipped": false
+   },
+   {
+    "model": "N-nested1-Wo",
+    "rwp_w": 1.5852,
+    "bic": -710.09,
+    "hard": [],
+    "skipped": false
+   }
+  ]
+ }
+}

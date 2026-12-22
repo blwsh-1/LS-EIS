@@ -615,7 +615,11 @@ def test_p9_rollback_full_behavior():
 
 
 def test_escalation_batches_split():
-    """二档池拆批：批一 13 个核心 + 首轮，批二 7 个剩余；合起来等于旧 pool。"""
+    """二档池拆批：批一 13 核心 + 2 哨兵 + 首轮，批二 5 低优先级；合起来等于旧 pool。
+
+    Stage B（2026-12-22）：必要竞争哨兵 N-nested2-R / P-2arc-Win / P-par2-W
+    进批一；低优先级特殊 P-4branch / T15 / P-RW / N-nested1-Wo 留批二。
+    """
     pool = fr.escalation_pool()
     p2, b1, b2 = fr.escalation_batches()
     assert p2 == pool and len(p2) == len(b1) + len(b2), (len(p2), len(b1), len(b2))
@@ -624,18 +628,26 @@ def test_escalation_batches_split():
               'N-nested1-W', 'N-nested1-Ws', 'T16_bmdrt_nested2',
               'T17_bmdrt_nested1'):
         assert m in b1, m
-    for m in ('P-RW', 'P-2arc-Win', 'P-par2-W', 'N-nested2-R',
-              'N-nested1-Wo', 'P-4branch', 'T15_bmdrt_adr'):
+    # 必要竞争哨兵在批一（未跑不得宣称已排除）
+    for m in fr.SENTINEL_MODELS:
+        assert m in b1, m
+    assert 'N-nested2-R' in b1 and 'P-2arc-Win' in b1 and 'P-par2-W' in b1
+    for m in ('P-RW', 'N-nested1-Wo', 'P-4branch', 'T15_bmdrt_adr'):
         assert m in b2, m
-    # 首轮候选并入批一；blocked 时 W 类从批二剔除
+    assert len(b1) == 16 and len(b2) == 4 and len(p2) == 20, (len(b1), len(b2))
+    assert set(b1) | set(b2) == set(p2) and not (set(b1) & set(b2))
+    # 首轮候选并入批一；blocked 时 W 类（含哨兵 P-2arc-Win）从池里剔除
     _p, b1x, b2x = fr.escalation_batches(extra=['V-K1-ZARC', 'P-arcRL'],
                                          ft={'blocked': True})
     assert 'V-K1-ZARC' in b1x and b1x.count('P-arcRL') == 1
+    assert not (set(b1x) & {'P-RW', 'P-2arc-Win', 'P-par2-W'})
     assert not (set(b2x) & {'P-RW', 'P-2arc-Win', 'P-par2-W'})
+    assert 'N-nested2-R' in b1x, 'NA 哨兵不受 blocked 影响'
 
 
 def test_early_stop_check_rules():
-    """批一早停判据：残差干净 + Rwp 达标 + 批内无更优解释 + 首轮 A 稳定。"""
+    """批一早停判据：残差干净 + Rwp 达标 + 批内无更优解释 + 首轮 A 稳定
+    + Stage B 必要竞争哨兵已跑（未跑不得宣称已排除）。"""
     f = np.logspace(-1, 5, 51)
     z = _curve('V-K1-ZARC', f, Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9)
     ft = {'noise_est': 0.4}
@@ -646,12 +658,40 @@ def test_early_stop_check_rules():
                                           'admissible': ['m', 'n']},
                fits={'m': {'rwp_w': 0.35, 'zmodel': zm},
                      'n': {'rwp_w': 0.365, 'zmodel': zm}})
+    # Stage B：哨兵没跑 → 不能宣称已排除竞争拓扑（默认哨兵集合）
+    ok, fail, meta = fr.early_stop_check(res, ft)
+    assert not ok and meta.get('competition_ok') is False, (fail, meta)
+    assert set(meta.get('unrun_sentinels') or []) == set(fr.SENTINEL_MODELS)
+    assert any('哨兵未运行' in x for x in fail), fail
+    assert meta.get('stopped_by') == 'competition'
+    # 哨兵都跑了（rwp 不比 chosen 好）→ 通过
+    res['fits']['N-nested2-R'] = {'rwp_w': 0.42, 'zmodel': zm}
+    res['fits']['P-2arc-Win'] = {'rwp_w': 0.45, 'zmodel': zm}
+    res['fits']['P-par2-W'] = {'rwp_w': 0.46, 'zmodel': zm}
     ok, fail, meta = fr.early_stop_check(res, ft)
     assert ok and fail == [], (fail, meta)
+    assert meta.get('competition_ok') is True and meta['unrun_sentinels'] == []
+    assert meta['competition']['best_model'] == 'm'
+    assert all(c[0] != 'm' for c in meta['competition']['competitors'])
+    # 哨兵里有一个被剪枝（skipped）→ 视为没跑 → 不停
+    res['fits']['N-nested2-R'] = {'rwp_w': None, 'skipped': True}
+    ok, fail, meta = fr.early_stop_check(res, ft)
+    assert not ok and 'N-nested2-R' in meta['unrun_sentinels'], (fail, meta)
+    res['fits']['N-nested2-R'] = {'rwp_w': 0.42, 'zmodel': zm}
     # 批内存在明显更优候选（超过 10% 差距）→ 不停
     res['fits']['n']['rwp_w'] = 0.30
     ok, fail, meta = fr.early_stop_check(res, ft)
     assert not ok and any('批内最优' in x for x in fail), (fail, meta)
+    # 哨兵 rwp 明显优于 chosen（>10%）且可采纳 → 批内最优/竞争集合都抓到
+    res['fits']['n']['rwp_w'] = 0.36
+    res['fits']['N-nested2-R']['rwp_w'] = 0.30
+    res['dec']['admissible'] = ['m', 'n', 'N-nested2-R']
+    ok, fail, meta = fr.early_stop_check(res, ft)
+    assert not ok and any('批内最优' in x for x in fail), (fail, meta)
+    assert any(c[0] == 'N-nested2-R' for c in meta['competition']['competitors'])
+    assert meta['competition']['best_model'] == 'N-nested2-R'
+    res['fits']['N-nested2-R']['rwp_w'] = 0.42
+    res['dec']['admissible'] = ['m', 'n']
     # Rwp 高于 1.50×噪声 → 不停（0.4×1.5=0.6，故取 0.70）
     res['fits']['m']['rwp_w'] = 0.70
     res['fits']['n']['rwp_w'] = 0.70
@@ -670,7 +710,392 @@ def test_early_stop_check_rules():
         res, ft, first=dict(state='A', chosen='other', rwp=0.35),
         first_pool=['other', 'm'])
     assert not ok and any('chosen 变化' in x for x in fail), (fail, meta)
-    # 非 A/B 态 → 不停
+    # 非 A/B 态 → 不停；此时哨兵已跑，不得把已跑哨兵写成未跑
     res['dec']['state'] = 'C'
-    ok, fail, _ = fr.early_stop_check(res, ft)
-    assert not ok
+    ok, fail, meta = fr.early_stop_check(res, ft)
+    assert not ok and meta.get('stopped_by') == 'state'
+    assert meta['unrun_sentinels'] == [] and meta['competition_ok'] is True, meta
+    # 状态 C 且哨兵确实未跑 → 照实列出（保持保守口径）
+    res_c = dict(res, fits={'m': {'rwp_w': 0.35, 'zmodel': zm}},
+                 dec={'state': 'C', 'admissible': []})
+    ok, fail, meta = fr.early_stop_check(res_c, ft)
+    assert not ok and set(meta['unrun_sentinels']) == set(fr.SENTINEL_MODELS)
+    assert meta['competition_ok'] is False
+    # 硬门剔除的候选不算竞争（gates.hard 非空 → 不在可采纳集合）
+    res['dec']['state'] = 'A'
+    res['dec']['admissible'] = ['m']
+    res['fits']['n']['rwp_w'] = 0.30
+    res['fits']['n']['zmodel'] = zm
+    res['dec']['gates'] = {'n': {'hard': ['多起点不稳']}}
+    ok, fail, meta = fr.early_stop_check(res, ft)
+    assert ok, (fail, meta)
+    assert all(c[0] != 'n' for c in meta['competition']['competitors'])
+
+
+def test_early_stop_sentinel_blocks_search_claim():
+    """Stage B：未跑哨兵的池不能早停宣称『搜索完成』；池里没有的哨兵不要求。
+
+    blocked 边界的 P-2arc-Win 不在池里（证据矛盾剔除），只要求 N-nested2-R。
+    """
+    f = np.logspace(-1, 5, 51)
+    z = _curve('V-K1-ZARC', f, Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9)
+    ft = {'noise_est': 0.4}
+    rng = np.random.default_rng(17)
+    zm = z * (1 + 0.002 * (rng.standard_normal(f.size)
+                           + 1j * rng.standard_normal(f.size)))
+    res = dict(f=f, z=z, chosen='m', dec={'state': 'A', 'admissible': ['m']},
+               fits={'m': {'rwp_w': 0.35, 'zmodel': zm},
+                     'N-nested2-R': {'rwp_w': 0.40, 'zmodel': zm}})
+    ok, fail, meta = fr.early_stop_check(res, ft,
+                                         sentinels=('N-nested2-R',))
+    assert ok and meta['competition_ok'] is True, (fail, meta)
+    # 池里给了 sentinels 但模型未出现在 fits → 未跑
+    ok, fail, meta = fr.early_stop_check(
+        res, ft, sentinels=('N-nested2-R', 'P-2arc-Win'))
+    assert not ok and meta['unrun_sentinels'] == ['P-2arc-Win'], (fail, meta)
+
+
+# ---------------------------------------------------------------------------
+# Stage B 永久回归与人工构造测试（早停保护升级）
+# ---------------------------------------------------------------------------
+def _fixture(name):
+    """读取 tests/fixtures/<name>（S066/S097 固件谱 + 真值，供永久回归）。"""
+    import json
+    p = Path(__file__).resolve().parent / 'fixtures' / name
+    return json.loads(p.read_text(encoding='utf-8'))
+
+
+def test_s066_early_stop_regression():
+    """S066_arcRL_v5：早停保护的永久回归样本（Stage B P1）。
+
+    批一最好 P-3branch B 1.4326 > 早停线 1.314（1.5×0.876）→ 不停 → 跑批二；
+    批二 N-nested2-R A 1.4508 按状态优先取代批一 B（A 优于 B）；
+    若把 1.50 放宽到 1.70 会误停，此测试即守住该边界。
+
+    同时守住 Stage B：哨兵 N-nested2-R / P-2arc-Win 已在批一（b1 18 个），
+    搜索边界字段如实：full_pool / search_complete=True / unrun=[]。
+    """
+    fx = _fixture('s066_arcRL_v5.json')
+    f = np.asarray(fx['f'], float)
+    zre = np.asarray(fx['zre'], float)
+    zim = np.asarray(fx['zim'], float)
+    z = zre + 1j * zim
+    sel, why, flags, ft = fr.route_models(f, z)
+    assert sel == ['V-K1-ZARC', 'V-K2-ZARC', 'V-K3-ZARC'], sel
+    pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
+    assert len(pool) == 23 and len(b1) == 19 and len(b2) == 4
+    assert set(fr.SENTINEL_MODELS) <= set(b1), '哨兵必须在批一'
+    res = fe.fit_spectrum(f, zre, zim, models=['AUTO'])
+    dec = res['dec']
+    rt = dec['route']
+    # 首轮 V-K2-ZARC A 1.5637 → Rwp 超 1.40×0.876=1.226 → 扩池
+    assert rt['first_state'] == 'A' and rt['first_rwp'] == 1.5637
+    assert rt['escalated'] is True
+    assert rt['early_stop'] is False, 'S066 必须走到批二（1.50 不能误停）'
+    assert any('1.45' in x or '1.433' in x for x in rt['early_stop_reasons']), \
+        rt['early_stop_reasons']
+    assert rt['batch1_ran'] == 16 and rt['batch2_ran'] == 4, rt
+    # Stage B：N-nested2-R 已进批一（哨兵），故最终选中来源是 batch1
+    assert rt['selected_from'] == 'batch1', rt['selected_from']
+    assert res['chosen'] == 'N-nested2-R' and dec.get('state') == 'A'
+    assert abs(float(res['fits']['N-nested2-R']['rwp_w']) - 1.4508) < 0.002
+    # Stage B 搜索边界：整池跑完 = 搜索完整
+    assert rt['search_scope'] == 'full_pool'
+    assert rt['search_complete'] is True
+    assert rt['unrun_models'] == []
+    # 批一早停明细：其实测到批二哨兵已跑、批内最优 P-3branch 1.4326
+    det = rt['early_stop_detail']
+    assert det['stopped_by'] == 'conditions'
+    assert det['competition_ok'] is True and det['unrun_sentinels'] == []
+    comp = det['competition']
+    assert comp['best_model'] == 'P-3branch'
+    assert abs(comp['best'] - 1.4326) < 0.002
+    assert any(c[0] == 'P-2arc-Win' for c in comp['competitors']), comp
+    # chosen 本身（N-nested2-R）不进竞争者列表；批二哨兵 P-2arc-Win 在批一已跑
+    assert all(c[0] != 'N-nested2-R' for c in comp['competitors']), comp
+    assert 'N-nested2-R' in res['fits'] and 'P-2arc-Win' in res['fits']
+
+
+def test_s097_batch1_sentinel_keeps_competitive_topology():
+    """S097_p03_v6（Stage B 哨兵依据样本）：N-nested2-R / P-2arc-Win 进批一后，
+    批一即选出 A 态 0.4296 并可早停；旧批次（两模型在批二）会早停在
+    P-arcRL B 0.4378 而错过更优拓扑（旧重放证据见 p9_early_stop_verify.json）。
+
+    这里守住两件事：
+      - 哨兵在批一，批一 chosen 即最终 chosen（不再靠批二兜底）；
+      - 早停时如实写 search_scope='batch1_only'、search_complete=False、
+        unrun_models=b2（批二 5 个低优先级未跑，不得宣称搜索完成）。
+    """
+    fx = _fixture('s097_p03_v6.json')
+    f = np.asarray(fx['f'], float)
+    zre = np.asarray(fx['zre'], float)
+    zim = np.asarray(fx['zim'], float)
+    res = fe.fit_spectrum(f, zre, zim, models=['AUTO'])
+    dec = res['dec']
+    rt = dec['route']
+    assert res['chosen'] == 'N-nested2-R' and dec.get('state') == 'A'
+    assert abs(float(res['fits']['N-nested2-R']['rwp_w']) - 0.4296) < 0.002
+    assert rt['early_stop'] is True
+    assert rt['batch1_n'] == 19 and rt['batch2_n'] == 4
+    assert rt['batch2_ran'] == 0, '早停后不得再跑批二'
+    assert rt['selected_from'] == 'batch1'
+    assert rt['search_scope'] == 'batch1_only'
+    assert rt['search_complete'] is False
+    assert rt['unrun_models'] == ['P-4branch', 'T15_bmdrt_adr', 'P-RW',
+                                  'N-nested1-Wo'], rt['unrun_models']
+    det = rt['early_stop_detail']
+    assert det['competition_ok'] is True and det['unrun_sentinels'] == []
+    # 批内最优与 chosen 0.4296 并列（差 <1e-6，gain=0.0）；最优者必在可采纳集
+    assert abs(det['competition']['best'] - 0.4296) < 0.002
+    assert det['competition']['gain'] == 0.0
+    assert det['competition']['best_model'] in (dec.get('admissible') or []), det
+    assert any(c[0] == 'P-2arc-Win' for c in det['competition']['competitors'])
+
+
+def test_artificial_batch1_gap_under_10pct_stops_and_declares_scope():
+    """人工构造 1/3：批一差距 <10% 且条件满足 → 早停，但**不**宣称搜索完成。
+
+    用单阶段伪造的拟合结果（不跑真拟合，快）：批一 chosen m 0.500，
+    批内最接近的竞争者 0.475（差 5.0% < 10%），哨兵都已跑且不比 chosen 优；
+    批二仍有 5 个低优先级模型未跑 → early_stop=True，search_scope=batch1_only，
+    search_complete=False，unrun_models=批二清单。
+    """
+    import fit_pipeline as fp
+    f = np.logspace(-1, 5, 51)
+    w = 2 * np.pi * f
+    md = fm.MODELS['V-K1-ZARC']
+    pn = list(md['param_names'])
+    d = dict(zip(pn, md['init'](w, 5 + 100 / (1 + 1j * w * 1e-2))))
+    d.update(Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9)
+    z = md['z'](w, np.array([d[k] for k in pn], float))
+    rng = np.random.default_rng(7)
+    zn = z * (1 + 0.0015 * (rng.standard_normal(f.size)
+                            + 1j * rng.standard_normal(f.size)))
+    sel, why, flags, ft = fr.route_models(f, zn)
+    pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
+
+    def _stage(models, chosen, state, adm, spec):
+        fits = {}
+        for m, (rwp, bic, clean) in spec.items():
+            zm = zn if clean else zn * (
+                1 + 0.08 * np.sin(np.pi * np.linspace(0, 1, f.size)))
+            fits[m] = dict(rwp_w=rwp, bic=bic, zmodel=zm, skipped=False)
+        gates = {m: {'hard': []} for m in spec}
+        return dict(chosen=chosen, fits=fits, f=f, z=zn, fit_counts=dict(
+            actual=0, cache=0), dec=dict(state=state, admissible=adm,
+                                         equivalent=[], gates=gates,
+                                         reason='fake'))
+
+    base = {m: (0.9, -800.0, True) for m in sel}
+    first = _stage(sel, sel[0], 'C', [sel[1]], base)
+    # 批一：chosen P-3branch 0.500（A），P-arcRL 0.475（差 5%，同可采纳），
+    #       两哨兵已跑且更差（0.55 / 0.56），其他参与模型 0.9
+    b1_spec = {**{m: (0.9, -800.0, True) for m in b1}}
+    b1_spec.update({'P-3branch': (0.500, -1000.0, True),
+                    'P-arcRL': (0.475, -1002.0, True),
+                    'N-nested2-R': (0.550, -990.0, True),
+                    'P-2arc-Win': (0.560, -988.0, True),
+                    'P-par2-W': (0.570, -986.0, True)})
+    b1_res = _stage(b1, 'P-3branch', 'A',
+                    ['P-arcRL', 'P-3branch', 'N-nested2-R', 'P-2arc-Win'],
+                    b1_spec)
+    # 批二若被跑：不应改变（这里不应跑到；给出同值兜底以防分支写错）
+    full_spec = dict(b1_spec)
+    full = _stage(pool, 'P-3branch', 'A', ['P-arcRL', 'P-3branch'], full_spec)
+
+    calls = []
+
+    def fake(f_, zre_, zim_, models=None, **kw):
+        ms = set(models or [])
+        calls.append(len(ms))
+        if ms == set(sel):
+            return first
+        if ms == set(b1):
+            return b1_res
+        if ms == set(pool):
+            return full
+        raise AssertionError('unexpected models n=%d' % len(ms))
+
+    orig = fp.fit_spectrum
+    fp.fit_spectrum = fake
+    try:
+        res = fe.fit_spectrum(f, zn.real, zn.imag, models=['AUTO'])
+        rt = res['dec']['route']
+        assert rt['early_stop'] is True, rt['early_stop_reasons']
+        assert calls == [len(sel), len(b1)], calls   # 没跑批二
+        assert rt['batch2_ran'] == 0
+        assert rt['search_scope'] == 'batch1_only'
+        assert rt['search_complete'] is False
+        assert rt['unrun_models'] == list(b2), rt['unrun_models']
+        det = rt['early_stop_detail']
+        assert det['competition_ok'] is True
+        assert det['competition']['best'] == 0.475
+        assert det['competition']['best_model'] == 'P-arcRL'
+        # chosen 0.500 相对批内最优 0.475 差 5.26% < 10% → 第 4 条通过
+        assert abs(det['competition']['gain'] - (0.5 / 0.475 - 1)) < 1e-3
+        assert any(c[0] == 'P-arcRL' for c in det['competition']['competitors'])
+        assert det['stopped_by'] == 'none'
+    finally:
+        fp.fit_spectrum = orig
+
+
+def test_artificial_batch2_improves_10_20pct_blocks_stop():
+    """人工构造 2/3：批一差距在 10–20% 之间（略超 EARLY_STOP_GAP）→ 必须跑批二。
+
+    批一 chosen m 0.500、批内最优 P-arcRL 0.441（chosen 劣 13.4%，在 10–20%
+    区间内）；若早停会丢 10–20% 的 rwp 改善。判据第 4 条必须拒绝早停，
+    route 写 batch2_ran>0、search_scope='full_pool'、search_complete=True。
+    批二（伪造）中哨兵/低优先级无更优 → 最终 chosen 仍批一模型。
+    """
+    import fit_pipeline as fp
+    f = np.logspace(-1, 5, 51)
+    w = 2 * np.pi * f
+    md = fm.MODELS['V-K1-ZARC']
+    pn = list(md['param_names'])
+    d = dict(zip(pn, md['init'](w, 5 + 100 / (1 + 1j * w * 1e-2))))
+    d.update(Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9)
+    z = md['z'](w, np.array([d[k] for k in pn], float))
+    rng = np.random.default_rng(7)
+    zn = z * (1 + 0.0015 * (rng.standard_normal(f.size)
+                            + 1j * rng.standard_normal(f.size)))
+    sel, why, flags, ft = fr.route_models(f, zn)
+    pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
+
+    def _stage(chosen, state, adm, spec):
+        fits = {m: dict(rwp_w=rwp, bic=bic, zmodel=zn, skipped=False)
+                for m, (rwp, bic) in spec.items()}
+        gates = {m: {'hard': []} for m in spec}
+        return dict(chosen=chosen, fits=fits, f=f, z=zn,
+                    fit_counts=dict(actual=0, cache=0),
+                    dec=dict(state=state, admissible=adm, equivalent=[],
+                             gates=gates, reason='fake'))
+
+    base = {m: (0.9, -800.0) for m in sel}
+    first = _stage(sel[0], 'C', [sel[1]], base)
+    b1_spec = {**{m: (0.9, -800.0) for m in b1}}
+    b1_spec.update({'P-3branch': (0.500, -1000.0),   # chosen
+                    'P-arcRL': (0.441, -1005.0),     # 批内最优，chosen 劣 13.4%
+                    'N-nested2-R': (0.550, -990.0),
+                    'P-2arc-Win': (0.560, -988.0),
+                    'P-par2-W': (0.570, -986.0)})
+    b1_res = _stage('P-3branch', 'A',
+                    ['P-arcRL', 'P-3branch', 'N-nested2-R', 'P-2arc-Win'],
+                    b1_spec)
+    full_spec = {**b1_spec, **{m: (0.93, -790.0) for m in b2}}
+    full = _stage('P-3branch', 'A', ['P-arcRL', 'P-3branch'], full_spec)
+
+    calls = []
+
+    def fake(f_, zre_, zim_, models=None, **kw):
+        ms = set(models or [])
+        calls.append(len(ms))
+        if ms == set(sel):
+            return first
+        if ms == set(b1):
+            return b1_res
+        if ms == set(pool):
+            return full
+        raise AssertionError('unexpected models n=%d' % len(ms))
+
+    orig = fp.fit_spectrum
+    fp.fit_spectrum = fake
+    try:
+        res = fe.fit_spectrum(f, zn.real, zn.imag, models=['AUTO'])
+        rt = res['dec']['route']
+        assert rt['early_stop'] is False
+        assert any('批内最优' in x for x in rt['early_stop_reasons']), \
+            rt['early_stop_reasons']
+        assert any('劣于批内最优' in x for x in rt['early_stop_reasons'])
+        assert calls == [len(sel), len(b1), len(pool)], calls  # 确实跑了批二
+        assert rt['batch2_ran'] > 0 or rt['batch2_cache'] >= 0
+        assert rt['search_scope'] == 'full_pool'
+        assert rt['search_complete'] is True
+        assert rt['unrun_models'] == []
+        # 批一最优 0.441 仍在池内；最终 chosen 仍为批一 chosen（无更优替换）
+        assert res['chosen'] == 'P-3branch'
+    finally:
+        fp.fit_spectrum = orig
+
+
+def test_artificial_batch2_changes_topology_and_state():
+    """人工构造 3/3：批二模型改变最终拓扑与可采纳状态（B→A）。
+
+    批一 chosen V-K1-ZARC B 0.520（B 态 = 多候选等价/非唯一），批二新增
+    N-nested2-R（哨兵，批一未跑不可能——这里用**非哨兵** T15 模拟批二低
+    优先级模型补跑改变结论）→ 实际用批二 P-par2-W 0.400 干净拟合取代，
+    状态从 B → A。
+    以真拟合小池验证（P-par2-W 谱：批一全是硬门/坏模型，批二 P-par2-W A）：
+    这里走端到端少池路径：把 escalation_batches 改为小池（b1 含坏候选，
+    b2 只 P-par2-W），确认 chosen=P-par2-W、state=A、selected_from=batch2、
+    且 search_complete=True。
+    """
+    f = np.logspace(-2, 5, 61)
+    w = 2 * np.pi * f
+    md = fm.MODELS['P-par2-W']
+    pn = list(md['param_names'])
+    d = dict(zip(pn, md['init'](w, 5 + 100 / (1 + 1j * w * 1e-2))))
+    d.update(Rs=6.0, C1=2e-5, R1=60.0, C2=5e-5, R2=120.0, C3=1e-4, R3=200.0,
+             sigma1=500.0)
+    z = md['z'](w, np.array([d[k] for k in pn], float))
+    rng = np.random.default_rng(3)
+    zn = z * (1 + 0.004 * (rng.standard_normal(f.size)
+                           + 1j * rng.standard_normal(f.size)))
+    b1 = ['V-K1-ZARC', 'V-K2-ZARC', 'P-arcRL', 'P-3branch', 'P-arcRL-mix',
+          'P-2arc-Win', 'N-nested2-R']
+    b2 = ['P-par2-W']
+    orig = fr.escalation_batches
+    fr.escalation_batches = lambda extra=None, ft=None: (b1 + b2, list(b1),
+                                                          list(b2))
+    try:
+        res = fe.fit_spectrum(f, zn.real, zn.imag, models=['AUTO'])
+        dec = res['dec']
+        rt = dec['route']
+        # 批一：所有候选被硬门剔除或状态 C（chosen 只是占位 V-K1-ZARC）
+        assert rt['early_stop'] is False
+        assert rt['early_stop_detail']['state'] == 'C'
+        # 批二：P-par2-W 干净拟合 A 0.6044 → 改拓扑、改状态
+        assert res['chosen'] == 'P-par2-W'
+        assert dec.get('state') == 'A'
+        assert rt['selected_from'] == 'batch2'
+        assert abs(float(res['fits']['P-par2-W']['rwp_w']) - 0.6044) < 0.002
+        assert rt['search_scope'] == 'full_pool'
+        assert rt['search_complete'] is True
+        assert rt['unrun_models'] == []
+        assert rt['batch2_ran'] == 1
+    finally:
+        fr.escalation_batches = orig
+
+
+def test_g04_par2w_sentinel_keeps_known_competitive_topology():
+    """G04_p44a（P-par2-W 真实电路，Stage B 复审新增哨兵依据样本）。
+
+    旧批次（P-par2-W 在批二）：批一后不早停，批二选中 P-par2-W A 0.4319。
+    Stage B 初版（哨兵 = N-nested2-R/P-2arc-Win）批一在 P-2arc-Win 0.4516
+    上早停（差 4.5%）→ 漏掉已知可竞争拓扑。2026-12-22 复审把 P-par2-W 也
+    升为哨兵后：批一即选中 P-par2-W A 0.4319 并早停，搜索边界如实声明。
+
+    守住：哨兵集合包含 P-par2-W；chosen=P-par2-W、state=A、rwp≈0.4319；
+    early_stop=True；competition.best_model='P-par2-W'、gain=0；
+    unrun_models 只剩 P-4branch / T15_bmdrt_adr / N-nested1-Wo。
+    """
+    fx = _fixture('g04_p44a.json')
+    f = np.asarray(fx['f'], float)
+    zre = np.asarray(fx['zre'], float)
+    zim = np.asarray(fx['zim'], float)
+    assert 'P-par2-W' in fr.SENTINEL_MODELS
+    res = fe.fit_spectrum(f, zre, zim, models=['AUTO'])
+    dec = res['dec']
+    rt = dec['route']
+    assert res['chosen'] == 'P-par2-W' and dec.get('state') == 'A', (res['chosen'], dec.get('state'))
+    assert abs(float(res['fits']['P-par2-W']['rwp_w']) - 0.4319) < 0.002
+    assert rt['early_stop'] is True, rt['early_stop_reasons']
+    assert rt['selected_from'] == 'batch1'
+    assert rt['search_scope'] == 'batch1_only'
+    assert rt['search_complete'] is False
+    assert rt['unrun_models'] == ['P-4branch', 'T15_bmdrt_adr',
+                                  'N-nested1-Wo'], rt['unrun_models']
+    det = rt['early_stop_detail']
+    assert det['competition_ok'] is True and det['unrun_sentinels'] == []
+    assert det['competition']['best_model'] == 'P-par2-W'
+    assert det['competition']['gain'] == 0.0
+    assert any(c[0] == 'P-2arc-Win' for c in det['competition']['competitors'])

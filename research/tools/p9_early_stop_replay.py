@@ -43,18 +43,19 @@ def _worker(task):
         sel, why, flags, ft = fr.route_models(f[o], z[o])
         esc, ewhy, emeta = fr.need_escalate(
             dict(dec={}, fits={}, chosen=None, f=f, z=z), ft)  # placeholder
-        # 首轮
-        r0 = fit_spectrum(f, zre, zim, models=sel)
+        pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
+        # 首轮（Stage B：与生产 fit_spectrum_auto 同口径，seed_basis=整池）
+        r0 = fit_spectrum(f, zre, zim, models=sel, seed_basis=pool)
         esc, ewhy, emeta = fr.need_escalate(r0, ft)
         if not esc:
             return tid, dict(id=tid, note='not escalated')
-        pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
         rb1 = fit_spectrum(f, zre, zim, models=b1, prefit=r0['fits'],
                            seed_basis=pool)
+        sent = tuple(m for m in fr.SENTINEL_MODELS if m in set(pool))
         ok, fail, sm = fr.early_stop_check(
             rb1, ft, first=dict(state=emeta.get('state'),
                                 chosen=r0['chosen'], rwp=emeta.get('rwp')),
-            first_pool=sel)
+            first_pool=sel, sentinels=sent)
         if not ok:
             return tid, dict(id=tid, note='not early-stopped')
         # 重放批二（整池；批一/首轮走 prefit，不重算）
@@ -99,12 +100,14 @@ def main(argv=None):
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--out', default=str(ROOT / 'research' / 'synth_bank'
                                          / 'p9_early_stop_verify.json'))
+    ap.add_argument('--archive', default=str(
+        ROOT / 'research' / 'synth_bank' / 'route_auto_synth140_p9.json'),
+        help='从该归档里取「早停样本」集合来重放（Stage B 用 _stageb 归档）')
     a = ap.parse_args(argv)
     rows = [json.loads(l) for l in (
         ROOT / 'research' / 'synth_bank' / 'synth_140_20261220.jsonl')
         .read_text(encoding='utf-8').splitlines() if l.strip()]
-    p9 = json.loads((ROOT / 'research' / 'synth_bank'
-                     / 'route_auto_synth140_p9.json').read_text('utf-8'))
+    p9 = json.loads(Path(a.archive).read_text('utf-8'))
     es = [k for k, v in p9.items() if (v['route'] or {}).get('early_stop')]
     tasks = [(r['id'], r['f'], r['zre'], r['zim']) for r in rows
              if r['id'] in set(es)]

@@ -55,7 +55,30 @@ VETO_RUN = 0.28               # 实部相对残差最长同号段占比
 VETO_BMR_FLOOR = 1.0          # 残差幅度地板：band_max/噪声 < 1 时残差在噪声底内，
                               # 形状指标（acf/trend/run）只是噪声的偶然形状，不否决
 EARLY_STOP_RWP_MULT = 1.50    # 二档分批早停的 Rwp 门槛（相对噪声估计）
-EARLY_STOP_GAP = 0.10         # 早停时 chosen 与批内 rwp 最优的最大相对差
+EARLY_STOP_GAP = 0.10         # 早停时 chosen 与批内 rwp 最优的最大相对差（辅助条件）
+#: 二档池三档分类（Stage B 早停保护，2026-12-22）：
+#:   核心（batch1 13 个）：最常被选中的 P/NA/V 拓扑；
+#:   必要竞争哨兵（batch1，必须跑 —— 未运行不得宣称已排除）：
+#:     · N-nested2-R：两层梯形（NA），S097 批二 0.4296 vs 批一 P-arcRL 0.4378
+#:       且 BIC 更低（批二把 chosen 改判、B→A）；是 140 里唯一由批二干净胜出
+#:       的样本；
+#:     · P-2arc-Win：两弧各自弧内 Warburg，S097 0.4327 同干净；真实 22 中
+#:       13 条 rwp 优于最终 chosen（全部被硬门剔除，属可验证排除依据）。
+#:     · P-par2-W：理想 C 弧 + W；缺口 G04_p44a 的真实电路就是它——旧批次
+#:       在批二选中它（A 0.4319），Stage B 初版批一早停在 P-2arc-Win
+#:       （0.4516，差 4.5%）会漏掉这个已知可竞争拓扑，故 2026-12-22 复审
+#:       升为哨兵（升后 G04 早停仍选中 P-par2-W A 0.4319）。
+#:   低优先级特殊（batch2 4 个）：P-4branch（9 参四支路）/ T15_bmdrt_adr
+#:     （单节点 adr）/ P-RW（无弧纯扩散）/ N-nested1-Wo（Wo 有限长阻挡）——
+#:     140 早停样本里从未以干净拟合实质胜过批一（T15 的 4 例 rwp 与 chosen
+#:     相同，是等价解），留批二；早停时它们未运行，route 如实写
+#:     unrun_models 且 search_complete=False。
+#:     注：P-RW 虽在 batch2，但首轮池（W 类指纹）始终带它，故早停时通常
+#:     已跑（早停样本 unrun 里不含 P-RW）；blocked 时 W 类（P-2arc-Win /
+#:     P-par2-W / P-RW）从 b1/b2 一并剔除（证据矛盾，属已验证排除）。
+SENTINEL_MODELS = ('N-nested2-R', 'P-2arc-Win', 'P-par2-W')
+LOW_PRIORITY_MODELS = ('P-4branch', 'T15_bmdrt_adr', 'P-RW',
+                       'N-nested1-Wo')
 
 
 def _p9_enabled():
@@ -532,12 +555,21 @@ def escalation_batches(extra=None, ft=None):
       P-arcRL / P-3arcRL / P-arcRL1 / P-arcLpar / P-3branch / P-ads /
       P-arcRL-mix / P-2arc-LR / V-K1-ZARC-W / N-nested1-W / N-nested1-Ws /
       T16 / T17）——这些是 140 合成里最常被选中的拓扑；
-    batch2 = 剩余二档模型（P-4branch / T15 / P-RW / P-2arc-Win / P-par2-W /
-      N-nested2-R / N-nested1-Wo）——离线回放（oracle_fits_140）显示
-      batch1 的最优与全池最优差 >10% 的样本为 0 条，但 batch2 里 Y 有 1 条
-      （S084_nested1_v3 的 N-nested1-Wo 0.887 vs batch1 0.956）会带来实质
-      改善，故 batch2 只在 batch1 证据不足时补跑，不删除。
+      ∪ **必要竞争哨兵**（Stage B，SENTINEL_MODELS：N-nested2-R、P-2arc-Win、
+      P-par2-W）——「未运行的竞争拓扑不能被宣称已排除」：早停前必须跑过
+      它们，否则批一早停判据第 6 条失败（见 early_stop_check）。blocked 时
+      P-2arc-Win / P-par2-W 按证据矛盾从池里剔除，属「经过验证的排除依据」，
+      不算未跑哨兵；
+    batch2 = 剩余低优先级特殊模型（P-4branch / T15 / P-RW / N-nested1-Wo）——
+      140 早停样本里从未以干净拟合实质胜过批一（S084_nested1_v3 的
+      N-nested1-Wo 0.887 vs 批一 P-arcRL1 0.805 是例外：批一更优，故不构成
+      哨兵），留批二；早停时它们未运行，route 如实写 unrun_models +
+      search_complete=False。P-RW 通常已在首轮池（W 类指纹）→ 早停样本的
+      unrun_models 一般含 P-4branch / T15 / P-RW / N-nested1-Wo 中的若干或
+      全部；blocked 时 W 类一并从 b1/b2 剔除。
     返回 (pool, batch1, batch2)，三者均已并入 extra、去重、只含现有模型。
+    注：pool 集合与 P9 相同、仅模型在 b1/b2 间移动；seed 按 seed_basis=pool
+    的排序集定位，移动批次不改变任何模型的 seed（不改变拟合数值）。
     """
     from fit_models import MODELS
     blocked = bool((ft or {}).get('blocked'))
@@ -548,11 +580,10 @@ def escalation_batches(extra=None, ft=None):
         # V/NA 兜底核心
         'V-K1-ZARC-W', 'N-nested1-W', 'N-nested1-Ws',
         'T16_bmdrt_nested2', 'T17_bmdrt_nested1',
+        # 必要竞争哨兵（Stage B）：未跑不得宣称已排除
+        *SENTINEL_MODELS,
     ]
-    b2_core = [
-        'P-4branch', 'T15_bmdrt_adr', 'P-RW', 'P-2arc-Win', 'P-par2-W',
-        'N-nested2-R', 'N-nested1-Wo',
-    ]
+    b2_core = list(LOW_PRIORITY_MODELS)
     w_models = {'P-RW', 'P-2arc-Win', 'P-par2-W'}
     extra_l = [m for m in (extra or []) if m in MODELS]
     b1, b2 = [], []
@@ -560,6 +591,8 @@ def escalation_batches(extra=None, ft=None):
         if m not in b1:
             b1.append(m)
     for m in b1_core:
+        if m in w_models and blocked:
+            continue
         if m in MODELS and m not in b1:
             b1.append(m)
     for m in b2_core:
@@ -684,21 +717,90 @@ def _first_rwp(res):
     return v if np.isfinite(v) else None
 
 
-def early_stop_check(res, ft, first=None, first_pool=None):
-    """二档第一批跑完后的早停判定（P9 P1-2，任务书 §3.5）。
+def _competition_report(res, ch, rwp, ft, sentinels=None, ran=None):
+    """竞争集合检查（Stage B）：在**已运行**的候选里找与 chosen 竞争的拓扑。
 
-    不是「A 态就停」，也不是套固定 ΔBIC：必须**同时**满足
+    返回 dict(best, best_model, gain, competitors, unrun_sentinels)：
+      · best / best_model：已跑「可采纳（无硬门）」候选里 rwp 最优者；
+      · gain：chosen 相对 best 的劣化比例（0 表示 chosen 就是已跑内最优）；
+      · competitors：rwp 优于 chosen（允许 EARLY_STOP_GAP 容差内）的可采纳
+        候选列表 [model, rwp, bic]；
+      · unrun_sentinels：必要竞争哨兵里**没跑**（缺或 skipped）的模型——这些
+        不能被宣称已排除。
+    只比对已跑候选的面板数值（rwp_w / bic / gates.hard），不改任何判决。
+    """
+    res = res or {}
+    dec = res.get('dec') or {}
+    fits = res.get('fits') or {}
+    gates = dec.get('gates') if isinstance(dec.get('gates'), dict) else {}
+    ran = set(ran or [])
+
+    def _hard(m):
+        g = gates.get(m)
+        if not isinstance(g, dict):
+            return False
+        return bool(g.get('hard'))
+
+    best = None
+    best_m = None
+    comp = []
+    for m, d in fits.items():
+        if not isinstance(d, dict) or d.get('skipped'):
+            continue
+        if _hard(m):
+            continue
+        v = d.get('rwp_w')
+        try:
+            v = float(v)
+        except (TypeError, ValueError):
+            continue
+        if not np.isfinite(v):
+            continue
+        if best is None or v < best:
+            best, best_m = v, m
+        if m != ch and rwp is not None and v < rwp * (1.0 + EARLY_STOP_GAP):
+            b = d.get('bic')
+            comp.append([m, round(v, 4),
+                         (round(float(b), 2) if b is not None else None)])
+    comp.sort(key=lambda t: t[1])
+    # 必要竞争哨兵是否都已跑（跑过且未 skipped）
+    un = []
+    for m in (sentinels or ()):
+        d = fits.get(m)
+        if (m not in fits or (isinstance(d, dict) and d.get('skipped'))
+                or m not in ran):
+            un.append(m)
+    return dict(
+        best=(round(float(best), 4) if best is not None else None),
+        best_model=best_m,
+        gain=(round((rwp / best - 1.0), 4)
+              if (best and rwp is not None and best > 0) else None),
+        competitors=comp, unrun_sentinels=un)
+
+
+def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
+    """二档第一批跑完后的早停判定（P9 P1-2 + Stage B 竞争集合保护）。
+
+    把「计算早停（compute stop）」与「搜索完成（search complete）」分开：
+      compute stop = 条件 1–5 满足，**可以停止继续花算力**；
+      competition covered = 必要竞争哨兵都跑过（未跑的竞争拓扑不得被宣称
+      已排除）。两者由返回值 meta 的 `competition_ok` / `unrun_sentinels`
+      如实报告；route 层再把「整池是否全跑完（search_complete）」与
+      「未跑模型清单（unrun_models）」写清楚（见 fit_spectrum_auto）。
+
+    必须**同时**满足（任一不满足 → 跑第二批）：
       1. 判决状态 A/B 且 chosen 的加权 Rwp 有限；
       2. Rwp ≤ max(1.50·noise_est, 0.5)（已到噪声底附近，无大幅改善空间）；
-         （1.50 由 140 合成实测校准：1.25 只覆盖 35/78；1.50 覆盖 51/78，
-         且所有被提前停掉的样本「批二跑完后 chosen 与 Rwp 均不变、批二
-         改善为 0」；唯一被批二改判的 S066 批一比值 1.635 > 1.50，仍走
-         批二；1.60 起会多停 3 条而收益仍为 0，但裕度变窄，取 1.50）
+         （1.50 由 140 合成实测校准：1.25 只覆盖 35/78；1.50 覆盖 51/78；
+         1.60 起会多停 3 条而收益仍为 0，但裕度变窄，取 1.50）
       3. chosen 的残差结构干净（否决未命中：无弧形/趋势/连续偏差）；
       4. chosen 的 Rwp 与批内可采纳候选的最优 Rwp 相差 ≤10%（不丢更优解释）；
       5. 若首轮已是 A 态且 chosen 仍是首轮模型：批一后 chosen 不变、Rwp 变化
          <5%（证据稳定，没有出现「换了个解释」的迹象）。
-    任一不满足 → 继续跑第二批。返回 (bool, reasons, meta)。
+      6. Stage B：必要竞争哨兵（sentinels，默认 SENTINEL_MODELS）都已运行
+         且未 skipped；未跑者在 meta['unrun_sentinels'] 列出。
+    返回 (bool, reasons, meta)。meta 含 state/rwp/thr/veto/resid/competition/
+    competition_ok/unrun_sentinels/stopped_by。
     """
     res = res or {}
     dec = res.get('dec') or {}
@@ -709,9 +811,24 @@ def early_stop_check(res, ft, first=None, first_pool=None):
     ne = float(ft.get('noise_est') or 0.8)
     thr = max(EARLY_STOP_RWP_MULT * ne, 0.5)
     fail = []
+    if sentinels is None:
+        sentinels = tuple(SENTINEL_MODELS)
+    fits0 = res.get('fits') or {}
+    ran0 = [m for m, d in fits0.items()
+            if isinstance(d, dict) and not d.get('skipped')]
     if st not in ('A', 'B') or not ch or rwp is None:
+        # 状态不可采纳 → 必然不停（stopped_by='state'）。竞争哨兵是否已跑
+        # 按 fits 如实统计（不得把已跑哨兵写成未跑，否则与 search_scope /
+        # search_complete 自相矛盾）。
         fail.append('批一状态 %s 不可采纳' % (st or '?'))
-        return False, fail, dict(state=st, rwp=rwp, thr=round(thr, 3))
+        comp0 = _competition_report(res, ch, rwp, ft, sentinels=sentinels,
+                                    ran=ran0)
+        un0 = list(comp0.get('unrun_sentinels') or [])
+        return False, fail, dict(state=st, rwp=rwp, thr=round(thr, 3),
+                                 competition=comp0,
+                                 competition_ok=(not un0),
+                                 unrun_sentinels=un0,
+                                 stopped_by='state')
     if rwp > thr:
         fail.append('Rwp %.3f%% > %.3f%%' % (rwp, thr))
     rs = None
@@ -760,8 +877,23 @@ def early_stop_check(res, ft, first=None, first_pool=None):
             fail.append('首轮 A 态 chosen 变化（%s→%s）' % (f_ch, ch))
         elif chg >= 0.05:
             fail.append('首轮 A 态 Rwp 漂移 %.1f%%' % (chg * 100))
-    return (not fail), fail, dict(state=st, rwp=round(rwp, 4),
-                                  thr=round(thr, 3), veto=hit, resid=rs)
+    # 6) Stage B：竞争集合检查（哨兵未跑 → 不能宣称已排除竞争拓扑）
+    ran = [m for m, d in fits.items()
+           if isinstance(d, dict) and not d.get('skipped')]
+    comp = _competition_report(res, ch, rwp, ft, sentinels=sentinels, ran=ran)
+    un = list(comp.get('unrun_sentinels') or [])
+    if un:
+        fail.append('必要竞争哨兵未运行（%s）→ 不能宣称已排除竞争拓扑'
+                    % '、'.join(un))
+    _nb = len(fail)
+    return (not fail), fail, dict(
+        state=st, rwp=round(rwp, 4), thr=round(thr, 3), veto=hit, resid=rs,
+        competition=comp,
+        competition_ok=(not un),
+        unrun_sentinels=un,
+        stopped_by=('none' if _nb == 0 else
+                    ('competition' if un and _nb == 1 and not hit and
+                     rwp <= thr else 'conditions')))
 
 
 def _scaled_progress(progress, lo, hi):
@@ -812,9 +944,23 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                                  + [m for m in extra]))
     kw2 = {k: v for k, v in kw.items() if k != 'engine'}
     _prog = kw2.pop('progress', None)
+    # Stage B：首轮 seed 与批一/整池统一口径（seed_basis=二档整池）。
+    # 旧口径首轮无 seed_basis → 非 V 模型（P-* / T16 / NA）seed=池内下标，
+    # 与批一按整池下标给的 seed 不同（Stage A 发现：真实 22 条 18 个槽位、
+    # 140 条 76 个槽位）；批一 prefit 复用首轮结果时，实际用的是首轮 seed
+    # 的拟合值。统一后首轮拟合 == 同池单跑，prefit 语义与 seed_basis 一致。
+    # 回滚（BMDRT_ROUTE_P9=0）保持旧口径（首轮不传 seed_basis）。
+    _sb0 = None
+    if _p9_enabled():
+        try:
+            _b0 = escalation_batches(sel + extra, ft=ft)
+            _sb0 = (_b0[0] if isinstance(_b0, tuple) else list(_b0)) or None
+        except Exception:
+            _sb0 = None
     # 进度分段：首轮 0–0.35，批一 0.35–0.75，批二 0.75–0.95
     res = fit_spectrum(f, zre, zim, models=sel,
-                       progress=_scaled_progress(_prog, 0.0, 0.35), **kw2)
+                       progress=_scaled_progress(_prog, 0.0, 0.35),
+                       seed_basis=_sb0, **kw2)
     if _prog is not None:
         kw2['progress'] = _scaled_progress(_prog, 0.35, 0.75)
     esc, esc_why, esc_meta = need_escalate(res, ft)
@@ -863,6 +1009,15 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                                  + dec['reason'])
             return res
         route['final_selected'] = res.get('chosen')
+        # Stage B：不扩池 = 只跑了首轮池；搜索边界如实声明（未跑二档池）
+        try:
+            _pl = escalation_batches(sel + extra, ft=ft)[0]
+        except Exception:
+            _pl = []
+        _ran0 = set((res.get('fits') or {}).keys())
+        route['search_scope'] = 'first_only'
+        route['search_complete'] = False
+        route['unrun_models'] = [m for m in _pl if m not in _ran0]
         if dec.get('reason'):
             _vw = meta.get('veto') or []
             dec['reason'] = ('指纹路由：首轮 %d 候选（%s），状态 %s、Rwp %s%%'
@@ -910,12 +1065,20 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                  batch1_cache=int(fc_b1.get('cache') or 0))
     first_info = dict(state=meta.get('state'), chosen=res.get('chosen'),
                       rwp=meta.get('rwp'))
+    # Stage B：哨兵只对「确实在池里」的模型要求（blocked 时 P-2arc-Win /
+    # P-par2-W 被证据矛盾剔除，属已验证排除，不列未跑）；池里没有的哨兵不要求。
+    _sent_here = tuple(m for m in SENTINEL_MODELS if m in set(pool))
     ok_stop, stop_fail, stop_meta = early_stop_check(
-        res_b1, ft, first=first_info, first_pool=sel)
+        res_b1, ft, first=first_info, first_pool=sel, sentinels=_sent_here)
+    _comp = stop_meta.get('competition') or {}
     route['early_stop_detail'] = dict(
         state=stop_meta.get('state'), rwp=stop_meta.get('rwp'),
         thr=stop_meta.get('thr'), veto=stop_meta.get('veto') or [],
-        reasons=stop_fail)
+        reasons=stop_fail,
+        competition=_comp,
+        competition_ok=bool(stop_meta.get('competition_ok', True)),
+        unrun_sentinels=list(stop_meta.get('unrun_sentinels') or []),
+        stopped_by=stop_meta.get('stopped_by'))
     if not b2:
         ok_stop = False
         stop_fail = ['batch2 为空（无剩余二档模型）']
@@ -924,8 +1087,13 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     _extra_cnt = dict(actual=0, cache=0)
     if ok_stop:
         route['early_stop'] = True
-        route['early_stop_reasons'] = ['批一后 Rwp≤%.2f×噪声、残差结构干净、'
-                                       '批内无更优解释' % EARLY_STOP_RWP_MULT]
+        route['early_stop_reasons'] = [
+            '批一后 Rwp≤%.2f×噪声、残差结构干净、批内无更优解释、必要竞争'
+            '哨兵 %s 已跑' % (EARLY_STOP_RWP_MULT, '/'.join(_sent_here))]
+        # Stage B：计算早停 ≠ 搜索完成——批二模型尚未运行，如实声明边界
+        route['search_scope'] = 'batch1_only'
+        route['search_complete'] = False
+        route['unrun_models'] = list(b2)
     else:
         # 批二：批一/首轮结果全部复用，只新跑 batch2 模型
         kw3 = dict(kw2)
@@ -945,6 +1113,11 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     if _fin is res_b1:
         route['batch2_ran'] = 0
         route['batch2_cache'] = 0
+    if not route.get('search_scope'):
+        _fits_fin = set((_fin.get('fits') or {}).keys())
+        route['unrun_models'] = [m for m in pool if m not in _fits_fin]
+        route['search_scope'] = 'full_pool'
+        route['search_complete'] = (not route['unrun_models'])
     ch_fin = _fin.get('chosen')
     _from = ('first' if ch_fin in set(sel)
              else ('batch1' if ch_fin in set(b1) else 'batch2'))
