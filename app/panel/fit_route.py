@@ -461,7 +461,10 @@ def route_models(f, z, universe=None):
     if not sel:
         add('V-K1-ZARC')       # 兜底：绝不返回空池
         why.append('指纹未命中任何规则 → 兜底 V-K1-ZARC')
-    flags['confidence'] = fingerprint_confidence(ft, flags)
+    if _p9_enabled():
+        # P2 软证据：回滚（BMDRT_ROUTE_P9=0）不写入 flags['confidence']，
+        # 旧版 route.flags 与基线 fingerprint_v3 保持一致。
+        flags['confidence'] = fingerprint_confidence(ft, flags)
     return sel, why, flags, ft
 
 
@@ -493,6 +496,31 @@ def escalation_pool(extra=None, ft=None):
         二档仍 C/D 时保留 C/D 状态，不再自动扩全族；
       - `extra`（首轮短名单/调用者附带模型）并入池，避免丢掉首轮已跑候选。
     """
+    if not _p9_enabled():
+        # 回滚（BMDRT_ROUTE_P9=0）：恢复 8400856 的二档池**构造顺序**
+        # （核心在前、extra 追加在后）。顺序会影响非 V 模型的 seed 与
+        # warm-start 次序，必须与旧版逐位一致，而不只是集合相同。
+        from fit_models import MODELS
+        blocked = bool((ft or {}).get('blocked'))
+        core = [
+            'P-3branch', 'P-ads', 'P-4branch', 'P-arcRL', 'P-3arcRL',
+            'P-arcRL1', 'P-2arc-LR', 'P-arcRL-mix', 'P-arcLpar',
+            'T15_bmdrt_adr',
+            'P-RW', 'P-2arc-Win', 'P-par2-W',
+            'V-K1-ZARC-W', 'T16_bmdrt_nested2', 'T17_bmdrt_nested1',
+            'N-nested1-W', 'N-nested1-Ws', 'N-nested1-Wo', 'N-nested2-R',
+        ]
+        w_models = {'P-RW', 'P-2arc-Win', 'P-par2-W'}
+        pool = []
+        for m in core:
+            if m in w_models and blocked:
+                continue
+            if m in MODELS and m not in pool:
+                pool.append(m)
+        for m in extra or []:
+            if m in MODELS and m not in pool:
+                pool.append(m)
+        return pool
     pool = escalation_batches(extra=extra, ft=ft)[0]
     return pool
 
@@ -590,6 +618,26 @@ def need_escalate(res, ft):
             except Exception:
                 rs = None
     hit = veto_reason(rs) if (use_veto and rs) else []
+    if not _p9_enabled():
+        # 回滚：8400856 的旧 why 列表语义（两条独立 if，C/D 态 + 超阈值会
+        # 同时列出）；tag 仍按决策表口径给出，供测试与说明字段使用。
+        why = []
+        if st in ('C', 'D', None):
+            why.append('首轮状态 %s 不可采纳' % (st or '?'))
+        if rwp is None:
+            why.append('首轮无可采纳候选')
+        elif rwp > thr:
+            why.append('Rwp %.3f%% > %.3f%%' % (rwp, thr))
+        if st in ('C', 'D', None) or rwp is None:
+            tag = 'hard'
+        elif rwp > thr:
+            tag = 'rwp'
+        else:
+            tag = 'stop'
+        return bool(why), why, dict(
+            state=st, rwp=(round(rwp, 4) if rwp is not None else None),
+            thr=round(thr, 3), k=round(k, 2), noise=round(ne, 3),
+            why=tag, veto=[], resid=None)
     tag = 'stop'
     why = []
     if st in ('C', 'D', None):
@@ -773,29 +821,48 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     meta = esc_meta or {}
     policy = POLICY if _p9_enabled() else 'fingerprint_v3'
     fc1 = res.get('fit_counts') or {}
-    route = dict(
-        token=AUTO_TOKEN, policy=policy, flags=flags,
-        confidence=(flags.get('confidence') or {}),
-        first_pool=list(sel), first_n=len(sel), why=why,
-        noise_est=ft.get('noise_est'), noise_d2=ft.get('noise_d2'),
-        noise_est_est=('local_quad_leverage' if _p9_enabled()
-                       else 'd2_sqrt6'),
-        threshold=meta.get('thr', max(0.95 * float(ft.get('noise_est') or 0.8),
-                                      0.5)),
-        k_mult=meta.get('k'), decide_why=meta.get('why'),
-        veto=meta.get('veto') or [], resid_struct=meta.get('resid'),
-        first_state=meta.get('state'), first_rwp=meta.get('rwp'),
-        escalated=bool(esc), esc_reason=esc_why,
-        actual_fits=int(fc1.get('actual') or 0),
-        cache_hits=int(fc1.get('cache') or 0),
-        early_stop=False, early_stop_reasons=[],
-        selected_from=('first' if not esc else None),
-        final_selected=None,
-    )
+    if _p9_enabled():
+        route = dict(
+            token=AUTO_TOKEN, policy=policy, flags=flags,
+            confidence=(flags.get('confidence') or {}),
+            first_pool=list(sel), first_n=len(sel), why=why,
+            noise_est=ft.get('noise_est'), noise_d2=ft.get('noise_d2'),
+            noise_est_est='local_quad_leverage',
+            threshold=meta.get('thr', max(0.95 * float(ft.get('noise_est')
+                                                       or 0.8), 0.5)),
+            k_mult=meta.get('k'), decide_why=meta.get('why'),
+            veto=meta.get('veto') or [], resid_struct=meta.get('resid'),
+            first_state=meta.get('state'), first_rwp=meta.get('rwp'),
+            escalated=bool(esc), esc_reason=esc_why,
+            actual_fits=int(fc1.get('actual') or 0),
+            cache_hits=int(fc1.get('cache') or 0),
+            early_stop=False, early_stop_reasons=[],
+            selected_from=('first' if not esc else None),
+            final_selected=None,
+        )
+    else:
+        # 回滚（BMDRT_ROUTE_P9=0）：route 字段集与 8400856 的 fingerprint_v3
+        # 完全一致（不写 confidence / noise_d2 / veto / early_stop 等 P9 字段）。
+        route = dict(
+            token=AUTO_TOKEN, policy='fingerprint_v3', flags=flags,
+            first_pool=list(sel), first_n=len(sel), why=why,
+            noise_est=ft.get('noise_est'), threshold=meta.get('thr'),
+            first_state=meta.get('state'), first_rwp=meta.get('rwp'),
+            escalated=bool(esc), esc_reason=esc_why,
+        )
     if not esc:
         dec = res.get('dec') or {}
-        route['final_selected'] = res.get('chosen')
         dec['route'] = route
+        if not _p9_enabled():
+            # 回滚：与 8400856 的旧 reason 文案逐字一致
+            if dec.get('reason'):
+                dec['reason'] = ('指纹路由：首轮 %d 候选（%s），状态 %s、Rwp %s%%，'
+                                 '无需扩池。' % (len(sel), '、'.join(sel),
+                                              meta.get('state'),
+                                              meta.get('rwp'))
+                                 + dec['reason'])
+            return res
+        route['final_selected'] = res.get('chosen')
         if dec.get('reason'):
             _vw = meta.get('veto') or []
             dec['reason'] = ('指纹路由：首轮 %d 候选（%s），状态 %s、Rwp %s%%'
@@ -804,8 +871,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                                 meta.get('state'), meta.get('rwp'),
                                 ft.get('noise_est'), meta.get('thr'),
                                 ('、残差否决未命中' if _vw == [] else
-                                 '、否决 ' + '/'.join(_vw))
-                                if _p9_enabled() else '')
+                                 '、否决 ' + '/'.join(_vw)))
                              + dec['reason'])
         return res
     # 回滚口径（BMDRT_ROUTE_P9=0）：旧行为 = 二档筛选池一次性重拟，不分批
@@ -815,10 +881,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         dec2 = res2.get('dec') or {}
         route.update(escalated=True, esc_pool_n=len(pool),
                      esc_policy='screened', esc_chosen=res2.get('chosen'),
-                     esc_state=(dec2.get('state')),
-                     selected_from=('first' if res2.get('chosen') in set(sel)
-                                    else 'batch1'),
-                     final_selected=res2.get('chosen'))
+                     esc_state=(dec2.get('state')))
         dec2['route'] = route
         if dec2.get('reason'):
             dec2['reason'] = (

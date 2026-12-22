@@ -398,12 +398,18 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             dec['reason'] += '；争议谱已做 DE 全局复核'
     if auto_L_hit:
         dec['auto_L'] = True
-        dec['auto_L_why'] = _auto_L_why
-        if dec.get('reason'):
-            dec['reason'] += ('；auto_L：%s → 候选已补 V-K*-L（由拟合裁决，'
-                              '8° 非物理结论）' % (_auto_L_why or '高频判据命中'))
-    # P9：Lin-KK 只作诊断记录（不参与补 L 决策）；仅当本次真的判过 L 时记
-    if auto_L and base and any(m in VK_NO_L for m in base):
+        if _p9_enabled_pipeline():
+            dec['auto_L_why'] = _auto_L_why
+            if dec.get('reason'):
+                dec['reason'] += ('；auto_L：%s → 候选已补 V-K*-L（由拟合裁决，'
+                                  '8° 非物理结论）' % (_auto_L_why or '高频判据命中'))
+        elif dec.get('reason'):
+            # 回滚：与 8400856 的旧文案一致
+            dec['reason'] += '；detect_L 判含感抗，候选已补 V-K*-L'
+    # P9：Lin-KK 只作诊断记录（不参与补 L 决策）；仅当本次真的判过 L 时记。
+    # 回滚（BMDRT_ROUTE_P9=0）不写 kk_diag（旧版没有该字段）。
+    if _p9_enabled_pipeline() and auto_L and base and any(
+            m in VK_NO_L for m in base):
         _kd = _kk_diag(f, z)
         if _kd is not None:
             dec['kk_diag'] = _kd
@@ -505,6 +511,46 @@ def _from_bmd_diff(d):
     return _DIFF_FROM_BMD.get(d or None, d)
 
 
+def _p9_enabled_pipeline():
+    """回滚开关（与 fit_route._p9_enabled 同口径：BMDRT_ROUTE_P9=0 关）。"""
+    import os as _os
+    return _os.environ.get('BMDRT_ROUTE_P9', '1') != '0'
+
+
+def _detect_L_legacy(f, z):
+    """旧版（8400856，fingerprint_v3）补 L 判据：bm_real.detect_L → Lin-KK 回退。
+
+    仅回滚时使用（BMDRT_ROUTE_P9=0）。独立版无 bmdrt 的 bm_real（父目录有
+    bm_real.py 但依赖完整 bmdrt 环境，这里保持与旧版完全相同的 try/except
+    语义：导入失败就落到 Lin-KK 回退）。判据：
+      1) 最高 3 个频点里 Im Z>0 过半；
+      2) Lin-KK 自由拟合 L_fit 在 f_max 处 ωL ≥ 2%·|Z(f_max)|。
+    """
+    f = np.asarray(f, float)
+    z = np.asarray(z, complex)
+    if f.size < 3:
+        return False
+    _ensure_bmd_root()
+    try:
+        import bm_real
+        return bool(bm_real.detect_L(f, z))
+    except Exception:
+        pass
+    try:
+        o = np.argsort(f)
+        f, z = f[o], z[o]
+        if int(np.sum(z[-3:].imag > 0)) >= 2:
+            return True
+        import ls_kk
+        g = ls_kk.lin_kk(f, z)
+        lf = (g or {}).get('L_fit')
+        if lf is None or not np.isfinite(lf) or lf <= 0:
+            return False
+        return bool(2 * np.pi * float(f[-1]) * float(lf) >= 0.02 * abs(z[-1]))
+    except Exception:
+        return False
+
+
 def _detect_L(f, z):
     """要不要补串联 L 候选（P9 P0-3：只做候选生成，不做物理结论）。
 
@@ -518,7 +564,11 @@ def _detect_L(f, z):
         真实 22 条中 MoO3-环氧化-0.7V（hf_phase −4.1°）也被误判。
       - 8° 不是物理结论，只是候选生成阈值；Lin-KK 结果只写诊断
         `dec['kk_diag']`，不参与补 L 决策。
+    回滚：`BMDRT_ROUTE_P9=0` → 走 `_detect_L_legacy`（旧 bm_real/Lin-KK 口径），
+    与 fit_route 的其他回滚分支同一开关，保证旧版候选池可完整恢复。
     """
+    if not _p9_enabled_pipeline():
+        return _detect_L_legacy(f, z)
     f = np.asarray(f, float)
     z = np.asarray(z, complex)
     if f.size < 3:

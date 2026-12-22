@@ -477,6 +477,143 @@ def test_fit_cache_key_and_hits():
         fc.PREP_VERSION = old_prep
 
 
+def test_fit_cache_key_absolute_scale_and_constraints():
+    """Stage A 缓存键补全：绝对尺度、顺序、参数约束、算法开关都要进键。
+
+    7 项口径（对应用户审查清单）：
+      1) 同谱同配置命中（已有 test_fit_cache_key_and_hits 覆盖，这里复核）；
+      2) f×10 不得命中（旧 `_q` 按自身 max 归一化 → 曾碰撞）；
+      3) Z×100 不得命中；
+      4) 改频率顺序（同一组值重排）不得命中；
+      5) 改参数约束（模型 bounds 变化）不得命中；
+      6) 改预处理版本（PREP_VERSION bump）不得命中；
+      7) seed 变化正确隔离（不同 seed 不同键、同 seed 命中）。
+    另外：算法开关（fit_core.LOGSPACE_FIT）切换也必须换键，防 env 切了却
+    复用旧解。
+    """
+    import fit_cache as fc
+    import fit_core as fcore
+    f = np.logspace(-1, 5, 41)
+    w = 2 * np.pi * f
+    md = fm.MODELS['V-K1-ZARC']
+    pn = list(md['param_names'])
+    zref = 5 + 100 / (1 + 1j * w * 1e-2)
+    p = md['init'](w, zref)
+    z = md['z'](w, np.asarray(p, float))
+
+    k0 = fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4, seed=101)
+    # 1) 重复同输入 → 同键；2) f×10；3) Z×100；4) 顺序变化
+    assert k0 == fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4, seed=101)
+    assert k0 != fc.fit_cache_key(f * 10, z, 'V-K1-ZARC', n_starts=4, seed=101), \
+        'f×10 必须换键（旧键按自身 max 归一化会碰撞）'
+    assert k0 != fc.fit_cache_key(f, z * 100, 'V-K1-ZARC', n_starts=4,
+                                  seed=101), 'Z×100 必须换键'
+    assert k0 != fc.fit_cache_key(f[::-1], z[::-1], 'V-K1-ZARC', n_starts=4,
+                                  seed=101), '顺序变化必须换键'
+    assert k0 != fc.fit_cache_key(f, z[::-1], 'V-K1-ZARC', n_starts=4,
+                                  seed=101), '仅 z 顺序变化也须换键'
+    # 7) seed 隔离
+    assert k0 != fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4, seed=102)
+    # 5) 参数约束：改 bounds（静态列表）→ 换键
+    md0 = fm.MODELS['V-K1-ZARC']
+    old_b = md0['bounds']
+    try:
+        lo, hi = old_b(w, z)
+        md0['bounds'] = (list(lo), [x * 2 for x in hi])
+        k_b = fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4, seed=101)
+        assert k_b != k0, 'bounds 变化必须换键'
+        md0['bounds'] = old_b
+        assert fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4,
+                                seed=101) == k0, 'bounds 恢复后键应复原'
+    finally:
+        md0['bounds'] = old_b
+    # 6) 预处理版本
+    old_prep = fc.PREP_VERSION
+    try:
+        fc.PREP_VERSION = 'stageA_test_bump'
+        assert fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4,
+                                seed=101) != k0
+    finally:
+        fc.PREP_VERSION = old_prep
+    # 算法开关（env 切换）也必须换键
+    old_ls = fcore.LOGSPACE_FIT
+    try:
+        fcore.LOGSPACE_FIT = not old_ls
+        assert fc.fit_cache_key(f, z, 'V-K1-ZARC', n_starts=4,
+                                seed=101) != k0, 'LOGSPACE_FIT 切换必须换键'
+    finally:
+        fcore.LOGSPACE_FIT = old_ls
+    # 端到端：f×10 / Z×100 不得命中缓存
+    fc.reset()
+    a = fc.fit_one_cached(w, z, 'V-K1-ZARC', n_starts=4, seed=101)
+    b = fc.fit_one_cached(w * 10, z, 'V-K1-ZARC', n_starts=4, seed=101)
+    c = fc.fit_one_cached(w, z * 100, 'V-K1-ZARC', n_starts=4, seed=101)
+    assert a.get('cache_hit') is False
+    assert b.get('cache_hit') is False, 'f×10 不得命中旧缓存'
+    assert c.get('cache_hit') is False, 'Z×100 不得命中旧缓存'
+    st = fc.stats()
+    assert st['hits'] == 0 and st['misses'] == 3 and st['size'] == 3, st
+    # 同输入第二次命中
+    d = fc.fit_one_cached(w, z, 'V-K1-ZARC', n_starts=4, seed=101)
+    assert d.get('cache_hit') is True
+
+
+def test_p9_rollback_full_behavior():
+    """Stage A 回滚完整性：BMDRT_ROUTE_P9=0 须恢复旧版候选池/判据/route 字段。
+
+    覆盖旧测试只测 need_escalate 阈值的缺口：
+      - `_detect_L` 回滚走旧 bm_real/Lin-KK 回退（非感抗谱也补 -L）；
+      - `escalation_pool` 回滚保持 8400856 的 core→extra 顺序；
+      - `route` 字段集回到旧版 12 个（无 confidence/noise_d2/veto/early_stop）；
+      - `need_escalate` 回滚 why 列表为旧版两条独立判断语义。
+    """
+    import os
+    import fit_pipeline as fp
+    old = os.environ.get('BMDRT_ROUTE_P9')
+    f = np.logspace(-2, 5, 61)
+    z0 = _curve('V-K1-ZARC', f, Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9)
+    zl = _curve('V-K1-ZARC-L', f, Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9, L1=1e-4)
+    try:
+        os.environ['BMDRT_ROUTE_P9'] = '0'
+        # 1) 旧 detect_L：Lin-KK 回退在纯容抗谱上也可能判 True（旧行为）
+        assert fp._detect_L(f, zl) is True
+        assert isinstance(fp._detect_L(f, z0), bool)
+        # 2) 旧池顺序：core 在前、extra 在后
+        pool = fr.escalation_pool(extra=['V-K1-ZARC'], ft={'blocked': False})
+        assert pool[0] == 'P-3branch', pool[:3]
+        assert pool.index('V-K1-ZARC') > pool.index('N-nested2-R')
+        # 3) 旧 pool 与 P9 pool 集合相同（只差顺序）
+        os.environ['BMDRT_ROUTE_P9'] = '1'
+        pool_p9 = fr.escalation_pool(extra=['V-K1-ZARC'],
+                                     ft={'blocked': False})
+        assert set(pool) == set(pool_p9) and pool != pool_p9
+        # 4) 旧 need_escalate why 语义：C 态 + 超阈值会同时列出两条
+        os.environ['BMDRT_ROUTE_P9'] = '0'
+        res = dict(chosen='m', fits={'m': {'rwp_w': 2.0}}, dec={'state': 'C'})
+        esc, why, meta = fr.need_escalate(res, {'noise_est': 0.5})
+        assert esc and len(why) == 2 and meta['veto'] == [], (esc, why, meta)
+        # 5) 端到端：回滚 route 字段集 = 旧版 12 键，无 P9 字段
+        import fit_engine as fe
+        z = z0 * (1 + 0.0015 * (np.random.default_rng(7).standard_normal(61)
+                                + 1j * np.random.default_rng(8).standard_normal(61)))
+        r = fe.fit_spectrum(f, z.real, z.imag, models=['AUTO'], auto=True,
+                            n_starts=4)
+        rt = r['dec'].get('route') or {}
+        assert rt.get('policy') == 'fingerprint_v3', rt.get('policy')
+        old_keys = {'token', 'policy', 'flags', 'first_pool', 'first_n', 'why',
+                    'noise_est', 'threshold', 'first_state', 'first_rwp',
+                    'escalated', 'esc_reason'}
+        assert set(rt.keys()) == old_keys, sorted(rt.keys())
+        assert 'confidence' not in (rt.get('flags') or {})
+        assert 'detect_L 判含感抗' in r['dec'].get('reason', '') or \
+            '指纹路由' in r['dec'].get('reason', '')
+    finally:
+        if old is None:
+            os.environ.pop('BMDRT_ROUTE_P9', None)
+        else:
+            os.environ['BMDRT_ROUTE_P9'] = old
+
+
 def test_escalation_batches_split():
     """二档池拆批：批一 13 个核心 + 首轮，批二 7 个剩余；合起来等于旧 pool。"""
     pool = fr.escalation_pool()
