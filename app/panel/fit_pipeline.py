@@ -112,14 +112,20 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             MODELS.get(m, {}).get('with_L') for m in base):
         auto_L_hit = _detect_L(f, z)
         if auto_L_hit:
-            # P9：8° 不是物理结论，只是候选生成阈值；写明命中的是哪条判据
+            # P9：8° 不是物理结论，只是候选生成阈值；写明命中的是哪条判据。
+            # P3：阈值常量取 fit_route.HF_PHASE_TRIGGER（单一口径，默认 8°）。
             try:
                 _np = int(np.sum(z[-3:].imag > 0))
                 _k = max(4, int(0.2 * len(f)))
                 _hp = float(np.degrees(np.median(np.angle(z[-_k:]))))
-                _auto_L_why = (
-                    '最高3点 Im>0 过半（%d/3）' % _np if _np >= 2
-                    else '高频20%%点相位中位 %.1f° > 8°' % _hp)
+                _thr = _hf_trigger()
+                if _np >= 2:
+                    _auto_L_why = '最高3点 Im>0 过半（%d/3）' % _np
+                    if _hp > _thr:
+                        _auto_L_why += '且相位 %.1f°>%g°' % (_hp, _thr)
+                else:
+                    _auto_L_why = ('高频20%%点相位中位 %.1f° > %g°'
+                                   % (_hp, _thr))
             except Exception:
                 _auto_L_why = '高频判据命中'
             extra = [m + '-L' for m in base
@@ -517,6 +523,15 @@ def _p9_enabled_pipeline():
     return _os.environ.get('BMDRT_ROUTE_P9', '1') != '0'
 
 
+def _hf_trigger():
+    """串联 L 相位判据阈值（单一口径：fit_route.HF_PHASE_TRIGGER，P3）。"""
+    try:
+        import fit_route
+        return float(getattr(fit_route, 'HF_PHASE_TRIGGER', 8.0))
+    except Exception:
+        return 8.0
+
+
 def _detect_L_legacy(f, z):
     """旧版（8400856，fingerprint_v3）补 L 判据：bm_real.detect_L → Lin-KK 回退。
 
@@ -556,7 +571,8 @@ def _detect_L(f, z):
 
     判据（两条并列，任一命中即给 -L 候选，最终由拟合证据裁决）：
       1) 最高 3 个频点里 Im Z>0 过半（高频感抗的物理符号判据）；
-      2) 高频 20% 点相位中位 > 8°（`hf_phase`，与指纹路由同口径）。
+      2) 高频 20% 点相位中位 > 8°（`hf_phase`，与指纹路由同口径；
+         阈值取 `fit_route.HF_PHASE_TRIGGER`，P3 扫描 6/8/10/12° 后仍冻结 8°）。
     不再做的事（2026-12-21 P9 改造）：
       - 删 `import bm_real` 分支（独立版无 bmdrt 的 bm_real，此前恒失败）；
       - 删 Lin-KK 自由拟合 `L_fit ≥ 2%·|Z|` 的**回退触发**：该口径在 140
@@ -581,7 +597,7 @@ def _detect_L(f, z):
             return True
         khf = max(4, int(0.2 * n))
         hp = float(np.degrees(np.median(np.angle(z[-khf:]))))
-        return bool(hp > 8.0)
+        return bool(hp > _hf_trigger())
     except Exception:
         return False
 
@@ -605,8 +621,8 @@ def _kk_diag(f, z):
             ratio = float(2 * np.pi * float(f[-1]) * float(lf)
                           / max(abs(z[-1]), 1e-300))
         note = ('Lin-KK 仅作诊断：L_fit 回退触发已移除（P9）；'
-                '补 L 由最高3点 Im>0 过半 / 高频相位 >8° 决定，'
-                '8° 不是物理结论')
+                '补 L 由最高3点 Im>0 过半 / 高频相位 >%g° 决定，'
+                '%g° 不是物理结论' % (_hf_trigger(), _hf_trigger()))
         return dict(L_fit=(float(lf) if lf is not None
                            and np.isfinite(lf) else None),
                     C_fit=(float(cf) if cf is not None

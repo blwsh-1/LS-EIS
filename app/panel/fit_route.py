@@ -56,6 +56,21 @@ VETO_BMR_FLOOR = 1.0          # 残差幅度地板：band_max/噪声 < 1 时残�
                               # 形状指标（acf/trend/run）只是噪声的偶然形状，不否决
 EARLY_STOP_RWP_MULT = 1.50    # 二档分批早停的 Rwp 门槛（相对噪声估计）
 EARLY_STOP_GAP = 0.10         # 早停时 chosen 与批内 rwp 最优的最大相对差（辅助条件）
+# ---------------------------------------------------------------------------
+# P3 串联 L 软证据（2026-12-23）：8° 仍是唯一的**候选触发阈值**（冻结，与
+# P9 一致）；6/8/10/12° 扫描证明 6–12° 间有效首轮池逐条不变（判据 1 符号
+# 判据 ∪ 判据 2 相位的并集在全部 140 合成 + 22 真实 + 80 扩充真实谱上一致，
+# 判据 2 从未单独命中）——见 research/reports/P3_SOFT_EVIDENCE_2026-12-23.md。
+# 其余档位只进 flags['soft'] 与置信度分级，**不改变任何候选池/拟合行为**。
+# 分级口径（series_l_evidence）：
+#   strong = 相位判据与符号判据一致（hf > 8° 且最高 3 点 Im>0 ≥ 2）；
+#   mid    = 仅其一（3E/部分 2E：符号命中、相位 <8°；或纯相位灰区）；
+#   weak   = 相位灰区 4° < hf ≤ 8° 且无符号（仅提示，不补 L）；
+#   none   = 无感抗证据。
+# ---------------------------------------------------------------------------
+HF_PHASE_TRIGGER = 8.0        # 候选触发阈值（route_models / _detect_L 判据2）
+HF_PHASE_STRONG = 12.0        # 明显感抗参考线（分级用，非触发条件）
+HF_PHASE_GREY = 4.0           # 相位灰区下界（仅提示）
 #: 二档池三档分类（Stage B 早停保护，2026-12-22）：
 #:   核心（batch1 13 个）：最常被选中的 P/NA/V 拓扑；
 #:   必要竞争哨兵（batch1，必须跑 —— 未运行不得宣称已排除）：
@@ -280,6 +295,8 @@ def extract_features(f, z, noise=None):
     hf = z[-khf:]
     lfz = z[:klf]
     hf_phase = float(np.degrees(np.median(np.angle(hf))))
+    top3_im_pos = int(np.sum(z[-3:].imag > 0)) if n >= 3 else int(
+        np.sum(z.imag > 0))
     lf_im_frac = float(np.mean(lfz.imag > 0))
     lf_im_med = float(np.median(lfz.imag) / max(zmax, 1e-300))
     # 有界 Im>0 回环带（最高的那一段）
@@ -332,6 +349,7 @@ def extract_features(f, z, noise=None):
         noise_est=(round(ne, 3) if ne is not None else None),
         noise_d2=(round(ne_d2, 3) if ne_d2 is not None else None),
         hf_phase=round(hf_phase, 1),
+        top3_im_pos=int(top3_im_pos),
         lf_phase=round(float(np.degrees(np.median(np.angle(lfz)))), 1),
         lf_im_frac=round(lf_im_frac, 2),
         lf_im_med=round(lf_im_med, 4),
@@ -346,22 +364,65 @@ def extract_features(f, z, noise=None):
     )
 
 
+def series_l_evidence(ft):
+    """串联 L 的软证据分级（P3；只分级/说明，不改候选池）。
+
+    返回 dict(level, hf_phase, top3, phase_rule, sign_rule, thr)：
+      phase_rule = hf_phase > HF_PHASE_TRIGGER（route_models 的候选触发阈值）
+      sign_rule  = top3_im_pos >= 2（_detect_L 判据1：最高 3 点 Im>0 过半）
+      level:
+        strong = phase_rule 且 sign_rule（两判据一致，如 2EMC 系列 hf≥28°）
+        mid    = 仅其一（3E：符号命中、相位 0–8°；或高频相位单独超阈值）
+        weak   = 无符号、相位灰区 HF_PHASE_GREY < hf <= 8°（只提示）
+        none   = 其余
+    说明：`level` 不进入任何判决/扩池/早停条件；`phase_rule` 才是 route_models
+    加 V-K*-L 的依据（与 P9 完全一致），`sign_rule` 由 fit_pipeline._detect_L
+    在池中无带 L 模型时兜底（auto_L）。
+    """
+    ft = ft or {}
+    try:
+        hp = float(ft.get('hf_phase') or 0.0)
+    except (TypeError, ValueError):
+        hp = 0.0
+    t3 = int(ft.get('top3_im_pos') or 0)
+    pr = bool(hp > HF_PHASE_TRIGGER)
+    sr = bool(t3 >= 2)
+    if pr and sr:
+        lvl = 'strong'
+    elif pr or sr:
+        lvl = 'mid'
+    elif hp > HF_PHASE_GREY:
+        lvl = 'weak'
+    else:
+        lvl = 'none'
+    return dict(level=lvl, hf_phase=round(hp, 1), top3=t3,
+                phase_rule=pr, sign_rule=sr, thr=HF_PHASE_TRIGGER)
+
+
 def fingerprint_confidence(ft, flags=None):
-    """指纹置信度（P2，软证据，仅用于优先级与说明，不用于硬排除拓扑）。
+    """指纹置信度（P2 软证据 + P3 分档，仅用于优先级与说明，不用于硬排除）。
 
     三层口径（任务书 §3.7）：
-      - high：高置信度指纹可**减少候选数**——串联 L（高频相位 > 8°）、明显
-        Warburg 尾（斜率+相位+Nyquist 斜率同时成立）、明确阻塞/电容尾；
-      - mid ：中低置信度指纹只**调优先级**（回环带、低频感抗占比、峰数）；
+      - high：高置信度指纹可**减少候选数**——串联 L（P3：两判据一致的
+        `series_l_evidence.level=='strong'`；仅符号/仅相位命中记为 mid，
+        仍加 V-K*-L 候选但置信度降一档）、明显 Warburg 尾（斜率+相位+
+        Nyquist 斜率同时成立）、明确阻塞/电容尾；
+      - mid ：中低置信度指纹只**调优先级**（回环带、低频感抗占比、峰数、
+        仅单一判据命中的串联 L 证据）；
       - low ：不可辨识维度（K1/K2/K3 档数、弧内 L、复杂并联支路）完全交给
         拟合证据——没有识别出第二个弧不代表不存在，K2/K3 永远不因指纹删除。
     返回值里的 k_order 恒为 'low'：峰计数不可靠（重叠弧只有 1–2 可见峰），
     故路由始终给 K1/K2/K3 三档基座（无弧时只给 K1 以省算力，不删档语义）。
+    P3：dims 增加 `series_L` 的 strong/mid 分档与 `series_L_soft`（weak 提示，
+    仅说明用）；`level` 的 high 判定只看 dims 的 'high' 项，与 P9 口径兼容。
     """
     ft = ft or {}
     fl = flags or {}
+    se = (fl.get('soft') or {}).get('series_L') or series_l_evidence(ft)
+    se_lvl = se.get('level')
     dims = {
-        'series_L': 'high' if fl.get('series_L') else None,
+        'series_L': ('high' if se_lvl == 'strong'
+                     else 'mid' if se_lvl == 'mid' else None),
         'warburg': 'high' if fl.get('warb') else None,
         'blocked': 'high' if fl.get('blocked') else None,
         'loop': 'mid' if fl.get('loop') else None,
@@ -374,9 +435,16 @@ def fingerprint_confidence(ft, flags=None):
     dims = {k: v for k, v in dims.items() if v is not None}
     lvl = ('high' if any(v == 'high' for v in dims.values())
            else 'mid' if any(v == 'mid' for v in dims.values()) else 'low')
-    return dict(level=lvl, dims=dims,
-                note='指纹只减少计算量/调优先级，最终拓扑由拟合证据裁决；'
-                     'K2/K3 与弧内 L 不因指纹被永久删除')
+    soft = None
+    if se_lvl == 'weak':
+        soft = dict(hf_phase=se.get('hf_phase'), top3=se.get('top3'),
+                    note='相位灰区 4–8°：仅提示，不补 -L 候选')
+    out = dict(level=lvl, dims=dims,
+               note='指纹只减少计算量/调优先级，最终拓扑由拟合证据裁决；'
+                    'K2/K3 与弧内 L 不因指纹被永久删除')
+    if soft:
+        out['soft'] = soft
+    return out
 
 
 def route_models(f, z, universe=None):
@@ -436,12 +504,33 @@ def route_models(f, z, universe=None):
         flags['warb'] = True
 
     # --- 串联感抗（高频 20% 点相位中位；旧 3 点 Im>0 判据误报 14/140）---
-    if float(ft.get('hf_phase') or 0) > 8:
+    # P3：8° 仍是唯一的候选触发阈值（冻结）；软证据分级只进 flags['soft']
+    # 与说明文案，不改变候选池。符号判据（top3 Im>0 ≥2）由 fit_pipeline 的
+    # auto_L 在池中无带 L 模型时兜底 —— 两处在逻辑上是「并集」（见
+    # _detect_L），P3 把这条并集关系在 route 里写明。
+    _se = series_l_evidence(ft)
+    _hp = ft.get('hf_phase')
+    if _se['phase_rule']:
         new = add('V-K1-ZARC-L', 'V-K2-ZARC-L', 'V-K3-ZARC-L')
         if new:
-            why.append('高频相位 %s°（>8°）→ 加 V-K1/K2/K3-ZARC-L'
-                       % ft.get('hf_phase'))
+            if _p9_enabled():
+                why.append('高频相位 %s°（>%s°，软证据 %s）→ 加 '
+                           'V-K1/K2/K3-ZARC-L（候选触发条件，非物理判据）'
+                           % (_hp, int(HF_PHASE_TRIGGER), _se['level']))
+            else:
+                # 回滚（BMDRT_ROUTE_P9=0）：旧文案逐字不变
+                why.append('高频相位 %s°（>8°）→ 加 V-K1/K2/K3-ZARC-L' % _hp)
         flags['series_L'] = True
+    elif _p9_enabled() and _se['sign_rule']:
+        why.append('最高3点 Im>0 过半（%s/3）→ 含感抗证据（软证据 %s，相位 %s°；'
+                   '由 auto_L 补 V-K*-L / 拟合裁决）'
+                   % (_se['top3'], _se['level'], _hp))
+    elif _p9_enabled() and _se['level'] == 'weak':
+        why.append('高频相位 %s° 处于灰区（%s–%s°）→ 仅提示，不补 -L'
+                   % (_hp, int(HF_PHASE_GREY), int(HF_PHASE_TRIGGER)))
+    if _p9_enabled():
+        # 软证据只进 P9 路径的 flags（回滚路径保持旧 flags 字段集不变）
+        flags['soft'] = dict(series_L=_se)
 
     # --- 有界回环（弧内感抗）---
     thr_loop = max(0.02, 3.0 * ne / 100.0)

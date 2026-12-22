@@ -1099,3 +1099,87 @@ def test_g04_par2w_sentinel_keeps_known_competitive_topology():
     assert det['competition']['best_model'] == 'P-par2-W'
     assert det['competition']['gain'] == 0.0
     assert any(c[0] == 'P-2arc-Win' for c in det['competition']['competitors'])
+
+
+def test_p3_series_l_soft_evidence_grading():
+    """P3：串联 L 软证据分档（strong/mid/weak/none）与候选池零行为变更。
+
+    8° 仍是唯一候选触发阈值（fit_route.HF_PHASE_TRIGGER，冻结）；软证据只
+    进 flags['soft'] 与 confidence.dims，不改 route_models 的候选池：
+      - strong：相位 >8° 且最高 3 点 Im>0 ≥2（合成 K1L / 2EMC 系列）；
+      - mid   ：仅符号判据（小 L1：hf<8° 但 top3=3）或仅相位判据；
+      - weak  ：相位 4–8° 灰区且无符号 → 仅提示文案，不补 -L；
+      - none  ：无感抗证据。
+    """
+    f = np.logspace(-2, 5, 61)
+    zl = _curve('V-K1-ZARC-L', f, L1=1e-5)
+    ft = fr.extract_features(f, zl)
+    se = fr.series_l_evidence(ft)
+    assert se['level'] == 'strong' and se['phase_rule'] and se['sign_rule'], se
+    sel, why, flags, _ = fr.route_models(f, zl)
+    assert any(m.endswith('-L') for m in sel)
+    assert flags['soft']['series_L']['level'] == 'strong'
+    assert flags['confidence']['level'] == 'high'
+    assert flags['confidence']['dims']['series_L'] == 'high'
+    # 触发阈值唯一来源
+    assert fr.HF_PHASE_TRIGGER == 8.0
+
+    # 小 L1：相位 <8° 但符号判据命中 → mid；route 自己不补 -L（auto_L 兜底）
+    zs = _curve('V-K1-ZARC-L', f, L1=3e-6)
+    fts = fr.extract_features(f, zs)
+    ses = fr.series_l_evidence(fts)
+    assert ses['level'] == 'mid' and ses['sign_rule'] and not ses['phase_rule'], ses
+    sel_s, why_s, fl_s, _ = fr.route_models(f, zs)
+    assert not any(m.endswith('-L') for m in sel_s), sel_s
+    assert any('最高3点 Im>0 过半' in w for w in why_s), why_s
+    assert fl_s['confidence']['dims'].get('series_L') == 'mid'
+
+    # 纯容抗谱：none，无 soft 档降级
+    z0 = _curve('V-K1-ZARC', f)
+    se0 = fr.series_l_evidence(fr.extract_features(f, z0))
+    assert se0['level'] == 'none', se0
+    sel0, _, fl0, _ = fr.route_models(f, z0)
+    assert all('-L' not in m for m in sel0)
+    assert 'series_L' not in (fl0.get('confidence', {}).get('dims') or {})
+
+    # 灰区弱提示：相位 4–8°、无符号 → weak，仅 why 提示、不补 -L
+    z = 5 + 100 / (1 + 1j * 2 * np.pi * f * 1e-2)
+    n = f.size
+    khf = max(4, int(0.2 * n))
+    th = np.zeros(n)
+    th[-khf:] = np.radians(6.0)
+    th[-3:] = np.radians([-2.0, -1.0, -0.5])
+    z2 = z.copy()
+    z2[-khf:] = z[-khf:] * np.exp(1j * th[-khf:])
+    ftw = fr.extract_features(f, z2)
+    sew = fr.series_l_evidence(ftw)
+    assert sew['level'] == 'weak' and not sew['phase_rule'] and not sew['sign_rule'], sew
+    selw, whyw, flw, _ = fr.route_models(f, z2)
+    assert all('-L' not in m for m in selw)
+    assert any('灰区' in w for w in whyw), whyw
+    assert flw['confidence'].get('soft', {}).get('hf_phase') == 4.2
+
+
+def test_p3_rollback_no_soft_flag_and_detect_l_single_source():
+    """P3 回滚兼容：BMDRT_ROUTE_P9=0 不写 flags['soft']；_detect_L 阈值同源。"""
+    import os
+    import fit_pipeline as fp
+    old = os.environ.get('BMDRT_ROUTE_P9')
+    f = np.logspace(-2, 5, 61)
+    zl = _curve('V-K1-ZARC-L', f, Rs=5.0, R1=100.0, Q1=1e-4, n1=0.9, L1=1e-4)
+    try:
+        assert fp._hf_trigger() == fr.HF_PHASE_TRIGGER == 8.0
+        assert fp._detect_L(f, zl) is True
+        os.environ['BMDRT_ROUTE_P9'] = '0'
+        assert fp._hf_trigger() == 8.0
+        sel, why, flags, _ = fr.route_models(f, zl)
+        assert 'soft' not in flags, flags
+        assert 'soft' not in (flags.get('confidence') or {})
+        assert any(m.endswith('-L') for m in sel)
+        # 回滚文案为旧口径（不含「软证据」）
+        assert all('软证据' not in w for w in why), why
+    finally:
+        if old is None:
+            os.environ.pop('BMDRT_ROUTE_P9', None)
+        else:
+            os.environ['BMDRT_ROUTE_P9'] = old
