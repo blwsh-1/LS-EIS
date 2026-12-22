@@ -1,0 +1,1702 @@
+{
+ "S001_K1_v0": {
+  "id": "S001_K1_v0",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.3511,
+  "secs": 2.99,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.521,
+   "threshold": 0.5,
+   "first_state": "B",
+   "first_rwp": 0.3511,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 B、Rwp 0.3511%，无需扩池。BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 6
+ },
+ "S013_K2_v2": {
+  "id": "S013_K2_v2",
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4157,
+  "secs": 2.33,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.425,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.4157,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4157%，无需扩池。BIC 最优且通过可用门",
+  "n_fits": 3
+ },
+ "S016_K2_v5": {
+  "id": "S016_K2_v5",
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4387,
+  "secs": 1.82,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.539,
+   "threshold": 0.512,
+   "first_state": "A",
+   "first_rwp": 0.4387,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4387%，无需扩池。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9922≥0.98），降维待 ΔBIC/RWP 证据判定；BIC 前瞻：K3 档最好 rms 只比 K2 好 4.5%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 3
+ },
+ "S019_K2_v8": {
+  "id": "S019_K2_v8",
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4247,
+  "secs": 4.44,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.481,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.4247,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4247%，无需扩池。BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.9%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 3
+ },
+ "S007_K1_v6": {
+  "id": "S007_K1_v6",
+  "chosen": "P-arcRL1",
+  "state": "B",
+  "rwp_w_chosen": 0.4093,
+  "secs": 37.61,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.441,
+   "threshold": 0.5,
+   "first_state": "C",
+   "first_rwp": null,
+   "escalated": true,
+   "esc_reason": [
+    "首轮状态 C 不可采纳",
+    "首轮无可采纳候选"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcRL1",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；BIC 最优的 V-K1-ZARC 被剔除：Q 贴界（对数空间）；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S022_K3_v1": {
+  "id": "S022_K3_v1",
+  "chosen": "T16_bmdrt_nested2",
+  "state": "B",
+  "rwp_w_chosen": 1.3223,
+  "secs": 26.8,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "why": [
+    "可见弧（峰 2）→ V-K1/K2/K3-ZARC 基座",
+    "多峰且 |Z| 跨数量级 → 加 T16 嵌套候选"
+   ],
+   "noise_est": 1.184,
+   "threshold": 1.125,
+   "first_state": "A",
+   "first_rwp": 1.3223,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.322% > 1.125%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "T16_bmdrt_nested2",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 4 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、T16_bmdrt_nested2）→ Rwp 1.322% > 1.125% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：Rs 偏差 -23.9%；R_ad 标准误 ±27%；争议谱已做 DE 全局复核",
+  "n_fits": 23
+ },
+ "S028_K3_v7": {
+  "id": "S028_K3_v7",
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4052,
+  "secs": 1.06,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.359,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.4052,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4052%，无需扩池。BIC 最优且通过可用门；告警：R2 标准误 ±32%；95% CI 越界：n2（区间不可靠）；参数强相关（Q3↔R3 ρ=0.9945）",
+  "n_fits": 3
+ },
+ "S031_K1W_v0": {
+  "id": "S031_K1W_v0",
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.4407,
+  "secs": 1.54,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "Warburg 尾（log|Z| 斜率 -0.068、相位 -6.6°、Nyq 斜率 0.755）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.581,
+   "threshold": 0.552,
+   "first_state": "A",
+   "first_rwp": 0.4407,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW），状态 A、Rwp 0.4407%，无需扩池。BIC 最优且通过可用门",
+  "n_fits": 5
+ },
+ "S034_K1W_v3": {
+  "id": "S034_K1W_v3",
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.4036,
+  "secs": 0.37,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "why": [
+    "Warburg 尾（log|Z| 斜率 -0.252、相位 -22.7°、Nyq 斜率 0.921）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.381,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.4036,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW），状态 A、Rwp 0.4036%，无需扩池。BIC 最优且通过可用门",
+  "n_fits": 3
+ },
+ "S004_K1_v3": {
+  "id": "S004_K1_v3",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.3598,
+  "secs": 44.69,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.249,
+   "threshold": 1.187,
+   "first_state": "A",
+   "first_rwp": 1.3598,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.360% > 1.187%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.360% > 1.187% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S025_K3_v4": {
+  "id": "S025_K3_v4",
+  "chosen": "V-K2-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.8442,
+  "secs": 21.82,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.84,
+   "threshold": 0.798,
+   "first_state": "A",
+   "first_rwp": 0.8442,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.844% > 0.798%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K2-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.844% > 0.798% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+  "n_fits": 23
+ },
+ "S037_K1W_v6": {
+  "id": "S037_K1W_v6",
+  "chosen": "V-K1-ZARC-W",
+  "state": "B",
+  "rwp_w_chosen": 0.8737,
+  "secs": 21.31,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "why": [
+    "Warburg 尾（log|Z| 斜率 -0.337、相位 -30.4°、Nyq 斜率 0.832）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.882,
+   "threshold": 0.838,
+   "first_state": "A",
+   "first_rwp": 0.8737,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.874% > 0.838%"
+   ],
+   "esc_pool_n": 21,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC-W",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 0.874% > 0.838% → 扩到二档筛选池 21 模型重拟。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 近优集合内简约优先（V-K1-ZARC-W 与可用最优 N-nested1-Ws ΔBIC=4.0<6）；争议谱已做 DE 全局复核",
+  "n_fits": 21
+ },
+ "S010_K1_v9": {
+  "id": "S010_K1_v9",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.7671,
+  "secs": 75.98,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.651,
+   "threshold": 0.618,
+   "first_state": "A",
+   "first_rwp": 0.7671,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.767% > 0.618%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.767% > 0.618% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S049_RW_v8": {
+  "id": "S049_RW_v8",
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4649,
+  "secs": 0.61,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "why": [
+    "Warburg 尾（log|Z| 斜率 -0.354、相位 -31.7°、Nyq 斜率 0.997）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.531,
+   "threshold": 0.504,
+   "first_state": "A",
+   "first_rwp": 0.4649,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW），状态 A、Rwp 0.4649%，无需扩池。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K1-ZARC-W 被剔除：CPE 指数贴界/R1 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±861%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.00262 Hz < f_min/2=0.005 Hz）；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L",
+  "n_fits": 4
+ },
+ "S052_K1L_v1": {
+  "id": "S052_K1L_v1",
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.8373,
+  "secs": 0.45,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "高频相位 84.9°（>8°）→ 加 V-K1/K2/K3-ZARC-L"
+   ],
+   "noise_est": 1.405,
+   "threshold": 1.335,
+   "first_state": "A",
+   "first_rwp": 0.8373,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L），状态 A、Rwp 0.8373%，无需扩池。BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 6
+ },
+ "S040_K1W_v9": {
+  "id": "S040_K1W_v9",
+  "chosen": "V-K1-ZARC-W",
+  "state": "B",
+  "rwp_w_chosen": 0.8718,
+  "secs": 35.76,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "Warburg 尾（log|Z| 斜率 -0.082、相位 -7.6°、Nyq 斜率 1.02）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.835,
+   "threshold": 0.793,
+   "first_state": "A",
+   "first_rwp": 0.8718,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.872% > 0.793%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC-W",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 0.872% > 0.793% → 扩到二档筛选池 23 模型重拟。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 近优集合内简约优先（V-K1-ZARC-W 与可用最优 N-nested1-Ws ΔBIC=2.7<6）；争议谱已做 DE 全局复核",
+  "n_fits": 23
+ },
+ "S055_K1L_v4": {
+  "id": "S055_K1L_v4",
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.4148,
+  "secs": 4.13,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "高频相位 86.8°（>8°）→ 加 V-K1/K2/K3-ZARC-L"
+   ],
+   "noise_est": 0.935,
+   "threshold": 0.888,
+   "first_state": "A",
+   "first_rwp": 0.4148,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L），状态 A、Rwp 0.4148%，无需扩池。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）、K3（无扩散）",
+  "n_fits": 6
+ },
+ "S058_K1L_v7": {
+  "id": "S058_K1L_v7",
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.9019,
+  "secs": 1.86,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "series_L": true,
+    "nested": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 7,
+   "why": [
+    "可见弧（峰 2）→ V-K1/K2/K3-ZARC 基座",
+    "高频相位 85.9°（>8°）→ 加 V-K1/K2/K3-ZARC-L",
+    "多峰且 |Z| 跨数量级 → 加 T16 嵌套候选"
+   ],
+   "noise_est": 1.248,
+   "threshold": 1.186,
+   "first_state": "A",
+   "first_rwp": 0.9019,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 7 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、T16_bmdrt_nested2），状态 A、Rwp 0.9019%，无需扩池。BIC 最优且通过可用门；告警：Rs 偏差 -21.7%；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 7
+ },
+ "S061_arcRL_v0": {
+  "id": "S061_arcRL_v0",
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.4875,
+  "secs": 3.47,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "loop": true,
+    "nested": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 6,
+   "why": [
+    "可见弧（峰 2）→ V-K1/K2/K3-ZARC 基座",
+    "有界 Im>0 回环带 [0.425, 0.45]（幅 0.0505 > 0.031，2 点）→ 加 P-arcRL / P-3arcRL",
+    "多峰且 |Z| 跨数量级 → 加 T16 嵌套候选"
+   ],
+   "noise_est": 1.034,
+   "threshold": 0.982,
+   "first_state": "A",
+   "first_rwp": 0.4875,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-arcRL、P-3arcRL、T16_bmdrt_nested2），状态 A、Rwp 0.4875%，无需扩池。BIC 最优且通过可用门",
+  "n_fits": 6
+ },
+ "S064_arcRL_v3": {
+  "id": "S064_arcRL_v3",
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 1.2705,
+  "secs": 2.8,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "loop": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "有界 Im>0 回环带 [0.3, 0.517]（幅 0.1933 > 0.048，14 点）→ 加 P-arcRL / P-3arcRL"
+   ],
+   "noise_est": 1.607,
+   "threshold": 1.527,
+   "first_state": "A",
+   "first_rwp": 1.2705,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-arcRL、P-3arcRL），状态 A、Rwp 1.2705%，无需扩池。BIC 最优且通过可用门；告警：n1 贴上界 1（该支路近乎开路/失效）；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±31%；95% CI 越界：Q1/n1（区间不可靠）；参数强相关（R1↔R2 ρ=0.9946）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 8
+ },
+ "S070_arcRL_v9": {
+  "id": "S070_arcRL_v9",
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.7661,
+  "secs": 7.24,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "loop": true,
+    "nested": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 6,
+   "why": [
+    "可见弧（峰 2）→ V-K1/K2/K3-ZARC 基座",
+    "有界 Im>0 回环带 [0.433, 0.483]（幅 0.0951 > 0.032，4 点）→ 加 P-arcRL / P-3arcRL",
+    "多峰且 |Z| 跨数量级 → 加 T16 嵌套候选"
+   ],
+   "noise_est": 1.057,
+   "threshold": 1.004,
+   "first_state": "A",
+   "first_rwp": 0.7661,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-arcRL、P-3arcRL、T16_bmdrt_nested2），状态 A、Rwp 0.7661%，无需扩池。BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.8%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 6
+ },
+ "S043_RW_v2": {
+  "id": "S043_RW_v2",
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 1.6024,
+  "secs": 35.72,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "why": [
+    "Warburg 尾（log|Z| 斜率 -0.423、相位 -37.3°、Nyq 斜率 0.991）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 1.419,
+   "threshold": 1.348,
+   "first_state": "A",
+   "first_rwp": 1.6024,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.602% > 1.348%"
+   ],
+   "esc_pool_n": 21,
+   "esc_policy": "screened",
+   "esc_chosen": "P-RW",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 1.602% > 1.348% → 扩到二档筛选池 21 模型重拟。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门",
+  "n_fits": 21
+ },
+ "S046_RW_v5": {
+  "id": "S046_RW_v5",
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 1.326,
+  "secs": 35.76,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "why": [
+    "Warburg 尾（log|Z| 斜率 -0.31、相位 -27.7°、Nyq 斜率 0.984）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.913,
+   "threshold": 0.867,
+   "first_state": "A",
+   "first_rwp": 1.326,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.326% > 0.867%"
+   ],
+   "esc_pool_n": 21,
+   "esc_policy": "screened",
+   "esc_chosen": "P-RW",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 1.326% > 0.867% → 扩到二档筛选池 21 模型重拟。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门",
+  "n_fits": 21
+ },
+ "S076_arc3RL_v5": {
+  "id": "S076_arc3RL_v5",
+  "chosen": "P-3arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.4655,
+  "secs": 26.4,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.41,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.6263,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.626% > 0.500%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-3arcRL",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.626% > 0.500% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R1 标准误 ±45%",
+  "n_fits": 23
+ },
+ "S079_arc3RL_v8": {
+  "id": "S079_arc3RL_v8",
+  "chosen": "P-3arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.4298,
+  "secs": 25.33,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.005,
+   "threshold": 0.955,
+   "first_state": "B",
+   "first_rwp": 2.1237,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 2.124% > 0.955%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-3arcRL",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 2.124% > 0.955% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）",
+  "n_fits": 26
+ },
+ "S085_nested1_v4": {
+  "id": "S085_nested1_v4",
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.8365,
+  "secs": 1.8,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.041,
+   "threshold": 0.989,
+   "first_state": "A",
+   "first_rwp": 0.8365,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.8365%，无需扩池。BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 -0.6%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 3
+ },
+ "S073_arc3RL_v2": {
+  "id": "S073_arc3RL_v2",
+  "chosen": "P-3arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.428,
+  "secs": 39.0,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.495,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.6488,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.649% > 0.500%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-3arcRL",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.649% > 0.500% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：R2 标准误 ±24%",
+  "n_fits": 23
+ },
+ "S091_p03_v0": {
+  "id": "S091_p03_v0",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.389,
+  "secs": 1.94,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.694,
+   "threshold": 0.659,
+   "first_state": "B",
+   "first_rwp": 0.389,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 B、Rwp 0.389%，无需扩池。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9851≥0.98），降维待 ΔBIC/RWP 证据判定；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 6
+ },
+ "S082_nested1_v1": {
+  "id": "S082_nested1_v1",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.3299,
+  "secs": 40.74,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.317,
+   "threshold": 1.251,
+   "first_state": "A",
+   "first_rwp": 1.3299,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.330% > 1.251%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.330% > 1.251% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S067_arcRL_v6": {
+  "id": "S067_arcRL_v6",
+  "chosen": "P-arcRL",
+  "state": "B",
+  "rwp_w_chosen": 1.2712,
+  "secs": 81.56,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.258,
+   "threshold": 1.195,
+   "first_state": "C",
+   "first_rwp": 17.3236,
+   "escalated": true,
+   "esc_reason": [
+    "首轮状态 C 不可采纳",
+    "Rwp 17.324% > 1.195%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcRL",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳、Rwp 17.324% > 1.195% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门",
+  "n_fits": 23
+ },
+ "S088_nested1_v7": {
+  "id": "S088_nested1_v7",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.8291,
+  "secs": 43.83,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.721,
+   "threshold": 0.685,
+   "first_state": "B",
+   "first_rwp": 0.8291,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.829% > 0.685%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.829% > 0.685% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "n_fits": 26
+ },
+ "S100_p03_v9": {
+  "id": "S100_p03_v9",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.3602,
+  "secs": 15.81,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "Warburg 尾（log|Z| 斜率 -0.199、相位 -18.8°、Nyq 斜率 -0.433）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.41,
+   "threshold": 0.5,
+   "first_state": "B",
+   "first_rwp": 0.3602,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW），状态 B、Rwp 0.3602%，无需扩池。BIC 最优且通过可用门；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.0%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 8
+ },
+ "S094_p03_v3": {
+  "id": "S094_p03_v3",
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.4574,
+  "secs": 52.36,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.351,
+   "threshold": 1.283,
+   "first_state": "A",
+   "first_rwp": 1.4574,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.457% > 1.283%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K1-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.457% > 1.283% → 扩到二档筛选池 23 模型重拟。BIC 近优集合内简约优先（V-K1-ZARC 与可用最优 V-K1-ZARC-W ΔBIC=0.5<6）；争议谱已做 DE 全局复核；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.1%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 23
+ },
+ "S103_p39_v2": {
+  "id": "S103_p39_v2",
+  "chosen": "P-arcLpar",
+  "state": "A",
+  "rwp_w_chosen": 0.4111,
+  "secs": 32.48,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "loop": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "有界 Im>0 回环带 [0.35, 0.5]（幅 0.0441 > 0.020，10 点）→ 加 P-arcRL / P-3arcRL"
+   ],
+   "noise_est": 0.638,
+   "threshold": 0.606,
+   "first_state": "C",
+   "first_rwp": 7.1637,
+   "escalated": true,
+   "esc_reason": [
+    "首轮状态 C 不可采纳",
+    "Rwp 7.164% > 0.606%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcLpar",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳、Rwp 7.164% > 0.606% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：Rs 偏差 -10.4%；争议谱已做 DE 全局复核；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.0%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 23
+ },
+ "S097_p03_v6": {
+  "id": "S097_p03_v6",
+  "chosen": "N-nested2-R",
+  "state": "A",
+  "rwp_w_chosen": 0.4296,
+  "secs": 43.95,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.604,
+   "threshold": 0.574,
+   "first_state": "C",
+   "first_rwp": 0.946,
+   "escalated": true,
+   "esc_reason": [
+    "首轮状态 C 不可采纳",
+    "Rwp 0.946% > 0.574%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "N-nested2-R",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳、Rwp 0.946% > 0.574% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：Rs 偏差 -22.1%；参数强相关（R2↔R1 ρ=0.9998）",
+  "n_fits": 23
+ },
+ "S106_p39_v5": {
+  "id": "S106_p39_v5",
+  "chosen": "T17_bmdrt_nested1",
+  "state": "B",
+  "rwp_w_chosen": 0.4302,
+  "secs": 34.33,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.485,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 9.0325,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 9.032% > 0.500%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "T17_bmdrt_nested1",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 9.032% > 0.500% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.1%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 23
+ },
+ "S115_p40_v4": {
+  "id": "S115_p40_v4",
+  "chosen": "V-K2-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.5171,
+  "secs": 21.61,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.477,
+   "threshold": 1.403,
+   "first_state": "A",
+   "first_rwp": 1.5171,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 1.517% > 1.403%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "V-K2-ZARC",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.517% > 1.403% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：R2 标准误 ±25%；95% CI 越界：n2（区间不可靠）；参数强相关（R2↔R1 ρ=0.9925）；BIC 最优的 N-nested1-Ws 被剔除：Rs 偏差 -30.7% >25%；争议谱已做 DE 全局复核",
+  "n_fits": 23
+ },
+ "S112_p40_v1": {
+  "id": "S112_p40_v1",
+  "chosen": "P-arcRL-mix",
+  "state": "A",
+  "rwp_w_chosen": 0.8576,
+  "secs": 43.64,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "Warburg 尾（log|Z| 斜率 -0.285、相位 -24.8°、Nyq 斜率 0.045）→ 加 V-K1-ZARC-W / P-RW"
+   ],
+   "noise_est": 0.865,
+   "threshold": 0.822,
+   "first_state": "A",
+   "first_rwp": 2.8569,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 2.857% > 0.822%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcRL-mix",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 2.857% > 0.822% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：n2 贴上界 1（该支路近乎开路/失效）；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±21%；95% CI 越界：n2（区间不可靠）",
+  "n_fits": 23
+ },
+ "S109_p39_v8": {
+  "id": "S109_p39_v8",
+  "chosen": "T17_bmdrt_nested1",
+  "state": "B",
+  "rwp_w_chosen": 0.3884,
+  "secs": 69.41,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 1.126,
+   "threshold": 1.07,
+   "first_state": "B",
+   "first_rwp": 13.8588,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 13.859% > 1.070%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "T17_bmdrt_nested1",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 13.859% > 1.070% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；争议谱已做 DE 全局复核；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.3%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚",
+  "n_fits": 23
+ },
+ "S127_p3branch_v6": {
+  "id": "S127_p3branch_v6",
+  "chosen": "P-3branch",
+  "state": "A",
+  "rwp_w_chosen": 0.3855,
+  "secs": 5.9,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "低频 Im>0 占比 1.0、中位幅 0.0667 → 加 P 族并列候选"
+   ],
+   "noise_est": 0.494,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.3855,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 7 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-3branch、P-ads、P-arcRL、P-3arcRL），状态 A、Rwp 0.3855%，无需扩池。BIC 最优且通过可用门；告警：95% CI 越界：Q2/n2（区间不可靠）；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 7
+ },
+ "S118_p40_v7": {
+  "id": "S118_p40_v7",
+  "chosen": "P-arcRL-mix",
+  "state": "A",
+  "rwp_w_chosen": 0.4212,
+  "secs": 44.82,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.581,
+   "threshold": 0.552,
+   "first_state": "A",
+   "first_rwp": 0.5792,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.579% > 0.552%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcRL-mix",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.579% > 0.552% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9927≥0.98），降维待 ΔBIC/RWP 证据判定；多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±20%；95% CI 越界：n2（区间不可靠）；参数强相关（R2↔R1 ρ=0.9971）；BIC 最优的 P-3branch 被剔除：R2 标准误 ±83%（该电阻不可辨识）；争议谱已做 DE 全局复核",
+  "n_fits": 23
+ },
+ "S124_p3branch_v3": {
+  "id": "S124_p3branch_v3",
+  "chosen": "P-arcLpar",
+  "state": "B",
+  "rwp_w_chosen": 0.4078,
+  "secs": 36.61,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座",
+    "低频 Im>0 占比 1.0、中位幅 0.0363 → 加 P 族并列候选"
+   ],
+   "noise_est": 0.607,
+   "threshold": 0.577,
+   "first_state": "C",
+   "first_rwp": 23.7289,
+   "escalated": true,
+   "esc_reason": [
+    "首轮状态 C 不可采纳",
+    "Rwp 23.729% > 0.577%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcLpar",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 7 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-3branch、P-ads、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳、Rwp 23.729% > 0.577% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S133_pads_v2": {
+  "id": "S133_pads_v2",
+  "chosen": "P-3branch",
+  "state": "A",
+  "rwp_w_chosen": 0.3815,
+  "secs": 21.05,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.398,
+   "threshold": 0.5,
+   "first_state": "B",
+   "first_rwp": 0.5157,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.516% > 0.500%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-3branch",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.516% > 0.500% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：n2 贴上界 1（该支路近乎开路/失效）；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R1 标准误 ±49%；R2 标准误 ±48%；95% CI 越界：Q2/n2（区间不可靠）；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S139_pads_v8": {
+  "id": "S139_pads_v8",
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4714,
+  "secs": 2.5,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.848,
+   "threshold": 0.806,
+   "first_state": "A",
+   "first_rwp": 0.4714,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4714%，无需扩池。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 3
+ },
+ "S136_pads_v5": {
+  "id": "S136_pads_v5",
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4284,
+  "secs": 3.08,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.429,
+   "threshold": 0.5,
+   "first_state": "A",
+   "first_rwp": 0.4284,
+   "escalated": false,
+   "esc_reason": []
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4284%，无需扩池。BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+  "n_fits": 3
+ },
+ "S121_p3branch_v0": {
+  "id": "S121_p3branch_v0",
+  "chosen": "P-arcLpar",
+  "state": "A",
+  "rwp_w_chosen": 0.4267,
+  "secs": 59.74,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.863,
+   "threshold": 0.82,
+   "first_state": "A",
+   "first_rwp": 0.9164,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 0.916% > 0.820%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcLpar",
+   "esc_state": "A"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.916% > 0.820% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；告警：R2 标准误 ±24%；C4 剪枝跳过 K3（无扩散）",
+  "n_fits": 23
+ },
+ "S130_p3branch_v9": {
+  "id": "S130_p3branch_v9",
+  "chosen": "P-arcLpar",
+  "state": "B",
+  "rwp_w_chosen": 0.7338,
+  "secs": 36.21,
+  "route": {
+   "token": "AUTO",
+   "policy": "fingerprint_v3",
+   "flags": {
+    "arc": true
+   },
+   "first_pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "why": [
+    "可见弧（峰 1）→ V-K1/K2/K3-ZARC 基座"
+   ],
+   "noise_est": 0.861,
+   "threshold": 0.818,
+   "first_state": "B",
+   "first_rwp": 2.4773,
+   "escalated": true,
+   "esc_reason": [
+    "Rwp 2.477% > 0.818%"
+   ],
+   "esc_pool_n": 23,
+   "esc_policy": "screened",
+   "esc_chosen": "P-arcLpar",
+   "esc_state": "B"
+  },
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 2.477% > 0.818% → 扩到二档筛选池 23 模型重拟。BIC 最优且通过可用门；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）",
+  "n_fits": 26
+ }
+}

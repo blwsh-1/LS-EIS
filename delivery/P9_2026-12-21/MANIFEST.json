@@ -1,0 +1,157 @@
+{
+ "generated": "2026-12-22 13:35:22",
+ "n_files": 30,
+ "total_bytes": 1463690,
+ "files": [
+  {
+   "path": "01_report/P9_ACCEPTANCE_2026-12-21.md",
+   "bytes": 14629,
+   "sha1": "3a6b8726ad69829b80886693b9e0ddb4df7fc55e"
+  },
+  {
+   "path": "01_report/P9_FINAL_REVIEW_2026-12-21.md",
+   "bytes": 21319,
+   "sha1": "e6711d59d6143347813ee3588c09bfa238d40f50"
+  },
+  {
+   "path": "01_report/P9_PRODUCTION_CONFIG_AND_THRESHOLDS.md",
+   "bytes": 11474,
+   "sha1": "7748c32153e2798727827105c857451b4f3a0323"
+  },
+  {
+   "path": "01_report/P9_TASK_BOOK_2026-12-21.md",
+   "bytes": 24447,
+   "sha1": "d47dc5338ee25e6da80ff70d540db58cb78039b8"
+  },
+  {
+   "path": "02_regression_data/README.md",
+   "bytes": 4020,
+   "sha1": "5cd4f58c9ef3cfc636cfd775abd9d2fa27215970"
+  },
+  {
+   "path": "02_regression_data/delivery_metrics.json",
+   "bytes": 14561,
+   "sha1": "8ab43961ed625aee22452ac4484d41281ae6df23"
+  },
+  {
+   "path": "02_regression_data/per_spectrum_analysis.md",
+   "bytes": 5935,
+   "sha1": "28259553b8e49a152faee827c1f5247ab9b27d2c"
+  },
+  {
+   "path": "02_regression_data/route_auto_gaps20.json",
+   "bytes": 22416,
+   "sha1": "22872b08606b6168690a3b113196c283fc23d095"
+  },
+  {
+   "path": "02_regression_data/route_auto_gaps20_p9.json",
+   "bytes": 57960,
+   "sha1": "ccdacc65a5430294e53f0f8337652a5a5d09af45"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22.json",
+   "bytes": 144945,
+   "sha1": "c6eb888c8a527c67d7a06da8a3b299b5971b49ff"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22_p9.json",
+   "bytes": 183058,
+   "sha1": "22156a6586d004c16283b673db7a933770772a04"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22_p9_rollback_ab.json",
+   "bytes": 165681,
+   "sha1": "0499489bd12f2774a124f06a6fb557c1d3eeabfb"
+  },
+  {
+   "path": "02_regression_data/route_auto_synth140.json",
+   "bytes": 142861,
+   "sha1": "29f8b37de6b23b31ec152e480df239258f95b934"
+  },
+  {
+   "path": "02_regression_data/route_auto_synth140_p9.json",
+   "bytes": 381981,
+   "sha1": "f53ef6dfe7039b0c26d552d17891646fa72d2ae5"
+  },
+  {
+   "path": "03_early_stop_code/POOL_AND_BATCHES.md",
+   "bytes": 6080,
+   "sha1": "8e9dab4ae757ac12ab00ade6f7e4bb487ab6d48d"
+  },
+  {
+   "path": "03_early_stop_code/README.md",
+   "bytes": 5636,
+   "sha1": "7418612be0674b04f644c47e106adf47322120b0"
+  },
+  {
+   "path": "03_early_stop_code/fit_cache.py",
+   "bytes": 6716,
+   "sha1": "e3ca45bd7a166ea8e87151bde1ccc900f2d714ae"
+  },
+  {
+   "path": "03_early_stop_code/fit_route.py",
+   "bytes": 42189,
+   "sha1": "81dcffa4f8daabef62da8cdfcba51136ae36eb90"
+  },
+  {
+   "path": "03_early_stop_code/fit_route_p9_blocks.py.txt",
+   "bytes": 22651,
+   "sha1": "d859ffe91f29ff3638a137feb95054c7251a091e"
+  },
+  {
+   "path": "03_early_stop_code/pool_and_batches.json",
+   "bytes": 5085,
+   "sha1": "06ce9c84424ace49729e42c894672f30d73bf149"
+  },
+  {
+   "path": "03_early_stop_code/test_route.py",
+   "bytes": 25771,
+   "sha1": "a8b545f389483d746c2b057289a846827b9efb20"
+  },
+  {
+   "path": "04_supplementary/8deg_sensitivity_scan.md",
+   "bytes": 4425,
+   "sha1": "fd36afd0bebd5b6f0d4f2632cd96e3897346db92"
+  },
+  {
+   "path": "04_supplementary/S066_batch1_batch2_detail.json",
+   "bytes": 11692,
+   "sha1": "18e7fcc8d3015635f915d6b832f17075738327a6"
+  },
+  {
+   "path": "04_supplementary/S066_batch1_batch2_detail.md",
+   "bytes": 5085,
+   "sha1": "8d09cf7e4e314273b5c38c4c49c2d6e1043370fd"
+  },
+  {
+   "path": "04_supplementary/bench_101_baseline_report.md",
+   "bytes": 5272,
+   "sha1": "3ef3cd542a41d35a07ab2cff43724a4bc32e7c37"
+  },
+  {
+   "path": "04_supplementary/p9_8deg_scan.json",
+   "bytes": 7045,
+   "sha1": "89591a02a8c0ac1f23fd2d1b38975ec902ba97fd"
+  },
+  {
+   "path": "04_supplementary/p9_early_stop_verify.json",
+   "bytes": 70147,
+   "sha1": "3623f316128c75389e13eb2066c005b6ea00f380"
+  },
+  {
+   "path": "04_supplementary/real22_model_selection_changes.json",
+   "bytes": 37070,
+   "sha1": "acb1e3149584ac5225b69de7b61f7cecd4585e10"
+  },
+  {
+   "path": "04_supplementary/real22_model_selection_changes.md",
+   "bytes": 8780,
+   "sha1": "b2759d8db701e0ef237a79b03459ae435d51d82d"
+  },
+  {
+   "path": "README.md",
+   "bytes": 4759,
+   "sha1": "c75f22fb330a1de71f7cf183717425923a4c4364"
+  }
+ ]
+}

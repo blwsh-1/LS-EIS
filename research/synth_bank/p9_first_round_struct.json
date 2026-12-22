@@ -1,0 +1,5329 @@
+{
+ "G02_p32": {
+  "id": "G02_p32",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.51,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 0.4448,
+  "acf": 0.243,
+  "band": {
+   "low": 0.487,
+   "mid": 0.45,
+   "high": 0.39
+  },
+  "band_max_ratio": 0.95,
+  "trend": 0.07,
+  "run": 0.066,
+  "maxpt": 0.811,
+  "secs": 0.84,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G01_p18b": {
+  "id": "G01_p18b",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.581,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.8824,
+  "acf": 0.788,
+  "band": {
+   "low": 1.165,
+   "mid": 0.769,
+   "high": 0.598
+  },
+  "band_max_ratio": 2.01,
+  "trend": 0.356,
+  "run": 0.23,
+  "maxpt": 2.093,
+  "secs": 1.0,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R2 标准误 ±75%（该电阻不可辨识）；R2/Q2 峰位 0.0269 Hz < f_min"
+ },
+ "G03_p33": {
+  "id": "G03_p33",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.452,
+  "state": "A",
+  "chosen": "T16_bmdrt_nested2",
+  "rwp_w": 0.9803,
+  "acf": 0.701,
+  "band": {
+   "low": 0.686,
+   "mid": 0.778,
+   "high": 1.354
+  },
+  "band_max_ratio": 3.0,
+  "trend": 0.211,
+  "run": 0.164,
+  "maxpt": 2.221,
+  "secs": 6.78,
+  "reason": "BIC 最优且通过可用门；告警：条件数 2.4e+11（参数尺度病态，CI 可能偏窄）；参数强相关（R2↔R_ad ρ=1.0000）；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）；更优但被剔除：V-K2-ZARC（Q 贴界（对数空间））"
+ },
+ "G04_p44a": {
+  "id": "G04_p44a",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true,
+   "nested": true
+  },
+  "noise_est": 0.579,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 7.06,
+  "reason": "无候选通过可用门（共 6 条）：BIC 最优 T16_bmdrt_nested2 被剔除：CPE 指数贴界/弧尾外推（最慢过程峰位 0.0316 Hz < f_min/2=0.05 Hz）；V-K3-ZARC: Q 贴界（对数空间）/R1 标准误 ±22515%（该电阻不可辨识）/R2 标准误 ±71%（该电阻不可辨识）/R3 标准误 ±22504%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0."
+ },
+ "G07_p40": {
+  "id": "G07_p40",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.641,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 1.8931,
+  "acf": 0.893,
+  "band": {
+   "low": 3.093,
+   "mid": 0.848,
+   "high": 0.405
+  },
+  "band_max_ratio": 4.83,
+  "trend": 0.167,
+  "run": 0.18,
+  "maxpt": 4.789,
+  "secs": 1.16,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R2 标准误 ±32%；95% CI 越界：n1（区间不可靠）；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.3%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "G09_p41": {
+  "id": "G09_p41",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.52,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 12.7539,
+  "acf": 0.959,
+  "band": {
+   "low": 10.474,
+   "mid": 18.605,
+   "high": 5.896
+  },
+  "band_max_ratio": 35.78,
+  "trend": 0.223,
+  "run": 0.295,
+  "maxpt": 21.438,
+  "secs": 1.84,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 12.75% 是全池最优 2.94% 的 4.3 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 T16_bmdrt_nested2 被剔除：多起点不稳（最优起点占比 0.25）；更优但被剔除：V-K2-ZARC（Q 贴界（对数空间））；"
+ },
+ "G10_p45a": {
+  "id": "G10_p45a",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.513,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.9985,
+  "acf": 0.836,
+  "band": {
+   "low": 2.023,
+   "mid": 2.604,
+   "high": 1.05
+  },
+  "band_max_ratio": 5.08,
+  "trend": 0.14,
+  "run": 0.311,
+  "maxpt": 3.855,
+  "secs": 0.62,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 2.00% 是全池最优 0.96% 的 2.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：多弧 τ 间距 0.25 dec 重合退化；中段对照：中段（结构证据）2.60% vs V-K2-ZARC 1.1"
+ },
+ "G11_p45d": {
+  "id": "G11_p45d",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.566,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 13.7788,
+  "acf": 0.952,
+  "band": {
+   "low": 9.203,
+   "mid": 16.274,
+   "high": 15.01
+  },
+  "band_max_ratio": 28.75,
+  "trend": 0.11,
+  "run": 0.311,
+  "maxpt": 18.5,
+  "secs": 0.51,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：Rs 偏差 -13.3%"
+ },
+ "G12_p28_1": {
+  "id": "G12_p28_1",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.593,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4514,
+  "acf": 0.34,
+  "band": {
+   "low": 0.404,
+   "mid": 0.451,
+   "high": 0.497
+  },
+  "band_max_ratio": 0.84,
+  "trend": 0.121,
+  "run": 0.082,
+  "maxpt": 0.96,
+  "secs": 4.99,
+  "reason": "BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 -0.3%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "G13_p28_2": {
+  "id": "G13_p28_2",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.563,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4036,
+  "acf": 0.263,
+  "band": {
+   "low": 0.334,
+   "mid": 0.469,
+   "high": 0.401
+  },
+  "band_max_ratio": 0.83,
+  "trend": 0.218,
+  "run": 0.098,
+  "maxpt": 0.918,
+  "secs": 1.25,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G14_p28_3": {
+  "id": "G14_p28_3",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.49,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.5963,
+  "acf": 0.224,
+  "band": {
+   "low": 0.423,
+   "mid": 0.552,
+   "high": 0.769
+  },
+  "band_max_ratio": 1.57,
+  "trend": 0.047,
+  "run": 0.164,
+  "maxpt": 1.29,
+  "secs": 2.99,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R1 标准误 ±74%（该电阻不可辨识）"
+ },
+ "G15_p06": {
+  "id": "G15_p06",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.757,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.7303,
+  "acf": 0.389,
+  "band": {
+   "low": 0.577,
+   "mid": 1.018,
+   "high": 0.491
+  },
+  "band_max_ratio": 1.34,
+  "trend": 0.245,
+  "run": 0.148,
+  "maxpt": 1.697,
+  "secs": 0.91,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R1 标准误 ±70%（该电阻不可辨识）/R2 标准误 ±78%（该电阻不可辨识）/多弧 τ 间距 0.11 dec 重合退化；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G08_p25": {
+  "id": "G08_p25",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.874,
+  "state": "A",
+  "chosen": "P-3branch",
+  "rwp_w": 0.3999,
+  "acf": 0.462,
+  "band": {
+   "low": 0.352,
+   "mid": 0.341,
+   "high": 0.491
+  },
+  "band_max_ratio": 0.56,
+  "trend": 0.047,
+  "run": 0.082,
+  "maxpt": 0.887,
+  "secs": 14.44,
+  "reason": "BIC 最优且通过可用门；告警：R1 贴上界 1e+07（该支路近乎开路/失效）；n2 贴上界 1（该支路近乎开路/失效）；R2 贴上界 1e+07（该支路近乎开路/失效）；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；条件数 6.7e+07（参数尺度病态，CI 可能偏窄）；95% CI 越界：R1/R2（区间不可靠）；BIC 最优的 P-arcRL "
+ },
+ "G16_p19": {
+  "id": "G16_p19",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.485,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4615,
+  "acf": 0.29,
+  "band": {
+   "low": 0.485,
+   "mid": 0.478,
+   "high": 0.417
+  },
+  "band_max_ratio": 1.0,
+  "trend": 0.101,
+  "run": 0.066,
+  "maxpt": 1.265,
+  "secs": 1.97,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G06_p39": {
+  "id": "G06_p39",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true
+  },
+  "noise_est": 0.609,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 9.2707,
+  "acf": 0.929,
+  "band": {
+   "low": 11.679,
+   "mid": 10.55,
+   "high": 2.762
+  },
+  "band_max_ratio": 19.18,
+  "trend": 0.311,
+  "run": 0.262,
+  "maxpt": 20.539,
+  "secs": 24.99,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 9.27% 是全池最优 2.38% 的 3.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；9"
+ },
+ "G17_p48c": {
+  "id": "G17_p48c",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.581,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 13.9604,
+  "acf": 0.979,
+  "band": {
+   "low": 16.858,
+   "mid": 15.271,
+   "high": 7.926
+  },
+  "band_max_ratio": 29.02,
+  "trend": 0.437,
+  "run": 0.311,
+  "maxpt": 18.567,
+  "secs": 6.14,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 13.96% 是全池最优 0.46% 的 30.4 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/R2 标准误 ±50%（该电阻不可辨识）；更优但被剔除：T16_bmdrt_nested"
+ },
+ "G20_p51g": {
+  "id": "G20_p51g",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.564,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 3.0028,
+  "acf": 0.916,
+  "band": {
+   "low": 3.626,
+   "mid": 3.663,
+   "high": 0.524
+  },
+  "band_max_ratio": 6.49,
+  "trend": 0.113,
+  "run": 0.295,
+  "maxpt": 6.749,
+  "secs": 0.88,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G05_p44b": {
+  "id": "G05_p44b",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.94,
+  "state": "A",
+  "chosen": "P-3branch",
+  "rwp_w": 0.4001,
+  "acf": 0.266,
+  "band": {
+   "low": 0.365,
+   "mid": 0.37,
+   "high": 0.46
+  },
+  "band_max_ratio": 0.49,
+  "trend": 0.048,
+  "run": 0.098,
+  "maxpt": 0.835,
+  "secs": 29.41,
+  "reason": "BIC 最优且通过可用门；告警：n1 贴上界 1（该支路近乎开路/失效）；CPE 指数接近理想电容（n=0.9993≥0.98），降维待 ΔBIC/RWP 证据判定；R3 标准误 ±49%；95% CI 越界：n1/n2（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G19_p50e": {
+  "id": "G19_p50e",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.721,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 0.3787,
+  "acf": 0.482,
+  "band": {
+   "low": 0.423,
+   "mid": 0.312,
+   "high": 0.39
+  },
+  "band_max_ratio": 0.59,
+  "trend": 0.117,
+  "run": 0.098,
+  "maxpt": 0.868,
+  "secs": 4.72,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9998≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "G18_p48d": {
+  "id": "G18_p48d",
+  "kind": "gaps",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.775,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 15.22,
+  "reason": "无候选通过可用门（共 10 条）：BIC 最优 P-3branch 被剔除：R2 标准误 ±741%（该电阻不可辨识）；P-ads: R1 标准误 ±4039%（该电阻不可辨识）/R2 标准误 ±676%（该电阻不可辨识）/R3 标准误 ±3510%（该电阻不可辨识）；P-arcRL: CPE 指数贴界/R2 贴下界（该弧退化成短路，参数不被数据需要）/Rs 标准误 ±79%（该电阻不可辨识）；建"
+ },
+ "S002_K1_v1": {
+  "id": "S002_K1_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.359,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.4396,
+  "acf": 0.354,
+  "band": {
+   "low": 1.52,
+   "mid": 1.555,
+   "high": 1.217
+  },
+  "band_max_ratio": 1.14,
+  "trend": 0.118,
+  "run": 0.082,
+  "maxpt": 2.636,
+  "secs": 0.67,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S001_K1_v0": {
+  "id": "S001_K1_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.521,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.3511,
+  "acf": 0.412,
+  "band": {
+   "low": 0.399,
+   "mid": 0.285,
+   "high": 0.356
+  },
+  "band_max_ratio": 0.77,
+  "trend": 0.155,
+  "run": 0.195,
+  "maxpt": 0.714,
+  "secs": 1.12,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S004_K1_v3": {
+  "id": "S004_K1_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.249,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.3598,
+  "acf": 0.328,
+  "band": {
+   "low": 1.455,
+   "mid": 1.538,
+   "high": 1.025
+  },
+  "band_max_ratio": 1.23,
+  "trend": 0.135,
+  "run": 0.066,
+  "maxpt": 3.139,
+  "secs": 2.15,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S005_K1_v4": {
+  "id": "S005_K1_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.905,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4022,
+  "acf": 0.33,
+  "band": {
+   "low": 0.36,
+   "mid": 0.388,
+   "high": 0.452
+  },
+  "band_max_ratio": 0.5,
+  "trend": 0.134,
+  "run": 0.195,
+  "maxpt": 0.696,
+  "secs": 1.82,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S003_K1_v2": {
+  "id": "S003_K1_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.378,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.3963,
+  "acf": 0.392,
+  "band": {
+   "low": 0.37,
+   "mid": 0.43,
+   "high": 0.388
+  },
+  "band_max_ratio": 1.14,
+  "trend": 0.028,
+  "run": 0.098,
+  "maxpt": 0.893,
+  "secs": 2.95,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S008_K1_v7": {
+  "id": "S008_K1_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.673,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.434,
+  "acf": 0.48,
+  "band": {
+   "low": 0.466,
+   "mid": 0.424,
+   "high": 0.409
+  },
+  "band_max_ratio": 0.69,
+  "trend": 0.051,
+  "run": 0.082,
+  "maxpt": 0.891,
+  "secs": 1.01,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S009_K1_v8": {
+  "id": "S009_K1_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.797,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4834,
+  "acf": 0.328,
+  "band": {
+   "low": 0.389,
+   "mid": 0.495,
+   "high": 0.553
+  },
+  "band_max_ratio": 0.69,
+  "trend": 0.104,
+  "run": 0.171,
+  "maxpt": 1.125,
+  "secs": 0.98,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9963≥0.98），降维待 ΔBIC/RWP 证据判定；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S007_K1_v6": {
+  "id": "S007_K1_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.441,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 3.38,
+  "reason": "无候选通过可用门（共 3 条）：BIC 最优 V-K1-ZARC 被剔除：Q 贴界（对数空间）；V-K2-ZARC: Q 贴界（对数空间）/R2 贴下界（该弧退化成短路，参数不被数据需要）/R2 标准误 ±506%（该电阻不可辨识）/多弧 τ 间距 0.19 dec 重合退化；V-K3-ZARC: C4 剪枝：V-K2-ZARC 的 max_corr=0.9998≥0.995 已共线，K3 不再单"
+ },
+ "S011_K2_v0": {
+  "id": "S011_K2_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.546,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.4801,
+  "acf": 0.279,
+  "band": {
+   "low": 0.525,
+   "mid": 0.504,
+   "high": 0.403
+  },
+  "band_max_ratio": 0.96,
+  "trend": 0.064,
+  "run": 0.073,
+  "maxpt": 1.124,
+  "secs": 2.73,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S006_K1_v5": {
+  "id": "S006_K1_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.533,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4126,
+  "acf": 0.365,
+  "band": {
+   "low": 0.448,
+   "mid": 0.423,
+   "high": 0.359
+  },
+  "band_max_ratio": 0.84,
+  "trend": 0.047,
+  "run": 0.082,
+  "maxpt": 0.987,
+  "secs": 5.69,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S010_K1_v9": {
+  "id": "S010_K1_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.651,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.7671,
+  "acf": 0.392,
+  "band": {
+   "low": 0.884,
+   "mid": 0.683,
+   "high": 0.712
+  },
+  "band_max_ratio": 1.36,
+  "trend": 0.026,
+  "run": 0.098,
+  "maxpt": 1.432,
+  "secs": 3.51,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S014_K2_v3": {
+  "id": "S014_K2_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.421,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.433,
+  "acf": 0.244,
+  "band": {
+   "low": 0.376,
+   "mid": 0.471,
+   "high": 0.449
+  },
+  "band_max_ratio": 1.12,
+  "trend": 0.053,
+  "run": 0.082,
+  "maxpt": 1.012,
+  "secs": 0.31,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R1↔R2 ρ=0.9961）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S016_K2_v5": {
+  "id": "S016_K2_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.539,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.4387,
+  "acf": 0.235,
+  "band": {
+   "low": 0.457,
+   "mid": 0.417,
+   "high": 0.441
+  },
+  "band_max_ratio": 0.85,
+  "trend": 0.096,
+  "run": 0.098,
+  "maxpt": 0.928,
+  "secs": 1.79,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9922≥0.98），降维待 ΔBIC/RWP 证据判定；BIC 前瞻：K3 档最好 rms 只比 K2 好 4.5%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S015_K2_v4": {
+  "id": "S015_K2_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.834,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.405,
+  "acf": 0.383,
+  "band": {
+   "low": 0.453,
+   "mid": 0.335,
+   "high": 0.414
+  },
+  "band_max_ratio": 0.54,
+  "trend": 0.104,
+  "run": 0.122,
+  "maxpt": 0.847,
+  "secs": 1.95,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R1↔R2 ρ=0.9928）"
+ },
+ "S013_K2_v2": {
+  "id": "S013_K2_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.425,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.4157,
+  "acf": 0.367,
+  "band": {
+   "low": 0.454,
+   "mid": 0.381,
+   "high": 0.406
+  },
+  "band_max_ratio": 1.07,
+  "trend": 0.025,
+  "run": 0.066,
+  "maxpt": 0.843,
+  "secs": 3.08,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S012_K2_v1": {
+  "id": "S012_K2_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.356,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.3766,
+  "acf": 0.325,
+  "band": {
+   "low": 0.342,
+   "mid": 0.38,
+   "high": 0.408
+  },
+  "band_max_ratio": 1.15,
+  "trend": 0.091,
+  "run": 0.066,
+  "maxpt": 0.831,
+  "secs": 4.23,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S017_K2_v6": {
+  "id": "S017_K2_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.743,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.7564,
+  "acf": 0.219,
+  "band": {
+   "low": 0.692,
+   "mid": 0.903,
+   "high": 0.653
+  },
+  "band_max_ratio": 1.22,
+  "trend": 0.057,
+  "run": 0.115,
+  "maxpt": 1.626,
+  "secs": 2.62,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S021_K3_v0": {
+  "id": "S021_K3_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.378,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.8107,
+  "acf": 0.481,
+  "band": {
+   "low": 0.863,
+   "mid": 0.698,
+   "high": 0.853
+  },
+  "band_max_ratio": 0.63,
+  "trend": 0.058,
+  "run": 0.098,
+  "maxpt": 1.841,
+  "secs": 0.96,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n2/n3（区间不可靠）"
+ },
+ "S019_K2_v8": {
+  "id": "S019_K2_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.481,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.4247,
+  "acf": 0.285,
+  "band": {
+   "low": 0.522,
+   "mid": 0.41,
+   "high": 0.315
+  },
+  "band_max_ratio": 1.09,
+  "trend": 0.193,
+  "run": 0.146,
+  "maxpt": 0.961,
+  "secs": 4.57,
+  "reason": "BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.9%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S018_K2_v7": {
+  "id": "S018_K2_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.381,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.2565,
+  "acf": 0.293,
+  "band": {
+   "low": 1.2,
+   "mid": 1.132,
+   "high": 1.422
+  },
+  "band_max_ratio": 1.03,
+  "trend": 0.076,
+  "run": 0.066,
+  "maxpt": 2.88,
+  "secs": 5.53,
+  "reason": "BIC 最优且通过可用门；告警：95% CI 越界：n1（区间不可靠）"
+ },
+ "S023_K3_v2": {
+  "id": "S023_K3_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.592,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.4235,
+  "acf": 0.341,
+  "band": {
+   "low": 0.37,
+   "mid": 0.5,
+   "high": 0.392
+  },
+  "band_max_ratio": 0.84,
+  "trend": 0.036,
+  "run": 0.066,
+  "maxpt": 0.863,
+  "secs": 0.88,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R3↔R2 ρ=0.9935）"
+ },
+ "S022_K3_v1": {
+  "id": "S022_K3_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 1.184,
+  "state": "A",
+  "chosen": "T16_bmdrt_nested2",
+  "rwp_w": 1.3223,
+  "acf": 0.324,
+  "band": {
+   "low": 1.236,
+   "mid": 1.372,
+   "high": 1.359
+  },
+  "band_max_ratio": 1.16,
+  "trend": 0.092,
+  "run": 0.098,
+  "maxpt": 2.23,
+  "secs": 3.0,
+  "reason": "BIC 最优且通过可用门；告警：Rs 偏差 -23.9%；R_ad 标准误 ±27%；争议谱已做 DE 全局复核"
+ },
+ "S020_K2_v9": {
+  "id": "S020_K2_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.394,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.3779,
+  "acf": 0.226,
+  "band": {
+   "low": 0.375,
+   "mid": 0.294,
+   "high": 0.448
+  },
+  "band_max_ratio": 1.14,
+  "trend": 0.021,
+  "run": 0.098,
+  "maxpt": 1.083,
+  "secs": 6.36,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S026_K3_v5": {
+  "id": "S026_K3_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.599,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.4419,
+  "acf": 0.195,
+  "band": {
+   "low": 0.442,
+   "mid": 0.387,
+   "high": 0.49
+  },
+  "band_max_ratio": 0.82,
+  "trend": 0.167,
+  "run": 0.098,
+  "maxpt": 0.855,
+  "secs": 1.04,
+  "reason": "BIC 最优且通过可用门；告警：R3 标准误 ±41%；95% CI 越界：Q3（区间不可靠）；参数强相关（R2↔R3 ρ=0.9924）"
+ },
+ "S027_K3_v6": {
+  "id": "S027_K3_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.469,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.3819,
+  "acf": 0.361,
+  "band": {
+   "low": 0.381,
+   "mid": 0.406,
+   "high": 0.357
+  },
+  "band_max_ratio": 0.87,
+  "trend": 0.053,
+  "run": 0.066,
+  "maxpt": 0.726,
+  "secs": 0.68,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S025_K3_v4": {
+  "id": "S025_K3_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.84,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.8442,
+  "acf": 0.441,
+  "band": {
+   "low": 0.815,
+   "mid": 0.856,
+   "high": 0.861
+  },
+  "band_max_ratio": 1.03,
+  "trend": 0.046,
+  "run": 0.122,
+  "maxpt": 1.684,
+  "secs": 2.16,
+  "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核"
+ },
+ "S024_K3_v3": {
+  "id": "S024_K3_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.356,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.4909,
+  "acf": 0.313,
+  "band": {
+   "low": 1.483,
+   "mid": 1.463,
+   "high": 1.526
+  },
+  "band_max_ratio": 1.13,
+  "trend": 0.12,
+  "run": 0.066,
+  "maxpt": 3.123,
+  "secs": 2.93,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R1 标准误 ±136%（该电阻不可辨识）/R2 标准误 ±74%（该电阻不可辨识）；争议谱已做 DE 全局复核"
+ },
+ "S028_K3_v7": {
+  "id": "S028_K3_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.359,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.4052,
+  "acf": 0.257,
+  "band": {
+   "low": 0.385,
+   "mid": 0.402,
+   "high": 0.429
+  },
+  "band_max_ratio": 1.19,
+  "trend": 0.029,
+  "run": 0.082,
+  "maxpt": 0.843,
+  "secs": 0.94,
+  "reason": "BIC 最优且通过可用门；告警：R2 标准误 ±32%；95% CI 越界：n2（区间不可靠）；参数强相关（Q3↔R3 ρ=0.9945）"
+ },
+ "S029_K3_v8": {
+  "id": "S029_K3_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.527,
+  "state": "C",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 8.5066,
+  "acf": 0.95,
+  "band": {
+   "low": 5.971,
+   "mid": 8.969,
+   "high": 10.078
+  },
+  "band_max_ratio": 19.12,
+  "trend": 0.13,
+  "run": 0.244,
+  "maxpt": 13.38,
+  "secs": 1.87,
+  "reason": "⚠ 不可采纳：V-K1-ZARC-L 的加权 Rwp 8.51% 是全池最优 0.45% 的 19.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：Rs 偏差 -13.2%；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）；更优但被剔除：V-K3-ZARC-L（Q 贴界（对数空"
+ },
+ "S030_K3_v9": {
+  "id": "S030_K3_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.294,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.5661,
+  "acf": 0.374,
+  "band": {
+   "low": 1.837,
+   "mid": 1.393,
+   "high": 1.414
+  },
+  "band_max_ratio": 1.42,
+  "trend": 0.222,
+  "run": 0.115,
+  "maxpt": 3.633,
+  "secs": 1.57,
+  "reason": "BIC 最优且通过可用门；告警：R1 标准误 ±43%；95% CI 越界：R1/Q1（区间不可靠）；BIC 最优的 V-K3-ZARC 被剔除：R1 标准误 ±109%（该电阻不可辨识）/R3 标准误 ±117%（该电阻不可辨识）"
+ },
+ "S031_K1W_v0": {
+  "id": "S031_K1W_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.581,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.4407,
+  "acf": 0.353,
+  "band": {
+   "low": 0.461,
+   "mid": 0.418,
+   "high": 0.44
+  },
+  "band_max_ratio": 0.79,
+  "trend": 0.148,
+  "run": 0.122,
+  "maxpt": 0.92,
+  "secs": 1.65,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S033_K1W_v2": {
+  "id": "S033_K1W_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.536,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.3722,
+  "acf": 0.368,
+  "band": {
+   "low": 0.432,
+   "mid": 0.309,
+   "high": 0.363
+  },
+  "band_max_ratio": 0.81,
+  "trend": 0.187,
+  "run": 0.082,
+  "maxpt": 0.706,
+  "secs": 0.61,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S034_K1W_v3": {
+  "id": "S034_K1W_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.381,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.4036,
+  "acf": 0.588,
+  "band": {
+   "low": 0.423,
+   "mid": 0.41,
+   "high": 0.376
+  },
+  "band_max_ratio": 1.11,
+  "trend": 0.018,
+  "run": 0.066,
+  "maxpt": 0.846,
+  "secs": 0.39,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S037_K1W_v6": {
+  "id": "S037_K1W_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.882,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.8737,
+  "acf": 0.237,
+  "band": {
+   "low": 0.97,
+   "mid": 0.774,
+   "high": 0.861
+  },
+  "band_max_ratio": 1.1,
+  "trend": 0.147,
+  "run": 0.066,
+  "maxpt": 1.736,
+  "secs": 0.41,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S036_K1W_v5": {
+  "id": "S036_K1W_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.798,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.8544,
+  "acf": 0.404,
+  "band": {
+   "low": 0.814,
+   "mid": 0.793,
+   "high": 0.949
+  },
+  "band_max_ratio": 1.19,
+  "trend": 0.066,
+  "run": 0.066,
+  "maxpt": 1.95,
+  "secs": 0.52,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L"
+ },
+ "S032_K1W_v1": {
+  "id": "S032_K1W_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.456,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 4.1027,
+  "acf": 0.848,
+  "band": {
+   "low": 6.845,
+   "mid": 1.386,
+   "high": 0.466
+  },
+  "band_max_ratio": 15.01,
+  "trend": 0.542,
+  "run": 0.197,
+  "maxpt": 16.042,
+  "secs": 2.57,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 4.10% 是全池最优 0.42% 的 9.8 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±122%（该电阻不可辨识）；更优但被剔除：V-K3-ZARC（CPE 指数贴界/R3 标准误 ±9"
+ },
+ "S035_K1W_v4": {
+  "id": "S035_K1W_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.945,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.4516,
+  "acf": 0.501,
+  "band": {
+   "low": 0.489,
+   "mid": 0.42,
+   "high": 0.44
+  },
+  "band_max_ratio": 0.52,
+  "trend": 0.099,
+  "run": 0.146,
+  "maxpt": 0.976,
+  "secs": 2.19,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S041_RW_v0": {
+  "id": "S041_RW_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.582,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.4469,
+  "acf": 0.478,
+  "band": {
+   "low": 0.491,
+   "mid": 0.386,
+   "high": 0.453
+  },
+  "band_max_ratio": 0.84,
+  "trend": 0.132,
+  "run": 0.146,
+  "maxpt": 0.973,
+  "secs": 0.29,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S042_RW_v1": {
+  "id": "S042_RW_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.677,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.8381,
+  "acf": 0.33,
+  "band": {
+   "low": 0.923,
+   "mid": 0.753,
+   "high": 0.825
+  },
+  "band_max_ratio": 1.36,
+  "trend": 0.018,
+  "run": 0.131,
+  "maxpt": 1.759,
+  "secs": 0.36,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L"
+ },
+ "S039_K1W_v8": {
+  "id": "S039_K1W_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 1.018,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.3755,
+  "acf": 0.317,
+  "band": {
+   "low": 0.34,
+   "mid": 0.368,
+   "high": 0.414
+  },
+  "band_max_ratio": 0.41,
+  "trend": 0.206,
+  "run": 0.171,
+  "maxpt": 0.638,
+  "secs": 2.23,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S044_RW_v3": {
+  "id": "S044_RW_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.376,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.4031,
+  "acf": 0.212,
+  "band": {
+   "low": 0.435,
+   "mid": 0.43,
+   "high": 0.334
+  },
+  "band_max_ratio": 1.16,
+  "trend": 0.028,
+  "run": 0.082,
+  "maxpt": 0.991,
+  "secs": 0.36,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S040_K1W_v9": {
+  "id": "S040_K1W_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.835,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.8718,
+  "acf": 0.2,
+  "band": {
+   "low": 0.857,
+   "mid": 0.787,
+   "high": 0.963
+  },
+  "band_max_ratio": 1.15,
+  "trend": 0.121,
+  "run": 0.066,
+  "maxpt": 1.67,
+  "secs": 2.5,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S043_RW_v2": {
+  "id": "S043_RW_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 1.419,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 1.6024,
+  "acf": 0.298,
+  "band": {
+   "low": 1.531,
+   "mid": 1.654,
+   "high": 1.623
+  },
+  "band_max_ratio": 1.17,
+  "trend": 0.038,
+  "run": 0.082,
+  "maxpt": 3.421,
+  "secs": 0.99,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S046_RW_v5": {
+  "id": "S046_RW_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.913,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 1.326,
+  "acf": 0.312,
+  "band": {
+   "low": 1.411,
+   "mid": 1.391,
+   "high": 1.156
+  },
+  "band_max_ratio": 1.55,
+  "trend": 0.193,
+  "run": 0.098,
+  "maxpt": 2.865,
+  "secs": 0.46,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S048_RW_v7": {
+  "id": "S048_RW_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.713,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.8537,
+  "acf": 0.346,
+  "band": {
+   "low": 0.696,
+   "mid": 0.948,
+   "high": 0.903
+  },
+  "band_max_ratio": 1.33,
+  "trend": 0.136,
+  "run": 0.164,
+  "maxpt": 1.699,
+  "secs": 0.38,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S047_RW_v6": {
+  "id": "S047_RW_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.438,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.4135,
+  "acf": 0.443,
+  "band": {
+   "low": 0.427,
+   "mid": 0.365,
+   "high": 0.444
+  },
+  "band_max_ratio": 1.01,
+  "trend": 0.031,
+  "run": 0.115,
+  "maxpt": 0.778,
+  "secs": 0.57,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S045_RW_v4": {
+  "id": "S045_RW_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.606,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.4081,
+  "acf": 0.385,
+  "band": {
+   "low": 0.369,
+   "mid": 0.43,
+   "high": 0.424
+  },
+  "band_max_ratio": 0.71,
+  "trend": 0.219,
+  "run": 0.122,
+  "maxpt": 0.866,
+  "secs": 1.06,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "S038_K1W_v7": {
+  "id": "S038_K1W_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.368,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.386,
+  "acf": 0.262,
+  "band": {
+   "low": 0.365,
+   "mid": 0.341,
+   "high": 0.446
+  },
+  "band_max_ratio": 1.21,
+  "trend": 0.054,
+  "run": 0.115,
+  "maxpt": 0.869,
+  "secs": 3.77,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S050_RW_v9": {
+  "id": "S050_RW_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.752,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.8461,
+  "acf": 0.368,
+  "band": {
+   "low": 0.8,
+   "mid": 0.89,
+   "high": 0.849
+  },
+  "band_max_ratio": 1.18,
+  "trend": 0.149,
+  "run": 0.115,
+  "maxpt": 1.647,
+  "secs": 0.33,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L"
+ },
+ "S049_RW_v8": {
+  "id": "S049_RW_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.531,
+  "state": "A",
+  "chosen": "P-RW",
+  "rwp_w": 0.4649,
+  "acf": 0.394,
+  "band": {
+   "low": 0.484,
+   "mid": 0.563,
+   "high": 0.324
+  },
+  "band_max_ratio": 1.06,
+  "trend": 0.415,
+  "run": 0.122,
+  "maxpt": 0.924,
+  "secs": 0.5,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K1-ZARC-W 被剔除：CPE 指数贴界/R1 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±861%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.00262 Hz < f_min/2=0.005 Hz）；争议谱已做 DE 全局复核；detect_L 判含感抗"
+ },
+ "S052_K1L_v1": {
+  "id": "S052_K1L_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 1.405,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.8373,
+  "acf": 0.319,
+  "band": {
+   "low": 0.96,
+   "mid": 0.869,
+   "high": 0.645
+  },
+  "band_max_ratio": 0.68,
+  "trend": 0.077,
+  "run": 0.098,
+  "maxpt": 1.606,
+  "secs": 0.52,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S051_K1L_v0": {
+  "id": "S051_K1L_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 0.823,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.9849,
+  "acf": 0.14,
+  "band": {
+   "low": 0.861,
+   "mid": 0.789,
+   "high": 1.233
+  },
+  "band_max_ratio": 1.5,
+  "trend": 0.104,
+  "run": 0.171,
+  "maxpt": 2.082,
+  "secs": 0.58,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S053_K1L_v2": {
+  "id": "S053_K1L_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 0.636,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.4201,
+  "acf": 0.19,
+  "band": {
+   "low": 0.387,
+   "mid": 0.402,
+   "high": 0.468
+  },
+  "band_max_ratio": 0.74,
+  "trend": 0.047,
+  "run": 0.082,
+  "maxpt": 0.982,
+  "secs": 0.89,
+  "reason": "BIC 最优且通过可用门；告警：高频感抗端：Rs 偏差 +59.3%（rs_hf 参考可能被 ωL 抬高，降级为告警，不硬剔）；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S056_K1L_v5": {
+  "id": "S056_K1L_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 0.872,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.4177,
+  "acf": 0.299,
+  "band": {
+   "low": 0.406,
+   "mid": 0.348,
+   "high": 0.488
+  },
+  "band_max_ratio": 0.56,
+  "trend": 0.123,
+  "run": 0.066,
+  "maxpt": 0.885,
+  "secs": 0.65,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S058_K1L_v7": {
+  "id": "S058_K1L_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "nested": true
+  },
+  "noise_est": 1.248,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.9019,
+  "acf": 0.257,
+  "band": {
+   "low": 0.912,
+   "mid": 0.808,
+   "high": 0.977
+  },
+  "band_max_ratio": 0.78,
+  "trend": 0.031,
+  "run": 0.131,
+  "maxpt": 1.678,
+  "secs": 1.86,
+  "reason": "BIC 最优且通过可用门；告警：Rs 偏差 -21.7%；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S057_K1L_v6": {
+  "id": "S057_K1L_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "nested": true
+  },
+  "noise_est": 1.444,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 1.3372,
+  "acf": 0.376,
+  "band": {
+   "low": 1.563,
+   "mid": 1.22,
+   "high": 1.184
+  },
+  "band_max_ratio": 1.08,
+  "trend": 0.115,
+  "run": 0.148,
+  "maxpt": 2.717,
+  "secs": 2.19,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S060_K1L_v9": {
+  "id": "S060_K1L_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 1.132,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.7662,
+  "acf": 0.198,
+  "band": {
+   "low": 0.85,
+   "mid": 0.768,
+   "high": 0.665
+  },
+  "band_max_ratio": 0.75,
+  "trend": 0.057,
+  "run": 0.115,
+  "maxpt": 1.718,
+  "secs": 0.46,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S059_K1L_v8": {
+  "id": "S059_K1L_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 1.761,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 1.4698,
+  "acf": 0.579,
+  "band": {
+   "low": 1.296,
+   "mid": 1.493,
+   "high": 1.605
+  },
+  "band_max_ratio": 0.91,
+  "trend": 0.073,
+  "run": 0.073,
+  "maxpt": 2.489,
+  "secs": 1.49,
+  "reason": "BIC 最优且通过可用门；告警：Rs 偏差 -21.5%；Rs 标准误 ±45%；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S055_K1L_v4": {
+  "id": "S055_K1L_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 0.935,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.4148,
+  "acf": 0.279,
+  "band": {
+   "low": 0.496,
+   "mid": 0.341,
+   "high": 0.387
+  },
+  "band_max_ratio": 0.53,
+  "trend": 0.031,
+  "run": 0.146,
+  "maxpt": 1.246,
+  "secs": 4.14,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S061_arcRL_v0": {
+  "id": "S061_arcRL_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true,
+   "nested": true
+  },
+  "noise_est": 1.034,
+  "state": "A",
+  "chosen": "P-arcRL",
+  "rwp_w": 0.4875,
+  "acf": 0.29,
+  "band": {
+   "low": 0.422,
+   "mid": 0.491,
+   "high": 0.542
+  },
+  "band_max_ratio": 0.52,
+  "trend": 0.133,
+  "run": 0.098,
+  "maxpt": 0.801,
+  "secs": 3.76,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S054_K1L_v3": {
+  "id": "S054_K1L_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 0.653,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 0.396,
+  "acf": 0.315,
+  "band": {
+   "low": 0.322,
+   "mid": 0.416,
+   "high": 0.443
+  },
+  "band_max_ratio": 0.68,
+  "trend": 0.058,
+  "run": 0.066,
+  "maxpt": 0.951,
+  "secs": 7.62,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S065_arcRL_v4": {
+  "id": "S065_arcRL_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.042,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 0.41,
+  "reason": "无候选通过可用门（共 3 条）：BIC 最优 V-K2-ZARC 被剔除：Q 贴界（对数空间）；V-K1-ZARC: Q 贴界（对数空间）；V-K3-ZARC: C4 剪枝：V-K2-ZARC 的 max_corr=0.9963≥0.995 已共线，K3 不再单独拟合；建议换起点或放宽约束后复核；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S066_arcRL_v5": {
+  "id": "S066_arcRL_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.41,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.5637,
+  "acf": 0.562,
+  "band": {
+   "low": 1.533,
+   "mid": 1.327,
+   "high": 1.797
+  },
+  "band_max_ratio": 1.27,
+  "trend": 0.241,
+  "run": 0.098,
+  "maxpt": 3.83,
+  "secs": 1.8,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R2↔R1 ρ=0.9916）；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/R1 标准误 ±120%（该电阻不可辨识）/R2 标准误 ±124%（该电阻不可辨识）"
+ },
+ "S064_arcRL_v3": {
+  "id": "S064_arcRL_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true
+  },
+  "noise_est": 1.607,
+  "state": "A",
+  "chosen": "P-arcRL",
+  "rwp_w": 1.2705,
+  "acf": 0.274,
+  "band": {
+   "low": 1.271,
+   "mid": 1.183,
+   "high": 1.352
+  },
+  "band_max_ratio": 0.84,
+  "trend": 0.108,
+  "run": 0.066,
+  "maxpt": 2.959,
+  "secs": 2.87,
+  "reason": "BIC 最优且通过可用门；告警：n1 贴上界 1（该支路近乎开路/失效）；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±31%；95% CI 越界：Q1/n1（区间不可靠）；参数强相关（R1↔R2 ρ=0.9946）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S068_arcRL_v7": {
+  "id": "S068_arcRL_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.674,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.9949,
+  "acf": 0.364,
+  "band": {
+   "low": 0.814,
+   "mid": 0.983,
+   "high": 1.165
+  },
+  "band_max_ratio": 1.73,
+  "trend": 0.023,
+  "run": 0.098,
+  "maxpt": 1.997,
+  "secs": 0.36,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S062_arcRL_v1": {
+  "id": "S062_arcRL_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true,
+   "nested": true
+  },
+  "noise_est": 0.674,
+  "state": "A",
+  "chosen": "P-arcRL",
+  "rwp_w": 0.41,
+  "acf": 0.129,
+  "band": {
+   "low": 0.454,
+   "mid": 0.382,
+   "high": 0.388
+  },
+  "band_max_ratio": 0.67,
+  "trend": 0.147,
+  "run": 0.115,
+  "maxpt": 0.796,
+  "secs": 6.3,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S067_arcRL_v6": {
+  "id": "S067_arcRL_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.258,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 17.3236,
+  "acf": 0.931,
+  "band": {
+   "low": 5.919,
+   "mid": 23.965,
+   "high": 17.442
+  },
+  "band_max_ratio": 19.05,
+  "trend": 0.104,
+  "run": 0.213,
+  "maxpt": 30.424,
+  "secs": 0.69,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 17.32% 是全池最优 3.84% 的 4.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：Rs 偏差 -14.8%；BIC 最优的 V-K2-ZARC 被剔除：Q 贴界（对数空间）；更优但被剔除：V-K3-ZARC（Q 贴界（对数空间）/R"
+ },
+ "S071_arc3RL_v0": {
+  "id": "S071_arc3RL_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.505,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 0.6182,
+  "acf": 0.584,
+  "band": {
+   "low": 0.678,
+   "mid": 0.579,
+   "high": 0.59
+  },
+  "band_max_ratio": 1.34,
+  "trend": 0.462,
+  "run": 0.195,
+  "maxpt": 1.088,
+  "secs": 1.65,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9974≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：Q1/n1（区间不可靠）；BIC 最优的 V-K3-ZARC 被剔除：R3 标准误 ±83%（该电阻不可辨识）"
+ },
+ "S063_arcRL_v2": {
+  "id": "S063_arcRL_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.733,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 10.3152,
+  "acf": 0.844,
+  "band": {
+   "low": 3.26,
+   "mid": 15.605,
+   "high": 8.358
+  },
+  "band_max_ratio": 21.29,
+  "trend": 0.124,
+  "run": 0.344,
+  "maxpt": 23.625,
+  "secs": 7.95,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：CPE 指数贴界/Q 贴界（对数空间）；更优但被剔除：V-K3-ZARC（Q 贴界（对数空间）/R3 贴下界（该弧退化成短路，参数不被数据需要）/R3 标准误 ±64%（该电阻不可辨识））；BIC 前瞻：K3 档最好 rms 只比 K2 好 4.7%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S069_arcRL_v8": {
+  "id": "S069_arcRL_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.213,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 9.1627,
+  "acf": 0.861,
+  "band": {
+   "low": 2.4,
+   "mid": 10.006,
+   "high": 12.13
+  },
+  "band_max_ratio": 10.0,
+  "trend": 0.08,
+  "run": 0.244,
+  "maxpt": 16.691,
+  "secs": 1.87,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 9.16% 是全池最优 2.14% 的 4.3 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：Rs 偏差 -10.6%；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/R2 标准误 ±292%（该电阻不可辨识）/R3 标准误 ±"
+ },
+ "S072_arc3RL_v1": {
+  "id": "S072_arc3RL_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.479,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 1.26,
+  "reason": "无候选通过可用门（共 3 条）：BIC 最优 V-K3-ZARC 被剔除：Q 贴界（对数空间）；V-K2-ZARC: Q 贴界（对数空间）；V-K1-ZARC: Q 贴界（对数空间）；建议换起点或放宽约束后复核"
+ },
+ "S073_arc3RL_v2": {
+  "id": "S073_arc3RL_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.495,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.6488,
+  "acf": 0.515,
+  "band": {
+   "low": 0.535,
+   "mid": 0.695,
+   "high": 0.708
+  },
+  "band_max_ratio": 1.43,
+  "trend": 0.199,
+  "run": 0.115,
+  "maxpt": 1.335,
+  "secs": 1.39,
+  "reason": "BIC 最优且通过可用门；告警：95% CI 越界：n1（区间不可靠）"
+ },
+ "S074_arc3RL_v3": {
+  "id": "S074_arc3RL_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.814,
+  "state": "C",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 2.0383,
+  "acf": 0.796,
+  "band": {
+   "low": 1.586,
+   "mid": 2.51,
+   "high": 1.931
+  },
+  "band_max_ratio": 3.08,
+  "trend": 0.175,
+  "run": 0.18,
+  "maxpt": 3.748,
+  "secs": 1.37,
+  "reason": "⚠ 不可采纳：V-K2-RC-ZARC 的全谱加权 Rwp 2.04% 与池最优 1.33% 几乎持平（1.54×，未过 1.5× 全谱门），但**中段**（结构证据）2.51% vs V-K3-ZARC 1.117% 差 2.25× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：C"
+ },
+ "S076_arc3RL_v5": {
+  "id": "S076_arc3RL_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.41,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 0.6263,
+  "acf": 0.428,
+  "band": {
+   "low": 0.472,
+   "mid": 0.482,
+   "high": 0.855
+  },
+  "band_max_ratio": 2.09,
+  "trend": 0.111,
+  "run": 0.131,
+  "maxpt": 1.785,
+  "secs": 1.0,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "S078_arc3RL_v7": {
+  "id": "S078_arc3RL_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.398,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.0775,
+  "acf": 0.599,
+  "band": {
+   "low": 0.436,
+   "mid": 1.01,
+   "high": 1.523
+  },
+  "band_max_ratio": 3.83,
+  "trend": 0.048,
+  "run": 0.131,
+  "maxpt": 2.368,
+  "secs": 0.43,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R2↔R1 ρ=0.9952）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S077_arc3RL_v6": {
+  "id": "S077_arc3RL_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 1.065,
+  "state": "A",
+  "chosen": "T16_bmdrt_nested2",
+  "rwp_w": 3.7223,
+  "acf": 0.687,
+  "band": {
+   "low": 1.453,
+   "mid": 5.434,
+   "high": 3.244
+  },
+  "band_max_ratio": 5.1,
+  "trend": 0.163,
+  "run": 0.148,
+  "maxpt": 8.823,
+  "secs": 2.18,
+  "reason": "BIC 最优且通过可用门；告警：条件数 4.6e+11（参数尺度病态，CI 可能偏窄）；参数强相关（R2↔R_ad ρ=1.0000）；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/R2 标准误 ±56%（该电阻不可辨识）；更优但被剔除：V-K2-ZARC（Q 贴界（对数空间））"
+ },
+ "S079_arc3RL_v8": {
+  "id": "S079_arc3RL_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.005,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 2.1237,
+  "acf": 0.828,
+  "band": {
+   "low": 1.85,
+   "mid": 2.776,
+   "high": 1.622
+  },
+  "band_max_ratio": 2.76,
+  "trend": 0.153,
+  "run": 0.268,
+  "maxpt": 4.146,
+  "secs": 0.84,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S081_nested1_v0": {
+  "id": "S081_nested1_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.888,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.5286,
+  "acf": 0.331,
+  "band": {
+   "low": 1.618,
+   "mid": 1.48,
+   "high": 1.48
+  },
+  "band_max_ratio": 0.86,
+  "trend": 0.056,
+  "run": 0.122,
+  "maxpt": 4.199,
+  "secs": 0.44,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S070_arcRL_v9": {
+  "id": "S070_arcRL_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true,
+   "nested": true
+  },
+  "noise_est": 1.057,
+  "state": "A",
+  "chosen": "P-arcRL",
+  "rwp_w": 0.7661,
+  "acf": 0.257,
+  "band": {
+   "low": 0.69,
+   "mid": 0.912,
+   "high": 0.676
+  },
+  "band_max_ratio": 0.86,
+  "trend": 0.038,
+  "run": 0.082,
+  "maxpt": 1.544,
+  "secs": 6.94,
+  "reason": "BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.8%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S082_nested1_v1": {
+  "id": "S082_nested1_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.317,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.3299,
+  "acf": 0.257,
+  "band": {
+   "low": 1.28,
+   "mid": 1.552,
+   "high": 1.125
+  },
+  "band_max_ratio": 1.18,
+  "trend": 0.049,
+  "run": 0.098,
+  "maxpt": 3.661,
+  "secs": 1.28,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S080_arc3RL_v9": {
+  "id": "S080_arc3RL_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.519,
+  "state": "C",
+  "chosen": "T16_bmdrt_nested2",
+  "rwp_w": 6.6677,
+  "acf": 0.879,
+  "band": {
+   "low": 2.105,
+   "mid": 9.064,
+   "high": 6.985
+  },
+  "band_max_ratio": 17.46,
+  "trend": 0.109,
+  "run": 0.197,
+  "maxpt": 14.485,
+  "secs": 2.0,
+  "reason": "⚠ 不可采纳：T16_bmdrt_nested2 的加权 Rwp 6.67% 是全池最优 3.40% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：Rs 偏差 -21.1%；条件数 4.4e+11（参数尺度病态，CI 可能偏窄）；95% CI 越界：n2（区间不可靠）；参数强相关（R"
+ },
+ "S083_nested1_v2": {
+  "id": "S083_nested1_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.412,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4359,
+  "acf": 0.164,
+  "band": {
+   "low": 0.407,
+   "mid": 0.497,
+   "high": 0.398
+  },
+  "band_max_ratio": 1.21,
+  "trend": 0.116,
+  "run": 0.115,
+  "maxpt": 1.095,
+  "secs": 0.5,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S075_arc3RL_v4": {
+  "id": "S075_arc3RL_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 1.365,
+  "state": "B",
+  "chosen": "V-K2-ZARC-RC",
+  "rwp_w": 13.1712,
+  "acf": 0.717,
+  "band": {
+   "low": 1.188,
+   "mid": 18.325,
+   "high": 13.957
+  },
+  "band_max_ratio": 13.42,
+  "trend": 0.025,
+  "run": 0.171,
+  "maxpt": 34.769,
+  "secs": 4.9,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；多起点不一致（最优解占 40%，自定义拓扑初值不适用，建议换起点复核）；95% CI 越界：n1/n2（区间不可靠）；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；detect_L 判含感抗，候"
+ },
+ "S084_nested1_v3": {
+  "id": "S084_nested1_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.884,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.9703,
+  "acf": 0.616,
+  "band": {
+   "low": 1.039,
+   "mid": 1.097,
+   "high": 0.731
+  },
+  "band_max_ratio": 1.24,
+  "trend": 0.23,
+  "run": 0.115,
+  "maxpt": 1.83,
+  "secs": 1.56,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±175%（该电阻不可辨识）/多弧 τ 间距 0.47 dec 重合退化；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S085_nested1_v4": {
+  "id": "S085_nested1_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.041,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.8365,
+  "acf": 0.373,
+  "band": {
+   "low": 0.743,
+   "mid": 0.789,
+   "high": 0.959
+  },
+  "band_max_ratio": 0.92,
+  "trend": 0.18,
+  "run": 0.244,
+  "maxpt": 1.677,
+  "secs": 1.73,
+  "reason": "BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 -0.6%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S087_nested1_v6": {
+  "id": "S087_nested1_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.112,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.3228,
+  "acf": 0.449,
+  "band": {
+   "low": 1.11,
+   "mid": 1.524,
+   "high": 1.312
+  },
+  "band_max_ratio": 1.37,
+  "trend": 0.074,
+  "run": 0.148,
+  "maxpt": 2.744,
+  "secs": 1.29,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S088_nested1_v7": {
+  "id": "S088_nested1_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.721,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.8291,
+  "acf": 0.224,
+  "band": {
+   "low": 0.801,
+   "mid": 0.85,
+   "high": 0.836
+  },
+  "band_max_ratio": 1.18,
+  "trend": 0.178,
+  "run": 0.115,
+  "maxpt": 2.225,
+  "secs": 1.28,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S086_nested1_v5": {
+  "id": "S086_nested1_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.527,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4285,
+  "acf": 0.323,
+  "band": {
+   "low": 0.422,
+   "mid": 0.392,
+   "high": 0.468
+  },
+  "band_max_ratio": 0.89,
+  "trend": 0.142,
+  "run": 0.115,
+  "maxpt": 0.829,
+  "secs": 3.05,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S089_nested1_v8": {
+  "id": "S089_nested1_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.483,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4748,
+  "acf": 0.369,
+  "band": {
+   "low": 0.478,
+   "mid": 0.347,
+   "high": 0.566
+  },
+  "band_max_ratio": 1.17,
+  "trend": 0.231,
+  "run": 0.122,
+  "maxpt": 0.896,
+  "secs": 1.51,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S090_nested1_v9": {
+  "id": "S090_nested1_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.943,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.9198,
+  "acf": 0.216,
+  "band": {
+   "low": 1.022,
+   "mid": 0.937,
+   "high": 0.779
+  },
+  "band_max_ratio": 1.08,
+  "trend": 0.064,
+  "run": 0.082,
+  "maxpt": 2.006,
+  "secs": 1.99,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S093_p03_v2": {
+  "id": "S093_p03_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.735,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.5195,
+  "acf": 0.407,
+  "band": {
+   "low": 0.569,
+   "mid": 0.405,
+   "high": 0.565
+  },
+  "band_max_ratio": 0.77,
+  "trend": 0.457,
+  "run": 0.148,
+  "maxpt": 1.068,
+  "secs": 1.11,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R1 标准误 ±115%（该电阻不可辨识）/R2 标准误 ±394%（该电阻不可辨识）/多弧 τ 间距 0.26 dec 重合退化；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S091_p03_v0": {
+  "id": "S091_p03_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.694,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.389,
+  "acf": 0.239,
+  "band": {
+   "low": 0.409,
+   "mid": 0.375,
+   "high": 0.382
+  },
+  "band_max_ratio": 0.59,
+  "trend": 0.033,
+  "run": 0.146,
+  "maxpt": 1.067,
+  "secs": 1.94,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9851≥0.98），降维待 ΔBIC/RWP 证据判定；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S092_p03_v1": {
+  "id": "S092_p03_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.304,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.3812,
+  "acf": 0.417,
+  "band": {
+   "low": 1.353,
+   "mid": 1.358,
+   "high": 1.432
+  },
+  "band_max_ratio": 1.1,
+  "trend": 0.066,
+  "run": 0.066,
+  "maxpt": 2.908,
+  "secs": 1.62,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S094_p03_v3": {
+  "id": "S094_p03_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.351,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.4574,
+  "acf": 0.394,
+  "band": {
+   "low": 1.516,
+   "mid": 1.526,
+   "high": 1.318
+  },
+  "band_max_ratio": 1.13,
+  "trend": 0.027,
+  "run": 0.082,
+  "maxpt": 2.944,
+  "secs": 1.19,
+  "reason": "BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.1%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S095_p03_v4": {
+  "id": "S095_p03_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.951,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.8533,
+  "acf": 0.572,
+  "band": {
+   "low": 0.789,
+   "mid": 0.833,
+   "high": 0.931
+  },
+  "band_max_ratio": 0.98,
+  "trend": 0.057,
+  "run": 0.171,
+  "maxpt": 1.834,
+  "secs": 1.11,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S098_p03_v7": {
+  "id": "S098_p03_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.681,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4351,
+  "acf": 0.421,
+  "band": {
+   "low": 0.421,
+   "mid": 0.457,
+   "high": 0.428
+  },
+  "band_max_ratio": 0.67,
+  "trend": 0.129,
+  "run": 0.098,
+  "maxpt": 0.815,
+  "secs": 2.45,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S097_p03_v6": {
+  "id": "S097_p03_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.604,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.946,
+  "acf": 0.66,
+  "band": {
+   "low": 0.868,
+   "mid": 1.103,
+   "high": 0.849
+  },
+  "band_max_ratio": 1.83,
+  "trend": 0.322,
+  "run": 0.246,
+  "maxpt": 1.602,
+  "secs": 3.6,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的全谱加权 Rwp 0.95% 与池最优 0.43% 几乎持平（2.19×，未过 1.5× 全谱门），但**中段**（结构证据）1.103% vs V-K3-ZARC 0.398% 差 2.77× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R1 贴下界（该弧退化成短路，"
+ },
+ "S101_p39_v0": {
+  "id": "S101_p39_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.761,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 8.779,
+  "acf": 0.833,
+  "band": {
+   "low": 5.222,
+   "mid": 14.507,
+   "high": 1.737
+  },
+  "band_max_ratio": 8.24,
+  "trend": 0.156,
+  "run": 0.341,
+  "maxpt": 22.181,
+  "secs": 2.66,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S099_p03_v8": {
+  "id": "S099_p03_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.945,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4773,
+  "acf": 0.55,
+  "band": {
+   "low": 0.452,
+   "mid": 0.443,
+   "high": 0.53
+  },
+  "band_max_ratio": 0.56,
+  "trend": 0.046,
+  "run": 0.122,
+  "maxpt": 0.855,
+  "secs": 6.11,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S103_p39_v2": {
+  "id": "S103_p39_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true
+  },
+  "noise_est": 0.638,
+  "state": "C",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 7.1637,
+  "acf": 0.941,
+  "band": {
+   "low": 3.383,
+   "mid": 11.764,
+   "high": 2.474
+  },
+  "band_max_ratio": 18.44,
+  "trend": 0.279,
+  "run": 0.459,
+  "maxpt": 17.331,
+  "secs": 4.1,
+  "reason": "⚠ 不可采纳：V-K2-RC-ZARC 的加权 Rwp 7.16% 是全池最优 1.43% 的 5.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：Rs 偏差 -11.0%；CPE 指数接近理想电容（n=1.0000≥0.98），降"
+ },
+ "S096_p03_v5": {
+  "id": "S096_p03_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.644,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4259,
+  "acf": 0.388,
+  "band": {
+   "low": 0.378,
+   "mid": 0.497,
+   "high": 0.395
+  },
+  "band_max_ratio": 0.77,
+  "trend": 0.049,
+  "run": 0.066,
+  "maxpt": 0.742,
+  "secs": 12.37,
+  "reason": "BIC 最优且通过可用门；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.6%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S104_p39_v3": {
+  "id": "S104_p39_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.78,
+  "state": "C",
+  "chosen": "V-K2-ZARC-RC",
+  "rwp_w": 3.1642,
+  "acf": 0.85,
+  "band": {
+   "low": 1.464,
+   "mid": 5.206,
+   "high": 1.087
+  },
+  "band_max_ratio": 6.67,
+  "trend": 0.09,
+  "run": 0.23,
+  "maxpt": 8.537,
+  "secs": 3.72,
+  "reason": "⚠ 不可采纳：V-K2-ZARC-RC 的加权 Rwp 3.16% 是全池最优 0.80% 的 4.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证"
+ },
+ "S105_p39_v4": {
+  "id": "S105_p39_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 2.007,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 13.3086,
+  "acf": 0.844,
+  "band": {
+   "low": 21.418,
+   "mid": 7.237,
+   "high": 3.371
+  },
+  "band_max_ratio": 10.67,
+  "trend": 0.345,
+  "run": 0.341,
+  "maxpt": 27.683,
+  "secs": 3.27,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的全谱加权 Rwp 13.31% 与池最优 10.65% 几乎持平（1.25×，未过 1.5× 全谱门），但**中段**（结构证据）7.237% vs V-K3-ZARC 1.356% 差 5.34× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R1 标准误 ±91%（该"
+ },
+ "S106_p39_v5": {
+  "id": "S106_p39_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.485,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 9.0325,
+  "acf": 0.917,
+  "band": {
+   "low": 6.716,
+   "mid": 13.234,
+   "high": 5.134
+  },
+  "band_max_ratio": 27.29,
+  "trend": 0.304,
+  "run": 0.311,
+  "maxpt": 20.463,
+  "secs": 2.31,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±57%（该电阻不可辨识）；更优但被剔除：V-K3-ZARC（R3 贴下界（该弧退化成短路，参数不被数据需要）/R2 标准误 ±236%（该电阻不可辨识）/R3 标准误 ±667%（该电阻不可辨识））；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.1%（打平线需 5.7%），更高的 K 不可能追回 BIC"
+ },
+ "S102_p39_v1": {
+  "id": "S102_p39_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.867,
+  "state": "C",
+  "chosen": "V-K2-ZARC-RC",
+  "rwp_w": 10.5047,
+  "acf": 0.93,
+  "band": {
+   "low": 17.556,
+   "mid": 2.861,
+   "high": 2.18
+  },
+  "band_max_ratio": 20.25,
+  "trend": 0.339,
+  "run": 0.213,
+  "maxpt": 23.599,
+  "secs": 12.53,
+  "reason": "⚠ 不可采纳：V-K2-ZARC-RC 的加权 Rwp 10.51% 是全池最优 0.86% 的 12.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP"
+ },
+ "S100_p03_v9": {
+  "id": "S100_p03_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.41,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.3602,
+  "acf": 0.445,
+  "band": {
+   "low": 0.314,
+   "mid": 0.4,
+   "high": 0.364
+  },
+  "band_max_ratio": 0.98,
+  "trend": 0.099,
+  "run": 0.082,
+  "maxpt": 0.712,
+  "secs": 16.18,
+  "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.0%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S108_p39_v7": {
+  "id": "S108_p39_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "loop": true
+  },
+  "noise_est": 0.7,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 16.5321,
+  "acf": 0.899,
+  "band": {
+   "low": 4.896,
+   "mid": 27.017,
+   "high": 8.861
+  },
+  "band_max_ratio": 38.6,
+  "trend": 0.159,
+  "run": 0.475,
+  "maxpt": 42.579,
+  "secs": 8.62,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 16.53% 是全池最优 2.08% 的 7.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；"
+ },
+ "S111_p40_v0": {
+  "id": "S111_p40_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.095,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.4659,
+  "acf": 0.562,
+  "band": {
+   "low": 1.451,
+   "mid": 1.644,
+   "high": 1.296
+  },
+  "band_max_ratio": 1.5,
+  "trend": 0.304,
+  "run": 0.171,
+  "maxpt": 3.39,
+  "secs": 0.71,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S112_p40_v1": {
+  "id": "S112_p40_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.865,
+  "state": "A",
+  "chosen": "V-K3-ZARC",
+  "rwp_w": 2.8569,
+  "acf": 0.62,
+  "band": {
+   "low": 2.434,
+   "mid": 3.979,
+   "high": 1.687
+  },
+  "band_max_ratio": 4.6,
+  "trend": 0.106,
+  "run": 0.197,
+  "maxpt": 7.04,
+  "secs": 1.6,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±33%；R3 标准误 ±45%；95% CI 越界：n1/n3（区间不可靠）；参数强相关（Q1↔R3 ρ=0.9936）"
+ },
+ "S113_p40_v2": {
+  "id": "S113_p40_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.574,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.3792,
+  "acf": 0.704,
+  "band": {
+   "low": 0.612,
+   "mid": 1.892,
+   "high": 1.353
+  },
+  "band_max_ratio": 3.3,
+  "trend": 0.192,
+  "run": 0.262,
+  "maxpt": 3.485,
+  "secs": 2.02,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 1.38% 是全池最优 0.56% 的 2.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R1 贴下界（该弧退化成短路，参数不被数据需要）；更优但被剔除：V-K2-ZARC-L（R1 贴下界（该弧退化成短"
+ },
+ "S109_p39_v8": {
+  "id": "S109_p39_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.126,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 13.8588,
+  "acf": 0.845,
+  "band": {
+   "low": 23.049,
+   "mid": 5.494,
+   "high": 1.786
+  },
+  "band_max_ratio": 20.47,
+  "trend": 0.333,
+  "run": 0.415,
+  "maxpt": 28.809,
+  "secs": 11.78,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；BIC 前瞻：K3 档最好 rms 只比 K2 好 0.3%（打平线需 7.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S114_p40_v3": {
+  "id": "S114_p40_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.459,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 1.7,
+  "reason": "无候选通过可用门（共 6 条）：BIC 最优 V-K1-ZARC 被剔除：Q 贴界（对数空间）；V-K1-ZARC-L: Q 贴界（对数空间）；V-K2-ZARC: Q 贴界（对数空间）/R1 贴下界（该弧退化成短路，参数不被数据需要）/Rs 标准误 ±1249%（该电阻不可辨识）/R1 标准误 ±3976%（该电阻不可辨识）；建议换起点或放宽约束后复核；detect_L 判含感抗，候选已补 V-"
+ },
+ "S115_p40_v4": {
+  "id": "S115_p40_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.477,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.5171,
+  "acf": 0.608,
+  "band": {
+   "low": 1.411,
+   "mid": 1.824,
+   "high": 1.289
+  },
+  "band_max_ratio": 1.23,
+  "trend": 0.081,
+  "run": 0.122,
+  "maxpt": 3.395,
+  "secs": 2.87,
+  "reason": "BIC 最优且通过可用门；告警：R2 标准误 ±25%；95% CI 越界：n2（区间不可靠）；参数强相关（R2↔R1 ρ=0.9925）；争议谱已做 DE 全局复核"
+ },
+ "S116_p40_v5": {
+  "id": "S116_p40_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.876,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.8438,
+  "acf": 0.257,
+  "band": {
+   "low": 0.818,
+   "mid": 0.823,
+   "high": 0.89
+  },
+  "band_max_ratio": 1.02,
+  "trend": 0.036,
+  "run": 0.098,
+  "maxpt": 1.885,
+  "secs": 2.44,
+  "reason": "BIC 最优且通过可用门；告警：参数强相关（R2↔R1 ρ=0.9935）；BIC 最优的 V-K3-ZARC 被剔除：R1 标准误 ±104%（该电阻不可辨识）/R2 标准误 ±52%（该电阻不可辨识）/R3 标准误 ±258%（该电阻不可辨识）；争议谱已做 DE 全局复核"
+ },
+ "S117_p40_v6": {
+  "id": "S117_p40_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.972,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.1741,
+  "acf": 0.465,
+  "band": {
+   "low": 1.05,
+   "mid": 1.456,
+   "high": 0.963
+  },
+  "band_max_ratio": 1.5,
+  "trend": 0.082,
+  "run": 0.098,
+  "maxpt": 2.316,
+  "secs": 0.7,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R3 标准误 ±56%（该电阻不可辨识）"
+ },
+ "S119_p40_v8": {
+  "id": "S119_p40_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.85,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.7159,
+  "acf": 0.332,
+  "band": {
+   "low": 0.5,
+   "mid": 0.829,
+   "high": 0.783
+  },
+  "band_max_ratio": 0.98,
+  "trend": 0.085,
+  "run": 0.146,
+  "maxpt": 1.542,
+  "secs": 1.52,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/R2 标准误 ±238%（该电阻不可辨识）"
+ },
+ "S118_p40_v7": {
+  "id": "S118_p40_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.581,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.5792,
+  "acf": 0.328,
+  "band": {
+   "low": 0.37,
+   "mid": 0.702,
+   "high": 0.621
+  },
+  "band_max_ratio": 1.21,
+  "trend": 0.278,
+  "run": 0.115,
+  "maxpt": 1.197,
+  "secs": 2.06,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R2 贴下界（该弧退化成短路，参数不被数据需要）/R2 标准误 ±404%（该电阻不可辨识）"
+ },
+ "S121_p3branch_v0": {
+  "id": "S121_p3branch_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.863,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.9164,
+  "acf": 0.661,
+  "band": {
+   "low": 1.049,
+   "mid": 1.119,
+   "high": 0.443
+  },
+  "band_max_ratio": 1.3,
+  "trend": 0.169,
+  "run": 0.171,
+  "maxpt": 1.857,
+  "secs": 0.35,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±81%（该电阻不可辨识）/多弧 τ 间距 0.26 dec 重合退化；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S110_p39_v9": {
+  "id": "S110_p39_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.78,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 39.1709,
+  "acf": 0.903,
+  "band": {
+   "low": 61.934,
+   "mid": 25.395,
+   "high": 2.696
+  },
+  "band_max_ratio": 79.4,
+  "trend": 0.308,
+  "run": 0.279,
+  "maxpt": 77.686,
+  "secs": 22.41,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 39.17% 是全池最优 0.44% 的 89.7 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定"
+ },
+ "S120_p40_v9": {
+  "id": "S120_p40_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "flags": {
+   "arc": true,
+   "nested": true
+  },
+  "noise_est": 0.838,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 8.7606,
+  "acf": 0.731,
+  "band": {
+   "low": 1.479,
+   "mid": 14.74,
+   "high": 3.812
+  },
+  "band_max_ratio": 17.59,
+  "trend": 0.116,
+  "run": 0.197,
+  "maxpt": 25.344,
+  "secs": 6.47,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1/n2（区间不可靠）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S107_p39_v6": {
+  "id": "S107_p39_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.807,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 30.808,
+  "acf": 0.876,
+  "band": {
+   "low": 35.821,
+   "mid": 39.055,
+   "high": 4.713
+  },
+  "band_max_ratio": 48.4,
+  "trend": 0.27,
+  "run": 0.262,
+  "maxpt": 69.863,
+  "secs": 28.05,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 30.81% 是全池最优 0.41% 的 75.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定"
+ },
+ "S122_p3branch_v1": {
+  "id": "S122_p3branch_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.884,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 2.776,
+  "acf": 0.788,
+  "band": {
+   "low": 1.516,
+   "mid": 4.174,
+   "high": 1.914
+  },
+  "band_max_ratio": 4.72,
+  "trend": 0.2,
+  "run": 0.279,
+  "maxpt": 5.259,
+  "secs": 7.83,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 2.78% 是全池最优 1.80% 的 1.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9808≥0.98），降维待 ΔBIC/RWP 证据判定；BIC 最优的 V-K2-ZARC 被剔除：R2 贴下界（该"
+ },
+ "S126_p3branch_v5": {
+  "id": "S126_p3branch_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.584,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 1.1147,
+  "acf": 0.73,
+  "band": {
+   "low": 1.265,
+   "mid": 1.31,
+   "high": 0.627
+  },
+  "band_max_ratio": 2.24,
+  "trend": 0.212,
+  "run": 0.246,
+  "maxpt": 2.299,
+  "secs": 3.7,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S124_p3branch_v3": {
+  "id": "S124_p3branch_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.607,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 23.7289,
+  "acf": 0.823,
+  "band": {
+   "low": 38.51,
+   "mid": 12.547,
+   "high": 1.664
+  },
+  "band_max_ratio": 63.44,
+  "trend": 0.174,
+  "run": 0.541,
+  "maxpt": 62.49,
+  "secs": 7.92,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 23.73% 是全池最优 0.40% 的 58.7 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定"
+ },
+ "S128_p3branch_v7": {
+  "id": "S128_p3branch_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.425,
+  "state": "B",
+  "chosen": "V-K1-RC",
+  "rwp_w": 3.0489,
+  "acf": 0.692,
+  "band": {
+   "low": 4.42,
+   "mid": 2.439,
+   "high": 1.375
+  },
+  "band_max_ratio": 3.1,
+  "trend": 0.167,
+  "run": 0.18,
+  "maxpt": 7.571,
+  "secs": 1.5,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S125_p3branch_v4": {
+  "id": "S125_p3branch_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 1.26,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 34.9115,
+  "acf": 0.656,
+  "band": {
+   "low": 49.054,
+   "mid": 35.301,
+   "high": 2.449
+  },
+  "band_max_ratio": 38.93,
+  "trend": 0.229,
+  "run": 0.463,
+  "maxpt": 79.352,
+  "secs": 8.97,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 34.91% 是全池最优 0.90% 的 38.7 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定"
+ },
+ "S129_p3branch_v8": {
+  "id": "S129_p3branch_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.654,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 5.0769,
+  "acf": 0.728,
+  "band": {
+   "low": 7.651,
+   "mid": 4.197,
+   "high": 0.772
+  },
+  "band_max_ratio": 11.7,
+  "trend": 0.071,
+  "run": 0.22,
+  "maxpt": 13.347,
+  "secs": 1.79,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R2 标准误 ±40%；95% CI 越界：n1/Q2（区间不可靠）"
+ },
+ "S127_p3branch_v6": {
+  "id": "S127_p3branch_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.494,
+  "state": "A",
+  "chosen": "P-3branch",
+  "rwp_w": 0.3855,
+  "acf": 0.327,
+  "band": {
+   "low": 0.381,
+   "mid": 0.381,
+   "high": 0.394
+  },
+  "band_max_ratio": 0.8,
+  "trend": 0.183,
+  "run": 0.066,
+  "maxpt": 0.744,
+  "secs": 6.08,
+  "reason": "BIC 最优且通过可用门；告警：95% CI 越界：Q2/n2（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S130_p3branch_v9": {
+  "id": "S130_p3branch_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.861,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 2.4773,
+  "acf": 0.791,
+  "band": {
+   "low": 3.98,
+   "mid": 1.19,
+   "high": 0.816
+  },
+  "band_max_ratio": 4.62,
+  "trend": 0.087,
+  "run": 0.213,
+  "maxpt": 7.182,
+  "secs": 2.9,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R2 标准误 ±34%；95% CI 越界：n1/Q2/n2（区间不可靠）；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S131_pads_v0": {
+  "id": "S131_pads_v0",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.74,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 0.7919,
+  "acf": 0.397,
+  "band": {
+   "low": 0.75,
+   "mid": 0.845,
+   "high": 0.782
+  },
+  "band_max_ratio": 1.14,
+  "trend": 0.162,
+  "run": 0.146,
+  "maxpt": 1.442,
+  "secs": 2.39,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±58%（该电阻不可辨识）；更优但被剔除：V-K2-ZARC-L（R1 标准误 ±58%（该电阻不可辨识））；争议谱已做 DE 全局复核；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "S134_pads_v3": {
+  "id": "S134_pads_v3",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.494,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 2.0895,
+  "acf": 0.898,
+  "band": {
+   "low": 1.881,
+   "mid": 2.686,
+   "high": 1.546
+  },
+  "band_max_ratio": 5.44,
+  "trend": 0.11,
+  "run": 0.23,
+  "maxpt": 3.441,
+  "secs": 0.35,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 2.09% 是全池最优 0.78% 的 2.7 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：多弧 τ 间距 0.39 dec 重合退化；中段对照：中段（结构证据）2.69% vs V-K2-ZARC 0.9"
+ },
+ "S133_pads_v2": {
+  "id": "S133_pads_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.398,
+  "state": "B",
+  "chosen": "V-K2-RC-ZARC",
+  "rwp_w": 0.5157,
+  "acf": 0.46,
+  "band": {
+   "low": 0.417,
+   "mid": 0.62,
+   "high": 0.495
+  },
+  "band_max_ratio": 1.56,
+  "trend": 0.107,
+  "run": 0.197,
+  "maxpt": 1.152,
+  "secs": 0.81,
+  "reason": "ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；参数强相关（R2↔R1 ρ=0.9974）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S132_pads_v1": {
+  "id": "S132_pads_v1",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.476,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4825,
+  "acf": 0.4,
+  "band": {
+   "low": 0.416,
+   "mid": 0.572,
+   "high": 0.449
+  },
+  "band_max_ratio": 1.2,
+  "trend": 0.069,
+  "run": 0.082,
+  "maxpt": 1.272,
+  "secs": 2.37,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R1 标准误 ±183%（该电阻不可辨识）；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S136_pads_v5": {
+  "id": "S136_pads_v5",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.429,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 0.4284,
+  "acf": 0.362,
+  "band": {
+   "low": 0.456,
+   "mid": 0.392,
+   "high": 0.433
+  },
+  "band_max_ratio": 1.06,
+  "trend": 0.06,
+  "run": 0.115,
+  "maxpt": 1.042,
+  "secs": 3.26,
+  "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核"
+ },
+ "S137_pads_v6": {
+  "id": "S137_pads_v6",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.772,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.9272,
+  "acf": 0.527,
+  "band": {
+   "low": 0.935,
+   "mid": 1.078,
+   "high": 0.737
+  },
+  "band_max_ratio": 1.4,
+  "trend": 0.157,
+  "run": 0.082,
+  "maxpt": 1.905,
+  "secs": 3.29,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±138%（该电阻不可辨识）；BIC 前瞻：K3 档最好 rms 只比 K2 好 4.4%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "S138_pads_v7": {
+  "id": "S138_pads_v7",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.269,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.4653,
+  "acf": 0.25,
+  "band": {
+   "low": 1.69,
+   "mid": 1.499,
+   "high": 1.14
+  },
+  "band_max_ratio": 1.33,
+  "trend": 0.072,
+  "run": 0.115,
+  "maxpt": 3.172,
+  "secs": 0.68,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S140_pads_v9": {
+  "id": "S140_pads_v9",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.402,
+  "state": "B",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.8173,
+  "acf": 0.234,
+  "band": {
+   "low": 1.669,
+   "mid": 2.162,
+   "high": 1.573
+  },
+  "band_max_ratio": 1.54,
+  "trend": 0.083,
+  "run": 0.131,
+  "maxpt": 3.879,
+  "secs": 0.45,
+  "reason": "BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：R2 标准误 ±107%（该电阻不可辨识）/多弧 τ 间距 0.31 dec 重合退化；detect_L 判含感抗，候选已补 V-K*-L；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "S135_pads_v4": {
+  "id": "S135_pads_v4",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 1.926,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 1.5852,
+  "acf": 0.527,
+  "band": {
+   "low": 1.776,
+   "mid": 1.334,
+   "high": 1.597
+  },
+  "band_max_ratio": 0.92,
+  "trend": 0.184,
+  "run": 0.146,
+  "maxpt": 2.786,
+  "secs": 4.71,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9964≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S139_pads_v8": {
+  "id": "S139_pads_v8",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.848,
+  "state": "A",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 0.4714,
+  "acf": 0.625,
+  "band": {
+   "low": 0.519,
+   "mid": 0.435,
+   "high": 0.454
+  },
+  "band_max_ratio": 0.61,
+  "trend": 0.076,
+  "run": 0.171,
+  "maxpt": 0.864,
+  "secs": 2.29,
+  "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）"
+ },
+ "S123_p3branch_v2": {
+  "id": "S123_p3branch_v2",
+  "kind": "synth",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "lf_ind": true
+  },
+  "noise_est": 0.501,
+  "state": "C",
+  "chosen": "V-K1-RC",
+  "rwp_w": 11.8974,
+  "acf": 0.913,
+  "band": {
+   "low": 16.528,
+   "mid": 11.994,
+   "high": 1.028
+  },
+  "band_max_ratio": 32.99,
+  "trend": 0.201,
+  "run": 0.508,
+  "maxpt": 30.756,
+  "secs": 24.4,
+  "reason": "⚠ 不可采纳：V-K1-RC 的加权 Rwp 11.90% 是全池最优 0.42% 的 28.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定"
+ },
+ "MoO3-OER-0.8V": {
+  "id": "MoO3-OER-0.8V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true
+  },
+  "noise_est": 0.727,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 2.6597,
+  "acf": 0.748,
+  "band": {
+   "low": 2.09,
+   "mid": 2.432,
+   "high": 3.328
+  },
+  "band_max_ratio": 4.58,
+  "trend": 0.396,
+  "run": 0.262,
+  "maxpt": 7.398,
+  "secs": 0.37,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "MoO3-OER-1.1V": {
+  "id": "MoO3-OER-1.1V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.107,
+  "state": "C",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.5882,
+  "acf": 0.785,
+  "band": {
+   "low": 0.597,
+   "mid": 0.97,
+   "high": 2.526
+  },
+  "band_max_ratio": 23.61,
+  "trend": 0.519,
+  "run": 0.246,
+  "maxpt": 6.727,
+  "secs": 0.99,
+  "reason": "⚠ 不可采纳：V-K2-ZARC 的加权 Rwp 1.59% 是全池最优 0.55% 的 2.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±39%；95% CI 越界：n2（区间不可靠）；BIC 最优的 "
+ },
+ "MoO3-OER-1.0V": {
+  "id": "MoO3-OER-1.0V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.16,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 3.4035,
+  "acf": 0.958,
+  "band": {
+   "low": 3.44,
+   "mid": 3.112,
+   "high": 3.636
+  },
+  "band_max_ratio": 22.73,
+  "trend": 0.345,
+  "run": 0.311,
+  "maxpt": 7.629,
+  "secs": 1.05,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 3.40% 是全池最优 1.85% 的 1.8 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：CPE 指数贴界/R1 标准误 ±97%（该电阻不可辨识）/R3 标准误 ±5219%（该电阻不可辨识）；更优但被"
+ },
+ "MoO3-OER-1.2V": {
+  "id": "MoO3-OER-1.2V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.087,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.3316,
+  "acf": 0.497,
+  "band": {
+   "low": 1.123,
+   "mid": 0.803,
+   "high": 1.855
+  },
+  "band_max_ratio": 21.32,
+  "trend": 0.379,
+  "run": 0.246,
+  "maxpt": 5.35,
+  "secs": 0.85,
+  "reason": "BIC 最优且通过可用门；告警：R2 标准误 ±38%；BIC 最优的 V-K3-ZARC 被剔除：CPE 指数贴界/Q 贴界（对数空间）/Rs 标准误 ±201%（该电阻不可辨识）/R1 标准误 ±334%（该电阻不可辨识）/R3 标准误 ±393%（该电阻不可辨识）；R2/Q2 峰位 0.0301 Hz < f_min"
+ },
+ "MoO3-环氧化-0.7V": {
+  "id": "MoO3-环氧化-0.7V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC"
+  ],
+  "flags": {
+   "arc": false
+  },
+  "noise_est": 1.053,
+  "state": "C",
+  "chosen": null,
+  "rwp_w": null,
+  "acf": null,
+  "band": null,
+  "band_max_ratio": null,
+  "trend": null,
+  "run": null,
+  "maxpt": null,
+  "secs": 0.3,
+  "reason": "无候选通过可用门（共 2 条）：BIC 最优 V-K1-ZARC 被剔除：弧尾外推（最慢过程峰位 0.00601 Hz < f_min/2=0.05 Hz）；V-K1-ZARC-L: 弧尾外推（最慢过程峰位 0.00601 Hz < f_min/2=0.05 Hz）；建议换起点或放宽约束后复核；detect_L 判含感抗，候选已补 V-K*-L"
+ },
+ "MoO3-环氧化-1V": {
+  "id": "MoO3-环氧化-1V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.307,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 4.3543,
+  "acf": 0.944,
+  "band": {
+   "low": 4.038,
+   "mid": 4.414,
+   "high": 4.607
+  },
+  "band_max_ratio": 15.01,
+  "trend": 0.274,
+  "run": 0.279,
+  "maxpt": 8.584,
+  "secs": 0.85,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 4.35% 是全池最优 2.35% 的 1.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：R1 标准误 ±97%（该电阻不可辨识）/R3 标准误 ±4921%（该电阻不可辨识）；更优但被剔除：V-K2-Z"
+ },
+ "MoO3-OER-1.3V": {
+  "id": "MoO3-OER-1.3V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.088,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 2.3113,
+  "acf": 0.599,
+  "band": {
+   "low": 3.018,
+   "mid": 2.015,
+   "high": 1.634
+  },
+  "band_max_ratio": 34.3,
+  "trend": 0.543,
+  "run": 0.262,
+  "maxpt": 4.956,
+  "secs": 1.0,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门"
+ },
+ "MoO3-OER-0.9V": {
+  "id": "MoO3-OER-0.9V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.383,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 3.6544,
+  "acf": 0.854,
+  "band": {
+   "low": 2.319,
+   "mid": 3.404,
+   "high": 4.847
+  },
+  "band_max_ratio": 12.66,
+  "trend": 0.527,
+  "run": 0.295,
+  "maxpt": 8.868,
+  "secs": 2.12,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 3.65% 是全池最优 1.01% 的 3.6 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：CPE 指数贴界/R3 贴下界（该弧退化成短路，参数不被数据需要）/R3 标准误 ±165%（该电阻不可辨识）；更"
+ },
+ "MoO3-环氧化-1.2V": {
+  "id": "MoO3-环氧化-1.2V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.093,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 1.3335,
+  "acf": 0.479,
+  "band": {
+   "low": 1.257,
+   "mid": 0.682,
+   "high": 1.817
+  },
+  "band_max_ratio": 19.54,
+  "trend": 0.458,
+  "run": 0.262,
+  "maxpt": 5.267,
+  "secs": 0.86,
+  "reason": "弧尾轻度超窗（最慢过程峰位 0.0656 Hz ≈ f_min 0.1 Hz 的 1/1.5，R/τ 含外推）；BIC 最优且通过可用门；告警：R2 标准误 ±21%；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/Rs 标准误 ±219%（该电阻不可辨识）/R1 标准误 ±333%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.0218 Hz < f_min/2=0.05 Hz"
+ },
+ "MoO3-环氧化-0.9V": {
+  "id": "MoO3-环氧化-0.9V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.397,
+  "state": "A",
+  "chosen": "V-K2-ZARC",
+  "rwp_w": 2.2787,
+  "acf": 0.546,
+  "band": {
+   "low": 2.024,
+   "mid": 0.666,
+   "high": 3.331
+  },
+  "band_max_ratio": 8.39,
+  "trend": 0.63,
+  "run": 0.262,
+  "maxpt": 7.627,
+  "secs": 1.08,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "MoO3-环氧化-1.1V": {
+  "id": "MoO3-环氧化-1.1V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "flags": {
+   "arc": true
+  },
+  "noise_est": 0.101,
+  "state": "C",
+  "chosen": "V-K1-ZARC",
+  "rwp_w": 2.7207,
+  "acf": 0.892,
+  "band": {
+   "low": 3.542,
+   "mid": 1.709,
+   "high": 2.545
+  },
+  "band_max_ratio": 35.07,
+  "trend": 0.148,
+  "run": 0.311,
+  "maxpt": 7.284,
+  "secs": 1.32,
+  "reason": "⚠ 不可采纳：V-K1-ZARC 的加权 Rwp 2.72% 是全池最优 0.81% 的 3.4 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K3-ZARC 被剔除：Q 贴界（对数空间）/Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±622%（该电阻不可辨识）/R1"
+ },
+ "MoO3-环氧化-0.8V": {
+  "id": "MoO3-环氧化-0.8V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.607,
+  "state": "C",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 2.1196,
+  "acf": 0.75,
+  "band": {
+   "low": 2.54,
+   "mid": 1.087,
+   "high": 2.397
+  },
+  "band_max_ratio": 4.18,
+  "trend": 0.708,
+  "run": 0.377,
+  "maxpt": 6.202,
+  "secs": 1.95,
+  "reason": "⚠ 不可采纳：V-K1-ZARC-W 的加权 Rwp 2.12% 是全池最优 1.31% 的 1.6 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC 被剔除：CPE 指数贴界/R2 标准误 ±115%（该电阻不可辨识）；更优但被剔除：V-K3-ZARC（CPE 指数贴"
+ },
+ "MoO3-环氧化-1.3V": {
+  "id": "MoO3-环氧化-1.3V",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true
+  },
+  "noise_est": 0.081,
+  "state": "A",
+  "chosen": "V-K1-ZARC-W",
+  "rwp_w": 1.7799,
+  "acf": 0.611,
+  "band": {
+   "low": 2.331,
+   "mid": 1.393,
+   "high": 1.419
+  },
+  "band_max_ratio": 28.78,
+  "trend": 0.447,
+  "run": 0.246,
+  "maxpt": 4.31,
+  "secs": 1.82,
+  "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；争议谱已做 DE 全局复核"
+ },
+ "2EMC1-1_5mA": {
+  "id": "2EMC1-1_5mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": false,
+   "warb": true,
+   "series_L": true
+  },
+  "noise_est": 0.54,
+  "state": "C",
+  "chosen": "P-RW",
+  "rwp_w": 30.1131,
+  "acf": 0.828,
+  "band": {
+   "low": 13.536,
+   "mid": 2.413,
+   "high": 49.839
+  },
+  "band_max_ratio": 92.29,
+  "trend": 0.823,
+  "run": 0.339,
+  "maxpt": 89.509,
+  "secs": 2.36,
+  "reason": "⚠ 不可采纳：P-RW 的加权 Rwp 30.11% 是全池最优 8.55% 的 3.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除：R1 标准误 ±54%（该电阻不可辨识）/R2 标准误 ±116%（该电阻不可辨识）；更优但被剔除：V-K3-ZARC"
+ },
+ "2EMC1-1_50mA": {
+  "id": "2EMC1-1_50mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "warb": true,
+   "series_L": true
+  },
+  "noise_est": 0.974,
+  "state": "C",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 7.5052,
+  "acf": 0.734,
+  "band": {
+   "low": 2.976,
+   "mid": 2.646,
+   "high": 12.269
+  },
+  "band_max_ratio": 12.6,
+  "trend": 0.077,
+  "run": 0.268,
+  "maxpt": 26.452,
+  "secs": 2.73,
+  "reason": "⚠ 不可采纳：V-K1-ZARC-L 的全谱加权 Rwp 7.50% 与池最优 6.89% 几乎持平（1.09×，未过 1.5× 全谱门），但**中段**（结构证据）2.646% vs V-K3-ZARC-L 1.187% 差 2.23× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除：R2 标准误 ±5"
+ },
+ "2EMC1-1_100mA": {
+  "id": "2EMC1-1_100mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true
+  },
+  "noise_est": 1.201,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 6.5815,
+  "acf": 0.325,
+  "band": {
+   "low": 4.145,
+   "mid": 2.085,
+   "high": 10.313
+  },
+  "band_max_ratio": 8.59,
+  "trend": 0.112,
+  "run": 0.25,
+  "maxpt": 21.908,
+  "secs": 2.6,
+  "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核"
+ },
+ "2EMC1-1_150mA": {
+  "id": "2EMC1-1_150mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 1.007,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 7.5044,
+  "acf": 0.467,
+  "band": {
+   "low": 5.796,
+   "mid": 1.928,
+   "high": 11.352
+  },
+  "band_max_ratio": 11.27,
+  "trend": 0.111,
+  "run": 0.214,
+  "maxpt": 24.958,
+  "secs": 5.88,
+  "reason": "BIC 最优且通过可用门"
+ },
+ "2EMC1-1_200mA": {
+  "id": "2EMC1-1_200mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 1.053,
+  "state": "C",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 8.5427,
+  "acf": 0.363,
+  "band": {
+   "low": 7.092,
+   "mid": 2.441,
+   "high": 12.616
+  },
+  "band_max_ratio": 11.98,
+  "trend": 0.16,
+  "run": 0.214,
+  "maxpt": 27.162,
+  "secs": 6.46,
+  "reason": "⚠ 不可采纳：V-K1-ZARC-L 的全谱加权 Rwp 8.54% 与池最优 8.16% 几乎持平（1.05×，未过 1.5× 全谱门），但**中段**（结构证据）2.441% vs V-K3-ZARC-L 1.205% 差 2.03× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。BIC 最优且通过可用门；中段对照：中段（结构证据）2.44% vs V-K3-ZARC-L"
+ },
+ "2EMC1-1_350mA": {
+  "id": "2EMC1-1_350mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 1.842,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 8.4133,
+  "acf": 0.45,
+  "band": {
+   "low": 9.459,
+   "mid": 2.871,
+   "high": 10.552
+  },
+  "band_max_ratio": 5.73,
+  "trend": 0.087,
+  "run": 0.161,
+  "maxpt": 22.417,
+  "secs": 8.0,
+  "reason": "BIC 最优且通过可用门；告警：95% CI 越界：Q1（区间不可靠）；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.1%（打平线需 6.1%），更高的 K 不可能追回 BIC 惩罚"
+ },
+ "2EMC1-1_500mA": {
+  "id": "2EMC1-1_500mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 1.571,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 10.6385,
+  "acf": 0.304,
+  "band": {
+   "low": 15.768,
+   "mid": 2.584,
+   "high": 8.867
+  },
+  "band_max_ratio": 10.04,
+  "trend": 0.133,
+  "run": 0.161,
+  "maxpt": 50.436,
+  "secs": 9.14,
+  "reason": "BIC 最优且通过可用门；告警：95% CI 越界：Q1/n1（区间不可靠）；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）"
+ },
+ "2EMC1-1_670mA": {
+  "id": "2EMC1-1_670mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 2.225,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 13.1044,
+  "acf": 0.305,
+  "band": {
+   "low": 19.929,
+   "mid": 3.38,
+   "high": 9.906
+  },
+  "band_max_ratio": 8.96,
+  "trend": 0.139,
+  "run": 0.161,
+  "maxpt": 39.482,
+  "secs": 4.59,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：Q1/n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ },
+ "2EMC1-1_750mA": {
+  "id": "2EMC1-1_750mA",
+  "kind": "real",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "flags": {
+   "arc": true,
+   "series_L": true,
+   "loop": true
+  },
+  "noise_est": 3.485,
+  "state": "A",
+  "chosen": "V-K1-ZARC-L",
+  "rwp_w": 17.4907,
+  "acf": 0.222,
+  "band": {
+   "low": 25.902,
+   "mid": 7.397,
+   "high": 13.376
+  },
+  "band_max_ratio": 7.43,
+  "trend": 0.243,
+  "run": 0.393,
+  "maxpt": 57.93,
+  "secs": 6.79,
+  "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±24%；95% CI 越界：Q1/n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）、K3（无扩散）"
+ }
+}

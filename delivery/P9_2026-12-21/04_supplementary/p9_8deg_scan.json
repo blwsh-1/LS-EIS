@@ -1,0 +1,452 @@
+{
+ "note": "detect_L 候选生成判据的阈值敏感性（只读重算，同 _detect_L 口径）",
+ "grid": {
+  "phase": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   30,
+   40,
+   46,
+   47,
+   50,
+   60
+  ],
+  "top3": [
+   1,
+   2,
+   3
+  ]
+ },
+ "synth140": {
+  "rows": [
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 0,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 4,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 8,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 12,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 16,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 20,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 30,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 40,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 46,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 47,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 50,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "union_top3>=2_or_phase>th",
+    "value": 60,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "phase_only",
+    "value": 0,
+    "label_is_L": 10,
+    "other": 3,
+    "total": 13
+   },
+   {
+    "scan": "phase_only",
+    "value": 4,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 8,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 12,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 16,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 20,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 30,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 40,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 46,
+    "label_is_L": 10,
+    "other": 0,
+    "total": 10
+   },
+   {
+    "scan": "phase_only",
+    "value": 47,
+    "label_is_L": 9,
+    "other": 0,
+    "total": 9
+   },
+   {
+    "scan": "phase_only",
+    "value": 50,
+    "label_is_L": 9,
+    "other": 0,
+    "total": 9
+   },
+   {
+    "scan": "phase_only",
+    "value": 60,
+    "label_is_L": 9,
+    "other": 0,
+    "total": 9
+   },
+   {
+    "scan": "top3_only",
+    "value": 1,
+    "label_is_L": 10,
+    "other": 31,
+    "total": 41
+   },
+   {
+    "scan": "top3_only",
+    "value": 2,
+    "label_is_L": 10,
+    "other": 14,
+    "total": 24
+   },
+   {
+    "scan": "top3_only",
+    "value": 3,
+    "label_is_L": 10,
+    "other": 2,
+    "total": 12
+   }
+  ],
+  "n": 140,
+  "phase_range": {
+   "k1l_min": 46.31,
+   "k1l_max": 88.71,
+   "non_l_max": 0.17
+  },
+  "top3_rule1_only_non_l": [
+   [
+    "S002_K1_v1",
+    "K1",
+    3,
+    -0.27
+   ],
+   [
+    "S096_p03_v5",
+    "p03",
+    3,
+    -0.08
+   ],
+   [
+    "S049_RW_v8",
+    "RW",
+    2,
+    -0.16
+   ],
+   [
+    "S083_nested1_v2",
+    "nested1",
+    2,
+    0.04
+   ],
+   [
+    "S088_nested1_v7",
+    "nested1",
+    2,
+    0.17
+   ],
+   [
+    "S090_nested1_v9",
+    "nested1",
+    2,
+    -0.51
+   ],
+   [
+    "S091_p03_v0",
+    "p03",
+    2,
+    -0.04
+   ],
+   [
+    "S095_p03_v4",
+    "p03",
+    2,
+    0.04
+   ],
+   [
+    "S098_p03_v7",
+    "p03",
+    2,
+    -0.01
+   ],
+   [
+    "S100_p03_v9",
+    "p03",
+    2,
+    -0.59
+   ],
+   [
+    "S125_p3branch_v4",
+    "p3branch",
+    2,
+    -0.65
+   ],
+   [
+    "S128_p3branch_v7",
+    "p3branch",
+    2,
+    -0.17
+   ],
+   [
+    "S130_p3branch_v9",
+    "p3branch",
+    2,
+    -0.19
+   ],
+   [
+    "S131_pads_v0",
+    "pads",
+    2,
+    -0.51
+   ]
+  ],
+  "kk_hits": {
+   "total": 43,
+   "k1l": 10,
+   "non_l": 33
+  }
+ },
+ "real22": {
+  "rows": {
+   "MoO3-OER-0.8V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.37,
+    "kk": true
+   },
+   "MoO3-OER-0.9V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.3,
+    "kk": true
+   },
+   "MoO3-OER-1.0V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.09,
+    "kk": true
+   },
+   "MoO3-OER-1.1V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -3.69,
+    "kk": true
+   },
+   "MoO3-OER-1.2V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -3.9,
+    "kk": true
+   },
+   "MoO3-OER-1.3V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.33,
+    "kk": false
+   },
+   "MoO3-环氧化-1V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.31,
+    "kk": true
+   },
+   "MoO3-环氧化-0.7V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.13,
+    "kk": true
+   },
+   "MoO3-环氧化-0.8V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.17,
+    "kk": true
+   },
+   "MoO3-环氧化-0.9V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -3.89,
+    "kk": true
+   },
+   "MoO3-环氧化-1.1V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -3.97,
+    "kk": true
+   },
+   "MoO3-环氧化-1.2V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.0,
+    "kk": true
+   },
+   "MoO3-环氧化-1.3V": {
+    "n": 61,
+    "top3": 0,
+    "hf_phase": -4.62,
+    "kk": true
+   },
+   "2EMC1-1_5mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 33.27,
+    "kk": true
+   },
+   "2EMC1-1_50mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 31.63,
+    "kk": true
+   },
+   "2EMC1-1_100mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 29.62,
+    "kk": true
+   },
+   "2EMC1-1_150mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 28.95,
+    "kk": true
+   },
+   "2EMC1-1_200mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 30.89,
+    "kk": true
+   },
+   "2EMC1-1_350mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 28.51,
+    "kk": true
+   },
+   "2EMC1-1_500mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 30.39,
+    "kk": true
+   },
+   "2EMC1-1_670mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 30.19,
+    "kk": true
+   },
+   "2EMC1-1_750mA": {
+    "n": 56,
+    "top3": 3,
+    "hf_phase": 30.92,
+    "kk": true
+   }
+  },
+  "n": 22,
+  "k1l_like": 9
+ }
+}

@@ -1,0 +1,2012 @@
+{
+ "candidates": {
+  "body": {
+   "error": "结果不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "clear": {
+  "body": {
+   "ok": true,
+   "removed": 2,
+   "trash_cap": 50,
+   "trash_dropped": 0,
+   "trash_n": 2
+  },
+  "code": 200
+ },
+ "dedup": {
+  "body": {
+   "ids": [],
+   "ok": true,
+   "removed": 0,
+   "trash_dropped": 0,
+   "trash_n": 0
+  },
+  "code": 200
+ },
+ "derive": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "drtpeaks": {
+  "body": {
+   "ok": true,
+   "params": {
+    "basis": "gaussian",
+    "cv_k": 3,
+    "cv_robust": false,
+    "derivative_order": 1,
+    "fast_dec": 2.0,
+    "include_L": false,
+    "lam": 0.001,
+    "lambda_method": "cv1se",
+    "mode": "pyDRTtools",
+    "shape_coeff": 0.5,
+    "slow_dec": 1.0
+   },
+   "rows": []
+  },
+  "code": 200
+ },
+ "drtpersist": {
+  "body": {
+   "ok": true,
+   "params": {
+    "basis": "gaussian",
+    "cv_k": 3,
+    "cv_robust": false,
+    "derivative_order": 1,
+    "dex": 0.15,
+    "fast_dec": 2.0,
+    "include_L": false,
+    "lam": 0.001,
+    "lambda_method": "cv1se",
+    "mode": "pyDRTtools",
+    "n_mc": 3,
+    "noise": "manual",
+    "noise_rel": 0.002,
+    "seed": 0,
+    "shape_coeff": 0.5,
+    "slow_dec": 1.0
+   },
+   "rows": []
+  },
+  "code": 200
+ },
+ "err_derive_id": {
+  "body": {
+   "error": "谱 ID 非法",
+   "ok": false
+  },
+  "code": 400
+ },
+ "err_fit_body": {
+  "body": {
+   "error": "ids 里每一项必须是字符串",
+   "ok": false
+  },
+  "code": 400
+ },
+ "err_mask_auto_nores": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "err_restore_id": {
+  "body": {
+   "error": "回收站条目 ID 非法",
+   "ok": false
+  },
+  "code": 400
+ },
+ "export_csv": {
+  "body": {
+   "_len": 37,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "fit_start": {
+  "body": {
+   "id": "<ID>",
+   "ok": true
+  },
+  "code": 202
+ },
+ "health": {
+  "body": {
+   "caps": {
+    "custom": true,
+    "export": 2,
+    "finite_json": true,
+    "kk": true,
+    "kk_plot": true,
+    "mask_kk": true,
+    "persist": true,
+    "session": true,
+    "trash": true
+   },
+   "ok": true,
+   "paths": {
+    "data": "<HOME>\\workspace",
+    "results": "<HOME>\\results"
+   },
+   "service": "eis-batch-panel"
+  },
+  "code": 200
+ },
+ "import": {
+  "body": {
+   "items": [
+    {
+     "id": "s1",
+     "n": 31,
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "ok": true
+    },
+    {
+     "id": "s2",
+     "n": 4,
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "code": 200
+ },
+ "job_final": {
+  "body": {
+   "job": {
+    "cancel": false,
+    "cancelled": false,
+    "cur_model": "",
+    "cur_start": 0,
+    "cur_starts": 0,
+    "current": "",
+    "done": 1,
+    "errors": [],
+    "finished": "<TIME>",
+    "id": "<ID>",
+    "results": [],
+    "started": "<TIME>",
+    "state": "done",
+    "sub": 0.0,
+    "total": 1,
+    "updated": "<TIME>"
+   }
+  },
+  "code": 200
+ },
+ "mask": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "models": {
+  "body": {
+   "families": [
+    {
+     "key": "V",
+     "label": "S 串联 · K=1–4 · 扩散四档 + RC",
+     "models": [
+      "V-K1-ZARC",
+      "V-K1-ZARC-W",
+      "V-K1-ZARC-Ws",
+      "V-K1-ZARC-Wo",
+      "V-K2-ZARC",
+      "V-K2-ZARC-W",
+      "V-K2-ZARC-Ws",
+      "V-K2-ZARC-Wo",
+      "V-K3-ZARC",
+      "V-K3-ZARC-W",
+      "V-K3-ZARC-Ws",
+      "V-K3-ZARC-Wo",
+      "V-K4-ZARC",
+      "V-K4-ZARC-W",
+      "V-K4-ZARC-Ws",
+      "V-K4-ZARC-Wo",
+      "V-K1-RC",
+      "V-K2-RC"
+     ]
+    },
+    {
+     "key": "NA",
+     "label": "N 嵌套 · 梯形 + 弧内扩散（8）",
+     "models": [
+      "T16_bmdrt_nested2",
+      "T17_bmdrt_nested1",
+      "T18_bmdrt_nested3",
+      "N-nested1-W",
+      "N-nested1-Ws",
+      "N-nested1-Wo",
+      "N-nested2-Qb",
+      "N-nested2-R"
+     ]
+    },
+    {
+     "key": "MIX",
+     "label": "跨族 · S + N（同池比较）",
+     "models": [
+      "V-K1-ZARC",
+      "V-K1-ZARC-L",
+      "V-K1-ZARC-W",
+      "V-K1-ZARC-W-L",
+      "V-K1-ZARC-Ws",
+      "V-K1-ZARC-Ws-L",
+      "V-K1-ZARC-Wo",
+      "V-K1-ZARC-Wo-L",
+      "V-K2-ZARC",
+      "V-K2-ZARC-L",
+      "V-K2-ZARC-W",
+      "V-K2-ZARC-W-L",
+      "V-K2-ZARC-Ws",
+      "V-K2-ZARC-Ws-L",
+      "V-K2-ZARC-Wo",
+      "V-K2-ZARC-Wo-L",
+      "V-K3-ZARC",
+      "V-K3-ZARC-L",
+      "V-K3-ZARC-W",
+      "V-K3-ZARC-W-L",
+      "V-K3-ZARC-Ws",
+      "V-K3-ZARC-Ws-L",
+      "V-K3-ZARC-Wo",
+      "V-K3-ZARC-Wo-L",
+      "V-K4-ZARC",
+      "V-K4-ZARC-L",
+      "V-K4-ZARC-W",
+      "V-K4-ZARC-W-L",
+      "V-K4-ZARC-Ws",
+      "V-K4-ZARC-Ws-L",
+      "V-K4-ZARC-Wo",
+      "V-K4-ZARC-Wo-L",
+      "V-K1-RC",
+      "V-K2-RC",
+      "T01_R",
+      "T07_R_RQ",
+      "T12_RQ_C",
+      "T14_RQ_RC",
+      "T16_bmdrt_nested2",
+      "T17_bmdrt_nested1",
+      "T18_bmdrt_nested3",
+      "N-nested1-W",
+      "N-nested1-Ws",
+      "N-nested1-Wo",
+      "N-nested2-Qb",
+      "N-nested2-R"
+     ]
+    },
+    {
+     "key": "P",
+     "label": "P 文献 · 并列/弧内感性支路/直扩散（7）",
+     "models": [
+      "T15_bmdrt_adr",
+      "P-3branch",
+      "P-ads",
+      "P-4branch",
+      "P-arcRL",
+      "P-3arcRL",
+      "P-RW"
+     ]
+    },
+    {
+     "key": "X",
+     "label": "X 弧内扩散 · PALL/QSER/RSER（36）",
+     "models": [
+      "X-PALL-K1-ZARC-W",
+      "X-PALL-K1-ZARC-Ws",
+      "X-PALL-K1-ZARC-Wo",
+      "X-PALL-K2-ZARC-W",
+      "X-PALL-K2-ZARC-Ws",
+      "X-PALL-K2-ZARC-Wo",
+      "X-PALL-K3-ZARC-W",
+      "X-PALL-K3-ZARC-Ws",
+      "X-PALL-K3-ZARC-Wo",
+      "X-PALL-K4-ZARC-W",
+      "X-PALL-K4-ZARC-Ws",
+      "X-PALL-K4-ZARC-Wo",
+      "X-QSER-K1-ZARC-W",
+      "X-QSER-K1-ZARC-Ws",
+      "X-QSER-K1-ZARC-Wo",
+      "X-QSER-K2-ZARC-W",
+      "X-QSER-K2-ZARC-Ws",
+      "X-QSER-K2-ZARC-Wo",
+      "X-QSER-K3-ZARC-W",
+      "X-QSER-K3-ZARC-Ws",
+      "X-QSER-K3-ZARC-Wo",
+      "X-QSER-K4-ZARC-W",
+      "X-QSER-K4-ZARC-Ws",
+      "X-QSER-K4-ZARC-Wo",
+      "X-RSER-K1-ZARC-W",
+      "X-RSER-K1-ZARC-Ws",
+      "X-RSER-K1-ZARC-Wo",
+      "X-RSER-K2-ZARC-W",
+      "X-RSER-K2-ZARC-Ws",
+      "X-RSER-K2-ZARC-Wo",
+      "X-RSER-K3-ZARC-W",
+      "X-RSER-K3-ZARC-Ws",
+      "X-RSER-K3-ZARC-Wo",
+      "X-RSER-K4-ZARC-W",
+      "X-RSER-K4-ZARC-Ws",
+      "X-RSER-K4-ZARC-Wo"
+     ]
+    },
+    {
+     "key": "VX",
+     "label": "VX 对照 · V 弧外 + X 弧内（54）",
+     "models": [
+      "V-K1-ZARC",
+      "V-K1-ZARC-W",
+      "V-K1-ZARC-Ws",
+      "V-K1-ZARC-Wo",
+      "V-K2-ZARC",
+      "V-K2-ZARC-W",
+      "V-K2-ZARC-Ws",
+      "V-K2-ZARC-Wo",
+      "V-K3-ZARC",
+      "V-K3-ZARC-W",
+      "V-K3-ZARC-Ws",
+      "V-K3-ZARC-Wo",
+      "V-K4-ZARC",
+      "V-K4-ZARC-W",
+      "V-K4-ZARC-Ws",
+      "V-K4-ZARC-Wo",
+      "V-K1-RC",
+      "V-K2-RC",
+      "X-PALL-K1-ZARC-W",
+      "X-PALL-K1-ZARC-Ws",
+      "X-PALL-K1-ZARC-Wo",
+      "X-PALL-K2-ZARC-W",
+      "X-PALL-K2-ZARC-Ws",
+      "X-PALL-K2-ZARC-Wo",
+      "X-PALL-K3-ZARC-W",
+      "X-PALL-K3-ZARC-Ws",
+      "X-PALL-K3-ZARC-Wo",
+      "X-PALL-K4-ZARC-W",
+      "X-PALL-K4-ZARC-Ws",
+      "X-PALL-K4-ZARC-Wo",
+      "X-QSER-K1-ZARC-W",
+      "X-QSER-K1-ZARC-Ws",
+      "X-QSER-K1-ZARC-Wo",
+      "X-QSER-K2-ZARC-W",
+      "X-QSER-K2-ZARC-Ws",
+      "X-QSER-K2-ZARC-Wo",
+      "X-QSER-K3-ZARC-W",
+      "X-QSER-K3-ZARC-Ws",
+      "X-QSER-K3-ZARC-Wo",
+      "X-QSER-K4-ZARC-W",
+      "X-QSER-K4-ZARC-Ws",
+      "X-QSER-K4-ZARC-Wo",
+      "X-RSER-K1-ZARC-W",
+      "X-RSER-K1-ZARC-Ws",
+      "X-RSER-K1-ZARC-Wo",
+      "X-RSER-K2-ZARC-W",
+      "X-RSER-K2-ZARC-Ws",
+      "X-RSER-K2-ZARC-Wo",
+      "X-RSER-K3-ZARC-W",
+      "X-RSER-K3-ZARC-Ws",
+      "X-RSER-K3-ZARC-Wo",
+      "X-RSER-K4-ZARC-W",
+      "X-RSER-K4-ZARC-Ws",
+      "X-RSER-K4-ZARC-Wo"
+     ]
+    },
+    {
+     "key": "ALL",
+     "label": "全池 · S + N + P + X（69）",
+     "models": [
+      "V-K1-ZARC",
+      "V-K1-ZARC-W",
+      "V-K1-ZARC-Ws",
+      "V-K1-ZARC-Wo",
+      "V-K2-ZARC",
+      "V-K2-ZARC-W",
+      "V-K2-ZARC-Ws",
+      "V-K2-ZARC-Wo",
+      "V-K3-ZARC",
+      "V-K3-ZARC-W",
+      "V-K3-ZARC-Ws",
+      "V-K3-ZARC-Wo",
+      "V-K4-ZARC",
+      "V-K4-ZARC-W",
+      "V-K4-ZARC-Ws",
+      "V-K4-ZARC-Wo",
+      "V-K1-RC",
+      "V-K2-RC",
+      "T16_bmdrt_nested2",
+      "T17_bmdrt_nested1",
+      "T18_bmdrt_nested3",
+      "N-nested1-W",
+      "N-nested1-Ws",
+      "N-nested1-Wo",
+      "N-nested2-Qb",
+      "N-nested2-R",
+      "T15_bmdrt_adr",
+      "P-3branch",
+      "P-ads",
+      "P-4branch",
+      "P-arcRL",
+      "P-3arcRL",
+      "P-RW",
+      "X-PALL-K1-ZARC-W",
+      "X-PALL-K1-ZARC-Ws",
+      "X-PALL-K1-ZARC-Wo",
+      "X-PALL-K2-ZARC-W",
+      "X-PALL-K2-ZARC-Ws",
+      "X-PALL-K2-ZARC-Wo",
+      "X-PALL-K3-ZARC-W",
+      "X-PALL-K3-ZARC-Ws",
+      "X-PALL-K3-ZARC-Wo",
+      "X-PALL-K4-ZARC-W",
+      "X-PALL-K4-ZARC-Ws",
+      "X-PALL-K4-ZARC-Wo",
+      "X-QSER-K1-ZARC-W",
+      "X-QSER-K1-ZARC-Ws",
+      "X-QSER-K1-ZARC-Wo",
+      "X-QSER-K2-ZARC-W",
+      "X-QSER-K2-ZARC-Ws",
+      "X-QSER-K2-ZARC-Wo",
+      "X-QSER-K3-ZARC-W",
+      "X-QSER-K3-ZARC-Ws",
+      "X-QSER-K3-ZARC-Wo",
+      "X-QSER-K4-ZARC-W",
+      "X-QSER-K4-ZARC-Ws",
+      "X-QSER-K4-ZARC-Wo",
+      "X-RSER-K1-ZARC-W",
+      "X-RSER-K1-ZARC-Ws",
+      "X-RSER-K1-ZARC-Wo",
+      "X-RSER-K2-ZARC-W",
+      "X-RSER-K2-ZARC-Ws",
+      "X-RSER-K2-ZARC-Wo",
+      "X-RSER-K3-ZARC-W",
+      "X-RSER-K3-ZARC-Ws",
+      "X-RSER-K3-ZARC-Wo",
+      "X-RSER-K4-ZARC-W",
+      "X-RSER-K4-ZARC-Ws",
+      "X-RSER-K4-ZARC-Wo"
+     ]
+    }
+   ],
+   "k_scan_max": 4,
+   "models": [
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R",
+     "desc": "纯电阻（无弧）",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T01_R",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-RC",
+     "circuit": "R + (R|C)",
+     "desc": "Rs + 单 RC 弧（理想电容）",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T02_RC",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC",
+     "circuit": "R + ARC",
+     "desc": "Rs + 单 R‖CPE 弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T03_RQ",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC-W",
+     "circuit": "R + ARC + W",
+     "desc": "单弧 + 半无限扩散",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T04_RQ_W",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC-Wo",
+     "circuit": "R + ARC + Wo",
+     "desc": "单弧 + 有限长扩散",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T05_RQ_Wo",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC-L",
+     "circuit": "R + ARC + L",
+     "desc": "单弧 + 感抗（正虚部数据）",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T06_RQ_L",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + ARC + R",
+     "desc": "单弧 + 串联电阻",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T07_R_RQ",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K2-ZARC",
+     "circuit": "R + ARC + ARC",
+     "desc": "双弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T08_2RQ",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K3-ZARC",
+     "circuit": "R + ARC + ARC + ARC",
+     "desc": "三弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T09_3RQ",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K2-ZARC-W",
+     "circuit": "R + ARC + ARC + W",
+     "desc": "双弧 + 半无限扩散",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T10_2RQ_W",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K2-ZARC-Wo",
+     "circuit": "R + ARC + ARC + Wo",
+     "desc": "双弧 + 有限长扩散",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T11_2RQ_Wo",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + ARC + C",
+     "desc": "单弧 + 串联电容",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T12_RQ_C",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + L + ARC",
+     "desc": "感抗在前的弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T13_L_RQ",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + ARC + (R|C)",
+     "desc": "CPE 弧 + 理想 RC 弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "T14_RQ_RC",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw | Rct | RL)",
+     "desc": "bmdrt adr：Rs + [Qw ∥ Rct ∥ RL]（递归并联单节点）",
+     "diffusion": null,
+     "family": "P",
+     "label": "adr（T15）· Qw∥Rct∥R∥L",
+     "name": "T15_bmdrt_adr",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+(Qw|(R+RL))))",
+     "desc": "bmdrt nested 两层梯形并联（递归）",
+     "diffusion": null,
+     "family": "NA",
+     "label": "nested-2（T16）· 两层梯形",
+     "name": "T16_bmdrt_nested2",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+RL))",
+     "desc": "bmdrt nested 单层梯形并联（递归）",
+     "diffusion": null,
+     "family": "NA",
+     "label": "nested-1（T17）· 单层梯形",
+     "name": "T17_bmdrt_nested1",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+(Qw|(R+(Qw|(R+RL))))))",
+     "desc": "递归三层梯形并联（bmdrt 原版不支持）",
+     "diffusion": null,
+     "family": "NA",
+     "label": "nested-3（T18）· 三层梯形",
+     "name": "T18_bmdrt_nested3",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+W))",
+     "desc": "单层梯形 + 弧内半无限 Warburg",
+     "diffusion": "Winf",
+     "family": "NA",
+     "label": "nested-1 + 弧内 W",
+     "name": "N-nested1-W",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+Wshort))",
+     "desc": "单层梯形 + 弧内有限长透射（tanh）",
+     "diffusion": "Wshort",
+     "family": "NA",
+     "label": "nested-1 + 弧内 Ws",
+     "name": "N-nested1-Ws",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+Wo))",
+     "desc": "单层梯形 + 弧内有限长阻挡（coth）",
+     "diffusion": "Wo",
+     "family": "NA",
+     "label": "nested-1 + 弧内 Wo",
+     "name": "N-nested1-Wo",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+(Qw|(R+Qw))))",
+     "desc": "两层梯形 + 最内层裸 CPE（低频倾角尾）",
+     "diffusion": null,
+     "family": "NA",
+     "label": "nested-2 + 最内层裸 CPE",
+     "name": "N-nested2-Qb",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R + (Qw|(R+(Qw|(R))))",
+     "desc": "两层梯形，最内层只有 R（无 RL 支路）",
+     "diffusion": null,
+     "family": "NA",
+     "label": "nested-2 · 最内层纯 R（7 参）",
+     "name": "N-nested2-R",
+     "with_L": null
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC",
+     "desc": "Rs + 1×R‖CPE",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + L",
+     "desc": "Rs + 1×R‖CPE + L",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-L",
+     "with_L": true
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + W",
+     "desc": "Rs + 1×R‖CPE + 半无限 Warburg",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + W + L",
+     "desc": "Rs + 1×R‖CPE + 半无限 Warburg + L",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-W-L",
+     "with_L": true
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + Ws",
+     "desc": "Rs + 1×R‖CPE + 有限长透射 Warburg(tanh)",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + Ws + L",
+     "desc": "Rs + 1×R‖CPE + 有限长透射 Warburg(tanh) + L",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-Ws-L",
+     "with_L": true
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + Wo",
+     "desc": "Rs + 1×R‖CPE + 有限长阻挡 Warburg(coth)",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ARC + Wo + L",
+     "desc": "Rs + 1×R‖CPE + 有限长阻挡 Warburg(coth) + L",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K1-ZARC-Wo-L",
+     "with_L": true
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC",
+     "desc": "Rs + 2×R‖CPE",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + L",
+     "desc": "Rs + 2×R‖CPE + L",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-L",
+     "with_L": true
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + W",
+     "desc": "Rs + 2×R‖CPE + 半无限 Warburg",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + W + L",
+     "desc": "Rs + 2×R‖CPE + 半无限 Warburg + L",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-W-L",
+     "with_L": true
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + Ws",
+     "desc": "Rs + 2×R‖CPE + 有限长透射 Warburg(tanh)",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + Ws + L",
+     "desc": "Rs + 2×R‖CPE + 有限长透射 Warburg(tanh) + L",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-Ws-L",
+     "with_L": true
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + Wo",
+     "desc": "Rs + 2×R‖CPE + 有限长阻挡 Warburg(coth)",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + ARC + ARC + Wo + L",
+     "desc": "Rs + 2×R‖CPE + 有限长阻挡 Warburg(coth) + L",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K2-ZARC-Wo-L",
+     "with_L": true
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC",
+     "desc": "Rs + 3×R‖CPE",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + L",
+     "desc": "Rs + 3×R‖CPE + L",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-L",
+     "with_L": true
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + W",
+     "desc": "Rs + 3×R‖CPE + 半无限 Warburg",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + W + L",
+     "desc": "Rs + 3×R‖CPE + 半无限 Warburg + L",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-W-L",
+     "with_L": true
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + Ws",
+     "desc": "Rs + 3×R‖CPE + 有限长透射 Warburg(tanh)",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + Ws + L",
+     "desc": "Rs + 3×R‖CPE + 有限长透射 Warburg(tanh) + L",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-Ws-L",
+     "with_L": true
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + Wo",
+     "desc": "Rs + 3×R‖CPE + 有限长阻挡 Warburg(coth)",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + Wo + L",
+     "desc": "Rs + 3×R‖CPE + 有限长阻挡 Warburg(coth) + L",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K3-ZARC-Wo-L",
+     "with_L": true
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC",
+     "desc": "Rs + 4×R‖CPE",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + L",
+     "desc": "Rs + 4×R‖CPE + L",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-L",
+     "with_L": true
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + W",
+     "desc": "Rs + 4×R‖CPE + 半无限 Warburg",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + W + L",
+     "desc": "Rs + 4×R‖CPE + 半无限 Warburg + L",
+     "diffusion": "W",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-W-L",
+     "with_L": true
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + Ws",
+     "desc": "Rs + 4×R‖CPE + 有限长透射 Warburg(tanh)",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + Ws + L",
+     "desc": "Rs + 4×R‖CPE + 有限长透射 Warburg(tanh) + L",
+     "diffusion": "Ws",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-Ws-L",
+     "with_L": true
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + Wo",
+     "desc": "Rs + 4×R‖CPE + 有限长阻挡 Warburg(coth)",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + ARC + ARC + ARC + ARC + Wo + L",
+     "desc": "Rs + 4×R‖CPE + 有限长阻挡 Warburg(coth) + L",
+     "diffusion": "Wo",
+     "family": "V",
+     "label": null,
+     "name": "V-K4-ZARC-Wo-L",
+     "with_L": true
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + (R|C)",
+     "desc": "Rs + 1×R‖C",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K1-RC",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|C) + (R|C)",
+     "desc": "Rs + 2×R‖C",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "V-K2-RC",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R|Q)|W)",
+     "desc": "X PALL · K=1 · 半无限 W（σ/√(jω)，无特征频率）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K1-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R|Q)|Ws)",
+     "desc": "X PALL · K=1 · 有限长透射 Ws（tanh，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K1-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R|Q)|Wo)",
+     "desc": "X PALL · K=1 · 有限长阻挡 Wo（coth，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K1-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R|Q)|W)",
+     "desc": "X PALL · K=2 · 半无限 W（σ/√(jω)，无特征频率）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K2-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R|Q)|Ws)",
+     "desc": "X PALL · K=2 · 有限长透射 Ws（tanh，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K2-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R|Q)|Wo)",
+     "desc": "X PALL · K=2 · 有限长阻挡 Wo（coth，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K2-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R|Q)|W)",
+     "desc": "X PALL · K=3 · 半无限 W（σ/√(jω)，无特征频率）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K3-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R|Q)|Ws)",
+     "desc": "X PALL · K=3 · 有限长透射 Ws（tanh，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K3-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R|Q)|Wo)",
+     "desc": "X PALL · K=3 · 有限长阻挡 Wo（coth，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K3-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R|Q)|W)",
+     "desc": "X PALL · K=4 · 半无限 W（σ/√(jω)，无特征频率）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K4-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R|Q)|Ws)",
+     "desc": "X PALL · K=4 · 有限长透射 Ws（tanh，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K4-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R|Q)|Wo)",
+     "desc": "X PALL · K=4 · 有限长阻挡 Wo（coth，有 τ）；扩散并联跨接整个弧：R + ((R|Q)|Wx)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-PALL-K4-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + (R|(Q+W))",
+     "desc": "X QSER · K=1 · 半无限 W（σ/√(jω)，无特征频率）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K1-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + (R|(Q+Ws))",
+     "desc": "X QSER · K=1 · 有限长透射 Ws（tanh，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K1-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + (R|(Q+Wo))",
+     "desc": "X QSER · K=1 · 有限长阻挡 Wo（coth，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K1-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|(Q+W))",
+     "desc": "X QSER · K=2 · 半无限 W（σ/√(jω)，无特征频率）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K2-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|(Q+Ws))",
+     "desc": "X QSER · K=2 · 有限长透射 Ws（tanh，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K2-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|(Q+Wo))",
+     "desc": "X QSER · K=2 · 有限长阻挡 Wo（coth，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K2-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|(Q+W))",
+     "desc": "X QSER · K=3 · 半无限 W（σ/√(jω)，无特征频率）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K3-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|(Q+Ws))",
+     "desc": "X QSER · K=3 · 有限长透射 Ws（tanh，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K3-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|(Q+Wo))",
+     "desc": "X QSER · K=3 · 有限长阻挡 Wo（coth，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K3-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + (R|(Q+W))",
+     "desc": "X QSER · K=4 · 半无限 W（σ/√(jω)，无特征频率）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K4-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + (R|(Q+Ws))",
+     "desc": "X QSER · K=4 · 有限长透射 Ws（tanh，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K4-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + (R|(Q+Wo))",
+     "desc": "X QSER · K=4 · 有限长阻挡 Wo（coth，有 τ）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-QSER-K4-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R+W)|Q)",
+     "desc": "X RSER · K=1 · 半无限 W（σ/√(jω)，无特征频率）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K1-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R+Ws)|Q)",
+     "desc": "X RSER · K=1 · 有限长透射 Ws（tanh，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K1-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 1,
+     "alias": null,
+     "circuit": "R + ((R+Wo)|Q)",
+     "desc": "X RSER · K=1 · 有限长阻挡 Wo（coth，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 1 弧含扩散，其余 0 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K1-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R+W)|Q)",
+     "desc": "X RSER · K=2 · 半无限 W（σ/√(jω)，无特征频率）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K2-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R+Ws)|Q)",
+     "desc": "X RSER · K=2 · 有限长透射 Ws（tanh，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K2-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 2,
+     "alias": null,
+     "circuit": "R + (R|Q) + ((R+Wo)|Q)",
+     "desc": "X RSER · K=2 · 有限长阻挡 Wo（coth，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 2 弧含扩散，其余 1 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K2-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R+W)|Q)",
+     "desc": "X RSER · K=3 · 半无限 W（σ/√(jω)，无特征频率）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K3-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R+Ws)|Q)",
+     "desc": "X RSER · K=3 · 有限长透射 Ws（tanh，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K3-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 3,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + ((R+Wo)|Q)",
+     "desc": "X RSER · K=3 · 有限长阻挡 Wo（coth，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 3 弧含扩散，其余 2 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K3-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R+W)|Q)",
+     "desc": "X RSER · K=4 · 半无限 W（σ/√(jω)，无特征频率）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "W",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K4-ZARC-W",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R+Ws)|Q)",
+     "desc": "X RSER · K=4 · 有限长透射 Ws（tanh，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Ws",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K4-ZARC-Ws",
+     "with_L": false
+    },
+    {
+     "K": 4,
+     "alias": null,
+     "circuit": "R + (R|Q) + (R|Q) + (R|Q) + ((R+Wo)|Q)",
+     "desc": "X RSER · K=4 · 有限长阻挡 Wo（coth，有 τ）；扩散与电阻串联后并入弧：R + ((R+Wx)|Q)；仅第 4 弧含扩散，其余 3 弧普通 ZARC",
+     "diffusion": "Wo",
+     "family": "X",
+     "label": null,
+     "name": "X-RSER-K4-ZARC-Wo",
+     "with_L": false
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+(Q|(R+(Q|R))|(R+L))",
+     "desc": "三支路：弧 + 弧 + 感抗",
+     "diffusion": null,
+     "family": "P",
+     "label": "三支路：弧 + 弧 + 感抗",
+     "name": "P-3branch",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+(Q|(R+(Q|R|(R+L))))",
+     "desc": "三支路内嵌（文献称吸附模型）",
+     "diffusion": null,
+     "family": "P",
+     "label": "三支路内嵌（文献称吸附模型）",
+     "name": "P-ads",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+(C|((C|R)+R)|(R+L)|(R+L))",
+     "desc": "四支路（两段感抗）",
+     "diffusion": null,
+     "family": "P",
+     "label": "四支路（两段感抗）",
+     "name": "P-4branch",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+(Q|R)+(Q|(R+L))",
+     "desc": "弧内感性支路：两弧 + 支路内 R+L",
+     "diffusion": null,
+     "family": "P",
+     "label": "弧内感性支路：两弧 + 支路内 R+L",
+     "name": "P-arcRL",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+     "desc": "弧内感性支路：三弧 + 支路内 R+L",
+     "diffusion": null,
+     "family": "P",
+     "label": "弧内感性支路：三弧 + 支路内 R+L",
+     "name": "P-3arcRL",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": null,
+     "circuit": "R+W",
+     "desc": "无弧直扩散（半无限 Warburg）",
+     "diffusion": null,
+     "family": "P",
+     "label": "无弧直扩散（半无限 Warburg）",
+     "name": "P-RW",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC",
+     "circuit": "R + ARC",
+     "desc": "手写单弧",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "M1_Rs_RctCPE",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC-W",
+     "circuit": "R + ARC + W",
+     "desc": "手写弧+扩散（回退）",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "M3_arc_W",
+     "with_L": null
+    },
+    {
+     "K": null,
+     "alias": "V-K1-ZARC-Wo",
+     "circuit": "R + ARC + Wo",
+     "desc": "手写弧+有限扩散",
+     "diffusion": null,
+     "family": "V",
+     "label": null,
+     "name": "M4_arc_Wo",
+     "with_L": null
+    }
+   ],
+   "naming": "V-K<K>-<弧类型>[-<扩散>][-L]；X-{PALL|QSER|RSER}-K<K>-ZARC-{W|Ws|Wo}；扩散 W=半无限, Ws=有限长透射(tanh), Wo=有限长阻挡(coth)；与 bmdrt bm_diff 同式。X 特殊弧 τ_form 非物理 ZARC 时间常数",
+   "ok": true
+  },
+  "code": 200
+ },
+ "plot_bode": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_candall": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_circuit": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_compare": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_drt": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_kk": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_rct": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_resid": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "plot_rpol": {
+  "body": {
+   "_len": 31,
+   "_type": "application/json; charset=utf-8"
+  },
+  "code": 404
+ },
+ "points_s1": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "points_s2": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "remove": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "restore_all": {
+  "body": {
+   "id": "2 条",
+   "n_spectra": 2,
+   "ok": true,
+   "renamed": 0,
+   "restored": 2,
+   "trash_cap": 50,
+   "trash_dropped": 0
+  },
+  "code": 200
+ },
+ "restore_one": {
+  "body": {
+   "error": "回收站条目 ID 非法",
+   "ok": false
+  },
+  "code": 400
+ },
+ "results": {
+  "body": {
+   "ok": true,
+   "results": []
+  },
+  "code": 200
+ },
+ "results_after_mask": {
+  "body": {
+   "ok": true,
+   "results": []
+  },
+  "code": 200
+ },
+ "session_list": {
+  "code": 200,
+  "count": 1,
+  "names_ok": true,
+  "ok": true
+ },
+ "session_save": {
+  "code": 200,
+  "ok": true
+ },
+ "set_condition": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "set_points": {
+  "body": {
+   "error": "谱不存在",
+   "ok": false
+  },
+  "code": 404
+ },
+ "spectra": {
+  "body": {
+   "ok": true,
+   "spectra": [
+    {
+     "condition": "s1",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10000.0,
+     "fmin": 0.1,
+     "id": "s1",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 31,
+     "name": "s1.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 89.9982036053,
+     "zmin": 10.001010521
+    },
+    {
+     "condition": "s2",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10.0,
+     "fmin": 1.0,
+     "id": "s2",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 4,
+     "name": "s2.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 10.1980390272,
+     "zmin": 9.0138781887
+    }
+   ]
+  },
+  "code": 200
+ },
+ "spectra_after_clear": {
+  "body": {
+   "ok": true,
+   "spectra": []
+  },
+  "code": 200
+ },
+ "spectra_after_cond": {
+  "body": {
+   "ok": true,
+   "spectra": [
+    {
+     "condition": "s1",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10000.0,
+     "fmin": 0.1,
+     "id": "s1",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 31,
+     "name": "s1.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 89.9982036053,
+     "zmin": 10.001010521
+    },
+    {
+     "condition": "s2",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10.0,
+     "fmin": 1.0,
+     "id": "s2",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 4,
+     "name": "s2.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 10.1980390272,
+     "zmin": 9.0138781887
+    }
+   ]
+  },
+  "code": 200
+ },
+ "spectra_after_dedup": {
+  "body": {
+   "ok": true,
+   "spectra": [
+    {
+     "condition": "s1",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10000.0,
+     "fmin": 0.1,
+     "id": "s1",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 31,
+     "name": "s1.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 89.9982036053,
+     "zmin": 10.001010521
+    },
+    {
+     "condition": "s2",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10.0,
+     "fmin": 1.0,
+     "id": "s2",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 4,
+     "name": "s2.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 10.1980390272,
+     "zmin": 9.0138781887
+    }
+   ]
+  },
+  "code": 200
+ },
+ "spectra_after_derive": {
+  "body": {
+   "ok": true,
+   "spectra": [
+    {
+     "condition": "s1",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10000.0,
+     "fmin": 0.1,
+     "id": "s1",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 31,
+     "name": "s1.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 89.9982036053,
+     "zmin": 10.001010521
+    },
+    {
+     "condition": "s2",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10.0,
+     "fmin": 1.0,
+     "id": "s2",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 4,
+     "name": "s2.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 10.1980390272,
+     "zmin": 9.0138781887
+    }
+   ]
+  },
+  "code": 200
+ },
+ "spectra_after_restore": {
+  "body": {
+   "ok": true,
+   "spectra": [
+    {
+     "condition": "s1",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10000.0,
+     "fmin": 0.1,
+     "id": "s1",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 31,
+     "name": "s1.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 89.9982036053,
+     "zmin": 10.001010521
+    },
+    {
+     "condition": "s2",
+     "current_mA": null,
+     "data_hash": "<ID>",
+     "fmax": 10.0,
+     "fmin": 1.0,
+     "id": "s2",
+     "im_pos_frac": 0.0,
+     "kind": "Zre/Zim",
+     "n": 4,
+     "name": "s2.csv",
+     "notes": [
+      "表头在第 1 行，分隔符=','",
+      "手动指定虚部符号"
+     ],
+     "potential_V": null,
+     "sign": 1,
+     "zmax": 10.1980390272,
+     "zmin": 9.0138781887
+    }
+   ]
+  },
+  "code": 200
+ },
+ "trash": {
+  "body": {
+   "cap": 50,
+   "dropped": 0,
+   "ok": true,
+   "rows": []
+  },
+  "code": 200
+ }
+}

@@ -19,6 +19,7 @@ from fit_models import (
     n_free_params, name_family, unsampled_families,
 )
 from fit_core import _lookahead_stop, _result_meta, fit_one
+from fit_cache import fit_one_cached
 from fit_decide import (
     _acf_note, _apply_mask, _band_resid, _de_check_top, _drt_p0,
     _drt_p0_p, _drt_p_layout, _drt_peaks, _resid_quality, _warm_split,
@@ -47,20 +48,23 @@ def _attach_state(dec, models_arg=None, unsampled=None):
 def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                  zim_sign=1, f_phase_deg=False, engine='ls', bayes=None,
                  allow_extrapolate=False, auto_L=True, custom=None, mask=None,
-                 progress=None):
+                 progress=None, prefit=None, seed_basis=None):
     """一条谱拟合。zim_sign=-1 表示原表虚部列是 −Z''（绘图量），需还原。
 
     engine='ls' → 本文件的加权最小二乘；'bayes' → bmdrt NUTS 后验（见下）。
     `custom`：自定义电路串。最小二乘走 MODELS['CUSTOM']（由调用方注册），
       贝叶斯走 `bm_top.fit_topo`（任意 spec），此时忽略 models。
     `mask`：坏点下标（导入序，0 基），这些点不进目标函数、不进 Rwp。
-    auto_L=True：候选池是「无 L 的 V-K*」时，先用 bmdrt 的 detect_L 判感抗，
-    命中才补 V-K*-L（见下方注释）。
+    auto_L=True：候选池含无 L 的 V-K* 时，按高频相位/最高3点 Im>0 判感抗
+    （P9：移除 Lin-KK 回退触发，见 `_detect_L`），命中才补 V-K*-L 候选。
     `progress(frac, model, k, kt)`：谱内进度回调。frac 是本条谱的完成比例
       （0–1），model/k/kt 是当前模型名与已跑/计划起点数。候选池会被 C4 剪枝
       和 BIC 前瞻动态缩短，所以 frac 的分母取「排好序的候选总数」；剪枝掉的
       候选不跑，frac 会跳一格，这是对的——它确实没花时间。
       贝叶斯/bmdrt 全自动档没有起点循环可挂，不转发（前端退回按时间兜底）。
+    `prefit`：已拟合过的 {模型: 拟合结果}（首轮/第一批的结果）。P9 二档分批
+      早停用它把「已跑候选」原样并入，不重复拟合（结果逐位一致）；同时经
+      `fit_cache.fit_one_cached` 走统一缓存，同谱同配置不重复计算。
     """
     # 指纹路由（AUTO 族）：models 里带 'AUTO' 令牌时走 fit_route：
     # 先按 f/z 指纹给短名单，状态 C/D 或 Rwp 超噪声阈值再扩到二档筛选池（见 fit_route）。
@@ -98,6 +102,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     # 只补「无扩散档」的 -L（V-K*-ZARC-L），不补 -W-L：串联 L 已够吃掉高频，
     # 再叠扩散对 BIC 无益，且候选数从 4 涨到 8。
     auto_L_hit = False
+    _auto_L_why = ''
     # 2026-12-21 修混合池盲区：旧条件 `all(m in VK_NO_L for m in base)` 只在
     # 「池里清一色无 L 的 V-K*」时触发；一旦用户勾了 P / NA / ALL 或指纹路由
     # 给出混合短名单，detect_L 永远不跑，含感抗谱就没有 V-K*-L 候选
@@ -107,6 +112,16 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             MODELS.get(m, {}).get('with_L') for m in base):
         auto_L_hit = _detect_L(f, z)
         if auto_L_hit:
+            # P9：8° 不是物理结论，只是候选生成阈值；写明命中的是哪条判据
+            try:
+                _np = int(np.sum(z[-3:].imag > 0))
+                _k = max(4, int(0.2 * len(f)))
+                _hp = float(np.degrees(np.median(np.angle(z[-_k:]))))
+                _auto_L_why = (
+                    '最高3点 Im>0 过半（%d/3）' % _np if _np >= 2
+                    else '高频20%%点相位中位 %.1f° > 8°' % _hp)
+            except Exception:
+                _auto_L_why = '高频判据命中'
             extra = [m + '-L' for m in base
                      if not MODELS.get(m, {}).get('diffusion')
                      and (m + '-L') in MODELS]
@@ -137,6 +152,17 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     # 历史结果逐位一致；其余模型（X/NA/P）仍用当前池内位置，避免改动旧路径。
     _vseq = sorted([m for m in seq if m in VK_SCAN], key=_order)
     _seed_of = {m: 100 + i for i, m in enumerate(_vseq)}
+    if seed_basis:
+        # P9 分批早停：seed 按**完整池**的位置算，保证「第一批」拟合与
+        # 「整池一次跑」逐位一致（否则 P/NA 模型的随机起点会随池大小变，
+        # 早停结果就不是同一个模型了）。整池 seq = sorted(seed_basis, _order)，
+        # V 模型按 V 子序列编号（与旧口径一致），其余按整池下标。
+        _bseq = sorted([m for m in seed_basis if m in MODELS], key=_order)
+        _bv = [m for m in _bseq if m in VK_SCAN]
+        _seed_of = {m: 100 + i for i, m in enumerate(_bv)}
+        for _i, _m in enumerate(_bseq):
+            if _m not in _seed_of:
+                _seed_of[_m] = 100 + _i
     _nseq = max(len(seq), 1)       # 谱内进度的分母（候选总数，剪枝前）
     _nskip = 0                     # 已被剪枝跳过、不会真跑的候选数
     fits = {}
@@ -178,6 +204,10 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     # 结论存 skip_k_after —— 该值以上的 K 档不再拟合（仍写进 fits，标 skipped）。
     skip_k_after = None
     look_note = ''
+    # P9 调度计数：真实拟合次数 / 缓存命中 / 复用（prefit）/ 跳过（剪枝）
+    import time as _time
+    _t_loop0 = _time.time()
+    _cnt = dict(actual=0, cache=0, reuse=0, skipped=0)
     n_pts = 2*len(f)                 # BIC 的 n（实部、虚部各 len(f) 个残差）
     _k_left = {}                     # K 档 → 还没跑的变体数（非 X，旧口径）
     _k_left_x = {}                   # (X 分组, K) → 还没跑的变体数
@@ -215,6 +245,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                                            kk)))
             prune_notes.append(f'K{kk}（{_tag}·前瞻）')
             _nskip += 1
+            _cnt['skipped'] += 1
             continue
         # --- C4 剪枝拦截：本档更大的 K 已判不可辨识 ---
         _sa = skip_after_x if _grp is not None else skip_after
@@ -229,6 +260,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                                                              PRUNE_CORR, kk)))
             prune_notes.append(f'K{kk}（{_tag}）')
             _nskip += 1
+            _cnt['skipped'] += 1
             continue
         _p_struct = False
         if peaks:
@@ -274,9 +306,21 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                 except Exception:
                     pass
         try:
-            fits[m] = fit_one(w, z, m, n_starts=nsi,
-                              seed=_seed_of.get(m, 100+i),
-                              p0_extra=p0x, progress=_cb)
+            _pre = (prefit or {}).get(m) if prefit else None
+            if isinstance(_pre, dict) and (
+                    _pre.get('zmodel') is not None or _pre.get('skipped')):
+                import copy as _copy
+                fits[m] = _copy.deepcopy(_pre)
+                fits[m]['prefit'] = True
+                _cnt['reuse'] += 1
+            else:
+                fits[m] = fit_one_cached(w, z, m, n_starts=nsi,
+                                         seed=_seed_of.get(m, 100+i),
+                                         p0_extra=p0x, progress=_cb)
+                if fits[m].get('cache_hit'):
+                    _cnt['cache'] += 1
+                else:
+                    _cnt['actual'] += 1
             if m == 'CUSTOM' and custom:
                 # 自定义电路串必须随结果落盘：circuit_draw 靠 params['spec']
                 # 走通用画法；没有它 CUSTOM 会被当成「1 个弧 + W」硬画，
@@ -354,8 +398,15 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             dec['reason'] += '；争议谱已做 DE 全局复核'
     if auto_L_hit:
         dec['auto_L'] = True
+        dec['auto_L_why'] = _auto_L_why
         if dec.get('reason'):
-            dec['reason'] += '；detect_L 判含感抗，候选已补 V-K*-L'
+            dec['reason'] += ('；auto_L：%s → 候选已补 V-K*-L（由拟合裁决，'
+                              '8° 非物理结论）' % (_auto_L_why or '高频判据命中'))
+    # P9：Lin-KK 只作诊断记录（不参与补 L 决策）；仅当本次真的判过 L 时记
+    if auto_L and base and any(m in VK_NO_L for m in base):
+        _kd = _kk_diag(f, z)
+        if _kd is not None:
+            dec['kk_diag'] = _kd
     if prune_notes and dec.get('reason'):
         # 让结果表的 reason 列能看出「哪些 K 是被剪掉的」而不是「没跑」
         dec['reason'] += '；C4 剪枝跳过 ' + '、'.join(prune_notes)
@@ -402,6 +453,8 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
     return dict(f=f, z=z, fits=fits, dec=_attach_state(dec, _models_arg),
                 chosen=chosen,
                 result_meta=top_meta,
+                fit_counts=dict(_cnt, secs=round(_time.time() - _t_loop0, 2),
+                                pool_n=len(models)),
                 Rs_hf=float(np.median(z.real[-3:])),
                 Rpol=float(z.real[0]-np.median(z.real[-3:])),
                 f_peak=float(f[np.argmax(-z.imag)]))
@@ -453,39 +506,67 @@ def _from_bmd_diff(d):
 
 
 def _detect_L(f, z):
-    """要不要串联 L：优先 bmdrt 的 bm_real.detect_L（KK 的 L_fit + 高频 Im Z>0）。
+    """要不要补串联 L 候选（P9 P0-3：只做候选生成，不做物理结论）。
 
-    独立版（本仓库）不带 bmdrt 的 bm_real，`import bm_real` 必失败；此前直接
-    `except: return False`，导致 auto_L 在独立版里**永远不触发**——强感抗谱
-    （如 9 条复杂谱 #8 R+L+(Q|R)）的 V 池里根本没有 V-K*-L 候选，只能拿无 L
-    模型硬拟合（Rwp 51%）或全池被 Rs 偏差门剔光。这里补 ls_kk 同口径回退：
-      1) 最高 3 个频点里 Im Z>0 过半；
-      2) 否则 Lin-KK 自由拟合的 L_fit 在 f_max 处 ωL ≥ 2%·|Z(f_max)|。
-    任何异常仍按 False——没有 L 只是拟合略差，不能因判据崩掉整条谱。
+    判据（两条并列，任一命中即给 -L 候选，最终由拟合证据裁决）：
+      1) 最高 3 个频点里 Im Z>0 过半（高频感抗的物理符号判据）；
+      2) 高频 20% 点相位中位 > 8°（`hf_phase`，与指纹路由同口径）。
+    不再做的事（2026-12-21 P9 改造）：
+      - 删 `import bm_real` 分支（独立版无 bmdrt 的 bm_real，此前恒失败）；
+      - 删 Lin-KK 自由拟合 `L_fit ≥ 2%·|Z|` 的**回退触发**：该口径在 140
+        合成里给 31 条非感抗谱误补 -L（85 个多余拟合、选中 -L 为 0），
+        真实 22 条中 MoO3-环氧化-0.7V（hf_phase −4.1°）也被误判。
+      - 8° 不是物理结论，只是候选生成阈值；Lin-KK 结果只写诊断
+        `dec['kk_diag']`，不参与补 L 决策。
     """
     f = np.asarray(f, float)
     z = np.asarray(z, complex)
     if f.size < 3:
         return False
-    _ensure_bmd_root()
-    try:
-        import bm_real
-        return bool(bm_real.detect_L(f, z))
-    except Exception:
-        pass
     try:
         o = np.argsort(f)
         f, z = f[o], z[o]
+        n = f.size
         if int(np.sum(z[-3:].imag > 0)) >= 2:
             return True
-        import ls_kk
-        g = ls_kk.lin_kk(f, z)
-        lf = (g or {}).get('L_fit')
-        if lf is None or not np.isfinite(lf) or lf <= 0:
-            return False
-        return bool(2 * np.pi * float(f[-1]) * float(lf) >= 0.02 * abs(z[-1]))
+        khf = max(4, int(0.2 * n))
+        hp = float(np.degrees(np.median(np.angle(z[-khf:]))))
+        return bool(hp > 8.0)
     except Exception:
         return False
+
+
+def _kk_diag(f, z):
+    """Lin-KK 自由拟合诊断（只读，供 dec['kk_diag']，不参与任何判决）。
+
+    返回 None（不可用）或 dict(L_fit, C_fit, omegaL_over_Zmax, note)。
+    """
+    try:
+        import ls_kk
+        f = np.asarray(f, float)
+        z = np.asarray(z, complex)
+        o = np.argsort(f)
+        f, z = f[o], z[o]
+        g = ls_kk.lin_kk(f, z) or {}
+        lf = g.get('L_fit')
+        cf = g.get('C_fit')
+        ratio = None
+        if lf is not None and np.isfinite(lf):
+            ratio = float(2 * np.pi * float(f[-1]) * float(lf)
+                          / max(abs(z[-1]), 1e-300))
+        note = ('Lin-KK 仅作诊断：L_fit 回退触发已移除（P9）；'
+                '补 L 由最高3点 Im>0 过半 / 高频相位 >8° 决定，'
+                '8° 不是物理结论')
+        return dict(L_fit=(float(lf) if lf is not None
+                           and np.isfinite(lf) else None),
+                    C_fit=(float(cf) if cf is not None
+                           and np.isfinite(cf) else None),
+                    omegaL_over_Zmax=(round(ratio, 5) if ratio is not None
+                                      else None),
+                    note=note)
+    except Exception:
+        return None
+
 
 
 def _resolve_include_L(f, z, cfg):
