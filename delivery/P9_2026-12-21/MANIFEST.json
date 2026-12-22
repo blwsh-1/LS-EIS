@@ -1,8 +1,13 @@
 {
- "generated": "2026-12-22 13:35:22",
- "n_files": 30,
- "total_bytes": 1463690,
+ "generated": "2026-12-22 13:37:17",
+ "n_files": 32,
+ "total_bytes": 1470332,
  "files": [
+  {
+   "path": "01_report/COMMIT_SHAS.md",
+   "bytes": 2170,
+   "sha1": "121677229f23e646bb05d88b0fbe1e3d5a6465c9"
+  },
   {
    "path": "01_report/P9_ACCEPTANCE_2026-12-21.md",
    "bytes": 14629,
@@ -10,8 +15,8 @@
   },
   {
    "path": "01_report/P9_FINAL_REVIEW_2026-12-21.md",
-   "bytes": 21319,
-   "sha1": "e6711d59d6143347813ee3588c09bfa238d40f50"
+   "bytes": 21441,
+   "sha1": "92332f9e83b81a6039c2529d0684b34aca2ad001"
   },
   {
    "path": "01_report/P9_PRODUCTION_CONFIG_AND_THRESHOLDS.md",
@@ -149,9 +154,16 @@
    "sha1": "b2759d8db701e0ef237a79b03459ae435d51d82d"
   },
   {
+   "path": "MANIFEST.json",
+   "bytes": 4350,
+   "sha1": "39af0a0c3d6b2269f8a086fb3f4a96bec894a447"
+  },
+  {
    "path": "README.md",
    "bytes": 4759,
    "sha1": "c75f22fb330a1de71f7cf183717425923a4c4364"
   }
- ]
+ ],
+ "commit_before": "8400856efbcb9d335bfb2320bae3097fdf0f7194",
+ "commit_after": "a356c73b49d32404881164cc1b500fb7ca8b3da1"
 }

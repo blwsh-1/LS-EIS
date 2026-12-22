@@ -12,7 +12,7 @@
 |---|---|
 | 修改前 HEAD（生产基线） | `8400856efbcb9d335bfb2320bae3097fdf0f7194`（`8400856`，2026-12-21 18:34:08 +0800） |
 | 修改前最后一条路由提交 | `8400856 feat(route): replace full-family escalation with screened tier-2 pool (P family + V/NA core, 21-26 models); drop W-dependent P models on blocked signature; keep 0.95 noise threshold` |
-| 修改后 commit | `__AFTER_SHA__`（本次提交；见同目录 `COMMIT_SHAS.md` 与 `git log -1`） |
+| 修改后 commit | `a356c73b49d32404881164cc1b500fb7ca8b3da1`（`a356c73`，2026-12-22 13:35:59 +0800；`feat(route): P9 evidence-driven model scheduling (p9_v1)`，86 文件 +144309/−88；见同目录 `COMMIT_SHAS.md`） |
 | 分支 / 远端 | `main` / `https://github.com/blwsh-1/LS-EIS.git` |
 | 回滚开关 | `BMDRT_ROUTE_P9=0` → `fingerprint_v3`（0.95 乘子、无残差否决、单池整池重拟）；默认未设 = P9 |
 
