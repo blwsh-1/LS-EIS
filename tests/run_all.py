@@ -37,6 +37,7 @@ SUITES = {
         'test_rs_gate.py',
         'test_cache.py',
         'test_route.py',
+        'test_complexity.py',
     ],
     'api': ['test_server_api.py'],
     'fuzz': ['test_fuzz_api.py'],

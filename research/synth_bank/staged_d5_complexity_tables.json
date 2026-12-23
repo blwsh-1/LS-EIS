@@ -1,0 +1,3805 @@
+{
+ "n_models": 108,
+ "nparam_dist": {
+  "1": 1,
+  "3": 2,
+  "4": 3,
+  "5": 14,
+  "6": 17,
+  "7": 5,
+  "10": 4,
+  "8": 8,
+  "9": 18,
+  "12": 10,
+  "11": 6,
+  "13": 3,
+  "14": 5,
+  "15": 9,
+  "16": 2,
+  "2": 1
+ },
+ "family_counts": {
+  "T": 18,
+  "N": 5,
+  "V": 34,
+  "X": 36,
+  "P": 12,
+  "M": 3
+ },
+ "reduction_kind_counts": {
+  "strict": 45,
+  "limit": 42,
+  "topological": 109,
+  "boundary": 2
+ },
+ "models": {
+  "T01_R": {
+   "name": "T01_R",
+   "family": "T",
+   "nparam": 1,
+   "n_arcs": 0,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 0,
+   "parsimony_key": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "T02_RC": {
+   "name": "T02_RC",
+   "family": "T",
+   "nparam": 3,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 1,
+   "parsimony_key": [
+    3,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "T03_RQ": {
+   "name": "T03_RQ",
+   "family": "T",
+   "nparam": 4,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 1,
+   "parsimony_key": [
+    4,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "T04_RQ_W": {
+   "name": "T04_RQ_W",
+   "family": "T",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "T05_RQ_Wo": {
+   "name": "T05_RQ_Wo",
+   "family": "T",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "T06_RQ_L": {
+   "name": "T06_RQ_L",
+   "family": "T",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "T07_R_RQ": {
+   "name": "T07_R_RQ",
+   "family": "T",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "series_R",
+   "structural_load": 1,
+   "parsimony_key": [
+    5,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "T08_2RQ": {
+   "name": "T08_2RQ",
+   "family": "T",
+   "nparam": 7,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    7,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "T09_3RQ": {
+   "name": "T09_3RQ",
+   "family": "T",
+   "nparam": 10,
+   "n_arcs": 3,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    10,
+    3,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "T10_2RQ_W": {
+   "name": "T10_2RQ_W",
+   "family": "T",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "T11_2RQ_Wo": {
+   "name": "T11_2RQ_Wo",
+   "family": "T",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "T12_RQ_C": {
+   "name": "T12_RQ_C",
+   "family": "T",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "series_C",
+   "structural_load": 1,
+   "parsimony_key": [
+    5,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "T13_L_RQ": {
+   "name": "T13_L_RQ",
+   "family": "T",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "series_L",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "T14_RQ_RC": {
+   "name": "T14_RQ_RC",
+   "family": "T",
+   "nparam": 6,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "T15_bmdrt_adr": {
+   "name": "T15_bmdrt_adr",
+   "family": "T",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "adr",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "T16_bmdrt_nested2": {
+   "name": "T16_bmdrt_nested2",
+   "family": "T",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 2,
+   "nested": true,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    0,
+    1,
+    2
+   ]
+  },
+  "T17_bmdrt_nested1": {
+   "name": "T17_bmdrt_nested1",
+   "family": "T",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "T18_bmdrt_nested3": {
+   "name": "T18_bmdrt_nested3",
+   "family": "T",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 3,
+   "nested": true,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    0,
+    1,
+    3
+   ]
+  },
+  "N-nested1-W": {
+   "name": "N-nested1-W",
+   "family": "N",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": "arc",
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "N-nested",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "N-nested1-Ws": {
+   "name": "N-nested1-Ws",
+   "family": "N",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": "arc",
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "N-nested",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    1
+   ]
+  },
+  "N-nested1-Wo": {
+   "name": "N-nested1-Wo",
+   "family": "N",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": "arc",
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "N-nested",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    1
+   ]
+  },
+  "N-nested2-Qb": {
+   "name": "N-nested2-Qb",
+   "family": "N",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 2,
+   "nested": true,
+   "branches": null,
+   "topology": "N-nested",
+   "special": "inner_CPE",
+   "structural_load": 2,
+   "parsimony_key": [
+    9,
+    2,
+    2,
+    0,
+    0,
+    2
+   ]
+  },
+  "N-nested2-R": {
+   "name": "N-nested2-R",
+   "family": "N",
+   "nparam": 7,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 2,
+   "nested": true,
+   "branches": null,
+   "topology": "N-nested",
+   "special": "inner_R",
+   "structural_load": 2,
+   "parsimony_key": [
+    7,
+    2,
+    2,
+    0,
+    0,
+    2
+   ]
+  },
+  "V-K1-ZARC": {
+   "name": "V-K1-ZARC",
+   "family": "V",
+   "nparam": 4,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 1,
+   "parsimony_key": [
+    4,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "V-K1-ZARC-L": {
+   "name": "V-K1-ZARC-L",
+   "family": "V",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "V-K1-ZARC-W": {
+   "name": "V-K1-ZARC-W",
+   "family": "V",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "V-K1-ZARC-W-L": {
+   "name": "V-K1-ZARC-W-L",
+   "family": "V",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    6,
+    3,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "V-K1-ZARC-Ws": {
+   "name": "V-K1-ZARC-Ws",
+   "family": "V",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K1-ZARC-Ws-L": {
+   "name": "V-K1-ZARC-Ws-L",
+   "family": "V",
+   "nparam": 7,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    7,
+    3,
+    1,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K1-ZARC-Wo": {
+   "name": "V-K1-ZARC-Wo",
+   "family": "V",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K1-ZARC-Wo-L": {
+   "name": "V-K1-ZARC-Wo-L",
+   "family": "V",
+   "nparam": 7,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    7,
+    3,
+    1,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K2-ZARC": {
+   "name": "V-K2-ZARC",
+   "family": "V",
+   "nparam": 7,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    7,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "V-K2-ZARC-L": {
+   "name": "V-K2-ZARC-L",
+   "family": "V",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "V-K2-ZARC-W": {
+   "name": "V-K2-ZARC-W",
+   "family": "V",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "V-K2-ZARC-W-L": {
+   "name": "V-K2-ZARC-W-L",
+   "family": "V",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    9,
+    4,
+    2,
+    1,
+    1,
+    0
+   ]
+  },
+  "V-K2-ZARC-Ws": {
+   "name": "V-K2-ZARC-Ws",
+   "family": "V",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K2-ZARC-Ws-L": {
+   "name": "V-K2-ZARC-Ws-L",
+   "family": "V",
+   "nparam": 10,
+   "n_arcs": 2,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    10,
+    4,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K2-ZARC-Wo": {
+   "name": "V-K2-ZARC-Wo",
+   "family": "V",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K2-ZARC-Wo-L": {
+   "name": "V-K2-ZARC-Wo-L",
+   "family": "V",
+   "nparam": 10,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    10,
+    4,
+    2,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K3-ZARC": {
+   "name": "V-K3-ZARC",
+   "family": "V",
+   "nparam": 10,
+   "n_arcs": 3,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    10,
+    3,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "V-K3-ZARC-L": {
+   "name": "V-K3-ZARC-L",
+   "family": "V",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    0,
+    1,
+    0
+   ]
+  },
+  "V-K3-ZARC-W": {
+   "name": "V-K3-ZARC-W",
+   "family": "V",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "V-K3-ZARC-W-L": {
+   "name": "V-K3-ZARC-W-L",
+   "family": "V",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    12,
+    5,
+    3,
+    1,
+    1,
+    0
+   ]
+  },
+  "V-K3-ZARC-Ws": {
+   "name": "V-K3-ZARC-Ws",
+   "family": "V",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K3-ZARC-Ws-L": {
+   "name": "V-K3-ZARC-Ws-L",
+   "family": "V",
+   "nparam": 13,
+   "n_arcs": 3,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    13,
+    5,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K3-ZARC-Wo": {
+   "name": "V-K3-ZARC-Wo",
+   "family": "V",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K3-ZARC-Wo-L": {
+   "name": "V-K3-ZARC-Wo-L",
+   "family": "V",
+   "nparam": 13,
+   "n_arcs": 3,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    13,
+    5,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K4-ZARC": {
+   "name": "V-K4-ZARC",
+   "family": "V",
+   "nparam": 13,
+   "n_arcs": 4,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    13,
+    4,
+    4,
+    0,
+    0,
+    0
+   ]
+  },
+  "V-K4-ZARC-L": {
+   "name": "V-K4-ZARC-L",
+   "family": "V",
+   "nparam": 14,
+   "n_arcs": 4,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    14,
+    5,
+    4,
+    0,
+    1,
+    0
+   ]
+  },
+  "V-K4-ZARC-W": {
+   "name": "V-K4-ZARC-W",
+   "family": "V",
+   "nparam": 14,
+   "n_arcs": 4,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    14,
+    5,
+    4,
+    1,
+    0,
+    0
+   ]
+  },
+  "V-K4-ZARC-W-L": {
+   "name": "V-K4-ZARC-W-L",
+   "family": "V",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 6,
+   "parsimony_key": [
+    15,
+    6,
+    4,
+    1,
+    1,
+    0
+   ]
+  },
+  "V-K4-ZARC-Ws": {
+   "name": "V-K4-ZARC-Ws",
+   "family": "V",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K4-ZARC-Ws-L": {
+   "name": "V-K4-ZARC-Ws-L",
+   "family": "V",
+   "nparam": 16,
+   "n_arcs": 4,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 6,
+   "parsimony_key": [
+    16,
+    6,
+    4,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K4-ZARC-Wo": {
+   "name": "V-K4-ZARC-Wo",
+   "family": "V",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "V-K4-ZARC-Wo-L": {
+   "name": "V-K4-ZARC-Wo-L",
+   "family": "V",
+   "nparam": 16,
+   "n_arcs": 4,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 6,
+   "parsimony_key": [
+    16,
+    6,
+    4,
+    2,
+    1,
+    0
+   ]
+  },
+  "V-K1-RC": {
+   "name": "V-K1-RC",
+   "family": "V",
+   "nparam": 3,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 1,
+   "parsimony_key": [
+    3,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "V-K2-RC": {
+   "name": "V-K2-RC",
+   "family": "V",
+   "nparam": 5,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "V-series",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K1-ZARC-W": {
+   "name": "X-PALL-K1-ZARC-W",
+   "family": "X",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K1-ZARC-Ws": {
+   "name": "X-PALL-K1-ZARC-Ws",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K1-ZARC-Wo": {
+   "name": "X-PALL-K1-ZARC-Wo",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K2-ZARC-W": {
+   "name": "X-PALL-K2-ZARC-W",
+   "family": "X",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K2-ZARC-Ws": {
+   "name": "X-PALL-K2-ZARC-Ws",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K2-ZARC-Wo": {
+   "name": "X-PALL-K2-ZARC-Wo",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K3-ZARC-W": {
+   "name": "X-PALL-K3-ZARC-W",
+   "family": "X",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K3-ZARC-Ws": {
+   "name": "X-PALL-K3-ZARC-Ws",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K3-ZARC-Wo": {
+   "name": "X-PALL-K3-ZARC-Wo",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K4-ZARC-W": {
+   "name": "X-PALL-K4-ZARC-W",
+   "family": "X",
+   "nparam": 14,
+   "n_arcs": 4,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 5,
+   "parsimony_key": [
+    14,
+    5,
+    4,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K4-ZARC-Ws": {
+   "name": "X-PALL-K4-ZARC-Ws",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-PALL-K4-ZARC-Wo": {
+   "name": "X-PALL-K4-ZARC-Wo",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-PALL",
+   "special": "x_tail_pall",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K1-ZARC-W": {
+   "name": "X-QSER-K1-ZARC-W",
+   "family": "X",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K1-ZARC-Ws": {
+   "name": "X-QSER-K1-ZARC-Ws",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K1-ZARC-Wo": {
+   "name": "X-QSER-K1-ZARC-Wo",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K2-ZARC-W": {
+   "name": "X-QSER-K2-ZARC-W",
+   "family": "X",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K2-ZARC-Ws": {
+   "name": "X-QSER-K2-ZARC-Ws",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K2-ZARC-Wo": {
+   "name": "X-QSER-K2-ZARC-Wo",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K3-ZARC-W": {
+   "name": "X-QSER-K3-ZARC-W",
+   "family": "X",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K3-ZARC-Ws": {
+   "name": "X-QSER-K3-ZARC-Ws",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K3-ZARC-Wo": {
+   "name": "X-QSER-K3-ZARC-Wo",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K4-ZARC-W": {
+   "name": "X-QSER-K4-ZARC-W",
+   "family": "X",
+   "nparam": 14,
+   "n_arcs": 4,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 5,
+   "parsimony_key": [
+    14,
+    5,
+    4,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K4-ZARC-Ws": {
+   "name": "X-QSER-K4-ZARC-Ws",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-QSER-K4-ZARC-Wo": {
+   "name": "X-QSER-K4-ZARC-Wo",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-QSER",
+   "special": "x_tail_qser",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K1-ZARC-W": {
+   "name": "X-RSER-K1-ZARC-W",
+   "family": "X",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K1-ZARC-Ws": {
+   "name": "X-RSER-K1-ZARC-Ws",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K1-ZARC-Wo": {
+   "name": "X-RSER-K1-ZARC-Wo",
+   "family": "X",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K2-ZARC-W": {
+   "name": "X-RSER-K2-ZARC-W",
+   "family": "X",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K2-ZARC-Ws": {
+   "name": "X-RSER-K2-ZARC-Ws",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K2-ZARC-Wo": {
+   "name": "X-RSER-K2-ZARC-Wo",
+   "family": "X",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K3-ZARC-W": {
+   "name": "X-RSER-K3-ZARC-W",
+   "family": "X",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K3-ZARC-Ws": {
+   "name": "X-RSER-K3-ZARC-Ws",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K3-ZARC-Wo": {
+   "name": "X-RSER-K3-ZARC-Wo",
+   "family": "X",
+   "nparam": 12,
+   "n_arcs": 3,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 4,
+   "parsimony_key": [
+    12,
+    4,
+    3,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K4-ZARC-W": {
+   "name": "X-RSER-K4-ZARC-W",
+   "family": "X",
+   "nparam": 14,
+   "n_arcs": 4,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 5,
+   "parsimony_key": [
+    14,
+    5,
+    4,
+    1,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K4-ZARC-Ws": {
+   "name": "X-RSER-K4-ZARC-Ws",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Ws",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "X-RSER-K4-ZARC-Wo": {
+   "name": "X-RSER-K4-ZARC-Wo",
+   "family": "X",
+   "nparam": 15,
+   "n_arcs": 4,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "X-RSER",
+   "special": "x_tail_rser",
+   "structural_load": 5,
+   "parsimony_key": [
+    15,
+    5,
+    4,
+    2,
+    0,
+    0
+   ]
+  },
+  "P-3branch": {
+   "name": "P-3branch",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": 3,
+   "topology": "P-3branch",
+   "special": "3branch",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "P-ads": {
+   "name": "P-ads",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": 3,
+   "topology": "P-ads",
+   "special": "ads",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    0,
+    1,
+    1
+   ]
+  },
+  "P-4branch": {
+   "name": "P-4branch",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 2,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": 4,
+   "topology": "P-4branch",
+   "special": "4branch",
+   "structural_load": 4,
+   "parsimony_key": [
+    9,
+    4,
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  "P-arcRL": {
+   "name": "P-arcRL",
+   "family": "P",
+   "nparam": 8,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-arcRL",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    8,
+    3,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "P-3arcRL": {
+   "name": "P-3arcRL",
+   "family": "P",
+   "nparam": 11,
+   "n_arcs": 3,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-3arcRL",
+   "special": "",
+   "structural_load": 4,
+   "parsimony_key": [
+    11,
+    4,
+    3,
+    0,
+    1,
+    0
+   ]
+  },
+  "P-RW": {
+   "name": "P-RW",
+   "family": "P",
+   "nparam": 2,
+   "n_arcs": 0,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-RW",
+   "special": "series_only",
+   "structural_load": 1,
+   "parsimony_key": [
+    2,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "P-arcRL1": {
+   "name": "P-arcRL1",
+   "family": "P",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-arcRL1",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "P-2arc-LR": {
+   "name": "P-2arc-LR",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-2arc",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "P-arcRL-mix": {
+   "name": "P-arcRL-mix",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "P-arcRL",
+   "special": "",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    0,
+    1,
+    1
+   ]
+  },
+  "P-2arc-Win": {
+   "name": "P-2arc-Win",
+   "family": "P",
+   "nparam": 9,
+   "n_arcs": 2,
+   "diffusion": "W",
+   "diff_locus": "arc",
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "P-2arc",
+   "special": "arcW_x2",
+   "structural_load": 3,
+   "parsimony_key": [
+    9,
+    3,
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  "P-par2-W": {
+   "name": "P-par2-W",
+   "family": "P",
+   "nparam": 8,
+   "n_arcs": 3,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": true,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": 3,
+   "topology": "P-par2",
+   "special": "par2",
+   "structural_load": 4,
+   "parsimony_key": [
+    8,
+    4,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "P-arcLpar": {
+   "name": "P-arcLpar",
+   "family": "P",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 1,
+   "ideal_c": false,
+   "nested_layers": 1,
+   "nested": true,
+   "branches": null,
+   "topology": "P-arcLpar",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "M1_Rs_RctCPE": {
+   "name": "M1_Rs_RctCPE",
+   "family": "M",
+   "nparam": 4,
+   "n_arcs": 1,
+   "diffusion": null,
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 1,
+   "parsimony_key": [
+    4,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "M3_arc_W": {
+   "name": "M3_arc_W",
+   "family": "M",
+   "nparam": 5,
+   "n_arcs": 1,
+   "diffusion": "W",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    5,
+    2,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "M4_arc_Wo": {
+   "name": "M4_arc_Wo",
+   "family": "M",
+   "nparam": 6,
+   "n_arcs": 1,
+   "diffusion": "Wo",
+   "diff_locus": null,
+   "n_L": 0,
+   "ideal_c": false,
+   "nested_layers": 0,
+   "nested": false,
+   "branches": null,
+   "topology": "T",
+   "special": "",
+   "structural_load": 2,
+   "parsimony_key": [
+    6,
+    2,
+    1,
+    2,
+    0,
+    0
+   ]
+  }
+ },
+ "reductions": {
+  "T01_R": [],
+  "T02_RC": [],
+  "T03_RQ": [],
+  "T04_RQ_W": [
+   {
+    "model": "T03_RQ",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   }
+  ],
+  "T05_RQ_Wo": [
+   {
+    "model": "T03_RQ",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "T04_RQ_W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "T06_RQ_L": [
+   {
+    "model": "T03_RQ",
+    "relation": "drop_L",
+    "kind": "strict"
+   }
+  ],
+  "T07_R_RQ": [],
+  "T08_2RQ": [
+   {
+    "model": "T03_RQ",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "T09_3RQ": [
+   {
+    "model": "T08_2RQ",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "T10_2RQ_W": [
+   {
+    "model": "T08_2RQ",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "T04_RQ_W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "T11_2RQ_Wo": [
+   {
+    "model": "T10_2RQ_W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "T08_2RQ",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   }
+  ],
+  "T12_RQ_C": [],
+  "T13_L_RQ": [],
+  "T14_RQ_RC": [
+   {
+    "model": "T03_RQ",
+    "relation": "drop_ideal_arc",
+    "kind": "topological"
+   }
+  ],
+  "T15_bmdrt_adr": [],
+  "T16_bmdrt_nested2": [],
+  "T17_bmdrt_nested1": [],
+  "T18_bmdrt_nested3": [
+   {
+    "model": "T16_bmdrt_nested2",
+    "relation": "reduce_layers",
+    "kind": "topological"
+   }
+  ],
+  "N-nested1-W": [],
+  "N-nested1-Ws": [],
+  "N-nested1-Wo": [],
+  "N-nested2-Qb": [],
+  "N-nested2-R": [],
+  "V-K1-ZARC": [
+   {
+    "model": "V-K1-RC",
+    "relation": "ideal_c_boundary",
+    "kind": "boundary"
+   }
+  ],
+  "V-K1-ZARC-L": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_L",
+    "kind": "strict"
+   }
+  ],
+  "V-K1-ZARC-W": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   }
+  ],
+  "V-K1-ZARC-W-L": [
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   }
+  ],
+  "V-K1-ZARC-Ws": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "V-K1-ZARC-Ws-L": [
+   {
+    "model": "V-K1-ZARC-Ws",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "V-K1-ZARC-Wo": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "V-K1-ZARC-Wo-L": [
+   {
+    "model": "V-K1-ZARC-Wo",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "V-K2-ZARC": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-RC",
+    "relation": "ideal_c_boundary",
+    "kind": "boundary"
+   }
+  ],
+  "V-K2-ZARC-L": [
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-W": [
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-W-L": [
+   {
+    "model": "V-K2-ZARC-W",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-Ws": [
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-Ws-L": [
+   {
+    "model": "V-K2-ZARC-Ws",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-Wo": [
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K2-ZARC-Wo-L": [
+   {
+    "model": "V-K2-ZARC-Wo",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K2-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-L": [
+   {
+    "model": "V-K3-ZARC",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-W": [
+   {
+    "model": "V-K3-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-W-L": [
+   {
+    "model": "V-K3-ZARC-W",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-Ws": [
+   {
+    "model": "V-K3-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-Ws-L": [
+   {
+    "model": "V-K3-ZARC-Ws",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-Wo": [
+   {
+    "model": "V-K3-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K3-ZARC-Wo-L": [
+   {
+    "model": "V-K3-ZARC-Wo",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K3-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC": [
+   {
+    "model": "V-K1-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-L": [
+   {
+    "model": "V-K4-ZARC",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-W": [
+   {
+    "model": "V-K4-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-W-L": [
+   {
+    "model": "V-K4-ZARC-W",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K1-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-W-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-Ws": [
+   {
+    "model": "V-K4-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-Ws-L": [
+   {
+    "model": "V-K4-ZARC-Ws",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-Ws-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-Wo": [
+   {
+    "model": "V-K4-ZARC",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K4-ZARC-Wo-L": [
+   {
+    "model": "V-K4-ZARC-Wo",
+    "relation": "drop_L",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-L",
+    "relation": "drop_diffusion",
+    "kind": "strict"
+   },
+   {
+    "model": "V-K4-ZARC-W-L",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "V-K1-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K2-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "V-K3-ZARC-Wo-L",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "V-K1-RC": [],
+  "V-K2-RC": [
+   {
+    "model": "V-K1-RC",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K1-ZARC-W": [],
+  "X-PALL-K1-ZARC-Ws": [
+   {
+    "model": "X-PALL-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-PALL-K1-ZARC-Wo": [
+   {
+    "model": "X-PALL-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-PALL-K2-ZARC-W": [
+   {
+    "model": "X-PALL-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K2-ZARC-Ws": [
+   {
+    "model": "X-PALL-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K2-ZARC-Wo": [
+   {
+    "model": "X-PALL-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K3-ZARC-W": [
+   {
+    "model": "X-PALL-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K3-ZARC-Ws": [
+   {
+    "model": "X-PALL-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K3-ZARC-Wo": [
+   {
+    "model": "X-PALL-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K4-ZARC-W": [
+   {
+    "model": "X-PALL-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K3-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K4-ZARC-Ws": [
+   {
+    "model": "X-PALL-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K3-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-PALL-K4-ZARC-Wo": [
+   {
+    "model": "X-PALL-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-PALL-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-PALL-K3-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K1-ZARC-W": [],
+  "X-QSER-K1-ZARC-Ws": [
+   {
+    "model": "X-QSER-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-QSER-K1-ZARC-Wo": [
+   {
+    "model": "X-QSER-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-QSER-K2-ZARC-W": [
+   {
+    "model": "X-QSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K2-ZARC-Ws": [
+   {
+    "model": "X-QSER-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K2-ZARC-Wo": [
+   {
+    "model": "X-QSER-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K3-ZARC-W": [
+   {
+    "model": "X-QSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K3-ZARC-Ws": [
+   {
+    "model": "X-QSER-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K3-ZARC-Wo": [
+   {
+    "model": "X-QSER-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K4-ZARC-W": [
+   {
+    "model": "X-QSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K3-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K4-ZARC-Ws": [
+   {
+    "model": "X-QSER-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K3-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-QSER-K4-ZARC-Wo": [
+   {
+    "model": "X-QSER-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-QSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-QSER-K3-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K1-ZARC-W": [],
+  "X-RSER-K1-ZARC-Ws": [
+   {
+    "model": "X-RSER-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-RSER-K1-ZARC-Wo": [
+   {
+    "model": "X-RSER-K1-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   }
+  ],
+  "X-RSER-K2-ZARC-W": [
+   {
+    "model": "X-RSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K2-ZARC-Ws": [
+   {
+    "model": "X-RSER-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K2-ZARC-Wo": [
+   {
+    "model": "X-RSER-K2-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K3-ZARC-W": [
+   {
+    "model": "X-RSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K3-ZARC-Ws": [
+   {
+    "model": "X-RSER-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K3-ZARC-Wo": [
+   {
+    "model": "X-RSER-K3-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K4-ZARC-W": [
+   {
+    "model": "X-RSER-K1-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K3-ZARC-W",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K4-ZARC-Ws": [
+   {
+    "model": "X-RSER-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K3-ZARC-Ws",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "X-RSER-K4-ZARC-Wo": [
+   {
+    "model": "X-RSER-K4-ZARC-W",
+    "relation": "tail_limit",
+    "kind": "limit"
+   },
+   {
+    "model": "X-RSER-K1-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K2-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   },
+   {
+    "model": "X-RSER-K3-ZARC-Wo",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "P-3branch": [],
+  "P-ads": [],
+  "P-4branch": [],
+  "P-arcRL": [],
+  "P-3arcRL": [
+   {
+    "model": "P-arcRL",
+    "relation": "drop_arc",
+    "kind": "topological"
+   }
+  ],
+  "P-RW": [],
+  "P-arcRL1": [],
+  "P-2arc-LR": [],
+  "P-arcRL-mix": [],
+  "P-2arc-Win": [],
+  "P-par2-W": [],
+  "P-arcLpar": [],
+  "M1_Rs_RctCPE": [],
+  "M3_arc_W": [],
+  "M4_arc_Wo": []
+ }
+}
