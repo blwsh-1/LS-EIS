@@ -1,0 +1,336 @@
+{
+ "meta": {
+  "script": "staged_d5_indist_probe.py",
+  "generated": "2026-12-23 20:45:40",
+  "n": 5
+ },
+ "results": {
+  "gaps20|G09_p41": {
+   "corpus": "gaps20",
+   "tag": "G09_p41",
+   "chosen": "P-arcRL-mix",
+   "state": "B",
+   "rival": "P-2arc-LR",
+   "shadow_chosen": "P-2arc-LR",
+   "shadow_change_kind": "complexity_equivalent_alt",
+   "evidence": "indistinguishable",
+   "delta_bic": -2.334,
+   "direct_reductions": [],
+   "chosen_diag": {
+    "bic": -1407.687,
+    "rwp_w": 0.3698,
+    "acf": 0.3651,
+    "nparam": 9,
+    "rel_se_max": 0.0736,
+    "max_corr": 0.9934,
+    "cond_number": 220.59526612517115,
+    "frac_best": 0.25,
+    "n_hard": 0,
+    "n_warn": 1,
+    "hard": [],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）"
+    ],
+    "params": {
+     "Rs": 70.027241,
+     "Q1": 1.1e-05,
+     "n1": 0.881933,
+     "R1": 66.705496,
+     "R2": 31.075584,
+     "L1": 0.165137,
+     "Q2": 0.000102,
+     "n2": 0.920023,
+     "R3": 198.681638
+    }
+   },
+   "rival_diag": {
+    "bic": -1405.353,
+    "rwp_w": 0.3734,
+    "acf": 0.3615,
+    "nparam": 9,
+    "rel_se_max": 0.1219,
+    "max_corr": 0.9988,
+    "cond_number": 391.0366908089644,
+    "frac_best": 0.75,
+    "n_hard": 0,
+    "n_warn": 1,
+    "hard": [],
+    "warn": [
+     "参数强相关（Rs↔R3 ρ=0.9988）"
+    ],
+    "params": {
+     "Rs": 9.730245,
+     "Q1": 0.000112,
+     "n1": 0.915443,
+     "R1": 201.109959,
+     "Q2": 1.1e-05,
+     "n2": 0.87941,
+     "R2": 79.111125,
+     "L1": 0.098191,
+     "R3": 60.243052
+    }
+   },
+   "delta_rwp_pct": -0.964,
+   "acf_diff": 0.0036,
+   "secs": 26.82
+  },
+  "synth140|S131_pads_v0": {
+   "corpus": "synth140",
+   "tag": "S131_pads_v0",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "rival": "V-K1-ZARC-W",
+   "shadow_chosen": "P-arcLpar",
+   "shadow_change_kind": null,
+   "evidence": "indistinguishable",
+   "delta_bic": -5.878,
+   "direct_reductions": [],
+   "chosen_diag": {
+    "bic": -834.19,
+    "rwp_w": 0.7438,
+    "acf": 0.4675,
+    "nparam": 6,
+    "rel_se_max": 0.2622,
+    "max_corr": 0.9278,
+    "cond_number": 311.0291450445991,
+    "frac_best": 0.25,
+    "n_hard": 0,
+    "n_warn": 2,
+    "hard": [],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "R2 标准误 ±26%"
+    ],
+    "params": {
+     "Rs": 19.310418,
+     "Q1": 0.009271,
+     "n1": 0.435935,
+     "R1": 85.730097,
+     "L1": 0.945418,
+     "R2": 42.270722
+    }
+   },
+   "rival_diag": {
+    "bic": -828.311,
+    "rwp_w": 0.7919,
+    "acf": 0.3971,
+    "nparam": 5,
+    "rel_se_max": 0.1635,
+    "max_corr": 0.9471,
+    "cond_number": 159.42879781376993,
+    "frac_best": 1.0,
+    "n_hard": 0,
+    "n_warn": 0,
+    "hard": [],
+    "warn": [],
+    "params": {
+     "Rs": 19.35064,
+     "R1": 67.004033,
+     "Q1": 0.00813,
+     "n1": 0.455252,
+     "sigma1": 4.999578
+    }
+   },
+   "delta_rwp_pct": -6.074,
+   "acf_diff": 0.0704,
+   "secs": 28.72
+  },
+  "synth140|S128_p3branch_v7": {
+   "corpus": "synth140",
+   "tag": "S128_p3branch_v7",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "rival": "P-arcRL1",
+   "shadow_chosen": "P-arcRL1",
+   "shadow_change_kind": "strict_simpler",
+   "evidence": "indistinguishable",
+   "delta_bic": -1.943,
+   "direct_reductions": [],
+   "chosen_diag": {
+    "bic": -1103.225,
+    "rwp_w": 1.3664,
+    "acf": 0.3169,
+    "nparam": 6,
+    "rel_se_max": 0.4906,
+    "max_corr": 0.9813,
+    "cond_number": 460.8614810442093,
+    "frac_best": 1.0,
+    "n_hard": 0,
+    "n_warn": 1,
+    "hard": [],
+    "warn": [
+     "R2 标准误 ±49%"
+    ],
+    "params": {
+     "Rs": 29.597728,
+     "Q1": 0.000841,
+     "n1": 0.945277,
+     "R1": 82.035567,
+     "L1": 1.726936,
+     "R2": 301.153118
+    }
+   },
+   "rival_diag": {
+    "bic": -1101.283,
+    "rwp_w": 1.4047,
+    "acf": 0.2797,
+    "nparam": 5,
+    "rel_se_max": 0.0453,
+    "max_corr": 0.9808,
+    "cond_number": 47.30224445486338,
+    "frac_best": 1.0,
+    "n_hard": 0,
+    "n_warn": 0,
+    "hard": [],
+    "warn": [],
+    "params": {
+     "Rs": 29.584399,
+     "Q1": 0.000941,
+     "n1": 0.926884,
+     "R1": 82.698471,
+     "L1": 2.098035
+    }
+   },
+   "delta_rwp_pct": -2.727,
+   "acf_diff": 0.0372,
+   "secs": 34.56
+  },
+  "gaps20|G14_p28_3": {
+   "corpus": "gaps20",
+   "tag": "G14_p28_3",
+   "chosen": "P-arcRL-mix",
+   "state": "B",
+   "rival": "P-3branch",
+   "shadow_chosen": "P-3branch",
+   "shadow_change_kind": "complexity_equivalent_alt",
+   "evidence": "indistinguishable",
+   "delta_bic": -0.362,
+   "direct_reductions": [],
+   "chosen_diag": {
+    "bic": -1388.66,
+    "rwp_w": 0.3998,
+    "acf": 0.2353,
+    "nparam": 9,
+    "rel_se_max": 0.1674,
+    "max_corr": 0.9973,
+    "cond_number": 1996.3073976636933,
+    "frac_best": 0.25,
+    "n_hard": 0,
+    "n_warn": 1,
+    "hard": [],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）"
+    ],
+    "params": {
+     "Rs": 9.966649,
+     "Q1": 1.2e-05,
+     "n1": 0.87007,
+     "R1": 290.071994,
+     "R2": 805.705031,
+     "L1": 0.186226,
+     "Q2": 0.000115,
+     "n2": 0.929936,
+     "R3": 166.480533
+    }
+   },
+   "rival_diag": {
+    "bic": -1388.298,
+    "rwp_w": 0.4004,
+    "acf": 0.2343,
+    "nparam": 9,
+    "rel_se_max": 0.1654,
+    "max_corr": 0.9996,
+    "cond_number": 2615.8931336563737,
+    "frac_best": 0.25,
+    "n_hard": 0,
+    "n_warn": 2,
+    "hard": [],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "参数强相关（R3↔R2 ρ=0.9996）"
+    ],
+    "params": {
+     "Rs": 9.966154,
+     "Q1": 1.2e-05,
+     "n1": 0.869925,
+     "R1": 291.369961,
+     "Q2": 6e-05,
+     "n2": 0.929886,
+     "R2": 455.171301,
+     "R3": 773.056866,
+     "L1": 0.17682
+    }
+   },
+   "delta_rwp_pct": -0.15,
+   "acf_diff": 0.001,
+   "secs": 36.09
+  },
+  "gaps20|G15_p06": {
+   "corpus": "gaps20",
+   "tag": "G15_p06",
+   "chosen": "N-nested2-R",
+   "state": "B",
+   "rival": "N-nested1-Ws",
+   "shadow_chosen": "N-nested1-Ws",
+   "shadow_change_kind": "strict_simpler",
+   "evidence": "indistinguishable",
+   "delta_bic": 4.329,
+   "direct_reductions": [],
+   "chosen_diag": {
+    "bic": -1358.185,
+    "rwp_w": 0.4712,
+    "acf": 0.3497,
+    "nparam": 7,
+    "rel_se_max": 0.3166,
+    "max_corr": 0.9999,
+    "cond_number": 2201.5400536359257,
+    "frac_best": 0.75,
+    "n_hard": 0,
+    "n_warn": 4,
+    "hard": [],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "R1 标准误 ±24%",
+     "95% CI 越界：n2（区间不可靠）",
+     "参数强相关（R2↔R1 ρ=0.9999）"
+    ],
+    "params": {
+     "Rs": 9.996573,
+     "R1": 151.467911,
+     "Q1": 0.000227,
+     "n1": 0.905376,
+     "R2": 213.893484,
+     "Q2": 1.9e-05,
+     "n2": 1.0
+    }
+   },
+   "rival_diag": {
+    "bic": -1362.514,
+    "rwp_w": 0.4721,
+    "acf": 0.351,
+    "nparam": 6,
+    "rel_se_max": 0.1719,
+    "max_corr": 0.9997,
+    "cond_number": 946.834046220298,
+    "frac_best": 0.75,
+    "n_hard": 0,
+    "n_warn": 1,
+    "hard": [],
+    "warn": [
+     "参数强相关（Rws↔R1 ρ=0.9997）"
+    ],
+    "params": {
+     "Rs": 9.994953,
+     "R1": 96.23027,
+     "Q1": 0.000226,
+     "n1": 0.905138,
+     "Rws": 269.131845,
+     "tauD": 0.010493
+    }
+   },
+   "delta_rwp_pct": -0.191,
+   "acf_diff": -0.0013,
+   "secs": 36.13
+  }
+ }
+}
