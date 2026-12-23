@@ -101,6 +101,53 @@ def _p9_enabled():
     return os.environ.get('BMDRT_ROUTE_P9', '1') != '0'
 
 
+# ---------------------------------------------------------------------------
+# 感抗特征门（Stage D7 实验；默认关，BMDRT_FEATURE_GATE=1 开启）
+#
+# 动机（2026-12-23 MoO3 14 条核查）：14 条 MoO3 全谱 0 个正 Im(Z) 点、高频相位
+# ≈ −4°，但二档池此前「P 族全部保留」——5 条含 L 的 P 拓扑被选中（L1=0.05–0.18H，
+# 回代后模型自身 0/61 正 Im，L 不是电感而是形状自由度），其中 OER-0.8 还拿到 A。
+# 数据里根本没有可观测的感抗/回环特征时，含 L 的拓扑就不该无条件留在二档池。
+#
+# 判定与 route_models 的 L 触发条件同口径（同阈值、同函数），不引入新阈值：
+#   有界 Im>0 回环带（loop_amp/loop_pts）∪ 低频 Im>0 占比（lf_im_frac/med）
+#   ∪ 串联 L 软证据（series_l_evidence 的 phase_rule / sign_rule，即 Bode
+#   高频相位 >8° 或最高 3 点 Im>0 过半）。
+# 无证据时从二档池剔除 P 的 L 拓扑（P-arcRL/3arcRL/arcRL1/arcLpar/3branch/
+# ads/arcRL-mix/2arc-LR/4branch）；不带 L 的 P（P-RW/2arc-Win/par2-W）与
+# V/NA 核心不动。开关关闭时行为与原 P9 逐位一致（零改动）。
+# ---------------------------------------------------------------------------
+L_TOPOLOGY_P = ('P-2arc-LR', 'P-3arcRL', 'P-3branch', 'P-4branch', 'P-ads',
+                'P-arcLpar', 'P-arcRL', 'P-arcRL-mix', 'P-arcRL1')
+
+
+def _feature_gate_enabled():
+    """特征门开关（默认关）：BMDRT_FEATURE_GATE=1 开启。"""
+    return os.environ.get('BMDRT_FEATURE_GATE', '0') not in (
+        '', '0', 'false', 'False')
+
+
+def inductive_evidence(ft):
+    """数据里是否出现可观测感抗特征（回环 / 低频 Im>0 / 高频相位或符号判据）。
+
+    与 route_models 的触发条件共用阈值：loop 用 max(0.02, 3·noise%)，
+    lf_ind 用 max(0.01, 2·noise%)，串联 L 用 series_l_evidence。
+    返回 (bool, detail_dict) 由 `_inductive_detail` 给；本函数只要布尔。
+    """
+    ft = ft or {}
+    ne = float(ft.get('noise_est') or 0.8)
+    thr_loop = max(0.02, 3.0 * ne / 100.0)
+    loop_ok = (float(ft.get('loop_amp') or 0) > thr_loop
+               and (int(ft.get('loop_pts') or 0) >= 2
+                    or float(ft.get('loop_amp') or 0) >= 0.05))
+    thr_lf = max(0.01, 2.0 * ne / 100.0)
+    lf_ok = (float(ft.get('lf_im_frac') or 0) >= 0.7
+             and float(ft.get('lf_im_med') or 0) > thr_lf)
+    se = series_l_evidence(ft)
+    ser_ok = bool(se.get('phase_rule') or se.get('sign_rule'))
+    return bool(loop_ok or lf_ok or ser_ok)
+
+
 def noise_est_d2(f, z):
     """旧口径：二阶差分 / sqrt(6)（相对值 %），保留作诊断与回滚。"""
     z = np.asarray(z, complex)
@@ -632,6 +679,8 @@ def escalation_pool(extra=None, ft=None):
         for m in extra or []:
             if m in MODELS and m not in pool:
                 pool.append(m)
+        if _feature_gate_enabled() and not inductive_evidence(ft):
+            pool = [m for m in pool if m not in L_TOPOLOGY_P]
         return pool
     pool = escalation_batches(extra=extra, ft=ft)[0]
     return pool
@@ -689,6 +738,10 @@ def escalation_batches(extra=None, ft=None):
             continue
         if m in MODELS and m not in b1 and m not in b2:
             b2.append(m)
+    if _feature_gate_enabled() and not inductive_evidence(ft):
+        # 特征门（Stage D7）：数据无可观测感抗 → 池里不放含 L 的 P 拓扑
+        b1 = [m for m in b1 if m not in L_TOPOLOGY_P]
+        b2 = [m for m in b2 if m not in L_TOPOLOGY_P]
     pool = list(b1) + [m for m in b2 if m not in b1]
     return pool, b1, b2
 

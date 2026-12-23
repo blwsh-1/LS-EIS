@@ -1,0 +1,2852 @@
+{
+ "by_corpus": {
+  "real45": {
+   "n": 45,
+   "chosen_changed": 7,
+   "state_changed": [
+    [
+     "MoO3-环氧化-0.9V",
+     "B",
+     "A"
+    ],
+    [
+     "z3633835:EIS_state_I_25C08__first",
+     "A",
+     "C"
+    ]
+   ],
+   "rwp_better": 1,
+   "rwp_worse": 6,
+   "gate_open": 28,
+   "gate_closed": 17,
+   "gate_closed_changed": 7,
+   "errors": 0
+  },
+  "gaps20": {
+   "n": 20,
+   "chosen_changed": 6,
+   "state_changed": [
+    [
+     "G03_p33",
+     "B",
+     "A"
+    ],
+    [
+     "G07_p40",
+     "B",
+     "A"
+    ],
+    [
+     "G17_p48c",
+     "A",
+     "B"
+    ],
+    [
+     "G20_p51g",
+     "B",
+     "A"
+    ]
+   ],
+   "rwp_better": 1,
+   "rwp_worse": 4,
+   "gate_open": 4,
+   "gate_closed": 16,
+   "gate_closed_changed": 6,
+   "errors": 0
+  },
+  "synth140": {
+   "n": 140,
+   "chosen_changed": 36,
+   "state_changed": [
+    [
+     "S017_K2_v6",
+     "B",
+     "A"
+    ],
+    [
+     "S065_arcRL_v4",
+     "B",
+     "A"
+    ],
+    [
+     "S067_arcRL_v6",
+     "B",
+     "A"
+    ],
+    [
+     "S068_arcRL_v7",
+     "B",
+     "A"
+    ],
+    [
+     "S071_arc3RL_v0",
+     "B",
+     "A"
+    ],
+    [
+     "S074_arc3RL_v3",
+     "A",
+     "C"
+    ],
+    [
+     "S075_arc3RL_v4",
+     "A",
+     "B"
+    ],
+    [
+     "S080_arc3RL_v9",
+     "A",
+     "C"
+    ],
+    [
+     "S084_nested1_v3",
+     "B",
+     "A"
+    ],
+    [
+     "S093_p03_v2",
+     "A",
+     "B"
+    ],
+    [
+     "S101_p39_v0",
+     "B",
+     "A"
+    ],
+    [
+     "S104_p39_v3",
+     "A",
+     "C"
+    ],
+    [
+     "S105_p39_v4",
+     "B",
+     "A"
+    ],
+    [
+     "S106_p39_v5",
+     "B",
+     "A"
+    ],
+    [
+     "S109_p39_v8",
+     "B",
+     "A"
+    ],
+    [
+     "S113_p40_v2",
+     "B",
+     "A"
+    ],
+    [
+     "S114_p40_v3",
+     "B",
+     "A"
+    ],
+    [
+     "S119_p40_v8",
+     "A",
+     "B"
+    ],
+    [
+     "S120_p40_v9",
+     "A",
+     "B"
+    ],
+    [
+     "S121_p3branch_v0",
+     "A",
+     "C"
+    ],
+    [
+     "S122_p3branch_v1",
+     "B",
+     "C"
+    ],
+    [
+     "S129_p3branch_v8",
+     "A",
+     "C"
+    ],
+    [
+     "S133_pads_v2",
+     "A",
+     "B"
+    ],
+    [
+     "S134_pads_v3",
+     "A",
+     "C"
+    ],
+    [
+     "S135_pads_v4",
+     "B",
+     "A"
+    ]
+   ],
+   "rwp_better": 0,
+   "rwp_worse": 34,
+   "gate_open": 36,
+   "gate_closed": 104,
+   "gate_closed_changed": 36,
+   "errors": 0
+  }
+ },
+ "changed": [
+  {
+   "tag": "G03_p33",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -6.0,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "rwp": 0.4105
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "rwp": 0.4099,
+    "bic": -1382.6,
+    "admissible": [
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC"
+    ],
+    "note": "唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=203.1）"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC"
+   ]
+  },
+  {
+   "tag": "G07_p40",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.8,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.3861
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.3861,
+    "bic": -1411.63,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=392.8）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "G09_p41",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.7,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-arcRL-mix",
+    "state": "B",
+    "rwp": 0.3698
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "B",
+    "rwp": 3.5206,
+    "bic": -867.49,
+    "admissible": [
+     "N-nested2-R",
+     "P-par2-W",
+     "P-2arc-Win",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "N-nested1-Wo"
+    ],
+    "note": "多个候选等价：N-nested2-R 与 P-par2-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 N-nested2-R）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "P-par2-W",
+    "P-2arc-Win",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "tag": "G10_p45a",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.5,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.3831
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "rwp": 0.8994,
+    "bic": -1190.87,
+    "admissible": [
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested1-Ws 的 ΔBIC=45.2）"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "G14_p28_3",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -12.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-arcRL-mix",
+    "state": "B",
+    "rwp": 0.3998
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "rwp": 0.5963,
+    "bic": -1300.77,
+    "admissible": [
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "T16_bmdrt_nested2",
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K2-ZARC 与 N-nested2-R、T16_bmdrt_nested2 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "G17_p48c",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -28.5,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-3branch",
+    "state": "A",
+    "rwp": 0.45
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "B",
+    "rwp": 0.5916,
+    "bic": -1302.69,
+    "admissible": [
+     "N-nested2-R",
+     "P-2arc-Win",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1"
+    ],
+    "note": "多个候选等价：N-nested2-R 与 P-2arc-Win 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 N-nested2-R）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "P-2arc-Win",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  {
+   "tag": "G20_p51g",
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.2,
+    "loop_amp": 0.0,
+    "loop_pts": 2,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "B",
+    "rwp": 0.3566
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.3566,
+    "bic": -1431.0,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Ws",
+     "N-nested2-R",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=14.4）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.8V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.4,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 0
+   },
+   "old": {
+    "chosen": "P-arcRL-mix",
+    "state": "A",
+    "rwp": 1.018
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "A",
+    "rwp": 1.6402,
+    "bic": -1053.87,
+    "admissible": [
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=9.6）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-2arc-LR",
+    "state": "C",
+    "rwp": 1.2007
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "C",
+    "rwp": 1.9806,
+    "bic": -1007.85,
+    "admissible": [
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：N-nested2-R 未过采纳门槛（加权 Rwp 1.981% vs 池最优 1.008%，1.97×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.0V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.1,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "C",
+    "rwp": 2.7335
+   },
+   "new": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp": 3.2045,
+    "bic": -900.05,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 3.205% vs 池最优 1.854%，1.73×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.9V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -3.9,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "rwp": 2.2787
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "A",
+    "rwp": 2.2787,
+    "bic": -973.64,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.0）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested1-Ws",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.2V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.0,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3branch",
+    "state": "B",
+    "rwp": 1.2267
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "rwp": 1.3335,
+    "bic": -1104.37,
+    "admissible": [
+     "N-nested1-Ws",
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1"
+    ],
+    "note": "多个候选等价：V-K2-ZARC 与 N-nested1-Ws、N-nested2-R 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）"
+   },
+   "new_adm": [
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1V",
+   "corpus": "real45",
+   "sub": "real22",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "C",
+    "rwp": 3.3475
+   },
+   "new": {
+    "chosen": "V-K1-ZARC",
+    "state": "C",
+    "rwp": 4.3543,
+    "bic": -830.05,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "note": "拟合最优但不可采纳：V-K1-ZARC 未过采纳门槛（加权 Rwp 4.354% vs 池最优 2.347%，1.86×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S007_K1_v6",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -47.0,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL1",
+    "state": "B",
+    "rwp": 0.4093
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.4114,
+    "bic": -1396.09,
+    "admissible": [
+     "N-nested1-W",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "note": "多个候选等价：T17_bmdrt_nested1 与 N-nested1-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 T17_bmdrt_nested1）"
+   },
+   "new_adm": [
+    "N-nested1-W",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S017_K2_v6",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -32.7,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "rwp": 0.7564
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "A",
+    "rwp": 0.7564,
+    "bic": -1242.71,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=6.8）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S029_K3_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -18.6,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.3546
+   },
+   "new": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "A",
+    "rwp": 0.6382,
+    "bic": -846.07,
+    "admissible": [
+     "T16_bmdrt_nested2",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC"
+    ],
+    "note": "唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=67.6）"
+   },
+   "new_adm": [
+    "T16_bmdrt_nested2",
+    "N-nested2-R",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC"
+   ]
+  },
+  {
+   "tag": "S030_K3_v9",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.4,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.07,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-2arc-LR",
+    "state": "A",
+    "rwp": 1.3878
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "A",
+    "rwp": 1.5661,
+    "bic": -1065.14,
+    "admissible": [
+     "V-K2-ZARC",
+     "T17_bmdrt_nested1",
+     "P-2arc-Win",
+     "T15_bmdrt_adr",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 T17_bmdrt_nested1 的 ΔBIC=7.0）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "T17_bmdrt_nested1",
+    "P-2arc-Win",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S063_arcRL_v2",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -23.2,
+    "loop_amp": 0.0011,
+    "loop_pts": 1,
+    "lf_im_frac": 0.2,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 0.4008
+   },
+   "new": {
+    "chosen": "P-par2-W",
+    "state": "A",
+    "rwp": 8.7454,
+    "bic": -640.67,
+    "admissible": [
+     "P-par2-W",
+     "V-K1-ZARC",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested2-R",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "T16_bmdrt_nested2",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：P-par2-W 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=21.1）"
+   },
+   "new_adm": [
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested2-R",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "T16_bmdrt_nested2",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S065_arcRL_v4",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -19.7,
+    "loop_amp": 0.0074,
+    "loop_pts": 3,
+    "lf_im_frac": 0.6,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "rwp": 0.6735
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "A",
+    "rwp": 0.8897,
+    "bic": -800.4,
+    "admissible": [
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "P-2arc-Win",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=8.8）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-2arc-Win",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S067_arcRL_v6",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -13.2,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "rwp": 1.2712
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "A",
+    "rwp": 3.7798,
+    "bic": -850.16,
+    "admissible": [
+     "N-nested2-R",
+     "P-par2-W",
+     "P-2arc-Win",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=6.5）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "P-par2-W",
+    "P-2arc-Win",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S068_arcRL_v7",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -13.6,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "rwp": 0.7412
+   },
+   "new": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "A",
+    "rwp": 0.8799,
+    "bic": -1196.2,
+    "admissible": [
+     "T16_bmdrt_nested2",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "N-nested1-Ws",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=20.4）"
+   },
+   "new_adm": [
+    "T16_bmdrt_nested2",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested2-R",
+    "N-nested1-Ws",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S069_arcRL_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -37.5,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 1.2157
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "A",
+    "rwp": 2.116,
+    "bic": -658.31,
+    "admissible": [
+     "N-nested2-R",
+     "P-2arc-Win",
+     "T16_bmdrt_nested2",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "V-K1-ZARC-W"
+    ],
+    "note": "唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=6.4）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "P-2arc-Win",
+    "T16_bmdrt_nested2",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "S071_arc3RL_v0",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -10.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3branch",
+    "state": "B",
+    "rwp": 0.3795
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "rwp": 0.5097,
+    "bic": -882.97,
+    "admissible": [
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "V-K2-ZARC",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=13.0）"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "V-K2-ZARC",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S072_arc3RL_v1",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -14.3,
+    "loop_amp": 0.0017,
+    "loop_pts": 1,
+    "lf_im_frac": 0.2,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.3955
+   },
+   "new": {
+    "chosen": "N-nested2-R",
+    "state": "A",
+    "rwp": 3.6293,
+    "bic": -860.07,
+    "admissible": [
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "P-2arc-Win",
+     "P-par2-W",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=9.6）"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-2arc-Win",
+    "P-par2-W",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S073_arc3RL_v2",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -18.7,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.428
+   },
+   "new": {
+    "chosen": "V-K3-ZARC",
+    "state": "A",
+    "rwp": 0.6488,
+    "bic": -1265.75,
+    "admissible": [
+     "V-K3-ZARC",
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=140.9）"
+   },
+   "new_adm": [
+    "V-K3-ZARC",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S074_arc3RL_v3",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -42.7,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.7802
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "C",
+    "rwp": 1.8875,
+    "bic": -1009.98,
+    "admissible": [
+     "P-2arc-Win",
+     "V-K2-ZARC",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1"
+    ],
+    "note": "拟合最优但不可采纳：P-2arc-Win 未过采纳门槛（加权 Rwp 1.888% vs 池最优 1.327%，1.42×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "V-K2-ZARC",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  {
+   "tag": "S075_arc3RL_v4",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -44.5,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.1,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.8604
+   },
+   "new": {
+    "chosen": "V-K2-ZARC-RC",
+    "state": "B",
+    "rwp": 13.1712,
+    "bic": -362.85,
+    "admissible": [
+     "V-K2-ZARC-RC",
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "P-2arc-Win",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K2-ZARC-RC 与 N-nested2-R、V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC-RC）"
+   },
+   "new_adm": [
+    "V-K2-ZARC-RC",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-2arc-Win",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S076_arc3RL_v5",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -16.1,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.4655
+   },
+   "new": {
+    "chosen": "V-K3-ZARC",
+    "state": "A",
+    "rwp": 0.6263,
+    "bic": -1274.34,
+    "admissible": [
+     "V-K3-ZARC",
+     "T16_bmdrt_nested2",
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=116.3）"
+   },
+   "new_adm": [
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S077_arc3RL_v6",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -7.6,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.07,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.875
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "rwp": 3.1654,
+    "bic": -883.84,
+    "admissible": [
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "P-par2-W",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr"
+    ],
+    "note": "唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=29.9）"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-par2-W",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr"
+   ]
+  },
+  {
+   "tag": "S078_arc3RL_v7",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -50.6,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 0.4101
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "A",
+    "rwp": 1.0775,
+    "bic": -1156.39,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.6）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S079_arc3RL_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -21.5,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.1,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.4298
+   },
+   "new": {
+    "chosen": "V-K3-RC-RC-ZARC",
+    "state": "A",
+    "rwp": 1.0193,
+    "bic": -773.7,
+    "admissible": [
+     "V-K3-RC-RC-ZARC",
+     "V-K3-ZARC",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：V-K3-RC-RC-ZARC 通过全部门禁（与次优可用候选 V-K3-ZARC 的 ΔBIC=8.8）"
+   },
+   "new_adm": [
+    "V-K3-RC-RC-ZARC",
+    "V-K3-ZARC",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S080_arc3RL_v9",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -32.1,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.3933
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "C",
+    "rwp": 5.2745,
+    "bic": -759.25,
+    "admissible": [
+     "P-2arc-Win",
+     "N-nested2-R",
+     "N-nested1-Ws",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "P-par2-W"
+    ],
+    "note": "拟合最优但不可采纳：P-2arc-Win 未过采纳门槛（加权 Rwp 5.275% vs 池最优 3.397%，1.55×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "N-nested2-R",
+    "N-nested1-Ws",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S084_nested1_v3",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.2,
+    "loop_amp": 0.0003,
+    "loop_pts": 1,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL1",
+    "state": "B",
+    "rwp": 0.8054
+   },
+   "new": {
+    "chosen": "N-nested1-W",
+    "state": "A",
+    "rwp": 0.8873,
+    "bic": -1213.39,
+    "admissible": [
+     "N-nested1-W",
+     "V-K1-ZARC",
+     "V-K1-ZARC-W",
+     "N-nested1-Ws",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：N-nested1-W 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=17.0）"
+   },
+   "new_adm": [
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S093_p03_v2",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.1,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "N-nested1-Ws",
+    "state": "A",
+    "rwp": 0.4521
+   },
+   "new": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "B",
+    "rwp": 0.5053,
+    "bic": -1350.78,
+    "admissible": [
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K1-ZARC-W 与 N-nested1-W、N-nested1-Wo、V-K1-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC-W）"
+   },
+   "new_adm": [
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S101_p39_v0",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.6,
+    "loop_amp": 0.0013,
+    "loop_pts": 1,
+    "lf_im_frac": 0.2,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "B",
+    "rwp": 0.871
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.871,
+    "bic": -808.3,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Ws",
+     "N-nested2-R"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=370.1）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "N-nested2-R"
+   ]
+  },
+  {
+   "tag": "S104_p39_v3",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -11.9,
+    "loop_amp": 0.0078,
+    "loop_pts": 2,
+    "lf_im_frac": 0.2,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.8144
+   },
+   "new": {
+    "chosen": "V-K2-RC-ZARC",
+    "state": "C",
+    "rwp": 3.1642,
+    "bic": -898.34,
+    "admissible": [
+     "V-K2-RC-ZARC",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "T15_bmdrt_adr"
+    ],
+    "note": "拟合最优但不可采纳：V-K2-RC-ZARC 未过采纳门槛（加权 Rwp 3.164% vs 池最优 0.796%，3.97×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "V-K2-RC-ZARC",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "T15_bmdrt_adr"
+   ]
+  },
+  {
+   "tag": "S105_p39_v4",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.6,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.3705
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.3705,
+    "bic": -948.49,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 N-nested1-Ws 的 ΔBIC=559.4）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "S106_p39_v5",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -2.4,
+    "loop_amp": 0.0192,
+    "loop_pts": 7,
+    "lf_im_frac": 0.13,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.4302
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.4302,
+    "bic": -1385.21,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=702.4）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "S109_p39_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.1,
+    "loop_amp": 0.0005,
+    "loop_pts": 1,
+    "lf_im_frac": 0.6,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.3884
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.3884,
+    "bic": -940.74,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Ws"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=577.4）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws"
+   ]
+  },
+  {
+   "tag": "S112_p40_v1",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -4.9,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL-mix",
+    "state": "A",
+    "rwp": 0.8576
+   },
+   "new": {
+    "chosen": "V-K3-ZARC",
+    "state": "A",
+    "rwp": 2.8569,
+    "bic": -904.05,
+    "admissible": [
+     "V-K3-ZARC",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "V-K2-ZARC",
+     "N-nested1-Ws",
+     "T17_bmdrt_nested1",
+     "T15_bmdrt_adr",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=10.8）"
+   },
+   "new_adm": [
+    "V-K3-ZARC",
+    "N-nested2-R",
+    "P-2arc-Win",
+    "V-K2-ZARC",
+    "N-nested1-Ws",
+    "T17_bmdrt_nested1",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S113_p40_v2",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -2.2,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.2,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "rwp": 0.4514
+   },
+   "new": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "rwp": 0.5257,
+    "bic": -1321.9,
+    "admissible": [
+     "P-2arc-Win",
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 T17_bmdrt_nested1 的 ΔBIC=128.6）"
+   },
+   "new_adm": [
+    "P-2arc-Win",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S114_p40_v3",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -10.9,
+    "loop_amp": 0.0029,
+    "loop_pts": 4,
+    "lf_im_frac": 0.8,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 0.4277
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 0.4277,
+    "bic": -1386.65,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "N-nested1-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=660.4）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "N-nested1-W"
+   ]
+  },
+  {
+   "tag": "S116_p40_v5",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -8.8,
+    "loop_amp": 0.0014,
+    "loop_pts": 1,
+    "lf_im_frac": 0.07,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 0.7888
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "A",
+    "rwp": 0.8438,
+    "bic": -1216.04,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.4）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S117_p40_v6",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.6,
+    "loop_amp": 0.0004,
+    "loop_pts": 1,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-ads",
+    "state": "A",
+    "rwp": 0.8455
+   },
+   "new": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "A",
+    "rwp": 1.0492,
+    "bic": -1153.27,
+    "admissible": [
+     "T16_bmdrt_nested2",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested1-Ws",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "note": "唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=17.8）"
+   },
+   "new_adm": [
+    "T16_bmdrt_nested2",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "S119_p40_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -3.8,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 0.4307
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "rwp": 0.7159,
+    "bic": -836.06,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "P-par2-W",
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K2-ZARC 与 P-2arc-Win 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）"
+   },
+   "new_adm": [
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "P-par2-W",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S120_p40_v9",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.7,
+    "loop_amp": 0.0132,
+    "loop_pts": 2,
+    "lf_im_frac": 0.13,
+    "top3_im_pos": 0,
+    "n_peaks": 2
+   },
+   "old": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "rwp": 0.941
+   },
+   "new": {
+    "chosen": "V-K2-RC-ZARC",
+    "state": "B",
+    "rwp": 8.7606,
+    "bic": -649.86,
+    "admissible": [
+     "V-K2-RC-ZARC",
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "P-par2-W",
+     "P-2arc-Win",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K2-RC-ZARC 与 N-nested2-R、V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-RC-ZARC）"
+   },
+   "new_adm": [
+    "V-K2-RC-ZARC",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "P-par2-W",
+    "P-2arc-Win",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S121_p3branch_v0",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.1,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.4267
+   },
+   "new": {
+    "chosen": "V-K1-ZARC",
+    "state": "C",
+    "rwp": 0.9164,
+    "bic": -808.78,
+    "admissible": [
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "V-K1-ZARC",
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：V-K1-ZARC 未过采纳门槛（加权 Rwp 0.916% vs 池最优 0.427%，2.15×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S122_p3branch_v1",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.4,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "B",
+    "rwp": 0.779
+   },
+   "new": {
+    "chosen": "P-par2-W",
+    "state": "C",
+    "rwp": 1.764,
+    "bic": -1031.31,
+    "admissible": [
+     "P-par2-W",
+     "P-2arc-Win",
+     "V-K1-ZARC",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：P-par2-W 未过采纳门槛（加权 Rwp 1.764% vs 池最优 0.775%，2.28×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "P-par2-W",
+    "P-2arc-Win",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S126_p3branch_v5",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.3852
+   },
+   "new": {
+    "chosen": "N-nested1-Ws",
+    "state": "A",
+    "rwp": 0.9779,
+    "bic": -1184.86,
+    "admissible": [
+     "N-nested1-Ws",
+     "P-par2-W",
+     "P-2arc-Win",
+     "V-K1-ZARC",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Wo",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "V-K2-ZARC",
+     "P-RW"
+    ],
+    "note": "唯一可采纳：N-nested1-Ws 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=6.3）"
+   },
+   "new_adm": [
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-2arc-Win",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K2-ZARC",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S129_p3branch_v8",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.3,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.4247
+   },
+   "new": {
+    "chosen": "V-K2-RC-ZARC",
+    "state": "C",
+    "rwp": 5.0769,
+    "bic": -519.19,
+    "admissible": [
+     "V-K2-RC-ZARC",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "P-par2-W",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：V-K2-RC-ZARC 未过采纳门槛（加权 Rwp 5.077% vs 池最优 0.425%，11.95×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "V-K2-RC-ZARC",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested2-R",
+    "P-par2-W",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S133_pads_v2",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -1.0,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-3branch",
+    "state": "A",
+    "rwp": 0.3815
+   },
+   "new": {
+    "chosen": "V-K2-RC-ZARC",
+    "state": "B",
+    "rwp": 0.5157,
+    "bic": -1340.97,
+    "admissible": [
+     "V-K2-RC-ZARC",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K2-RC-ZARC 与 V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-RC-ZARC）"
+   },
+   "new_adm": [
+    "V-K2-RC-ZARC",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S134_pads_v3",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -5.8,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "A",
+    "rwp": 0.4627
+   },
+   "new": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp": 1.9007,
+    "bic": -1027.5,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 1.901% vs 池最优 0.778%，2.44×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "S135_pads_v4",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.2,
+    "loop_amp": 0.001,
+    "loop_pts": 1,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcLpar",
+    "state": "B",
+    "rwp": 1.2743
+   },
+   "new": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "A",
+    "rwp": 1.2743,
+    "bic": -745.89,
+    "admissible": [
+     "T17_bmdrt_nested1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-par2-W"
+    ],
+    "note": "唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=27.0）"
+   },
+   "new_adm": [
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "S140_pads_v9",
+   "corpus": "synth140",
+   "sub": "synth140",
+   "gate": false,
+   "ft": {
+    "hf_phase": -0.2,
+    "loop_amp": 0.0012,
+    "loop_pts": 2,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "T17_bmdrt_nested1",
+    "state": "B",
+    "rwp": 1.5738
+   },
+   "new": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "rwp": 1.8173,
+    "bic": -1043.25,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "note": "多个候选等价：V-K1-ZARC 与 V-K1-ZARC-W、N-nested1-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）"
+   },
+   "new_adm": [
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z15795175:ID0001",
+   "corpus": "real45",
+   "sub": "real_eis_new",
+   "gate": false,
+   "ft": {
+    "hf_phase": -6.0,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 0,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL1",
+    "state": "C",
+    "rwp": 1.4649
+   },
+   "new": {
+    "chosen": "P-par2-W",
+    "state": "C",
+    "rwp": 1.4279,
+    "bic": -4655.92,
+    "admissible": [
+     "P-par2-W",
+     "T15_bmdrt_adr",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-RW"
+    ],
+    "note": "拟合最优但不可采纳：P-par2-W 未过采纳门槛（加权 Rwp 1.428% vs 池最优 0.254%，5.61×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_I_25C08__first",
+   "corpus": "real45",
+   "sub": "real_eis_new",
+   "gate": false,
+   "ft": {
+    "hf_phase": -10.2,
+    "loop_amp": 0.0,
+    "loop_pts": 0,
+    "lf_im_frac": 0.0,
+    "top3_im_pos": 1,
+    "n_peaks": 1
+   },
+   "old": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "rwp": 3.7811
+   },
+   "new": {
+    "chosen": "V-K2-ZARC",
+    "state": "C",
+    "rwp": 4.7382,
+    "bic": -781.55,
+    "admissible": [
+     "N-nested2-R",
+     "V-K2-ZARC",
+     "T16_bmdrt_nested2",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-2arc-Win",
+     "P-par2-W"
+    ],
+    "note": "拟合最优但不可采纳：V-K2-ZARC 未过采纳门槛（加权 Rwp 4.738% vs 池最优 3.285%，1.44×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   "new_adm": [
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-2arc-Win",
+    "P-par2-W"
+   ]
+  }
+ ],
+ "truth": {
+  "before": 32,
+  "after": 17,
+  "n": 140,
+  "by_gate": {
+   "closed": {
+    "n": 104,
+    "before": 24,
+    "after": 9
+   },
+   "open": {
+    "n": 36,
+    "before": 8,
+    "after": 8
+   }
+  },
+  "by_truthL": {
+   "noL_closed": {
+    "n": 70,
+    "before": 9,
+    "after": 9
+   },
+   "noL_open": {
+    "n": 20,
+    "before": 1,
+    "after": 1
+   },
+   "L_open": {
+    "n": 16,
+    "before": 7,
+    "after": 7
+   },
+   "L_closed": {
+    "n": 34,
+    "before": 15,
+    "after": 0
+   }
+  }
+ },
+ "gate_stats": {
+  "total_open": 68,
+  "total_closed": 137
+ }
+}
