@@ -27,12 +27,16 @@ from fit_decide import (
 )
 
 
-def _attach_state(dec, models_arg=None, unsampled=None):
-    """给判决 dec 补四态（A/B/C/D）与未采样族声明。纯展示层，异常不阻断拟合。"""
+def _attach_state(dec, models_arg=None, unsampled=None, f=None, z=None):
+    """给判决 dec 补四态（A/B/C/D）与未采样族声明。纯展示层，异常不阻断拟合。
+
+    f/z 仅用于 Stage D1 的纯数据频段证据（window_evidence_from_data），
+    只写只读诊断标记，不参与拟合或判决。
+    """
     if not isinstance(dec, dict):
         return dec
     try:
-        dec.update(result_state(dec))
+        dec.update(result_state(dec, f=f, z=z))
     except Exception:
         pass
     if unsampled is not None:
@@ -462,7 +466,7 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
             progress(1.0, '', 0, 0)
         except Exception:
             pass
-    return dict(f=f, z=z, fits=fits, dec=_attach_state(dec, _models_arg),
+    return dict(f=f, z=z, fits=fits, dec=_attach_state(dec, _models_arg, f=f, z=z),
                 chosen=chosen,
                 result_meta=top_meta,
                 fit_counts=dict(_cnt, secs=round(_time.time() - _t_loop0, 2),
@@ -1267,7 +1271,7 @@ def fit_spectrum_bayes(f, zre, zim, models=None, zim_sign=1, cfg=None,
     dec = dict(chosen=chosen, reason=note, winner=chosen, dbic=None,
                selection_status=samp_status,
                ranking=ranking, keep=keep, diffusion_resolution=wo_dres)
-    dec = _attach_state(dec, models)
+    dec = _attach_state(dec, models, f=f, z=z)
     return dict(f=f, fplot=fplot, z=z, fits=fits, dec=dec, chosen=chosen,
                 Rs_hf=float(np.median(z.real[-3:])),
                 Rpol=float(z.real[0]-np.median(z.real[-3:])),
@@ -1547,7 +1551,7 @@ def _merge_bmdrt_families(out_v, f, z, na_models, cfg):
                ranking=ranking, keep=keep,
                selection_status=('rejected' if _all_rejected else 'converged'))
     dec = _attach_state(dec, unsampled=(out_v.get('dec') or {}).get(
-        'unsampled_families'))
+        'unsampled_families'), f=f, z=z)
     return dict(out_v, fits=fits, dec=dec, chosen=chosen)
 
 
@@ -2048,7 +2052,7 @@ def fit_spectrum_bmdrt_auto(f, zre, zim, models=None, zim_sign=1, cfg=None,
     dec = dict(chosen=name, reason=note, winner=name, dbic=None,
                ranking=ranking, keep=keep,
                family_route=(route or ('V only' if not na_models else 'both')))
-    dec = _attach_state(dec, models)
+    dec = _attach_state(dec, models, f=f, z=z)
     out = dict(f=f, fplot=f_plot, z=z, fits=fits, dec=dec, chosen=name,
                Rs_hf=float(np.median(z.real[-3:])),
                Rpol=float(z.real[0]-np.median(z.real[-3:])),

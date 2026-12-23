@@ -165,8 +165,22 @@ def test_export_state_and_notes():
     assert tabs2[0]['rows'][0][h2.index('state')] in ('A', 'B', 'C', 'D')
 
 
-def test_diagnostics_window_and_parameter_flags():
-    """Stage D1：窗口不足与参数不可辨识可同时成立，不误判为模型失配。"""
+def _edge_spectrum():
+    """低频端 -Im Z 最大（弧尾贴 f_min 未闭合）的合成谱数据。"""
+    f = np.array([100.0, 10.0, 1.0, 0.3, 0.1])
+    y = np.array([2.0, 10.0, 40.0, 80.0, 100.0])
+    return f, 10.0 - 1j * y
+
+
+def _closed_spectrum():
+    """低频端已回落（峰在窗内）的合成谱数据。"""
+    f = np.array([100.0, 10.0, 1.0, 0.3, 0.1])
+    y = np.array([2.0, 10.0, 100.0, 40.0, 5.0])
+    return f, 10.0 - 1j * y
+
+
+def test_diagnostics_window_requires_independent_evidence():
+    """候选因弧尾外推被剔（risk）≠ 整条谱数据窗不足（需独立证据）。"""
     ad = dict(ok=False, model='P-par2-W', rwp_w=4.10, best=2.14, ratio=1.91)
     gates = {
         'P-par2-W': dict(hard=[], warn=['参数强相关（C2↔C1 ρ=1.0000）',
@@ -177,17 +191,61 @@ def test_diagnostics_window_and_parameter_flags():
     dec = dict(chosen='P-par2-W', winner='P-par2-W', adopt=ad, gates=gates,
                ranking=[_row('P-3arcRL', -969.3, '剔除：弧尾外推'),
                         _row('P-par2-W', -825.2, '采纳')])
+    # 1) 无独立证据：window_insufficient=False，risk 标记为 True
     r = fd.result_state(dec)
     assert r['state'] == 'C'
     d = r['diagnostics']
-    assert d['window_insufficient'] is True
+    assert d['window_risk_candidate_seen'] is True
+    assert d['window_insufficient'] is False
+    assert d['window_evidence_source'] is None
+    assert d['window_note'] is None
     assert d['tail_extrapolation_rejected'] is True
     assert d['parameter_nonidentifiable'] is True
     assert d['fit_quality_insufficient'] is False
     assert d['model_mismatch_suspected'] is False
-    assert d['window_note'] and '0.003 Hz' in d['window_note']
-    # 不得改变原有四态与集合字段
     assert r['admissible'] == ['P-par2-W'] and r['equivalent'] == []
+
+    # 2) 外部注入独立证据（DRT/频段）：window_insufficient=True 且记录来源
+    dec2 = dict(dec, window_evidence=dict(insufficient=True, source='drt'))
+    d2 = fd.result_state(dec2)['diagnostics']
+    assert d2['window_insufficient'] is True
+    assert d2['window_evidence_source'] == 'drt'
+    assert d2['window_risk_candidate_seen'] is True
+    assert d2['tail_extrapolation_rejected'] is True
+    assert d2['parameter_nonidentifiable'] is True
+    assert d2['window_note'] and '0.003 Hz' in d2['window_note']
+
+    # 3) 纯数据频段证据（f/z 传参）：弧尾贴 f_min → band 证据
+    f, z = _edge_spectrum()
+    d3 = fd.result_state(dec, f=f, z=z)['diagnostics']
+    assert d3['window_insufficient'] is True
+    assert d3['window_evidence_source'] == 'band'
+    assert d3['window_risk_candidate_seen'] is True
+    assert d3['window_note'] and '0.003 Hz' in d3['window_note']
+
+    # 4) 独立检查为阴性：即使有候选外推风险，也不得判 window_insufficient
+    f2, z2 = _closed_spectrum()
+    d4 = fd.result_state(dec, f=f2, z=z2)['diagnostics']
+    assert d4['window_risk_candidate_seen'] is True
+    assert d4['window_insufficient'] is False
+    assert d4['window_evidence_source'] is None
+    assert d4['window_note'] is None
+
+
+def test_window_evidence_from_data():
+    """纯数据频段证据：峰在 f_min → insufficient；峰在窗内 → False。"""
+    f, z = _edge_spectrum()
+    ev = fd.window_evidence_from_data(f, z)
+    assert ev['insufficient'] is True
+    assert ev['source'] == 'band'
+    assert ev['criterion'] == 'peak_at_f_min'
+    assert ev['f_min'] == 0.1 and ev['n'] == 5
+    assert ev['tail_open_ratio'] == 1.0
+    f2, z2 = _closed_spectrum()
+    ev2 = fd.window_evidence_from_data(f2, z2)
+    assert ev2['insufficient'] is False
+    assert ev2['criterion'] == 'peak_inside_window'
+    assert fd.window_evidence_from_data([], []) is None
 
 
 def test_diagnostics_mismatch_and_a_state():
@@ -200,17 +258,31 @@ def test_diagnostics_mismatch_and_a_state():
     assert r['state'] == 'C'
     d = r['diagnostics']
     assert d['model_mismatch_suspected'] is True
-    assert not (d['window_insufficient'] or d['parameter_nonidentifiable']
+    assert not (d['window_insufficient'] or d['window_risk_candidate_seen']
+                or d['parameter_nonidentifiable']
                 or d['fit_quality_insufficient'] or d['tail_extrapolation_rejected'])
-    assert d['window_note'] is None
+    assert d['window_note'] is None and d['window_evidence_source'] is None
+    # 仅有弧尾外推候选时不算「模型失配」
+    dec_tail = dict(chosen='V-K1-RC', winner='V-K1-RC',
+                    adopt=dict(ok=False, model='V-K1-RC', rwp_w=34.0,
+                               best=2.0, ratio=17.0),
+                    gates={'V-K1-RC': dict(hard=[], warn=[]),
+                           'P-arcRL': dict(hard=['弧尾外推（最慢过程峰位 0.03 Hz）'],
+                                           warn=[])},
+                    ranking=[_row('P-arcRL', -200.0, '剔除：弧尾外推'),
+                             _row('V-K1-RC', -100.0, '采纳')])
+    dt = fd.result_state(dec_tail)['diagnostics']
+    assert dt['window_risk_candidate_seen'] is True
+    assert dt['model_mismatch_suspected'] is False
     clean = fd.result_state(dict(
         chosen='V-K1-ZARC', winner='V-K1-ZARC',
         gates={'V-K1-ZARC': dict(hard=[], warn=[])},
         ranking=[_row('V-K1-ZARC', 100.0, '采纳')]))
     assert clean['state'] == 'A'
-    assert all(v is False for k, v in clean['diagnostics'].items()
-               if k != 'window_note')
-    assert clean['diagnostics']['window_note'] is None
+    cd = clean['diagnostics']
+    assert all(v is False for k, v in cd.items()
+               if k not in ('window_note', 'window_evidence_source'))
+    assert cd['window_note'] is None and cd['window_evidence_source'] is None
 
 
 if __name__ == '__main__':

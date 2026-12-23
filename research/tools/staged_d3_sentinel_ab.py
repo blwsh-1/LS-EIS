@@ -69,6 +69,13 @@ def _worker(task):
         import fit_route as fr
         import fit_cache as fc
         fc.reset()
+        # 每个任务恢复进程内的 pristine 模块状态（worker 进程会被复用；
+        # 否则上一个任务的 monkeypatch / SENTINEL_MODELS 变更会串到本任务）
+        if not hasattr(fr, '_staged_pristine'):
+            fr._staged_pristine = (fr.escalation_batches,
+                                   tuple(fr.SENTINEL_MODELS))
+        fr.escalation_batches, _sent0 = fr._staged_pristine
+        fr.SENTINEL_MODELS = _sent0
         orig = fr.escalation_batches
         orig_sent = fr.SENTINEL_MODELS
         if variant == 'none':

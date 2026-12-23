@@ -714,20 +714,72 @@ STATE_LABELS = {
 STATE_EQUIV_DBIC = 6.0
 
 
-def _diagnostics(dec, state):
-    """Stage D1：C 态归因的结构化标记（非互斥；只读，不改任何判决）。
+def window_evidence_from_data(f, z):
+    """仅用测量数据（不依赖任何候选模型）判「低频弛豫是否落在测量窗内」。
 
-    从现有 gates.hard / gates.warn / adopt / ranking 推导，零额外拟合。
-    五个标记允许同时成立，避免把「数据窗不足」与「模型失配」混为一谈：
+    判据：按频率升序后，-Im Z 的全局极大值出现在最低测量频点 f_min——即
+    测量窗口内弧尾没有回落/未闭合，最低频过程没有被分辨。这是一个只读的
+    频段证据，不是物理证明（窗口外可能根本没有独立过程，也可能受低频噪声/
+    漂移影响）；它只用于决定 `window_insufficient` 是否允许为 True。
 
-      window_insufficient         关键弛豫过程可能位于测量窗口外（弧尾外推硬门）
-      tail_extrapolation_rejected 窗口外推风险剔掉了比 chosen 更优的候选
+    返回 None（数据不可用）或 dict(insufficient, source='band', f_min, f_max,
+    n, f_peak_hz, tail_open_ratio, criterion)。不参与拟合、判决或缓存键。
+    """
+    try:
+        f = np.asarray(f, float)
+        z = np.asarray(z, complex)
+        if f.size == 0 or f.size != z.size:
+            return None
+        o = np.argsort(f)
+        f = f[o]
+        z = z[o]
+        y = -z.imag
+        if not (np.isfinite(f).all() and np.isfinite(y).all()):
+            return None
+        ymax = float(np.max(y))
+        f_min = float(f[0])
+        f_max = float(f[-1])
+        n = int(f.size)
+        if not (ymax > 0):
+            return dict(insufficient=False, source='band', f_min=f_min,
+                        f_max=f_max, n=n, f_peak_hz=None,
+                        tail_open_ratio=None, criterion='no_capacitive_peak')
+        i = int(np.argmax(y))
+        at_edge = (i == 0)
+        return dict(
+            insufficient=bool(at_edge), source='band',
+            f_min=round(f_min, 6), f_max=round(f_max, 6), n=n,
+            f_peak_hz=round(float(f[i]), 6),
+            tail_open_ratio=round(float(y[0] / ymax), 4),
+            criterion=('peak_at_f_min' if at_edge else 'peak_inside_window'))
+    except Exception:
+        return None
+
+
+def _diagnostics(dec, state, f=None, z=None):
+    """Stage D1（语义收紧版）：C 态归因的结构化标记（非互斥；只读，不改判决）。
+
+    数据窗相关证据分三层，互不等价：
+
+      window_risk_candidate_seen  至少一个候选因「弧尾外推」被硬门剔除
+                                  （候选级风险，不代表整条谱数据窗不足）
+      tail_extrapolation_rejected 其中存在排序值优于 chosen 的被剔除候选
+      window_insufficient         仅在有**独立**频段/DRT 证据时为 True：
+                                  · dec['window_evidence']['insufficient']（外部
+                                    DRT/频段分析注入，如 D4 报告）；或
+                                  · 传参 f/z 时由 window_evidence_from_data 计算
+                                    （-Im Z 全局峰就在 f_min → 低频弧尾未闭合）
+      window_evidence_source      独立证据来源（'band' / 'drt' / 'band+drt' …）；
+                                  无独立证据时为 None
+      window_note                 仅 window_insufficient 为真时给出限制与补测
+                                  建议；0.01 Hz 不是保证充分的固定下限
+
+    其余标记（沿用 D1）：
       parameter_nonidentifiable   参数标准误/贴界/强相关/多起点不稳
       fit_quality_insufficient    优化未收敛或 Rs 偏差等拟合质量问题
       model_mismatch_suspected    上述原因均无法解释的 C 态（疑似候选库失配）
 
-    window_note：window_insufficient 为真时给出频段扩展提示；0.01 Hz 不是
-    保证充分的固定下限（应结合特征频率与低频稳定性验证）。
+    没有独立证据时，不允许把候选级外推风险写成已确认的数据窗不足。
     """
     gates = dec.get('gates') if isinstance(dec.get('gates'), dict) else {}
     hard_all = []
@@ -748,7 +800,16 @@ def _diagnostics(dec, state):
              or (state == 'C' and any(k in joined_h for k in _param_keys)))
     fitq = (any(k in joined_ch for k in _fitq_keys)
             or (state == 'C' and any(k in joined_h for k in _fitq_keys)))
-    win = ('弧尾外推' in joined_h) or ('弧尾外推' in str(dec.get('reason') or ''))
+    # 候选级外推风险（不是数据窗结论）
+    risk_seen = ('弧尾外推' in joined_h) or (
+        not gates and '弧尾外推' in str(dec.get('reason') or ''))
+
+    # 独立频段/DRT 证据
+    ev = dec.get('window_evidence')
+    if not isinstance(ev, dict) and f is not None and z is not None:
+        ev = window_evidence_from_data(f, z)
+    win = bool(isinstance(ev, dict) and ev.get('insufficient'))
+    src = (str(ev.get('source') or 'external')) if win else None
 
     # 是否存在「被弧尾外推剔掉、但排序指标优于 chosen」的候选
     # 不向 window_note 写入具体 f_c：退化候选会给出 1e-5 Hz 之类的极端外推峰位，
@@ -788,16 +849,21 @@ def _diagnostics(dec, state):
     mismatch = (state == 'C' and (adopt_failed or not
                 any(isinstance(g, dict) and not g.get('hard')
                     for g in gates.values()))
-                and not (win or param or fitq))
+                and not (win or risk_seen or tail_better or param or fitq))
 
     note = None
     if win:
-        note = ('检测到潜在窗外弛豫过程（多个候选因弧尾外推被硬门剔除）；'
+        _extra = ''
+        if tail_better:
+            _extra = '；且存在因弧尾外推被剔除、排序优于 chosen 的候选'
+        note = ('独立频段证据（%s）提示可能存在窗外弛豫过程%s；'
                 '建议扩展低频测量范围（常需测至约 0.003 Hz 或更低），'
                 '具体下限须结合特征频率与低频稳定性验证，'
-                '不能把 0.01 Hz 当作充分条件')
+                '不能把 0.01 Hz 当作充分条件' % (src or 'external', _extra))
     return dict(
         window_insufficient=bool(win),
+        window_risk_candidate_seen=bool(risk_seen),
+        window_evidence_source=src,
         tail_extrapolation_rejected=bool(tail_better),
         parameter_nonidentifiable=bool(param),
         fit_quality_insufficient=bool(fitq),
@@ -806,14 +872,17 @@ def _diagnostics(dec, state):
     )
 
 
-def result_state(dec):
+def result_state(dec, f=None, z=None):
     """dec（或 /api/results 的一行旧结果）→ 四态 + 候选集合。只读，不改判决。
 
-    返回 dict(state, state_label, state_note, admissible, equivalent)：
+    返回 dict(state, state_label, state_note, admissible, equivalent, diagnostics)：
       · admissible：通过数值硬门（无 gates.hard；旧结果看 ranking.verdict）
         且有 BIC/排序值的候选，按 BIC 升序（贝叶斯路径按 RMSE）
       · equivalent：state=B 的依据——除 chosen 外，与 chosen 的 |ΔBIC|<6 的
         可用候选（仅 BIC 口径路径计算；贝叶斯 RMSE 口径不做 ΔBIC 等价）
+      · diagnostics：只读归因标记（见 _diagnostics）。传 f/z 时可用纯数据
+        频段证据判定 window_insufficient；不传则仅当 dec 已带 window_evidence
+        时才算独立证据，否则该标记为 False。
     """
     dec = dec or {}
     chosen = dec.get('chosen')
@@ -928,7 +997,7 @@ def result_state(dec):
 
     return dict(state=state, state_label=STATE_LABELS[state],
                 state_note=note, admissible=admissible, equivalent=equivalent,
-                diagnostics=_diagnostics(dec, state))
+                diagnostics=_diagnostics(dec, state, f=f, z=z))
 
 
 def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,

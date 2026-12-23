@@ -1,0 +1,26 @@
+{
+ "synth140": {
+  "n_archive": 140,
+  "n_new": 140,
+  "n_compared": 140,
+  "n_diff": 0,
+  "diffs": [],
+  "missing": []
+ },
+ "gaps20": {
+  "n_archive": 20,
+  "n_new": 20,
+  "n_compared": 20,
+  "n_diff": 0,
+  "diffs": [],
+  "missing": []
+ },
+ "real22": {
+  "n_archive": 22,
+  "n_new": 22,
+  "n_compared": 22,
+  "n_diff": 0,
+  "diffs": [],
+  "missing": []
+ }
+}
