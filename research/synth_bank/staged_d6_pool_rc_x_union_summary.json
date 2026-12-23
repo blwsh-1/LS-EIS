@@ -1,0 +1,1093 @@
+{
+ "summary": {
+  "n": 14,
+  "chosen_changed": [
+   [
+    "MoO3-OER-0.7V",
+    "V-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ],
+   [
+    "MoO3-OER-1.2V",
+    "V-K2-ZARC",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-0.7V",
+    "P-par2-W",
+    "X-PALL-K1-ZARC-Wo"
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-Wo"
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "P-3branch",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "P-arcLpar",
+    "X-RSER-K1-ZARC-Ws"
+   ]
+  ],
+  "state_changed": [
+   [
+    "MoO3-OER-1.2V",
+    "B",
+    "A"
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "B",
+    "A"
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "C",
+    "A"
+   ]
+  ],
+  "state_improved": [
+   [
+    "MoO3-OER-1.2V",
+    "B",
+    "A"
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "B",
+    "A"
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "C",
+    "A"
+   ]
+  ],
+  "state_worsened": [],
+  "chosen_dup_rsr_k1": [
+   "MoO3-环氧化-1V"
+  ],
+  "chosen_with_evidence_flags": [
+   [
+    "MoO3-OER-0.8V",
+    "P-arcRL-mix",
+    [
+     "multi_start_unstable"
+    ],
+    0.5,
+    0.6470112918212347,
+    false
+   ],
+   [
+    "MoO3-OER-0.9V",
+    "P-2arc-LR",
+    [
+     "multi_start_unstable"
+    ],
+    0.25,
+    0.48331963919666454,
+    true
+   ],
+   [
+    "MoO3-OER-1.0V",
+    "P-arcLpar",
+    [
+     "multi_start_unstable",
+     "residual_structured"
+    ],
+    0.5,
+    0.21802314696707786,
+    true
+   ],
+   [
+    "MoO3-OER-1.2V",
+    "X-QSER-K2-ZARC-Ws",
+    [
+     "multi_start_unstable"
+    ],
+    0.5,
+    0.4412134495793809,
+    false
+   ],
+   [
+    "MoO3-环氧化-0.7V",
+    "X-PALL-K1-ZARC-Wo",
+    [
+     "multi_start_unstable"
+    ],
+    0.1,
+    0.22142126452669036,
+    true
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    "X-QSER-K1-ZARC-Wo",
+    [
+     "multi_start_unstable"
+    ],
+    0.75,
+    0.6178172434626278,
+    true
+   ],
+   [
+    "MoO3-环氧化-0.9V",
+    "V-K2-ZARC",
+    [
+     "multi_start_unstable"
+    ],
+    0.75,
+    0.2676834878513318,
+    false
+   ],
+   [
+    "MoO3-环氧化-1.1V",
+    "V-K1-ZARC-W",
+    [
+     "residual_structured"
+    ],
+    1.0,
+    0.09702925016272633,
+    false
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "X-QSER-K2-ZARC-Ws",
+    [
+     "multi_start_unstable"
+    ],
+    0.5,
+    0.4287419393139011,
+    false
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "X-RSER-K1-ZARC-Ws",
+    [
+     "multi_start_unstable",
+     "residual_structured"
+    ],
+    0.1,
+    0.4815339392625174,
+    true
+   ]
+  ],
+  "max_baseline_bic_drift": 0.0,
+  "secs_base": 1103.7,
+  "secs_union": 2009.3,
+  "secs_ratio": 1.82
+ },
+ "rows": [
+  {
+   "tag": "MoO3-OER-0.7V",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 2.9738,
+   "base_bic": -918.281,
+   "union_chosen": "X-QSER-K2-ZARC-W",
+   "union_state": "C",
+   "union_rwp": 2.016,
+   "union_bic": -998.722,
+   "chosen_changed": true,
+   "state_changed": false,
+   "rwp_delta_pct": -32.21,
+   "chosen_nparam": 8,
+   "chosen_severe": false,
+   "chosen_caution": true,
+   "chosen_flags": [],
+   "frac_best": 1.0,
+   "acf": 0.5295766194437225,
+   "rel_se_max": 0.4383090524821987,
+   "hard": [],
+   "warn": [
+    "R1 标准误 ±44%",
+    "95% CI 越界：R1/n1（区间不可靠）",
+    "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -202.188175,
+     "rwp_diff": -4.224455,
+     "x_hard": [],
+     "n_hard": [
+      "R1 标准误 ±10305%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 5.8e-05,
+     "rwp_diff": 1e-06,
+     "x_hard": [
+      "R1 标准误 ±17037%（该电阻不可辨识）",
+      "Rws1 标准误 ±248%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±16807%（该电阻不可辨识）",
+      "Rws 标准误 ±250%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -191.622244,
+     "rwp_diff": -3.906668,
+     "x_hard": [
+      "弧尾外推（最慢过程峰位 1.59e-07 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±9346%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 134.1,
+   "base_secs": 73.6
+  },
+  {
+   "tag": "MoO3-OER-0.8V",
+   "base_chosen": "P-arcRL-mix",
+   "base_state": "A",
+   "base_rwp": 1.018,
+   "base_bic": -1160.626,
+   "union_chosen": "P-arcRL-mix",
+   "union_state": "A",
+   "union_rwp": 1.018,
+   "union_bic": -1160.626,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 9,
+   "chosen_severe": false,
+   "chosen_caution": true,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.5,
+   "acf": 0.6820575906984166,
+   "rel_se_max": 0.6470112918212347,
+   "hard": [],
+   "warn": [
+    "条件数 1.2e+07（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Q1（区间不可靠）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -282.026043,
+     "rwp_diff": -7.051564,
+     "x_hard": [],
+     "n_hard": [
+      "R1 标准误 ±26841%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "R1 标准误 ±9214%（该电阻不可辨识）",
+      "Rws1 标准误 ±130%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±9209%（该电阻不可辨识）",
+      "Rws 标准误 ±130%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -269.550798,
+     "rwp_diff": -6.538623,
+     "x_hard": [
+      "Rw1 标准误 ±189%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 4.67e-05 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±22638%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 182.3,
+   "base_secs": 97.5
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "base_chosen": "P-2arc-LR",
+   "base_state": "C",
+   "base_rwp": 1.2007,
+   "base_bic": -1120.355,
+   "union_chosen": "P-2arc-LR",
+   "union_state": "C",
+   "union_rwp": 1.2007,
+   "union_bic": -1120.355,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 9,
+   "chosen_severe": true,
+   "chosen_caution": true,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.25,
+   "acf": 0.8465899360822028,
+   "rel_se_max": 0.48331963919666454,
+   "hard": [],
+   "warn": [
+    "R2 贴上界 1e+07（该支路近乎开路/失效）",
+    "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+    "R3 标准误 ±30%",
+    "条件数 1.1e+08（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：R2（区间不可靠）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "R1 标准误 ±1450%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±1450%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -1.6e-05,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "Rw1 标准误 ±79%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±79%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 195.2,
+   "base_secs": 100.7
+  },
+  {
+   "tag": "MoO3-OER-1.0V",
+   "base_chosen": "P-arcLpar",
+   "base_state": "C",
+   "base_rwp": 2.7335,
+   "base_bic": -934.036,
+   "union_chosen": "P-arcLpar",
+   "union_state": "C",
+   "union_rwp": 2.7335,
+   "union_bic": -934.036,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 6,
+   "chosen_severe": true,
+   "chosen_caution": false,
+   "chosen_flags": [
+    "multi_start_unstable",
+    "residual_structured"
+   ],
+   "frac_best": 0.5,
+   "acf": 0.912464305506075,
+   "rel_se_max": 0.21802314696707786,
+   "hard": [],
+   "warn": [
+    "R2 标准误 ±22%",
+    "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 63.689656,
+     "rwp_diff": 0.737757,
+     "x_hard": [
+      "Rws1 标准误 ±211%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rs 偏差 -30.7% >25%",
+      "CPE 指数贴界",
+      "多起点不稳（最优起点占比 0.11）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "Rw1 标准误 ±35282%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "多起点不稳（最优起点占比 0.20）",
+      "Rwo 标准误 ±35294%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 158.9,
+   "base_secs": 70.1
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 1.6229,
+   "base_bic": -1066.059,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_state": "C",
+   "union_rwp": 1.6229,
+   "union_bic": -1066.059,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 5,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [],
+   "frac_best": 1.0,
+   "acf": 0.8012791931843355,
+   "rel_se_max": 0.07269640870830489,
+   "hard": [],
+   "warn": [],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "Rw1 标准误 ±72%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±72%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 121.3,
+   "base_secs": 93.2
+  },
+  {
+   "tag": "MoO3-OER-1.2V",
+   "base_chosen": "V-K2-ZARC",
+   "base_state": "B",
+   "base_rwp": 1.3316,
+   "base_bic": -1104.725,
+   "union_chosen": "X-QSER-K2-ZARC-Ws",
+   "union_state": "A",
+   "union_rwp": 1.2076,
+   "union_bic": -1118.966,
+   "chosen_changed": true,
+   "state_changed": true,
+   "rwp_delta_pct": -9.31,
+   "chosen_nparam": 9,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.5,
+   "acf": 0.4359579300679172,
+   "rel_se_max": 0.4412134495793809,
+   "hard": [],
+   "warn": [
+    "R2 标准误 ±27%",
+    "Rws1 标准误 ±34%",
+    "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    }
+   ],
+   "secs": 147.2,
+   "base_secs": 80.7
+  },
+  {
+   "tag": "MoO3-OER-1.3V",
+   "base_chosen": "N-nested1-Ws",
+   "base_state": "A",
+   "base_rwp": 2.1922,
+   "base_bic": -987.888,
+   "union_chosen": "N-nested1-Ws",
+   "union_state": "A",
+   "union_rwp": 2.1922,
+   "union_bic": -987.888,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": -0.0,
+   "chosen_nparam": 6,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [],
+   "frac_best": 1.0,
+   "acf": 0.621191307330377,
+   "rel_se_max": 0.1547396122618392,
+   "hard": [],
+   "warn": [],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "弧尾外推（最慢过程峰位 0.0248 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "Rw1 标准误 ±57%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00703 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±57%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 145.9,
+   "base_secs": 64.6
+  },
+  {
+   "tag": "MoO3-环氧化-0.7V",
+   "base_chosen": "P-par2-W",
+   "base_state": "C",
+   "base_rwp": 4.1047,
+   "base_bic": -825.231,
+   "union_chosen": "X-PALL-K1-ZARC-Wo",
+   "union_state": "C",
+   "union_rwp": 3.5746,
+   "union_bic": -868.578,
+   "chosen_changed": true,
+   "state_changed": false,
+   "rwp_delta_pct": -12.91,
+   "chosen_nparam": 6,
+   "chosen_severe": true,
+   "chosen_caution": true,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.1,
+   "acf": 0.5056165779347798,
+   "rel_se_max": 0.22142126452669036,
+   "hard": [],
+   "warn": [
+    "多起点不一致（最优解占 10%，自定义拓扑初值不适用，建议换起点复核）",
+    "R1 标准误 ±22%",
+    "95% CI 越界：R1（区间不可靠）",
+    "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -14.413656,
+     "rwp_diff": -0.312075,
+     "x_hard": [],
+     "n_hard": [
+      "R1 标准误 ±7616%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": -0.0493,
+     "rwp_diff": -0.00103,
+     "x_hard": [
+      "R1 标准误 ±42914%（该电阻不可辨识）",
+      "Rws1 标准误 ±620%（该电阻不可辨识）"
+     ],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -85.157591,
+     "rwp_diff": -1.60051,
+     "x_hard": [
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±7875%（该电阻不可辨识）",
+      "Rwo 标准误 ±109%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 178.9,
+   "base_secs": 83.8
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 2.1196,
+   "base_bic": -1000.903,
+   "union_chosen": "X-QSER-K1-ZARC-Wo",
+   "union_state": "C",
+   "union_rwp": 1.8938,
+   "union_bic": -1023.583,
+   "chosen_changed": true,
+   "state_changed": false,
+   "rwp_delta_pct": -10.65,
+   "chosen_nparam": 6,
+   "chosen_severe": true,
+   "chosen_caution": true,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.75,
+   "acf": 0.6769508929628353,
+   "rel_se_max": 0.6178172434626278,
+   "hard": [],
+   "warn": [
+    "Rw1 标准误 ±31%",
+    "95% CI 越界：taud1（区间不可靠）",
+    "参数强相关（Rw1↔taud1 ρ=0.9953）",
+    "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.62 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -307.451469,
+     "rwp_diff": -12.563489,
+     "x_hard": [],
+     "n_hard": [
+      "R1 标准误 ±216998%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "R1 标准误 ±1831%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "R1 标准误 ±1830%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -297.061644,
+     "rwp_diff": -11.832376,
+     "x_hard": [],
+     "n_hard": [
+      "R1 标准误 ±75928%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 128.5,
+   "base_secs": 101.5
+  },
+  {
+   "tag": "MoO3-环氧化-0.9V",
+   "base_chosen": "V-K2-ZARC",
+   "base_state": "B",
+   "base_rwp": 2.2787,
+   "base_bic": -973.636,
+   "union_chosen": "V-K2-ZARC",
+   "union_state": "B",
+   "union_rwp": 2.2787,
+   "union_bic": -973.636,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 7,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.75,
+   "acf": 0.5455778917341909,
+   "rel_se_max": 0.2676834878513318,
+   "hard": [],
+   "warn": [],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": [
+      "多起点不稳（最优起点占比 0.40）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "Rw1 标准误 ±60%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±60%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 141.6,
+   "base_secs": 64.6
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 1.9735,
+   "base_bic": -1018.326,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_state": "C",
+   "union_rwp": 1.9735,
+   "union_bic": -1018.326,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 5,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [
+    "residual_structured"
+   ],
+   "frac_best": 1.0,
+   "acf": 0.9563498864028769,
+   "rel_se_max": 0.09702925016272633,
+   "hard": [],
+   "warn": [],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "Rws1 标准误 ±57%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rws 标准误 ±57%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "Rw1 标准误 ±587%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±587%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 110.6,
+   "base_secs": 73.2
+  },
+  {
+   "tag": "MoO3-环氧化-1.2V",
+   "base_chosen": "P-3branch",
+   "base_state": "B",
+   "base_rwp": 1.2267,
+   "base_bic": -1115.138,
+   "union_chosen": "X-QSER-K2-ZARC-Ws",
+   "union_state": "A",
+   "union_rwp": 1.1937,
+   "union_bic": -1121.796,
+   "chosen_changed": true,
+   "state_changed": true,
+   "rwp_delta_pct": -2.69,
+   "chosen_nparam": 9,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [
+    "multi_start_unstable"
+   ],
+   "frac_best": 0.5,
+   "acf": 0.3812254122473613,
+   "rel_se_max": 0.4287419393139011,
+   "hard": [],
+   "warn": [
+    "Rws1 标准误 ±32%",
+    "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+   ],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "弧尾外推（最慢过程峰位 0.0435 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "弧尾外推（最慢过程峰位 0.0108 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": []
+    }
+   ],
+   "secs": 101.9,
+   "base_secs": 55.6
+  },
+  {
+   "tag": "MoO3-环氧化-1.3V",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "B",
+   "base_rwp": 1.7799,
+   "base_bic": -1043.526,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_state": "B",
+   "union_rwp": 1.7799,
+   "union_bic": -1043.526,
+   "chosen_changed": false,
+   "state_changed": false,
+   "rwp_delta_pct": 0.0,
+   "chosen_nparam": 5,
+   "chosen_severe": false,
+   "chosen_caution": false,
+   "chosen_flags": [],
+   "frac_best": 1.0,
+   "acf": 0.6108751078056721,
+   "rel_se_max": 0.09420356447494273,
+   "hard": [],
+   "warn": [],
+   "is_rsr_k1_dup": false,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": -0.0,
+     "rwp_diff": -0.0,
+     "x_hard": [
+      "弧尾外推（最慢过程峰位 0.0243 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "Rw1 标准误 ±54%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00691 Hz < f_min/2=0.05 Hz）"
+     ],
+     "n_hard": [
+      "Rwo 标准误 ±54%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 121.2,
+   "base_secs": 58.3
+  },
+  {
+   "tag": "MoO3-环氧化-1V",
+   "base_chosen": "P-arcLpar",
+   "base_state": "C",
+   "base_rwp": 3.3475,
+   "base_bic": -884.594,
+   "union_chosen": "X-RSER-K1-ZARC-Ws",
+   "union_state": "A",
+   "union_rwp": 3.0901,
+   "union_bic": -904.123,
+   "chosen_changed": true,
+   "state_changed": true,
+   "rwp_delta_pct": -7.69,
+   "chosen_nparam": 6,
+   "chosen_severe": true,
+   "chosen_caution": true,
+   "chosen_flags": [
+    "multi_start_unstable",
+    "residual_structured"
+   ],
+   "frac_best": 0.1,
+   "acf": 0.897986508105417,
+   "rel_se_max": 0.4815339392625174,
+   "hard": [],
+   "warn": [
+    "多起点不一致（最优解占 10%，自定义拓扑初值不适用，建议换起点复核）",
+    "R1 标准误 ±48%",
+    "95% CI 越界：R1（区间不可靠）",
+    "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）",
+    "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+   ],
+   "is_rsr_k1_dup": true,
+   "max_baseline_bic_drift": 0.0,
+   "dup_pairs": [
+    {
+     "x": "X-RSER-K1-ZARC-W",
+     "n": "N-nested1-W",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": []
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Ws",
+     "n": "N-nested1-Ws",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [],
+     "n_hard": [
+      "多起点不稳（最优起点占比 0.10）"
+     ]
+    },
+    {
+     "x": "X-RSER-K1-ZARC-Wo",
+     "n": "N-nested1-Wo",
+     "bic_diff": 0.0,
+     "rwp_diff": 0.0,
+     "x_hard": [
+      "Rw1 标准误 ±26246%（该电阻不可辨识）"
+     ],
+     "n_hard": [
+      "多起点不稳（最优起点占比 0.20）",
+      "Rwo 标准误 ±26243%（该电阻不可辨识）"
+     ]
+    }
+   ],
+   "secs": 141.7,
+   "base_secs": 86.3
+  }
+ ]
+}
