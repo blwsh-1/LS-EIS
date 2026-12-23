@@ -70,6 +70,19 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
       早停用它把「已跑候选」原样并入，不重复拟合（结果逐位一致）；同时经
       `fit_cache.fit_one_cached` 走统一缓存，同谱同配置不重复计算。
     """
+    # 真实谱分轨（Stage D6）：models 里带 'AUTO_REAL' 令牌走 fit_auto_real
+    # （独立入口：P9 同池、无早停全池、数据质量 + frac_best/acf 证据层、QSER-W 影子）。
+    if models is not None:
+        try:
+            from fit_auto_real import has_auto_real_token, fit_spectrum_auto_real
+        except Exception:
+            has_auto_real_token = None
+        if has_auto_real_token is not None and has_auto_real_token(models):
+            return fit_spectrum_auto_real(
+                f, zre, zim, models, n_starts=n_starts, auto=auto,
+                zim_sign=zim_sign, f_phase_deg=f_phase_deg, engine=engine,
+                bayes=bayes, allow_extrapolate=allow_extrapolate,
+                auto_L=auto_L, custom=custom, mask=mask, progress=progress)
     # 指纹路由（AUTO 族）：models 里带 'AUTO' 令牌时走 fit_route：
     # 先按 f/z 指纹给短名单，状态 C/D 或 Rwp 超噪声阈值再扩到二档筛选池（见 fit_route）。
     if models is not None:

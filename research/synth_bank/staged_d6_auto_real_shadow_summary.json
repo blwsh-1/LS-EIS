@@ -1,0 +1,4457 @@
+{
+ "meta": {
+  "source": "D:\\bmdrt_fit\\LS拟合绿色版\\research\\synth_bank\\staged_d6_auto_real_shadow.json",
+  "total": 45,
+  "ok": 45,
+  "errors": 0,
+  "corpora": {
+   "real22": 22,
+   "moo3_14": 1,
+   "real_eis_new": 22
+  }
+ },
+ "agreement": {
+  "same_chosen": 45,
+  "same_state": 45,
+  "n": 45,
+  "max_abs_delta_rwp": 0.0,
+  "diff_rows": []
+ },
+ "search_boundary": {
+  "n_complete": 45,
+  "n_incomplete": 0,
+  "unrun_total": 0,
+  "skipped_total": 26,
+  "pool_min": 21,
+  "pool_max": 26,
+  "pool_mean": 24.62,
+  "early_stop_true": 0
+ },
+ "incomplete": [],
+ "evidence": {
+  "n": 45,
+  "frac_best_class": {
+   "stable": 35,
+   "weak": 4,
+   "unstable": 6
+  },
+  "acf_class": {
+   "clean": 13,
+   "borderline": 19,
+   "structured": 13
+  },
+  "conflict": 25,
+  "conflict_reasons": {
+   "chosen_identifiability_severe": 14,
+   "chosen_multi_start_unstable": 10,
+   "chosen_residual_structured": 13,
+   "extra_structure_evidence_conflict": 1
+  },
+  "flags": {
+   "identifiability_severe": 14,
+   "multi_start_unstable": 10,
+   "residual_structured": 13
+  },
+  "extra_conflict": 1,
+  "near_tie": 9,
+  "adm_size_min": 1,
+  "adm_size_max": 14,
+  "adm_size_mean": 8.07
+ },
+ "data_quality": {
+  "kk": {
+   "ok": 27,
+   "warn": 14,
+   "fail": 4
+  },
+  "phase_sys": 24,
+  "mu_low": 15,
+  "window_open": 26,
+  "drt_loss": 22,
+  "drt_out_ge_30": 22,
+  "drt_out_ge_50": 14,
+  "nsup0": 10,
+  "peak_at_min": 26,
+  "flags": {
+   "phase_systematic": 24,
+   "window_open": 26,
+   "drt_window_loss": 22,
+   "multi_start_unstable": 10,
+   "residual_structured": 13,
+   "evidence_conflict": 25,
+   "kk_mu_low": 15,
+   "kk_warn": 14,
+   "kk_fail": 4
+  }
+ },
+ "shadow": {
+  "n_with_shadow": 45,
+  "n_fitted": 90,
+  "n_admissible": 40,
+  "models": {
+   "X-QSER-K1-ZARC-W": 45,
+   "X-QSER-K2-ZARC-W": 45
+  },
+  "n_would_change_chosen": 4,
+  "n_would_change_state": 1,
+  "would_change_chosen": [
+   [
+    "MoO3-OER-0.7V",
+    "moo3_14",
+    "V-K1-ZARC-W",
+    "C",
+    "X-QSER-K2-ZARC-W",
+    "C",
+    2.9738,
+    2.016,
+    [
+     "X-QSER-K2-ZARC-W",
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "P-arcLpar",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ]
+   ],
+   [
+    "MoO3-环氧化-0.7V",
+    "real22",
+    "P-par2-W",
+    "C",
+    "X-QSER-K1-ZARC-W",
+    "C",
+    4.1047,
+    4.3923,
+    [
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-4branch",
+     "P-RW"
+    ]
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    "real22",
+    "V-K1-ZARC-W",
+    "C",
+    "X-QSER-K1-ZARC-W",
+    "C",
+    2.1196,
+    1.9468,
+    [
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W",
+     "N-nested2-R",
+     "P-par2-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-4branch",
+     "P-RW"
+    ]
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "real22",
+    "P-arcLpar",
+    "C",
+    "X-QSER-K1-ZARC-W",
+    "A",
+    3.3475,
+    3.2955,
+    [
+     "X-QSER-K1-ZARC-W",
+     "P-arcLpar",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-4branch"
+    ]
+   ]
+  ],
+  "would_change_state": [
+   [
+    "MoO3-环氧化-1V",
+    "C",
+    "A",
+    "P-arcLpar",
+    "X-QSER-K1-ZARC-W"
+   ]
+  ]
+ },
+ "timing": {
+  "auto_mean": 53.29,
+  "auto_real_mean": 52.97,
+  "auto_median": 52.54,
+  "auto_real_median": 49.86,
+  "ratio": 0.99,
+  "fit_secs_mean": 51.47,
+  "dq_secs_mean": 0.28,
+  "shadow_secs_mean": 1.22
+ },
+ "rows": [
+  {
+   "tag": "2EMC1-1_100mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 6.5815,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.325,
+   "acf_class": "clean",
+   "bmr": 10.22,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -320.428,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.0382,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_150mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 7.5044,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.4669,
+   "acf_class": "clean",
+   "bmr": 16.12,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -287.781,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.0722,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_200mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "rwp": 8.5427,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.3628,
+   "acf_class": "clean",
+   "bmr": 20.09,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -260.776,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.1257,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_350mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 8.4133,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.4503,
+   "acf_class": "clean",
+   "bmr": 9.13,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -262.361,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.0044,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_500mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 10.6385,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.3041,
+   "acf_class": "clean",
+   "bmr": 21.0,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -221.818,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.283,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_50mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "rwp": 7.5052,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7336,
+   "acf_class": "borderline",
+   "bmr": 22.19,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -289.514,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.0407,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_5mA",
+   "corpus": "real22",
+   "chosen": "P-RW",
+   "state": "C",
+   "rwp": 30.1131,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8277,
+   "acf_class": "borderline",
+   "bmr": 185.97,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "P-RW",
+    "available": true,
+    "nparam": 2,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.0155,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.938,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_670mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 13.1044,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.3048,
+   "acf_class": "clean",
+   "bmr": 22.65,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -185.009,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "warn",
+    0.4728,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "2EMC1-1_750mA",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 17.4907,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.2217,
+   "acf_class": "clean",
+   "bmr": 11.84,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -130.715,
+    "best_simpler": "P-RW",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "warn",
+    0.47,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-0.7V",
+   "corpus": "moo3_14",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 2.9738,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.6588,
+   "acf_class": "borderline",
+   "bmr": 116.67,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -15.015,
+    "best_simpler": "P-arcRL1",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 1.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-0.8V",
+   "corpus": "real22",
+   "chosen": "P-arcRL-mix",
+   "state": "A",
+   "rwp": 1.018,
+   "frac": 0.5,
+   "frac_class": "weak",
+   "acf": 0.6821,
+   "acf_class": "borderline",
+   "bmr": 41.43,
+   "flags": [
+    "multi_start_unstable"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-arcRL-mix",
+    "available": true,
+    "nparam": 9,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -106.761,
+    "best_simpler": "N-nested2-R",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.488,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "corpus": "real22",
+   "chosen": "P-2arc-LR",
+   "state": "C",
+   "rwp": 1.2007,
+   "frac": 0.25,
+   "frac_class": "unstable",
+   "acf": 0.8466,
+   "acf_class": "borderline",
+   "bmr": 65.45,
+   "flags": [
+    "multi_start_unstable",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-2arc-LR",
+    "available": true,
+    "nparam": 9,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -112.506,
+    "best_simpler": "N-nested2-R",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 2,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-1.0V",
+   "corpus": "real22",
+   "chosen": "P-arcLpar",
+   "state": "C",
+   "rwp": 2.7335,
+   "frac": 0.5,
+   "frac_class": "weak",
+   "acf": 0.9125,
+   "acf_class": "structured",
+   "bmr": 84.81,
+   "flags": [
+    "multi_start_unstable",
+    "residual_structured",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_residual_structured",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-arcLpar",
+    "available": true,
+    "nparam": 6,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -33.984,
+    "best_simpler": "V-K1-ZARC-W",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.9999,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.296,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 1.6229,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8013,
+   "acf_class": "borderline",
+   "bmr": 70.97,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [
+    "N-nested1-W",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "N-nested1-Ws"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -110.241,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.7093,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.321,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-1.2V",
+   "corpus": "real22",
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "rwp": 1.3316,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.4967,
+   "acf_class": "clean",
+   "bmr": 48.82,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [
+    "P-2arc-LR",
+    "N-nested2-R",
+    "P-arcRL"
+   ],
+   "adm": {
+    "model": "V-K2-ZARC",
+    "available": true,
+    "nparam": 7,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -8.778,
+    "best_simpler": "N-nested1-Ws",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.375,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-OER-1.3V",
+   "corpus": "real22",
+   "chosen": "N-nested1-Ws",
+   "state": "A",
+   "rwp": 2.1922,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.6212,
+   "acf_class": "clean",
+   "bmr": 61.91,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "N-nested1-Ws",
+    "available": true,
+    "nparam": 6,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -8.061,
+    "best_simpler": "N-nested1-W",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.8081,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.676,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-0.7V",
+   "corpus": "real22",
+   "chosen": "P-par2-W",
+   "state": "C",
+   "rwp": 4.1047,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.3816,
+   "acf_class": "clean",
+   "bmr": 35.74,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-par2-W",
+    "available": true,
+    "nparam": 8,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -43.348,
+    "best_simpler": "N-nested1-Ws",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.0908,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.94,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 2.1196,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7505,
+   "acf_class": "borderline",
+   "bmr": 48.85,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -143.088,
+    "best_simpler": "P-arcRL1",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-0.9V",
+   "corpus": "real22",
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "rwp": 2.2787,
+   "frac": 0.75,
+   "frac_class": "weak",
+   "acf": 0.5456,
+   "acf_class": "clean",
+   "bmr": 30.84,
+   "flags": [
+    "multi_start_unstable"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable"
+   ],
+   "rivals": [
+    "P-arcRL"
+   ],
+   "adm": {
+    "model": "V-K2-ZARC",
+    "available": true,
+    "nparam": 7,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -50.907,
+    "best_simpler": "P-arcRL1",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.9977,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 1.9735,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.9563,
+   "acf_class": "structured",
+   "bmr": 53.77,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [
+    "N-nested1-W"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -73.532,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.9166,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.345,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-1.2V",
+   "corpus": "real22",
+   "chosen": "P-3branch",
+   "state": "B",
+   "rwp": 1.2267,
+   "frac": 0.25,
+   "frac_class": "unstable",
+   "acf": 0.4116,
+   "acf_class": "clean",
+   "bmr": 35.71,
+   "flags": [
+    "multi_start_unstable",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [
+    "P-2arc-LR"
+   ],
+   "adm": {
+    "model": "P-3branch",
+    "available": true,
+    "nparam": 9,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -7.248,
+    "best_simpler": "N-nested1-Ws",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    1.0,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.394,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-1.3V",
+   "corpus": "real22",
+   "chosen": "V-K1-ZARC-W",
+   "state": "B",
+   "rwp": 1.7799,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.6109,
+   "acf_class": "clean",
+   "bmr": 40.89,
+   "flags": [],
+   "conflict": true,
+   "reasons": [
+    "extra_structure_evidence_conflict"
+   ],
+   "rivals": [
+    "N-nested1-Ws",
+    "N-nested1-W"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.8834,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.638,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "MoO3-环氧化-1V",
+   "corpus": "real22",
+   "chosen": "P-arcLpar",
+   "state": "C",
+   "rwp": 3.3475,
+   "frac": 0.1429,
+   "frac_class": "unstable",
+   "acf": 0.8978,
+   "acf_class": "structured",
+   "bmr": 24.03,
+   "flags": [
+    "multi_start_unstable",
+    "residual_structured",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_residual_structured",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-arcLpar",
+    "available": true,
+    "nparam": 6,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -53.955,
+    "best_simpler": "V-K1-ZARC-W",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.9779,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.395,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID01",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "rwp": 3.4792,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8518,
+   "acf_class": "structured",
+   "bmr": 589.22,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -190.15,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.1544,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID10",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 3.3866,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.847,
+   "acf_class": "borderline",
+   "bmr": 440.33,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -195.595,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.1735,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID20",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 3.456,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8502,
+   "acf_class": "structured",
+   "bmr": 186.14,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -195.952,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.131,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID30",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 3.4502,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8512,
+   "acf_class": "structured",
+   "bmr": 669.38,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -190.722,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.1471,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID40",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp": 3.51,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8529,
+   "acf_class": "structured",
+   "bmr": 218.28,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -187.284,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.1238,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15422339:ID54",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "rwp": 3.5649,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8522,
+   "acf_class": "structured",
+   "bmr": 256.29,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-L",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -188.089,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.1484,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles",
+   "corpus": "real_eis_new",
+   "chosen": "P-RW",
+   "state": "A",
+   "rwp": 90.984,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7769,
+   "acf_class": "borderline",
+   "bmr": 8.67,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-RW",
+    "available": true,
+    "nparam": 2,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": true
+   },
+   "kk": [
+    "fail",
+    0.0456,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "z15528138:RECIRCULATE_cell_01_970_CYCLES",
+   "corpus": "real_eis_new",
+   "chosen": "P-RW",
+   "state": "A",
+   "rwp": 90.975,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8071,
+   "acf_class": "borderline",
+   "bmr": 9.59,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-RW",
+    "available": true,
+    "nparam": 2,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": true
+   },
+   "kk": [
+    "fail",
+    -0.5614,
+    true
+   ],
+   "window_open": false,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "z15795175:ID0001",
+   "corpus": "real_eis_new",
+   "chosen": "P-arcRL1",
+   "state": "C",
+   "rwp": 1.4649,
+   "frac": 0.25,
+   "frac_class": "unstable",
+   "acf": 0.9674,
+   "acf_class": "structured",
+   "bmr": 40.78,
+   "flags": [
+    "multi_start_unstable",
+    "residual_structured",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_residual_structured",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-arcRL1",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -82.623,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.792,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.436,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z15795175:ID1275",
+   "corpus": "real_eis_new",
+   "chosen": "P-RW",
+   "state": "C",
+   "rwp": 16.5359,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.902,
+   "acf_class": "structured",
+   "bmr": 26.6,
+   "flags": [
+    "residual_structured",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-RW",
+    "available": true,
+    "nparam": 2,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": true
+   },
+   "kk": [
+    "fail",
+    0.0001,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "corpus": "real_eis_new",
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "rwp": 16.1687,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8039,
+   "acf_class": "borderline",
+   "bmr": 957.89,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "N-nested1-Wo",
+    "available": true,
+    "nparam": 6,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -180.727,
+    "best_simpler": "T15_bmdrt_adr",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.0462,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.967,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "corpus": "real_eis_new",
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "rwp": 9.8495,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7853,
+   "acf_class": "borderline",
+   "bmr": 667.71,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "N-nested1-Wo",
+    "available": true,
+    "nparam": 6,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -167.646,
+    "best_simpler": "P-RW",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.0395,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.978,
+   "drt_nsup": 0,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_III_25C01__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 9.9544,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7214,
+   "acf_class": "borderline",
+   "bmr": 94.88,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -69.735,
+    "best_simpler": "V-K1-ZARC-L",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.2808,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.68,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_III_25C01__last",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 11.1218,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7978,
+   "acf_class": "borderline",
+   "bmr": 129.33,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [
+    "P-par2-W"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -15.063,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    1.0,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_III_45C02__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 19.6614,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.8402,
+   "acf_class": "borderline",
+   "bmr": 288.52,
+   "flags": [
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -7.741,
+    "best_simpler": "V-K1-ZARC",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "warn",
+    0.008,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.599,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_II_25C01__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 11.5292,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7138,
+   "acf_class": "borderline",
+   "bmr": 86.56,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -26.495,
+    "best_simpler": "V-K1-ZARC-L",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    0.8939,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.544,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_IV_35C02__first",
+   "corpus": "real_eis_new",
+   "chosen": "P-par2-W",
+   "state": "C",
+   "rwp": 2.8021,
+   "frac": 0.2,
+   "frac_class": "unstable",
+   "acf": 0.76,
+   "acf_class": "borderline",
+   "bmr": 29.93,
+   "flags": [
+    "multi_start_unstable",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-par2-W",
+    "available": true,
+    "nparam": 8,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -15.125,
+    "best_simpler": "N-nested1-Wo",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.0934,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.732,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_IX_35C01__first",
+   "corpus": "real_eis_new",
+   "chosen": "N-nested2-R",
+   "state": "C",
+   "rwp": 4.1833,
+   "frac": 0.6,
+   "frac_class": "weak",
+   "acf": 0.9152,
+   "acf_class": "structured",
+   "bmr": 55.93,
+   "flags": [
+    "multi_start_unstable",
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_residual_structured"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "N-nested2-R",
+    "available": true,
+    "nparam": 7,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -49.905,
+    "best_simpler": "N-nested1-Ws",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.0768,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.685,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_I_25C08__first",
+   "corpus": "real_eis_new",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "rwp": 3.7811,
+   "frac": 0.1667,
+   "frac_class": "unstable",
+   "acf": 0.866,
+   "acf_class": "structured",
+   "bmr": 76.64,
+   "flags": [
+    "multi_start_unstable",
+    "residual_structured",
+    "identifiability_severe"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_multi_start_unstable",
+    "chosen_residual_structured",
+    "chosen_identifiability_severe"
+   ],
+   "rivals": [],
+   "adm": {
+    "model": "P-arcRL",
+    "available": true,
+    "nparam": 8,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -44.143,
+    "best_simpler": "N-nested2-R",
+    "severe_identifiability": true
+   },
+   "kk": [
+    "ok",
+    0.1367,
+    false
+   ],
+   "window_open": false,
+   "drt_loss": true,
+   "drt_out": 0.41,
+   "drt_nsup": 2,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_VII_25C07__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 11.7989,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7375,
+   "acf_class": "borderline",
+   "bmr": 115.76,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": false
+   },
+   "kk": [
+    "warn",
+    1.0,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.748,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_VI_25C42__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "rwp": 26.2507,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.7886,
+   "acf_class": "borderline",
+   "bmr": 134.08,
+   "flags": [],
+   "conflict": false,
+   "reasons": [],
+   "rivals": [
+    "P-arcRL1",
+    "V-K1-ZARC-W"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC",
+    "available": true,
+    "nparam": 4,
+    "evidence": "only_admissible",
+    "delta_bic_vs_simpler": null,
+    "best_simpler": null,
+    "severe_identifiability": false
+   },
+   "kk": [
+    "fail",
+    0.8779,
+    true
+   ],
+   "window_open": true,
+   "drt_loss": false,
+   "drt_out": 0.0,
+   "drt_nsup": 1,
+   "shadow": {}
+  },
+  {
+   "tag": "z3633835:EIS_state_V_25C02__first",
+   "corpus": "real_eis_new",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp": 5.0054,
+   "frac": 1.0,
+   "frac_class": "stable",
+   "acf": 0.9507,
+   "acf_class": "structured",
+   "bmr": 86.84,
+   "flags": [
+    "residual_structured"
+   ],
+   "conflict": true,
+   "reasons": [
+    "chosen_residual_structured"
+   ],
+   "rivals": [
+    "N-nested1-Wo"
+   ],
+   "adm": {
+    "model": "V-K1-ZARC-W",
+    "available": true,
+    "nparam": 5,
+    "evidence": "supported",
+    "delta_bic_vs_simpler": -15.15,
+    "best_simpler": "V-K1-ZARC-L",
+    "severe_identifiability": false
+   },
+   "kk": [
+    "ok",
+    0.0802,
+    false
+   ],
+   "window_open": true,
+   "drt_loss": true,
+   "drt_out": 0.55,
+   "drt_nsup": 1,
+   "shadow": {}
+  }
+ ],
+ "shadow_rows": [
+  {
+   "tag": "2EMC1-1_100mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 6.5815,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 6.5815,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -338.377,
+     "rwp_w": 28.1011,
+     "frac_best": 0.1429,
+     "acf": 0.79,
+     "rel_se_max": 0.6555,
+     "admissible": true,
+     "delta_bic_vs_main": 325.147,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -326.603,
+     "rwp_w": 27.8039,
+     "frac_best": 0.75,
+     "acf": 0.7874,
+     "rel_se_max": 3.8989,
+     "admissible": false,
+     "delta_bic_vs_main": 336.921,
+     "hard": [
+      "R1 标准误 ±193%（该电阻不可辨识）",
+      "R2 标准误 ±72%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_150mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 7.5044,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 7.5044,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -341.63,
+     "rwp_w": 27.696,
+     "frac_best": 0.1429,
+     "acf": 0.7959,
+     "rel_se_max": 0.8423,
+     "admissible": true,
+     "delta_bic_vs_main": 292.499,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -329.627,
+     "rwp_w": 27.431,
+     "frac_best": 0.75,
+     "acf": 0.7929,
+     "rel_se_max": 3.598,
+     "admissible": false,
+     "delta_bic_vs_main": 304.502,
+     "hard": [
+      "R1 标准误 ±188%（该电阻不可辨识）",
+      "R2 标准误 ±121%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_200mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "C",
+   "main_rwp": 8.5427,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "C",
+   "shadow_rwp": 8.5427,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -339.608,
+     "rwp_w": 27.9471,
+     "frac_best": 0.1429,
+     "acf": 0.7751,
+     "rel_se_max": 1.0509,
+     "admissible": true,
+     "delta_bic_vs_main": 265.494,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -327.149,
+     "rwp_w": 27.7362,
+     "frac_best": 0.75,
+     "acf": 0.7727,
+     "rel_se_max": 3.9762,
+     "admissible": false,
+     "delta_bic_vs_main": 277.953,
+     "hard": [
+      "R1 标准误 ±195%（该电阻不可辨识）",
+      "R2 标准误 ±168%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch",
+    "P-RW",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_350mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 8.4133,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 8.4133,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -341.441,
+     "rwp_w": 27.7194,
+     "frac_best": 0.1429,
+     "acf": 0.7848,
+     "rel_se_max": 1.5664,
+     "admissible": true,
+     "delta_bic_vs_main": 267.08,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -328.475,
+     "rwp_w": 27.5725,
+     "frac_best": 0.75,
+     "acf": 0.7827,
+     "rel_se_max": 4.8436,
+     "admissible": false,
+     "delta_bic_vs_main": 280.046,
+     "hard": [
+      "R1 标准误 ±101%（该电阻不可辨识）",
+      "R2 标准误 ±265%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-RW",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_500mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 10.6385,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 10.6385,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -329.418,
+     "rwp_w": 29.2478,
+     "frac_best": 0.1429,
+     "acf": 0.7857,
+     "rel_se_max": 2.2618,
+     "admissible": true,
+     "delta_bic_vs_main": 226.536,
+     "hard": [],
+     "n_warn": 7
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -315.365,
+     "rwp_w": 29.2345,
+     "frac_best": 1.0,
+     "acf": 0.7852,
+     "rel_se_max": 21.4324,
+     "admissible": false,
+     "delta_bic_vs_main": 240.59,
+     "hard": [
+      "R1 标准误 ±471%（该电阻不可辨识）",
+      "R2 标准误 ±2143%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-4branch",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-RW",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_50mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "C",
+   "main_rwp": 7.5052,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "C",
+   "shadow_rwp": 7.5052,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -339.871,
+     "rwp_w": 27.9143,
+     "frac_best": 0.1429,
+     "acf": 0.8051,
+     "rel_se_max": 0.4439,
+     "admissible": true,
+     "delta_bic_vs_main": 294.232,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -328.307,
+     "rwp_w": 27.5932,
+     "frac_best": 0.75,
+     "acf": 0.8025,
+     "rel_se_max": 3.9194,
+     "admissible": false,
+     "delta_bic_vs_main": 305.796,
+     "hard": [
+      "R1 标准误 ±167%（该电阻不可辨识）"
+     ],
+     "n_warn": 6
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "P-RW",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_5mA",
+   "corpus": "real22",
+   "main_chosen": "P-RW",
+   "main_state": "C",
+   "main_rwp": 30.1131,
+   "shadow_chosen": "P-RW",
+   "shadow_state": "C",
+   "shadow_rwp": 30.1131,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -330.497,
+     "rwp_w": 29.1073,
+     "frac_best": 0.1429,
+     "acf": 0.8113,
+     "rel_se_max": 6.6011,
+     "admissible": false,
+     "delta_bic_vs_main": 6.546,
+     "hard": [
+      "R1 标准误 ±660%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -319.881,
+     "rwp_w": 28.6509,
+     "frac_best": 0.5,
+     "acf": 0.806,
+     "rel_se_max": 4.0887,
+     "admissible": false,
+     "delta_bic_vs_main": 17.161,
+     "hard": [
+      "R1 标准误 ±351%（该电阻不可辨识）",
+      "R2 标准误 ±145%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "P-RW",
+    "P-arcRL1",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_670mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 13.1044,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 13.1044,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -319.531,
+     "rwp_w": 30.5677,
+     "frac_best": 0.1429,
+     "acf": 0.7473,
+     "rel_se_max": 3.1444,
+     "admissible": true,
+     "delta_bic_vs_main": 189.727,
+     "hard": [],
+     "n_warn": 7
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -306.175,
+     "rwp_w": 30.4588,
+     "frac_best": 1.0,
+     "acf": 0.7436,
+     "rel_se_max": 5.2299,
+     "admissible": false,
+     "delta_bic_vs_main": 203.083,
+     "hard": [
+      "R2 标准误 ±248%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-4branch",
+    "V-K1-ZARC",
+    "P-RW",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "2EMC1-1_750mA",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 17.4907,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 17.4907,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -305.4,
+     "rwp_w": 32.5581,
+     "frac_best": 0.1429,
+     "acf": 0.75,
+     "rel_se_max": 5.4527,
+     "admissible": false,
+     "delta_bic_vs_main": 139.184,
+     "hard": [
+      "R1 标准误 ±51%（该电阻不可辨识）"
+     ],
+     "n_warn": 6
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -291.245,
+     "rwp_w": 32.5581,
+     "frac_best": 1.0,
+     "acf": 0.75,
+     "rel_se_max": 5.5308,
+     "admissible": false,
+     "delta_bic_vs_main": 153.339,
+     "hard": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±52%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-arcRL1",
+    "P-4branch",
+    "P-RW",
+    "N-nested1-W",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.7V",
+   "corpus": "moo3_14",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 2.9738,
+   "shadow_chosen": "X-QSER-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 2.016,
+   "would_change_chosen": true,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -919.66,
+     "rwp_w": 2.9571,
+     "frac_best": 1.0,
+     "acf": 0.6553,
+     "rel_se_max": 0.1874,
+     "admissible": true,
+     "delta_bic_vs_main": -1.379,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -998.722,
+     "rwp_w": 2.016,
+     "frac_best": 1.0,
+     "acf": 0.5296,
+     "rel_se_max": 0.4383,
+     "admissible": true,
+     "delta_bic_vs_main": -80.44,
+     "hard": [],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "X-QSER-K2-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.8V",
+   "corpus": "real22",
+   "main_chosen": "P-arcRL-mix",
+   "main_state": "A",
+   "main_rwp": 1.018,
+   "shadow_chosen": "P-arcRL-mix",
+   "shadow_state": "A",
+   "shadow_rwp": 1.018,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -943.844,
+     "rwp_w": 2.678,
+     "frac_best": 1.0,
+     "acf": 0.7207,
+     "rel_se_max": 0.1273,
+     "admissible": true,
+     "delta_bic_vs_main": 216.782,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1008.217,
+     "rwp_w": 1.9391,
+     "frac_best": 1.0,
+     "acf": 0.6594,
+     "rel_se_max": 0.5847,
+     "admissible": false,
+     "delta_bic_vs_main": 152.409,
+     "hard": [
+      "R1 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "n_warn": 2
+    }
+   ],
+   "admissible": [
+    "P-arcRL-mix",
+    "N-nested2-R",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "corpus": "real22",
+   "main_chosen": "P-2arc-LR",
+   "main_state": "C",
+   "main_rwp": 1.2007,
+   "shadow_chosen": "P-2arc-LR",
+   "shadow_state": "C",
+   "shadow_rwp": 1.2007,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -958.962,
+     "rwp_w": 2.5172,
+     "frac_best": 1.0,
+     "acf": 0.8589,
+     "rel_se_max": 0.0723,
+     "admissible": true,
+     "delta_bic_vs_main": 161.393,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1056.102,
+     "rwp_w": 1.5935,
+     "frac_best": 1.0,
+     "acf": 0.7766,
+     "rel_se_max": 0.8436,
+     "admissible": true,
+     "delta_bic_vs_main": 64.253,
+     "hard": [],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "P-2arc-LR",
+    "P-3branch",
+    "X-QSER-K2-ZARC-W",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.0V",
+   "corpus": "real22",
+   "main_chosen": "P-arcLpar",
+   "main_state": "C",
+   "main_rwp": 2.7335,
+   "shadow_chosen": "P-arcLpar",
+   "shadow_state": "C",
+   "shadow_rwp": 2.7335,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -927.599,
+     "rwp_w": 2.8624,
+     "frac_best": 1.0,
+     "acf": 0.9414,
+     "rel_se_max": 0.2179,
+     "admissible": true,
+     "delta_bic_vs_main": 6.437,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -953.559,
+     "rwp_w": 2.4259,
+     "frac_best": 0.25,
+     "acf": 0.9271,
+     "rel_se_max": 0.4183,
+     "admissible": false,
+     "delta_bic_vs_main": -19.523,
+     "hard": [
+      "CPE 指数贴界"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "P-arcLpar",
+    "X-QSER-K1-ZARC-W",
+    "P-arcRL",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 1.6229,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 1.6229,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -951.014,
+     "rwp_w": 2.6005,
+     "frac_best": 1.0,
+     "acf": 0.872,
+     "rel_se_max": 0.0989,
+     "admissible": true,
+     "delta_bic_vs_main": 115.045,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1056.916,
+     "rwp_w": 1.5882,
+     "frac_best": 0.25,
+     "acf": 0.7848,
+     "rel_se_max": 0.3905,
+     "admissible": true,
+     "delta_bic_vs_main": 9.142,
+     "hard": [],
+     "n_warn": 6
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "N-nested1-Ws",
+    "P-arcRL",
+    "X-QSER-K2-ZARC-W",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.2V",
+   "corpus": "real22",
+   "main_chosen": "V-K2-ZARC",
+   "main_state": "B",
+   "main_rwp": 1.3316,
+   "shadow_chosen": "V-K2-ZARC",
+   "shadow_state": "B",
+   "shadow_rwp": 1.3316,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -880.982,
+     "rwp_w": 3.465,
+     "frac_best": 0.2857,
+     "acf": 0.8963,
+     "rel_se_max": 0.1196,
+     "admissible": true,
+     "delta_bic_vs_main": 223.743,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1099.921,
+     "rwp_w": 1.3316,
+     "frac_best": 1.0,
+     "acf": 0.4967,
+     "rel_se_max": 0.3829,
+     "admissible": true,
+     "delta_bic_vs_main": 4.804,
+     "hard": [],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "P-2arc-LR",
+    "V-K2-ZARC",
+    "N-nested2-R",
+    "P-arcRL",
+    "X-QSER-K2-ZARC-W",
+    "N-nested1-Ws",
+    "P-ads",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.3V",
+   "corpus": "real22",
+   "main_chosen": "N-nested1-Ws",
+   "main_state": "A",
+   "main_rwp": 2.1922,
+   "shadow_chosen": "N-nested1-Ws",
+   "shadow_state": "A",
+   "shadow_rwp": 2.1922,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -699.694,
+     "rwp_w": 7.2842,
+     "frac_best": 0.1429,
+     "acf": 0.8294,
+     "rel_se_max": 0.1861,
+     "admissible": false,
+     "delta_bic_vs_main": 288.194,
+     "hard": [
+      "CPE 指数贴界"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -970.122,
+     "rwp_w": 2.2667,
+     "frac_best": 0.75,
+     "acf": 0.6331,
+     "rel_se_max": 0.7629,
+     "admissible": false,
+     "delta_bic_vs_main": 17.766,
+     "hard": [
+      "R2 标准误 ±76%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "N-nested1-Ws",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.7V",
+   "corpus": "real22",
+   "main_chosen": "P-par2-W",
+   "main_state": "C",
+   "main_rwp": 4.1047,
+   "shadow_chosen": "X-QSER-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 4.3923,
+   "would_change_chosen": true,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -823.122,
+     "rwp_w": 4.3923,
+     "frac_best": 1.0,
+     "acf": 0.5244,
+     "rel_se_max": 0.1392,
+     "admissible": true,
+     "delta_bic_vs_main": 2.109,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -908.874,
+     "rwp_w": 2.9135,
+     "frac_best": 1.0,
+     "acf": 0.2227,
+     "rel_se_max": 0.575,
+     "admissible": false,
+     "delta_bic_vs_main": -83.642,
+     "hard": [
+      "R1 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "P-par2-W",
+    "X-QSER-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 2.1196,
+   "shadow_chosen": "X-QSER-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 1.9468,
+   "would_change_chosen": true,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1021.661,
+     "rwp_w": 1.9468,
+     "frac_best": 1.0,
+     "acf": 0.6978,
+     "rel_se_max": 0.031,
+     "admissible": true,
+     "delta_bic_vs_main": -20.758,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1097.267,
+     "rwp_w": 1.3461,
+     "frac_best": 1.0,
+     "acf": 0.7432,
+     "rel_se_max": 0.8955,
+     "admissible": false,
+     "delta_bic_vs_main": -96.364,
+     "hard": [
+      "R1 标准误 ±90%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "N-nested2-R",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.9V",
+   "corpus": "real22",
+   "main_chosen": "V-K2-ZARC",
+   "main_state": "B",
+   "main_rwp": 2.2787,
+   "shadow_chosen": "V-K2-ZARC",
+   "shadow_state": "B",
+   "shadow_rwp": 2.2787,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -839.87,
+     "rwp_w": 4.1009,
+     "frac_best": 1.0,
+     "acf": 0.88,
+     "rel_se_max": 1.0521,
+     "admissible": true,
+     "delta_bic_vs_main": 133.766,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -968.974,
+     "rwp_w": 2.2774,
+     "frac_best": 0.5,
+     "acf": 0.5573,
+     "rel_se_max": 1.8317,
+     "admissible": false,
+     "delta_bic_vs_main": 4.661,
+     "hard": [
+      "CPE 指数贴界"
+     ],
+     "n_warn": 2
+    }
+   ],
+   "admissible": [
+    "V-K2-ZARC",
+    "P-arcRL",
+    "P-2arc-Win",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 1.9735,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 1.9735,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -942.599,
+     "rwp_w": 2.6918,
+     "frac_best": 1.0,
+     "acf": 0.8888,
+     "rel_se_max": 0.405,
+     "admissible": true,
+     "delta_bic_vs_main": 75.727,
+     "hard": [],
+     "n_warn": 1
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1017.604,
+     "rwp_w": 1.8659,
+     "frac_best": 0.25,
+     "acf": 0.9241,
+     "rel_se_max": 0.6534,
+     "admissible": false,
+     "delta_bic_vs_main": 0.722,
+     "hard": [
+      "R2 标准误 ±65%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.2V",
+   "corpus": "real22",
+   "main_chosen": "P-3branch",
+   "main_state": "B",
+   "main_rwp": 1.2267,
+   "shadow_chosen": "P-3branch",
+   "shadow_state": "B",
+   "shadow_rwp": 1.2267,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -862.922,
+     "rwp_w": 3.7312,
+     "frac_best": 0.4286,
+     "acf": 0.865,
+     "rel_se_max": 0.1364,
+     "admissible": true,
+     "delta_bic_vs_main": 252.215,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1099.792,
+     "rwp_w": 1.3323,
+     "frac_best": 1.0,
+     "acf": 0.4801,
+     "rel_se_max": 0.7076,
+     "admissible": true,
+     "delta_bic_vs_main": 15.346,
+     "hard": [],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "P-3branch",
+    "P-2arc-LR",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "P-arcRL",
+    "X-QSER-K2-ZARC-W",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.3V",
+   "corpus": "real22",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "B",
+   "main_rwp": 1.7799,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "B",
+   "shadow_rwp": 1.7799,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -746.861,
+     "rwp_w": 6.0038,
+     "frac_best": 0.2857,
+     "acf": 0.8384,
+     "rel_se_max": 0.1737,
+     "admissible": false,
+     "delta_bic_vs_main": 296.665,
+     "hard": [
+      "CPE 指数贴界"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -1031.723,
+     "rwp_w": 1.761,
+     "frac_best": 0.75,
+     "acf": 0.5573,
+     "rel_se_max": 1.0976,
+     "admissible": false,
+     "delta_bic_vs_main": 11.803,
+     "hard": [
+      "R2 标准误 ±110%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1V",
+   "corpus": "real22",
+   "main_chosen": "P-arcLpar",
+   "main_state": "C",
+   "main_rwp": 3.3475,
+   "shadow_chosen": "X-QSER-K1-ZARC-W",
+   "shadow_state": "A",
+   "shadow_rwp": 3.2955,
+   "would_change_chosen": true,
+   "would_change_state": true,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -893.223,
+     "rwp_w": 3.2955,
+     "frac_best": 1.0,
+     "acf": 0.8995,
+     "rel_se_max": 0.1482,
+     "admissible": true,
+     "delta_bic_vs_main": -8.629,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -897.148,
+     "rwp_w": 3.0569,
+     "frac_best": 0.75,
+     "acf": 0.8957,
+     "rel_se_max": 0.1686,
+     "admissible": false,
+     "delta_bic_vs_main": -12.554,
+     "hard": [
+      "Q 贴界（对数空间）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "z15422339:ID01",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "C",
+   "main_rwp": 3.4792,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "C",
+   "shadow_rwp": 3.4792,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -435.058,
+     "rwp_w": 10.5132,
+     "frac_best": 0.7143,
+     "acf": 0.853,
+     "rel_se_max": 1.0364,
+     "admissible": true,
+     "delta_bic_vs_main": 194.627,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -428.026,
+     "rwp_w": 10.1377,
+     "frac_best": 0.75,
+     "acf": 0.9023,
+     "rel_se_max": 2.1149,
+     "admissible": false,
+     "delta_bic_vs_main": 201.658,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R2 标准误 ±118%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z15422339:ID10",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 3.3866,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 3.3866,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -434.359,
+     "rwp_w": 10.555,
+     "frac_best": 1.0,
+     "acf": 0.8534,
+     "rel_se_max": 0.899,
+     "admissible": true,
+     "delta_bic_vs_main": 200.072,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -427.395,
+     "rwp_w": 10.1741,
+     "frac_best": 0.75,
+     "acf": 0.9097,
+     "rel_se_max": 1.8273,
+     "admissible": false,
+     "delta_bic_vs_main": 207.037,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±60%（该电阻不可辨识）",
+      "R2 标准误 ±128%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "z15422339:ID20",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 3.456,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 3.456,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -430.43,
+     "rwp_w": 10.7933,
+     "frac_best": 0.5714,
+     "acf": 0.8639,
+     "rel_se_max": 1.062,
+     "admissible": true,
+     "delta_bic_vs_main": 200.429,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -422.361,
+     "rwp_w": 10.4693,
+     "frac_best": 0.75,
+     "acf": 0.9172,
+     "rel_se_max": 2.132,
+     "admissible": false,
+     "delta_bic_vs_main": 208.497,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±64%（该电阻不可辨识）",
+      "R2 标准误 ±129%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z15422339:ID30",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 3.4502,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 3.4502,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -435.956,
+     "rwp_w": 10.4597,
+     "frac_best": 0.7143,
+     "acf": 0.8602,
+     "rel_se_max": 0.9615,
+     "admissible": true,
+     "delta_bic_vs_main": 195.199,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -429.006,
+     "rwp_w": 10.0814,
+     "frac_best": 0.75,
+     "acf": 0.9155,
+     "rel_se_max": 1.9445,
+     "admissible": false,
+     "delta_bic_vs_main": 202.149,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±60%（该电阻不可辨识）",
+      "R2 标准误 ±122%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z15422339:ID40",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "A",
+   "main_rwp": 3.51,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "A",
+   "shadow_rwp": 3.51,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -436.368,
+     "rwp_w": 10.4352,
+     "frac_best": 0.7143,
+     "acf": 0.8626,
+     "rel_se_max": 1.0873,
+     "admissible": true,
+     "delta_bic_vs_main": 191.761,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -428.858,
+     "rwp_w": 10.0899,
+     "frac_best": 0.75,
+     "acf": 0.9177,
+     "rel_se_max": 2.1956,
+     "admissible": false,
+     "delta_bic_vs_main": 199.272,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R2 标准误 ±119%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z15422339:ID54",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-L",
+   "main_state": "C",
+   "main_rwp": 3.5649,
+   "shadow_chosen": "V-K1-ZARC-L",
+   "shadow_state": "C",
+   "shadow_rwp": 3.5649,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -432.833,
+     "rwp_w": 10.6469,
+     "frac_best": 0.7143,
+     "acf": 0.8545,
+     "rel_se_max": 1.0529,
+     "admissible": true,
+     "delta_bic_vs_main": 192.566,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -426.119,
+     "rwp_w": 10.2482,
+     "frac_best": 0.75,
+     "acf": 0.9014,
+     "rel_se_max": 2.1318,
+     "admissible": false,
+     "delta_bic_vs_main": 199.28,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "R2 标准误 ±112%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-RW",
+   "main_state": "A",
+   "main_rwp": 90.984,
+   "shadow_chosen": "P-RW",
+   "shadow_state": "A",
+   "shadow_rwp": 90.984,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -26.114,
+     "rwp_w": 90.9841,
+     "frac_best": 1.0,
+     "acf": 0.7768,
+     "rel_se_max": 80253.8587,
+     "admissible": false,
+     "delta_bic_vs_main": 11.854,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+      "Rs 标准误 ±360%（该电阻不可辨识）",
+      "R1 标准误 ±3669520%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": 42.082,
+     "rwp_w": 156.4038,
+     "frac_best": 1.0,
+     "acf": 0.7063,
+     "rel_se_max": 83.2644,
+     "admissible": false,
+     "delta_bic_vs_main": 80.05,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+      "Rs 标准误 ±184%（该电阻不可辨识）",
+      "R1 标准误 ±8326%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z15528138:RECIRCULATE_cell_01_970_CYCLES",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-RW",
+   "main_state": "A",
+   "main_rwp": 90.975,
+   "shadow_chosen": "P-RW",
+   "shadow_state": "A",
+   "shadow_rwp": 90.975,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -26.124,
+     "rwp_w": 90.9751,
+     "frac_best": 1.0,
+     "acf": 0.807,
+     "rel_se_max": 75550.6795,
+     "admissible": false,
+     "delta_bic_vs_main": 11.854,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+      "Rs 标准误 ±352%（该电阻不可辨识）",
+      "R1 标准误 ±3698378%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": 41.73,
+     "rwp_w": 155.874,
+     "frac_best": 1.0,
+     "acf": 0.7616,
+     "rel_se_max": 78.2294,
+     "admissible": false,
+     "delta_bic_vs_main": 79.708,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+      "Rs 标准误 ±178%（该电阻不可辨识）",
+      "R1 标准误 ±7823%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z15795175:ID0001",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-arcRL1",
+   "main_state": "C",
+   "main_rwp": 1.4649,
+   "shadow_chosen": "P-arcRL1",
+   "shadow_state": "C",
+   "shadow_rwp": 1.4649,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -4635.358,
+     "rwp_w": 1.4837,
+     "frac_best": 1.0,
+     "acf": 0.9639,
+     "rel_se_max": 0.9707,
+     "admissible": true,
+     "delta_bic_vs_main": 13.062,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -5804.944,
+     "rwp_w": 0.4649,
+     "frac_best": 0.75,
+     "acf": 0.9478,
+     "rel_se_max": 1.2261,
+     "admissible": false,
+     "delta_bic_vs_main": -1156.524,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±123%（该电阻不可辨识）",
+      "R2 标准误 ±56%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "P-arcRL1",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z15795175:ID1275",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-RW",
+   "main_state": "C",
+   "main_rwp": 16.5359,
+   "shadow_chosen": "P-RW",
+   "shadow_state": "C",
+   "shadow_rwp": 16.5359,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -406.216,
+     "rwp_w": 16.5359,
+     "frac_best": 1.0,
+     "acf": 0.902,
+     "rel_se_max": 0.0174,
+     "admissible": false,
+     "delta_bic_vs_main": 13.816,
+     "hard": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -392.4,
+     "rwp_w": 16.536,
+     "frac_best": 1.0,
+     "acf": 0.902,
+     "rel_se_max": 1957.3991,
+     "admissible": false,
+     "delta_bic_vs_main": 27.632,
+     "hard": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+      "Rs 标准误 ±1532%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "P-RW",
+    "N-nested2-R",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "corpus": "real_eis_new",
+   "main_chosen": "N-nested1-Wo",
+   "main_state": "C",
+   "main_rwp": 16.1687,
+   "shadow_chosen": "N-nested1-Wo",
+   "shadow_state": "C",
+   "shadow_rwp": 16.1687,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -238.557,
+     "rwp_w": 39.2123,
+     "frac_best": 0.4286,
+     "acf": 0.8521,
+     "rel_se_max": 1.1046,
+     "admissible": true,
+     "delta_bic_vs_main": 176.102,
+     "hard": [],
+     "n_warn": 8
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -406.9,
+     "rwp_w": 16.0509,
+     "frac_best": 0.75,
+     "acf": 0.77,
+     "rel_se_max": 2.1861,
+     "admissible": false,
+     "delta_bic_vs_main": 7.758,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±219%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "N-nested1-Wo",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "corpus": "real_eis_new",
+   "main_chosen": "N-nested1-Wo",
+   "main_state": "C",
+   "main_rwp": 9.8495,
+   "shadow_chosen": "N-nested1-Wo",
+   "shadow_state": "C",
+   "shadow_rwp": 9.8495,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -361.419,
+     "rwp_w": 20.6873,
+     "frac_best": 1.0,
+     "acf": 0.8207,
+     "rel_se_max": 3.9747,
+     "admissible": false,
+     "delta_bic_vs_main": 143.815,
+     "hard": [
+      "R1 标准误 ±397%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -489.402,
+     "rwp_w": 10.181,
+     "frac_best": 0.25,
+     "acf": 0.7253,
+     "rel_se_max": 1.5102,
+     "admissible": false,
+     "delta_bic_vs_main": 15.832,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±151%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "N-nested1-Wo",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-RW",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_III_25C01__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 9.9544,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 9.9544,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -533.621,
+     "rwp_w": 13.8541,
+     "frac_best": 1.0,
+     "acf": 0.7514,
+     "rel_se_max": 364.2863,
+     "admissible": false,
+     "delta_bic_vs_main": 79.335,
+     "hard": [
+      "Q 贴界（对数空间）"
+     ],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -656.633,
+     "rwp_w": 7.8161,
+     "frac_best": 0.75,
+     "acf": 0.7706,
+     "rel_se_max": 20.67,
+     "admissible": false,
+     "delta_bic_vs_main": -43.676,
+     "hard": [
+      "R2 标准误 ±632%（该电阻不可辨识）"
+     ],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_III_25C01__last",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 11.1218,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 11.1218,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -566.492,
+     "rwp_w": 12.0808,
+     "frac_best": 0.5714,
+     "acf": 0.8154,
+     "rel_se_max": 0.1538,
+     "admissible": true,
+     "delta_bic_vs_main": 19.85,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -586.47,
+     "rwp_w": 10.4702,
+     "frac_best": 0.5,
+     "acf": 0.7838,
+     "rel_se_max": 1.0472,
+     "admissible": false,
+     "delta_bic_vs_main": -0.127,
+     "hard": [
+      "R2 标准误 ±105%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_III_45C02__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 19.6614,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 19.6614,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -437.305,
+     "rwp_w": 20.6951,
+     "frac_best": 1.0,
+     "acf": 0.8716,
+     "rel_se_max": 5.1673,
+     "admissible": true,
+     "delta_bic_vs_main": 12.298,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -487.404,
+     "rwp_w": 15.8206,
+     "frac_best": 0.25,
+     "acf": 0.6441,
+     "rel_se_max": 11.022,
+     "admissible": false,
+     "delta_bic_vs_main": -37.801,
+     "hard": [
+      "R2 标准误 ±1102%（该电阻不可辨识）"
+     ],
+     "n_warn": 6
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-QSER-K1-ZARC-W",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_II_25C01__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 11.5292,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 11.5292,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -546.299,
+     "rwp_w": 13.1413,
+     "frac_best": 1.0,
+     "acf": 0.7034,
+     "rel_se_max": 0.2179,
+     "admissible": true,
+     "delta_bic_vs_main": 31.41,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -606.132,
+     "rwp_w": 9.6467,
+     "frac_best": 0.25,
+     "acf": 0.7772,
+     "rel_se_max": 6.0951,
+     "admissible": false,
+     "delta_bic_vs_main": -28.424,
+     "hard": [
+      "R1 标准误 ±610%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00107 Hz < f_min/2=0.01 Hz）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_IV_35C02__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-par2-W",
+   "main_state": "C",
+   "main_rwp": 2.8021,
+   "shadow_chosen": "P-par2-W",
+   "shadow_state": "C",
+   "shadow_rwp": 2.8021,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -671.67,
+     "rwp_w": 7.7942,
+     "frac_best": 0.1429,
+     "acf": 0.9323,
+     "rel_se_max": 0.1925,
+     "admissible": true,
+     "delta_bic_vs_main": 231.161,
+     "hard": [],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -920.302,
+     "rwp_w": 2.6054,
+     "frac_best": 0.75,
+     "acf": 0.7606,
+     "rel_se_max": 1.0982,
+     "admissible": false,
+     "delta_bic_vs_main": -17.47,
+     "hard": [
+      "R2 标准误 ±110%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "P-par2-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_IX_35C01__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "N-nested2-R",
+   "main_state": "C",
+   "main_rwp": 4.1833,
+   "shadow_chosen": "N-nested2-R",
+   "shadow_state": "C",
+   "shadow_rwp": 4.1833,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -640.115,
+     "rwp_w": 8.8894,
+     "frac_best": 0.1429,
+     "acf": 0.8799,
+     "rel_se_max": 0.1305,
+     "admissible": true,
+     "delta_bic_vs_main": 171.329,
+     "hard": [],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -805.03,
+     "rwp_w": 4.2117,
+     "frac_best": 1.0,
+     "acf": 0.9243,
+     "rel_se_max": 0.3459,
+     "admissible": true,
+     "delta_bic_vs_main": 6.414,
+     "hard": [],
+     "n_warn": 6
+    }
+   ],
+   "admissible": [
+    "N-nested2-R",
+    "X-QSER-K2-ZARC-W",
+    "P-par2-W",
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_I_25C08__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "P-arcRL",
+   "main_state": "A",
+   "main_rwp": 3.7811,
+   "shadow_chosen": "P-arcRL",
+   "shadow_state": "A",
+   "shadow_rwp": 3.7811,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -663.492,
+     "rwp_w": 8.0644,
+     "frac_best": 1.0,
+     "acf": 0.9316,
+     "rel_se_max": 76.5045,
+     "admissible": false,
+     "delta_bic_vs_main": 167.425,
+     "hard": [
+      "Q 贴界（对数空间）"
+     ],
+     "n_warn": 5
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -776.762,
+     "rwp_w": 4.7382,
+     "frac_best": 1.0,
+     "acf": 0.8808,
+     "rel_se_max": 0.3847,
+     "admissible": true,
+     "delta_bic_vs_main": 54.155,
+     "hard": [],
+     "n_warn": 3
+    }
+   ],
+   "admissible": [
+    "P-arcRL",
+    "N-nested2-R",
+    "P-arcRL-mix",
+    "P-3branch",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "X-QSER-K2-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-2arc-Win",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_VII_25C07__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 11.7989,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 11.7989,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -505.124,
+     "rwp_w": 15.6008,
+     "frac_best": 0.1429,
+     "acf": 0.7452,
+     "rel_se_max": 0.1668,
+     "admissible": false,
+     "delta_bic_vs_main": 67.035,
+     "hard": [
+      "CPE 指数贴界"
+     ],
+     "n_warn": 4
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -603.619,
+     "rwp_w": 9.7482,
+     "frac_best": 0.75,
+     "acf": 0.7828,
+     "rel_se_max": 1.1106,
+     "admissible": false,
+     "delta_bic_vs_main": -31.46,
+     "hard": [
+      "R2 标准误 ±111%（该电阻不可辨识）"
+     ],
+     "n_warn": 5
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "P-4branch"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_VI_25C42__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC",
+   "main_state": "B",
+   "main_rwp": 26.2507,
+   "shadow_chosen": "V-K1-ZARC",
+   "shadow_state": "B",
+   "shadow_rwp": 26.2507,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -380.853,
+     "rwp_w": 26.1832,
+     "frac_best": 1.0,
+     "acf": 0.7897,
+     "rel_se_max": 2.6828,
+     "admissible": true,
+     "delta_bic_vs_main": 4.169,
+     "hard": [],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -367.955,
+     "rwp_w": 26.0239,
+     "frac_best": 1.0,
+     "acf": 0.7896,
+     "rel_se_max": 2.8446,
+     "admissible": false,
+     "delta_bic_vs_main": 17.067,
+     "hard": [
+      "R1 标准误 ±51%（该电阻不可辨识）",
+      "R2 标准误 ±115%（该电阻不可辨识）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-par2-W"
+   ]
+  },
+  {
+   "tag": "z3633835:EIS_state_V_25C02__first",
+   "corpus": "real_eis_new",
+   "main_chosen": "V-K1-ZARC-W",
+   "main_state": "C",
+   "main_rwp": 5.0054,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 5.0054,
+   "would_change_chosen": false,
+   "would_change_state": false,
+   "fitted": [
+    {
+     "model": "X-QSER-K1-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -697.594,
+     "rwp_w": 6.9962,
+     "frac_best": 1.0,
+     "acf": 0.8369,
+     "rel_se_max": 47.5276,
+     "admissible": false,
+     "delta_bic_vs_main": 80.362,
+     "hard": [
+      "Q 贴界（对数空间）"
+     ],
+     "n_warn": 3
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "skipped": false,
+     "error": null,
+     "bic": -781.437,
+     "rwp_w": 4.6468,
+     "frac_best": 0.5,
+     "acf": 0.9002,
+     "rel_se_max": 0.7474,
+     "admissible": false,
+     "delta_bic_vs_main": -3.481,
+     "hard": [
+      "R1 标准误 ±75%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00692 Hz < f_min/2=0.01 Hz）"
+     ],
+     "n_warn": 4
+    }
+   ],
+   "admissible": [
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC-L",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ]
+  }
+ ]
+}
