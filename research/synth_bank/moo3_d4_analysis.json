@@ -1,0 +1,1113 @@
+{
+ "stable_all": {
+  "V": [
+   "MoO3-OER-0.7V",
+   "MoO3-OER-1.3V",
+   "MoO3-环氧化-0.9V",
+   "MoO3-环氧化-1.3V"
+  ],
+  "AUTO": [
+   "MoO3-环氧化-0.9V"
+  ]
+ },
+ "per_scheme": {
+  "V": {
+   "drop_lo1": {
+    "chosen_chg": 2,
+    "state_chg": 2,
+    "chg_tags": [
+     "MoO3-OER-1.2V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.7V",
+      "A",
+      "C"
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      "A",
+      "B"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 1,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.9V",
+      2.2243,
+      2.0683
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_lo2": {
+    "chosen_chg": 4,
+    "state_chg": 1,
+    "chg_tags": [
+     "MoO3-OER-1.0V",
+     "MoO3-OER-1.2V",
+     "MoO3-环氧化-0.7V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.7V",
+      "A",
+      "C"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 4,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.0181,
+      1.8018
+     ],
+     [
+      "MoO3-OER-0.9V",
+      2.2243,
+      1.933
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      34.3919,
+      3.7898
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.3335,
+      1.2584
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_lo3": {
+    "chosen_chg": 4,
+    "state_chg": 2,
+    "chg_tags": [
+     "MoO3-OER-1.0V",
+     "MoO3-环氧化-0.7V",
+     "MoO3-环氧化-0.8V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.7V",
+      "A",
+      "C"
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      "A",
+      "B"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 9,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.0181,
+      1.7036
+     ],
+     [
+      "MoO3-OER-0.9V",
+      2.2243,
+      1.7971
+     ],
+     [
+      "MoO3-OER-1.3V",
+      2.3113,
+      2.0827
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      34.3919,
+      3.9709
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      1.7066,
+      1.3659
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      2.0222
+     ],
+     [
+      "MoO3-环氧化-1V",
+      3.2067,
+      3.0002
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.3335,
+      1.263
+     ],
+     [
+      "MoO3-环氧化-1.3V",
+      1.7799,
+      1.5332
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_hi3": {
+    "chosen_chg": 2,
+    "state_chg": 3,
+    "chg_tags": [
+     "MoO3-OER-0.8V",
+     "MoO3-环氧化-1.1V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.8V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      "C",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      "A",
+      "B"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 10,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.0181,
+      1.6384
+     ],
+     [
+      "MoO3-OER-0.8V",
+      2.6597,
+      1.4047
+     ],
+     [
+      "MoO3-OER-0.9V",
+      2.2243,
+      1.9373
+     ],
+     [
+      "MoO3-OER-1.0V",
+      3.2045,
+      2.8972
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      1.0492
+     ],
+     [
+      "MoO3-OER-1.2V",
+      1.3316,
+      0.9443
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      1.7066,
+      1.3181
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      1.9216
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      1.9735,
+      0.715
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.3335,
+      0.9603
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_hi6": {
+    "chosen_chg": 7,
+    "state_chg": 5,
+    "chg_tags": [
+     "MoO3-OER-0.8V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.1V",
+     "MoO3-OER-1.2V",
+     "MoO3-环氧化-1V",
+     "MoO3-环氧化-1.1V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.8V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-0.9V",
+      "C",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      "A",
+      "C"
+     ],
+     [
+      "MoO3-环氧化-1V",
+      "A",
+      "C"
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      "C",
+      "B"
+     ]
+    ],
+    "rwp_worse5": 1,
+    "rwp_better5": 10,
+    "rwp_worse_tags": [
+     [
+      "MoO3-环氧化-1V",
+      3.2067,
+      4.0087
+     ]
+    ],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.0181,
+      1.5086
+     ],
+     [
+      "MoO3-OER-0.8V",
+      2.6597,
+      1.2483
+     ],
+     [
+      "MoO3-OER-0.9V",
+      2.2243,
+      0.3887
+     ],
+     [
+      "MoO3-OER-1.0V",
+      3.2045,
+      2.7602
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      0.7245
+     ],
+     [
+      "MoO3-OER-1.2V",
+      1.3316,
+      1.1795
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      1.7066,
+      1.1954
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      1.6582
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      1.9735,
+      0.5688
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.3335,
+      1.0841
+     ]
+    ],
+    "none_rwp": 0
+   }
+  },
+  "AUTO": {
+   "drop_lo1": {
+    "chosen_chg": 7,
+    "state_chg": 5,
+    "chg_tags": [
+     "MoO3-OER-0.7V",
+     "MoO3-OER-0.8V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.1V",
+     "MoO3-OER-1.2V",
+     "MoO3-OER-1.3V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.8V",
+      "A",
+      "C"
+     ],
+     [
+      "MoO3-OER-1.1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.3V",
+      "A",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      "B",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1V",
+      "C",
+      "A"
+     ]
+    ],
+    "rwp_worse5": 3,
+    "rwp_better5": 4,
+    "rwp_worse_tags": [
+     [
+      "MoO3-OER-0.8V",
+      1.018,
+      1.6076
+     ],
+     [
+      "MoO3-OER-0.9V",
+      1.2007,
+      1.4299
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.2267,
+      1.2955
+     ]
+    ],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.9738,
+      1.908
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      0.3057
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      4.1047,
+      3.8474
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      2.1196,
+      1.9928
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_lo2": {
+    "chosen_chg": 11,
+    "state_chg": 5,
+    "chg_tags": [
+     "MoO3-OER-0.7V",
+     "MoO3-OER-0.8V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.0V",
+     "MoO3-OER-1.1V",
+     "MoO3-OER-1.2V",
+     "MoO3-OER-1.3V",
+     "MoO3-环氧化-0.7V",
+     "MoO3-环氧化-1.1V",
+     "MoO3-环氧化-1.2V",
+     "MoO3-环氧化-1.3V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-1.0V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.3V",
+      "A",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1.3V",
+      "B",
+      "A"
+     ]
+    ],
+    "rwp_worse5": 1,
+    "rwp_better5": 7,
+    "rwp_worse_tags": [
+     [
+      "MoO3-OER-0.9V",
+      1.2007,
+      1.4127
+     ]
+    ],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.9738,
+      1.7808
+     ],
+     [
+      "MoO3-OER-0.8V",
+      1.018,
+      0.6387
+     ],
+     [
+      "MoO3-OER-1.0V",
+      2.7335,
+      1.4991
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      0.3001
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      4.1047,
+      2.2016
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      2.1196,
+      1.8793
+     ],
+     [
+      "MoO3-环氧化-1.3V",
+      1.7799,
+      1.5869
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_lo3": {
+    "chosen_chg": 10,
+    "state_chg": 5,
+    "chg_tags": [
+     "MoO3-OER-0.7V",
+     "MoO3-OER-0.8V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.0V",
+     "MoO3-OER-1.3V",
+     "MoO3-环氧化-0.7V",
+     "MoO3-环氧化-1V",
+     "MoO3-环氧化-1.1V",
+     "MoO3-环氧化-1.2V",
+     "MoO3-环氧化-1.3V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-1.0V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.3V",
+      "A",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1V",
+      "C",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      "B",
+      "A"
+     ]
+    ],
+    "rwp_worse5": 1,
+    "rwp_better5": 10,
+    "rwp_worse_tags": [
+     [
+      "MoO3-OER-0.9V",
+      1.2007,
+      1.4012
+     ]
+    ],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.9738,
+      1.7108
+     ],
+     [
+      "MoO3-OER-0.8V",
+      1.018,
+      0.6247
+     ],
+     [
+      "MoO3-OER-1.0V",
+      2.7335,
+      1.4842
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      4.1047,
+      2.1737
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      2.1196,
+      1.811
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      2.0222
+     ],
+     [
+      "MoO3-环氧化-1V",
+      3.3475,
+      3.0674
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      1.9735,
+      1.8023
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.2267,
+      1.1145
+     ],
+     [
+      "MoO3-环氧化-1.3V",
+      1.7799,
+      1.3639
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_hi3": {
+    "chosen_chg": 9,
+    "state_chg": 6,
+    "chg_tags": [
+     "MoO3-OER-0.7V",
+     "MoO3-OER-0.8V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.0V",
+     "MoO3-OER-1.1V",
+     "MoO3-环氧化-0.8V",
+     "MoO3-环氧化-1V",
+     "MoO3-环氧化-1.1V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.7V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-0.9V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.0V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      "C",
+      "A"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 10,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.9738,
+      1.4159
+     ],
+     [
+      "MoO3-OER-0.9V",
+      1.2007,
+      0.6651
+     ],
+     [
+      "MoO3-OER-1.0V",
+      2.7335,
+      1.6192
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      0.277
+     ],
+     [
+      "MoO3-OER-1.2V",
+      1.3316,
+      0.9443
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      2.1196,
+      0.9668
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      1.9216
+     ],
+     [
+      "MoO3-环氧化-1V",
+      3.3475,
+      2.7141
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      1.9735,
+      0.7141
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.2267,
+      0.9603
+     ]
+    ],
+    "none_rwp": 0
+   },
+   "drop_hi6": {
+    "chosen_chg": 8,
+    "state_chg": 6,
+    "chg_tags": [
+     "MoO3-OER-0.7V",
+     "MoO3-OER-0.9V",
+     "MoO3-OER-1.1V",
+     "MoO3-OER-1.2V",
+     "MoO3-环氧化-0.8V",
+     "MoO3-环氧化-1V",
+     "MoO3-环氧化-1.1V",
+     "MoO3-环氧化-1.2V"
+    ],
+    "state_tags": [
+     [
+      "MoO3-OER-0.9V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-OER-1.2V",
+      "B",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1V",
+      "C",
+      "B"
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      "C",
+      "A"
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      "B",
+      "A"
+     ]
+    ],
+    "rwp_worse5": 0,
+    "rwp_better5": 11,
+    "rwp_worse_tags": [],
+    "rwp_better_tags": [
+     [
+      "MoO3-OER-0.7V",
+      2.9738,
+      1.5138
+     ],
+     [
+      "MoO3-OER-0.8V",
+      1.018,
+      0.8303
+     ],
+     [
+      "MoO3-OER-0.9V",
+      1.2007,
+      0.3887
+     ],
+     [
+      "MoO3-OER-1.0V",
+      2.7335,
+      2.4749
+     ],
+     [
+      "MoO3-OER-1.1V",
+      1.6229,
+      0.2738
+     ],
+     [
+      "MoO3-OER-1.2V",
+      1.3316,
+      0.8657
+     ],
+     [
+      "MoO3-环氧化-0.8V",
+      2.1196,
+      0.8741
+     ],
+     [
+      "MoO3-环氧化-0.9V",
+      2.2787,
+      1.6582
+     ],
+     [
+      "MoO3-环氧化-1V",
+      3.3475,
+      2.6266
+     ],
+     [
+      "MoO3-环氧化-1.1V",
+      1.9735,
+      0.5694
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.2267,
+      0.8854
+     ]
+    ],
+    "none_rwp": 0
+   }
+  }
+ },
+ "drift": {
+  "V": {
+   "MoO3-OER-0.7V": {
+    "param": "R1",
+    "rel": 53.3827,
+    "scheme": "drop_lo2",
+    "model": "V-K2-ZARC-W"
+   },
+   "MoO3-OER-0.8V": {
+    "param": "sigma1",
+    "rel": 0.1201,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-OER-0.9V": {
+    "param": "taus1",
+    "rel": 0.0904,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-Ws"
+   },
+   "MoO3-OER-1.0V": {
+    "param": "Q1",
+    "rel": 0.1006,
+    "scheme": "drop_hi6",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-OER-1.1V": {
+    "param": "Q1",
+    "rel": 0.0791,
+    "scheme": "drop_hi3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-OER-1.2V": {
+    "param": "R2",
+    "rel": 0.486,
+    "scheme": "drop_lo3",
+    "model": "V-K2-ZARC"
+   },
+   "MoO3-OER-1.3V": {
+    "param": "Q1",
+    "rel": 0.1984,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-环氧化-0.7V": {
+    "param": "R1",
+    "rel": 0.1141,
+    "scheme": "drop_lo1",
+    "model": "V-K1-RC"
+   },
+   "MoO3-环氧化-0.8V": {
+    "param": "taus1",
+    "rel": 0.0763,
+    "scheme": "drop_lo2",
+    "model": "V-K1-ZARC-Ws"
+   },
+   "MoO3-环氧化-0.9V": {
+    "param": "Q2",
+    "rel": 0.2095,
+    "scheme": "drop_lo3",
+    "model": "V-K2-ZARC"
+   },
+   "MoO3-环氧化-1V": {
+    "param": "Q1",
+    "rel": 0.2693,
+    "scheme": "drop_hi3",
+    "model": "V-K1-ZARC-Ws"
+   },
+   "MoO3-环氧化-1.1V": {
+    "param": "sigma1",
+    "rel": 0.0902,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-环氧化-1.2V": {
+    "param": "Q1",
+    "rel": 219.9249,
+    "scheme": "drop_hi3",
+    "model": "V-K2-ZARC"
+   },
+   "MoO3-环氧化-1.3V": {
+    "param": "Q1",
+    "rel": 0.148,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   }
+  },
+  "AUTO": {
+   "MoO3-OER-0.7V": {
+    "param": null,
+    "rel": 0.0,
+    "scheme": null,
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-OER-0.8V": {
+    "param": "Rs",
+    "rel": 7436.2894,
+    "scheme": "drop_hi6",
+    "model": "P-arcRL-mix"
+   },
+   "MoO3-OER-0.9V": {
+    "param": null,
+    "rel": 0.0,
+    "scheme": null,
+    "model": "P-2arc-LR"
+   },
+   "MoO3-OER-1.0V": {
+    "param": "R2",
+    "rel": 0.1651,
+    "scheme": "drop_hi6",
+    "model": "P-arcLpar"
+   },
+   "MoO3-OER-1.1V": {
+    "param": "sigma1",
+    "rel": 0.0215,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-OER-1.2V": {
+    "param": "R2",
+    "rel": 0.486,
+    "scheme": "drop_lo3",
+    "model": "V-K2-ZARC"
+   },
+   "MoO3-OER-1.3V": {
+    "param": "Q1",
+    "rel": 0.1021,
+    "scheme": "drop_hi6",
+    "model": "N-nested1-Ws"
+   },
+   "MoO3-环氧化-0.7V": {
+    "param": "R3",
+    "rel": 24.4017,
+    "scheme": "drop_hi3",
+    "model": "P-par2-W"
+   },
+   "MoO3-环氧化-0.8V": {
+    "param": "sigma1",
+    "rel": 0.032,
+    "scheme": "drop_lo3",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-环氧化-0.9V": {
+    "param": "Q2",
+    "rel": 0.2095,
+    "scheme": "drop_lo3",
+    "model": "V-K2-ZARC"
+   },
+   "MoO3-环氧化-1V": {
+    "param": "L1",
+    "rel": 0.016,
+    "scheme": "drop_lo2",
+    "model": "P-arcLpar"
+   },
+   "MoO3-环氧化-1.1V": {
+    "param": "sigma1",
+    "rel": 0.0172,
+    "scheme": "drop_lo1",
+    "model": "V-K1-ZARC-W"
+   },
+   "MoO3-环氧化-1.2V": {
+    "param": null,
+    "rel": 0.0,
+    "scheme": null,
+    "model": "P-3branch"
+   },
+   "MoO3-环氧化-1.3V": {
+    "param": "Q1",
+    "rel": 0.0907,
+    "scheme": "drop_hi6",
+    "model": "V-K1-ZARC-W"
+   }
+  }
+ },
+ "new_models": {
+  "orig": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.9V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1V"
+   ],
+   "pass_ws": 4,
+   "pass_k2": 3,
+   "fit_ws": 14
+  },
+  "drop_lo1": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.9V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1V"
+   ],
+   "pass_ws": 4,
+   "pass_k2": 2,
+   "fit_ws": 14
+  },
+  "drop_lo2": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.9V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1V"
+   ],
+   "pass_ws": 4,
+   "pass_k2": 2,
+   "fit_ws": 14
+  },
+  "drop_lo3": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.9V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1V"
+   ],
+   "pass_ws": 4,
+   "pass_k2": 3,
+   "fit_ws": 14
+  },
+  "drop_hi3": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.8V",
+    "MoO3-OER-0.9V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1V",
+    "MoO3-环氧化-1.1V"
+   ],
+   "pass_ws": 4,
+   "pass_k2": 6,
+   "fit_ws": 14
+  },
+  "drop_hi6": {
+   "chosen": [
+    "MoO3-OER-0.7V",
+    "MoO3-OER-0.8V",
+    "MoO3-环氧化-0.8V",
+    "MoO3-环氧化-1.1V"
+   ],
+   "pass_ws": 3,
+   "pass_k2": 4,
+   "fit_ws": 14
+  }
+ },
+ "diagnostics": {
+  "orig": {
+   "win_ins": 6,
+   "win_risk": 6,
+   "param": 11
+  },
+  "drop_lo1": {
+   "win_ins": 4,
+   "win_risk": 4,
+   "param": 9
+  },
+  "drop_lo2": {
+   "win_ins": 7,
+   "win_risk": 0,
+   "param": 9
+  },
+  "drop_lo3": {
+   "win_ins": 3,
+   "win_risk": 0,
+   "param": 13
+  },
+  "drop_hi3": {
+   "win_ins": 6,
+   "win_risk": 6,
+   "param": 8
+  },
+  "drop_hi6": {
+   "win_ins": 6,
+   "win_risk": 6,
+   "param": 10
+  }
+ }
+}
