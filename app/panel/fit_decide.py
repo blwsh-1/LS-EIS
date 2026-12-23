@@ -131,14 +131,76 @@ def _arc_ids_for_model(p, model=None):
     return ids
 
 
+_RC_PAIR_CACHE = {}
+
+
+def _rc_pairs(model):
+    """理想 C 弧的 (C→R) 配对：同一括号组里恰好一个 C 与一个 R 直接并联。
+
+    2026-12-23 补：`_slow_tau` 此前只认 `Q{i}/R{i}/n{i}` 的 ZARC 弧与
+    `taus/taud`，P 族的理想 C 弧（P-par2-W 的 `(C{i}|R{i})`、RC 类等）不产
+    生 τ → 弧尾外推硬门对它们失明。这里按电路字符串解析 `(C|R)` / `(R|C)`
+    组，参数命名按元件在字符串里首次出现的顺序编号（首个 R 为 Rs，与
+    build_circuit 一致）。裸露 C（P-4branch 外层 C1）与纯串联 C（T12_RQ_C）
+    不构成 Debye 弧，不配对。解析结果仅在参数名都在 param_names 里时采信。
+    """
+    if not model:
+        return {}
+    if model in _RC_PAIR_CACHE:
+        return _RC_PAIR_CACHE[model]
+    md = MODELS.get(model) or {}
+    spec = str(md.get('spec') or md.get('circuit') or '')
+    pairs = {}
+    if spec:
+        toks = re.findall(r'[A-Za-z]+\d*|[()+|]', spec)
+        cnt = {'R': 0, 'C': 0}
+        stack = [[]]
+        for t in toks:
+            if t == '(':
+                stack.append([])
+            elif t in ('|', '+'):
+                stack[-1].append(t)
+            elif t == ')':
+                frame = stack.pop()
+                elems = [x for x in frame if x and x not in ('|', '+')]
+                ops = [x for x in frame if x in ('|', '+')]
+                if stack:
+                    stack[-1].append(None)   # 组整体是上层的一个元件
+                if len(elems) == 2 and ops == ['|']:
+                    a, b = elems
+                    if a.startswith('C') and b.startswith('R') and b != 'Rs':
+                        pairs[a] = b
+                    elif b.startswith('C') and a.startswith('R') and a != 'Rs':
+                        pairs[b] = a
+            else:
+                base = re.sub(r'\d+$', '', t)
+                if base == 'ARC':        # ARC 展开为 R/Q/n，占一个 R 编号
+                    cnt['R'] += 1
+                    name = t
+                elif base == 'R':
+                    cnt['R'] += 1
+                    name = 'Rs' if cnt['R'] == 1 else f'R{cnt["R"] - 1}'
+                elif base == 'C':
+                    cnt['C'] += 1
+                    name = f'C{cnt["C"]}'
+                else:
+                    name = t
+                stack[-1].append(name)
+    pn = set(md.get('param_names') or [])
+    pairs = {c: r for c, r in pairs.items() if c in pn and r in pn}
+    _RC_PAIR_CACHE[model] = pairs
+    return pairs
+
+
 def _slow_tau(params, model=None):
-    """最慢过程的时间常数：RQ 弧的 (R·Q)^(1/n) 与 Ws/Wo 的 τ 一起看。
+    """最慢过程的时间常数：RQ 弧的 (R·Q)^(1/n)、理想 C 弧的 R·C 与 Ws/Wo 的 τ 一起看。
 
     半无限 W 没有 τ（它的尾巴不是弧），所以不参与。弧尾是否闭合要看的就是
     这个值——峰位 1/(2πτ) 落在频率窗口外多少，决定 R/τ 是「轻度外推」还是
-    「压根没测到」。
+    「压根没测到」。理想 C 弧（P-par2-W / RC 类）τ=R·C，配对见 `_rc_pairs`。
     """
     taus = []
+    _pairs = None
     for k, v in (params or {}).items():
         if not isinstance(v, (int, float, np.floating)):
             continue
@@ -155,6 +217,16 @@ def _slow_tau(params, model=None):
                     taus.append((float(R)*float(v))**(1.0/float(nn)))
             except (TypeError, ValueError):
                 continue
+        elif re.fullmatch(r'C\d+', k) and float(v) > 0:
+            if _pairs is None:
+                _pairs = _rc_pairs(model)
+            rn = _pairs.get(k)
+            try:
+                R = float(params.get(rn)) if rn else None
+            except (TypeError, ValueError):
+                R = None
+            if R is not None and R > 0:
+                taus.append(R * float(v))
         elif re.fullmatch(r'taus\d+|taud\d+', k) and float(v) > 0:
             # build_circuit 对扩散元件独立编号（通常 1），不跟弧号走。
             taus.append(float(v))

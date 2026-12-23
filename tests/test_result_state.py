@@ -285,6 +285,34 @@ def test_diagnostics_mismatch_and_a_state():
     assert cd['window_note'] is None and cd['window_evidence_source'] is None
 
 
+def test_rc_arc_slow_tau():
+    """理想 C 弧 τ=R·C 也进 _slow_tau（2026-12-23：P-par2-W 曾逃弧尾外推门）。
+
+    `(C|R)` 配对按电路字符串 + 命名顺序解析；裸露 C（P-4branch C1）与
+    纯串联 C（T12_RQ_C）不构成 Debye 弧，不配对。
+    """
+    assert fd._rc_pairs('P-par2-W') == {'C1': 'R1', 'C2': 'R2', 'C3': 'R3'}
+    assert fd._rc_pairs('P-4branch') == {'C2': 'R1'}
+    assert fd._rc_pairs('T12_RQ_C') == {}
+    assert fd._rc_pairs('T14_RQ_RC') == {'C1': 'R2'}
+    assert fd._rc_pairs('V-K2-RC') == {'C1': 'R1', 'C2': 'R2'}
+    assert fd._rc_pairs('V-K1-ZARC-W') == {}
+    # par2-W：三支 (R·C) = 1.977 / 5.756 / 0.105 s → 最慢 5.756 s
+    p = dict(Rs=8.5448, C1=2.4846e-4, R1=7958.85, C2=3.4130e-4,
+             R2=16864.96, C3=4.9589e-4, R3=212.70, sigma1=304.27)
+    t = fd._slow_tau(p, 'P-par2-W')
+    assert abs(t - 5.756) < 0.01, t
+    # 有 Q 弧时取 max（ZARC τ=4.0 s 与 C 弧 τ=2.0 s → 4.0）
+    assert abs(fd._slow_tau(dict(Rs=1, C1=1e-3, C2=2e-3, R1=1000, R2=5,
+                                 R3=10, L1=1e-6, R4=10, L2=1e-6),
+                            'P-4branch') - 2.0) < 1e-6
+    assert abs(fd._slow_tau(dict(R1=100.0, Q1=0.1, n1=2.0, R2=1.0, C1=4.0),
+                            'T14_RQ_RC') - 4.0) < 1e-6
+    # 纯串联 C 不产 τ → 只剩 Q 弧 τ=(R·Q)^(1/n)=1.0
+    assert abs(fd._slow_tau(dict(R1=100.0, Q1=1.0, n1=2.0, C1=1e-6),
+                            'T12_RQ_C') - 10.0) < 1e-6
+
+
 if __name__ == '__main__':
     for _n, _f in list(globals().items()):
         if _n.startswith('test_') and callable(_f):
