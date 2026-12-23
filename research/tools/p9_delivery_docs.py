@@ -11,7 +11,7 @@ import json, os, sys, io, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BANK = os.path.join(ROOT, 'research', 'synth_bank')
-DELIV = os.path.join(ROOT, 'delivery', 'P9_2026-12-21')
+DELIV = os.path.join(ROOT, 'delivery', 'P9_2026-12-23')  # Stage C（不覆盖 P9_2026-12-21）
 DIR04 = os.path.join(DELIV, '04_supplementary')
 DIR02 = os.path.join(DELIV, '02_regression_data')
 
@@ -149,8 +149,8 @@ def write_real22():
     A('| 回滚 A/B 与 P9 同判 | - | %d / %d |' % (summ['roll_same'], summ['roll_n']))
     A('')
     A('- 结论：`模型判决 22/22 与基线相同`；`状态 22/22 相同`；`Δrwp 最大绝对值 %.4f`。' % (summ['rwp_max_abs_diff'] or 0.0))
-    A('- `decide_why` 全部为 `hard`（首轮 A/B 但残差否决或状态 C/D 不可采纳）或 `rwp`（首轮 rwp 超 `1.40·noise` 或 0.5 地板），**没有一条走 `stop`**，即真实谱全部扩池到二档 23 模型（16+7）。')
-    A('- `early_stop=0`：真实谱无一早停；符合 P9 冻结口径（真实数据不启用早停）。')
+    A('- `decide_why` 全部为 `hard`（首轮 A/B 但残差否决或状态 C/D 不可采纳）或 `rwp`（首轮 rwp 超 `1.40·noise` 或 0.5 地板），**没有一条走 `stop`**，即真实谱全部扩池到二档 20 核心池（Stage B 批一 16 = 核心 13 + 哨兵 3，批二 4；首轮候选 3–7 个并入批一并逐条复用于批二）。')
+    A('- `early_stop=0`：真实谱无一早停；符合 P9 冻结口径（真实数据不启用早停）。Stage B 后 22/22 仍为 `full_pool / search_complete=True`，哨兵 3 个均已在批一跑过。')
     A('')
     A('## 2. 逐谱对照（22 条）')
     A('')
@@ -178,7 +178,7 @@ def write_real22():
     A('## 4. 说明')
     A('')
     A('- `rwp` 单位 %，取 `rwp_w_chosen`（加权 rwp）。')
-    A('- `P9 rwp` 与 `基线 rwp` 的差来自 (a) 噪声估计由 `noise_est_d2` 换成 `noise_est_local`，使阈值/决策改变；(b) 扩池后进入 23 模型里新增的 9 个（P 族 13 全在池、K2/K3 保留），(c) 早停与批一/批二顺序。真实 22 上三条都未改变最终模型。')
+    A('- `P9 rwp` 与 `基线 rwp` 的差来自 (a) 噪声估计由 `noise_est_d2` 换成 `noise_est_local`，使阈值/决策改变；(b) 扩池后进入 20 核心二档池（P 族 13 全在池、V/NA 核心 7 个，K2/K3 保留；较旧版 P9 的 13+7 批次划分，Stage B 改为批一 16（核心 13 + 哨兵 N-nested2-R / P-2arc-Win / P-par2-W）+ 批二 4（P-4branch / T15_bmdrt_adr / P-RW / N-nested1-Wo）），(c) 早停与批一/批二顺序。真实 22 上三条都未改变最终模型。')
     A('- 真实 22 里 `2EMC1-*` 9 条 `hf_phase` 28.5–33.3°、`top3` 全 3，触发 `auto_L` 追加 `-L`；`MoO3-*` 13 条 `hf_phase` 为负、`top3` 0，不追加。详见 `../../04_supplementary/8deg_sensitivity_scan.md` 与 `real22_model_selection_changes.json`。')
     A('')
     with io.open(os.path.join(DIR04, 'real22_model_selection_changes.md'), 'w', encoding='utf-8') as f:
@@ -283,16 +283,25 @@ def write_s066():
     A('')
     A('## 3. 逐条结论')
     A('')
-    A('1. 首轮 `V-K1-ZARC / V-K2-ZARC / V-K3-ZARC` 只跑 3 个，`V-K2-ZARC` 出 A 态 rwp=%s，但 `need_escalate` 判 `%s`（rwp 超 `1.40·noise`），进入批一。' % (fmt(first.get('rwp_w')), ne.get('why')))
-    A('2. 批一 16 个（含首轮 3 个复用 prefit），最好 `%s` %s rwp=%s。' % (b1.get('chosen'), b1.get('state'), fmt(b1.get('rwp_w'))))
-    A('3. `early_stop_check` 返回 False，原因 `%s`（批一最好 rwp=%s，未达 `1.50·noise` 早停线 %s）；故续跑批二 7 个。' % (
-        json.dumps(es.get('fail'), ensure_ascii=False), fmt(b1.get('rwp_w')), fmt(es.get('meta', {}).get('thr'))))
-    A('4. 批二 `N-nested2-R` 出 A 态 rwp=1.4508，按状态优先（A 优于 B）成为最终 chosen，取代批一 `%s` %s 1.4326；批一自身的 rwp 最优仍是 `P-3branch` 1.4326。' % (
-        b1.get('chosen'), b1.get('state')))
-    A('5. 最终 chosen=`%s` state=%s rwp=%s；`equivalent` 最终为空（`[]`），无竞争等价集合，判决唯一。' % (
+    _comp = (es.get('meta') or {}).get('competition') or {}
+    _sent = es.get('sentinels') or []
+    A('1. 首轮 `V-K1-ZARC / V-K2-ZARC / V-K3-ZARC` 只跑 3 个（`seed_basis=pool` 与批一/整池同口径），`V-K2-ZARC` 出 A 态 rwp=%s，但 `need_escalate` 判 `%s`（rwp 超 `1.40·noise`），进入批一。' % (fmt(first.get('rwp_w')), ne.get('why')))
+    A('2. 批一 %d 个（核心 13 + 哨兵 %d 个 `%s` + 首轮 3 个复用 prefit），最好 `%s` %s rwp=%s；批一 rwp 最优可采纳为 `%s` %s（competition.best）。' % (
+        len(d['batch1']), len(_sent), '/'.join(_sent),
+        b1.get('chosen'), b1.get('state'), fmt(b1.get('rwp_w')),
+        _comp.get('best_model'), fmt(_comp.get('best'))))
+    A('3. `early_stop_check` 返回 %s，`stopped_by=%s`，原因 `%s`（批一 chosen rwp=%s，未达 `1.50·noise` 早停线 %s；competition.gain=%s）；故续跑批二 %d 个。' % (
+        es.get('ok'), (es.get('meta') or {}).get('stopped_by'),
+        json.dumps(es.get('fail'), ensure_ascii=False), fmt(b1.get('rwp_w')),
+        fmt(es.get('meta', {}).get('thr')), fmt(_comp.get('gain')),
+        d.get('batch2_ran')))
+    A('4. 批二 %d 个低优先级模型（`%s`）全部未胜过批一（逐模型 rwp 见 §2 表）；`N-nested2-R` 已由哨兵身份进入批一（rwp=%s），最终 chosen 与批一一致 = `%s` %s。' % (
+        d.get('batch2_ran'), '` / `'.join(d['batch2']), fmt(b1.get('rwp_w')),
+        b2.get('chosen'), b2.get('state')))
+    A('5. 最终 chosen=`%s` state=%s rwp=%s；`equivalent` 最终为空（`[]`），无竞争等价集合；`search_scope/full_pool`、`search_complete=True`（整池跑完）、`unrun_models=[]`。' % (
         b2.get('chosen'), b2.get('state'), fmt(b2.get('rwp_w'))))
     A('')
-    A('_生成：research/tools/p9_s066_detail.py → p9_s066_detail.json → 本文件（p9_delivery_docs.py）。_')
+    A('_生成：research/tools/p9_s066_detail.py（Stage B 口径：seed_basis=pool、sentinels=池内哨兵、批次 19+4）→ p9_s066_detail.json → 本文件（p9_delivery_docs.py）。_')
     with io.open(os.path.join(DIR04, 'S066_batch1_batch2_detail.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
     return d
@@ -333,16 +342,27 @@ def write_analysis(rows, summ):
         br = b.get('route', {}) if b else {}
         got[short] = (kp, p, b, br)
     # 用真实数据补 S118/S137/S024 的基线值（合成基线可能字段不同，仍取 synth_b）
+    _changes = {short: (b.get('chosen') != p.get('chosen')
+                        or b.get('state') != p.get('state')
+                        or abs((b.get('rwp_w_chosen') or 0)
+                               - (p.get('rwp_w_chosen') or 0)) > 1e-9)
+                for short, (kp, p, b, br) in got.items()}
     for short in ['S066', 'S118', 'S137', 'S024']:
         if short not in got:
             continue
         kp, p, b, br = got[short]
         pr = p.get('route', {})
+        if short == 'S066':
+            _why = '扩池但未早停（比值 1.65 > 1.50），见 §1.5'
+        else:
+            _why = {'S118': '见 §1.1', 'S137': '见 §1.2', 'S024': '见 §1.3'}[short]
+            if not _changes.get(short, True):
+                _why = '**与基线相同**（Stage B 后哨兵进批一，早停不再损失）'
         A('| %s | %s | %s / %s / %s | %s / %s / %s | %s / %s | %s | %s |' % (
             short, kp, b.get('chosen'), b.get('state'), fmt(b.get('rwp_w_chosen')),
             p.get('chosen'), p.get('state'), fmt(p.get('rwp_w_chosen')),
             pr.get('first_state'), fmt(pr.get('first_rwp')), pr.get('decide_why'),
-            '见 §1.1' if short != 'S066' else '扩池但未早停（比值 1.635 > 1.50），见 §1.5'))
+            _why))
     A('')
     A('### 1.1 S118_p40_v7')
     A('')
@@ -372,10 +392,14 @@ def write_analysis(rows, summ):
     kp, p, b, br = got['S066']
     pr = p.get('route', {})
     A('- 基线：`%s` %s rwp=%s，扩池到 23，noise_d2=%s。' % (b.get('chosen'), b.get('state'), fmt(b.get('rwp_w_chosen')), fmt(br.get('noise_est'))))
-    A('- P9：首轮池 `V-K1/K2/K3-ZARC` → `V-K2-ZARC` A 1.5637；`noise_est_local`=0.876，阈 `1.40·0.876=1.226`（且 >0.5），`need_escalate`=`rwp` → 扩池 23（16+7）。')
-    A('- 批一：`P-3branch` B **1.4326**；`early_stop_check`=False（`Rwp 1.433% > 1.314%`，即 `1.50·noise=1.314`）。续跑批二 7 个。')
-    A('- 批二 `N-nested2-R` A 1.4508 取代批一 `P-3branch` B 1.4326 成为最终 chosen（状态优先）；`equiv=[]`；早停未触发（`1.433 > 1.50·0.876=1.314`）。')
-    A('- 与基线差：chosen `%s` → `%s`、rwp %s → %s；基线是否早停：P9 早停=%s。' % (
+    A('- P9（Stage B）：首轮池 `V-K1/K2/K3-ZARC`（`seed_basis=pool`）→ `V-K2-ZARC` A %s；`noise_est_local`=0.876，阈 `1.40·0.876=1.226`（且 >0.5），`need_escalate`=`rwp` → 扩池到二档池 23（首轮 3 + 核心 13 + 哨兵 3 = 批一 19，批二 4）。' % fmt(pr.get('first_rwp')))
+    A('- 批一 19 个（含首轮 3 个 prefit 复用、3 个哨兵 `N-nested2-R / P-2arc-Win / P-par2-W`）：chosen `N-nested2-R` A **%s**；批一 rwp 最优可采纳 `%s` **%s**（`competition.gain=%s`）；`early_stop_check`=False（`%s`，即 `1.50·noise=1.314`），`stopped_by=conditions`。续跑批二 4 个。' % (
+        fmt(p.get('rwp_w_chosen')), fmt(((pr.get('early_stop_detail') or {}).get('competition') or {}).get('best_model')),
+        fmt(((pr.get('early_stop_detail') or {}).get('competition') or {}).get('best')),
+        fmt(((pr.get('early_stop_detail') or {}).get('competition') or {}).get('gain')),
+        '；'.join(pr.get('early_stop_reasons') or [])))
+    A('- 批二 4 个（`P-4branch / T15_bmdrt_adr / P-RW / N-nested1-Wo`）均未胜过批一；最终 chosen 与批一相同 = `N-nested2-R` A %s（`selected_from=batch1`、`search_scope=full_pool`、`search_complete=True`、`unrun_models=[]`）；`equivalent=[]`。' % fmt(p.get('rwp_w_chosen')))
+    A('- 与基线差：chosen `%s` → `%s`、rwp %s → %s；P9 早停=%s。' % (
         b.get('chosen'), p.get('chosen'), fmt(b.get('rwp_w_chosen')), fmt(p.get('rwp_w_chosen')), pr.get('early_stop')))
     A('')
     A('## 2. 真实 22 条：模型迁移')
@@ -388,7 +412,7 @@ def write_analysis(rows, summ):
     A('- 状态分布 P9=%s，基线=%s。' % (json.dumps(summ['states'], ensure_ascii=False), json.dumps(summ['base_states'], ensure_ascii=False)))
     A('- 算力：`actual_fits` 合计 %d，`reuse_hits` %d，`cache_hits` %d；`selected_from` first %d / batch1 %d / batch2 %d。' % (
         summ['actual_fits'], summ['reuse_hits'], summ['cache_hits'], summ['sel_first'], summ['sel_batch1'], summ['sel_batch2']))
-    A('- **真实谱不省时**：Σ 耗时 P9 %.1f s、旧基线文件 %.1f s、同日回滚 A/B %.1f s。同日可比口径（P9 vs 回滚）为 %+.1f%%；旧基线文件是不同日期跑的，受机器负载影响不可直接比。原因：真实谱 22/22 全部扩池且 0 早停，P9 只是把 23 个模型拆成 16+7 两批跑，没有省下模型数。' % (
+    A('- **真实谱不省时**：Σ 耗时 P9 %.1f s、旧基线文件 %.1f s、同日回滚 A/B %.1f s。同日可比口径（P9 vs 回滚）为 %+.1f%%；旧基线文件是不同日期跑的，受机器负载影响不可直接比。原因：真实谱 22/22 全部扩池且 0 早停，P9 只是把二档池拆成批一（核心 13 + 哨兵 3，并入首轮候选后 17–23）与批二（4）两批跑，没有省下模型数；Stage B 把 3 个哨兵移入批一后 actual_fits 不变（520），只是批次重排。' % (
         summ['secs_p9'], summ['secs_base'], summ['secs_roll'],
         (summ['secs_p9'] / summ['secs_roll'] - 1) * 100 if summ.get('secs_roll') else 0))
     A('- `2EMC1-*` 9 条 `auto_L` 追加 `-L`，`MoO3-*` 13 条不追加（判据 1+2 规则）。')
@@ -396,9 +420,16 @@ def write_analysis(rows, summ):
     A('')
     A('## 3. 关联结论')
     A('')
-    A('- 140 合成：`actual 1498 / reuse 500 / skipped 99 / final_slots 1597 / 早停 51 of 72 扩池`；判决 vs 基线差异的全部明细见 `route_auto_synth140_p9.json` 与 `delivery_metrics.json`。')
-    A('- 早停 51 条反事实重放（只换早停一个变量、补跑批二）：`chosen 变化 2 条（S097_p03_v6、S108_p39_v7）`、`state 变化 1 条（S097）`、`rwp 增益>5% 0 条`、`>10% 0 条`。')
-    A('- 0 条早停样本在批二里存在更优的`可采纳`候选（逐条 `batch2` 列表已写 `p9_early_stop_verify.json`）；早停未漏掉任何 >5% 的改进。')
+    _pc = {'actual': sum(v['route'].get('actual_fits') or 0 for v in synth.values()),
+           'reuse': sum(v['route'].get('reuse_hits') or 0 for v in synth.values()),
+           'skipped': sum((v.get('fit_counts') or {}).get('skipped') or 0 for v in synth.values()),
+           'slots': sum((v.get('fit_counts') or {}).get('pool_n') or 0 for v in synth.values()),
+           'early': sum(1 for v in synth.values() if v['route'].get('early_stop')),
+           'esc': sum(1 for v in synth.values() if v['route'].get('escalated'))}
+    A('- 140 合成（Stage B 最终归档）：`actual %d / reuse %d / skipped %d / final_slots %d / 早停 %d of %d 扩池`；判决 vs 基线差异的全部明细见 `route_auto_synth140_p9.json` 与 `delivery_metrics.json`。' % (
+        _pc['actual'], _pc['reuse'], _pc['skipped'], _pc['slots'], _pc['early'], _pc['esc']))
+    A('- 早停 51 条反事实重放（只换早停一个变量、补跑批二，`p9_early_stop_verify_stageb.json`）：`chosen 变化 1 条（S108_p39_v7，等价换名 0.439→0.439，gain 0）`、`state 变化 0 条`、`rwp 增益>5% 0 条`、`>10% 0 条`。Stage B 把哨兵 `N-nested2-R` 移入批一后，旧重放里唯一的早停损失 `S097_p03_v6`（+1.9%、B→A）已消除（批一即选 `N-nested2-R` A 0.4296）。')
+    A('- 0 条早停样本在批二里存在更优的`可采纳`候选（逐条 `batch2` 列表已写 `p9_early_stop_verify_stageb.json`；批二只剩 4 个低优先级模型 P-4branch / T15_bmdrt_adr / P-RW / N-nested1-Wo）；早停未漏掉任何 >5% 的改进。')
     A('')
     A('_数据全部来自 `research/synth_bank/*.json`；本文件由 `research/tools/p9_delivery_docs.py` 生成。_')
     with io.open(os.path.join(DIR02, 'per_spectrum_analysis.md'), 'w', encoding='utf-8') as f:

@@ -1,24 +1,28 @@
 # -*- coding: utf-8 -*-
 """P9 交付：把早停相关实现按块导出成可读源码摘录（带原始行号）。
 
-输出：delivery/P9_2026-12-21/03_early_stop_code/fit_route_p9_blocks.py.txt
-只读，不改生产代码。
+输出：delivery/P9_2026-12-23/03_early_stop_code/fit_route_p9_blocks.py.txt
+只读，不改生产代码。行号对应 Stage C 提交前的 app/panel/fit_route.py（1242 行，
+含 Stage B 哨兵/竞争报告与 P3 软证据）。
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = (ROOT / 'delivery' / 'P9_2026-12-21' / '03_early_stop_code'
+DELIV = 'P9_2026-12-23'   # Stage C 交付目录（不覆盖 P9_2026-12-21 历史快照）
+OUT = (ROOT / 'delivery' / DELIV / '03_early_stop_code'
        / 'fit_route_p9_blocks.py.txt')
 
 BLOCKS = [
-    ('常量与开关（POLICY / K_MULT / VETO_* / EARLY_STOP_*）', 49, 63),
-    ('escalation_pool（兼容包装）', 478, 498),
-    ('escalation_batches（批次划分）', 500, 544),
-    ('need_escalate（决策表）', 546, 612),
-    ('_first_rwp + early_stop_check（早停五条件）', 627, 716),
-    ('fit_spectrum_auto（主流程）', 719, 917),
+    ('常量与开关（POLICY / K_MULT / VETO_* / EARLY_STOP_* / HF_PHASE_* / 哨兵）', 49, 97),
+    ('series_l_evidence（P3 软证据分级，仅元数据）', 367, 399),
+    ('escalation_pool（兼容包装）', 593, 637),
+    ('escalation_batches（批次划分：核心 13 + 哨兵 3 / 低优先级 4）', 640, 693),
+    ('need_escalate（决策表）', 696, 782),
+    ('_first_rwp + _competition_report（竞争报告）', 797, 867),
+    ('early_stop_check（早停六条件 + stopped_by）', 870, 985),
+    ('_scaled_progress + fit_spectrum_auto（主流程 + search_scope/unrun_models）', 988, 1242),
 ]
 
 

@@ -12,6 +12,7 @@
   "noise_est": 0.876,
   "noise_d2": 1.41,
   "hf_phase": -18.1,
+  "top3_im_pos": 0,
   "lf_phase": -4.0,
   "lf_im_frac": 0.0,
   "lf_im_med": -0.0667,
@@ -59,6 +60,63 @@
    }
   }
  },
+ "pool": [
+  "V-K1-ZARC",
+  "V-K2-ZARC",
+  "V-K3-ZARC",
+  "P-arcRL",
+  "P-3arcRL",
+  "P-arcRL1",
+  "P-arcLpar",
+  "P-3branch",
+  "P-ads",
+  "P-arcRL-mix",
+  "P-2arc-LR",
+  "V-K1-ZARC-W",
+  "N-nested1-W",
+  "N-nested1-Ws",
+  "T16_bmdrt_nested2",
+  "T17_bmdrt_nested1",
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W",
+  "P-4branch",
+  "T15_bmdrt_adr",
+  "P-RW",
+  "N-nested1-Wo"
+ ],
+ "batch1": [
+  "V-K1-ZARC",
+  "V-K2-ZARC",
+  "V-K3-ZARC",
+  "P-arcRL",
+  "P-3arcRL",
+  "P-arcRL1",
+  "P-arcLpar",
+  "P-3branch",
+  "P-ads",
+  "P-arcRL-mix",
+  "P-2arc-LR",
+  "V-K1-ZARC-W",
+  "N-nested1-W",
+  "N-nested1-Ws",
+  "T16_bmdrt_nested2",
+  "T17_bmdrt_nested1",
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W"
+ ],
+ "batch2": [
+  "P-4branch",
+  "T15_bmdrt_adr",
+  "P-RW",
+  "N-nested1-Wo"
+ ],
+ "pool_sizes": {
+  "pool": 23,
+  "b1": 19,
+  "b2": 4
+ },
  "need_escalate": {
   "esc": true,
   "why": [
@@ -88,91 +146,34 @@
    }
   }
  },
- "pool": [
-  "V-K1-ZARC",
-  "V-K2-ZARC",
-  "V-K3-ZARC",
-  "P-arcRL",
-  "P-3arcRL",
-  "P-arcRL1",
-  "P-arcLpar",
-  "P-3branch",
-  "P-ads",
-  "P-arcRL-mix",
-  "P-2arc-LR",
-  "V-K1-ZARC-W",
-  "N-nested1-W",
-  "N-nested1-Ws",
-  "T16_bmdrt_nested2",
-  "T17_bmdrt_nested1",
-  "P-4branch",
-  "T15_bmdrt_adr",
-  "P-RW",
-  "P-2arc-Win",
-  "P-par2-W",
-  "N-nested2-R",
-  "N-nested1-Wo"
- ],
- "batch1": [
-  "V-K1-ZARC",
-  "V-K2-ZARC",
-  "V-K3-ZARC",
-  "P-arcRL",
-  "P-3arcRL",
-  "P-arcRL1",
-  "P-arcLpar",
-  "P-3branch",
-  "P-ads",
-  "P-arcRL-mix",
-  "P-2arc-LR",
-  "V-K1-ZARC-W",
-  "N-nested1-W",
-  "N-nested1-Ws",
-  "T16_bmdrt_nested2",
-  "T17_bmdrt_nested1"
- ],
- "batch2": [
-  "P-4branch",
-  "T15_bmdrt_adr",
-  "P-RW",
-  "P-2arc-Win",
-  "P-par2-W",
-  "N-nested2-R",
-  "N-nested1-Wo"
- ],
- "pool_sizes": {
-  "pool": 23,
-  "b1": 16,
-  "b2": 7
- },
  "batch1_res": {
-  "chosen": "P-3branch",
-  "state": "B",
-  "rwp_w": 1.4326421297356728,
+  "chosen": "N-nested2-R",
+  "state": "A",
+  "rwp_w": 1.4508214635221985,
   "admissible": [
+   "N-nested2-R",
    "P-3branch",
    "P-arcRL",
    "T16_bmdrt_nested2",
    "V-K2-ZARC",
+   "P-2arc-Win",
    "N-nested1-Ws",
    "P-arcRL1",
    "P-arcLpar",
    "V-K1-ZARC",
    "N-nested1-W",
    "V-K1-ZARC-W",
-   "T17_bmdrt_nested1"
+   "T17_bmdrt_nested1",
+   "P-par2-W"
   ],
-  "equivalent": [
-   "P-arcRL",
-   "T16_bmdrt_nested2"
-  ],
+  "equivalent": [],
   "fit_counts": {
-   "actual": 13,
+   "actual": 16,
    "cache": 0,
    "reuse": 3,
    "skipped": 0,
-   "secs": 6.69,
-   "pool_n": 16
+   "secs": 14.57,
+   "pool_n": 19
   },
   "fits": {
    "V-K1-ZARC": {
@@ -203,6 +204,12 @@
     "prefit": false,
     "hard": []
    },
+   "N-nested2-R": {
+    "rwp_w": 1.4508,
+    "bic": -1083.8,
+    "prefit": false,
+    "hard": []
+   },
    "P-2arc-LR": {
     "rwp_w": 1.5178,
     "bic": -1063.17,
@@ -210,6 +217,12 @@
     "hard": [
      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
     ]
+   },
+   "P-2arc-Win": {
+    "rwp_w": 1.5387,
+    "bic": -1059.84,
+    "prefit": false,
+    "hard": []
    },
    "P-3arcRL": {
     "rwp_w": 1.4082,
@@ -261,6 +274,12 @@
     "prefit": false,
     "hard": []
    },
+   "P-par2-W": {
+    "rwp_w": 7.0892,
+    "bic": -691.9,
+    "prefit": false,
+    "hard": []
+   },
    "T16_bmdrt_nested2": {
     "rwp_w": 1.4508,
     "bic": -1074.19,
@@ -290,28 +309,69 @@
  "early_stop": {
   "ok": false,
   "fail": [
-   "Rwp 1.433% > 1.314%"
+   "Rwp 1.451% > 1.314%"
   ],
   "meta": {
-   "state": "B",
-   "rwp": 1.4326,
+   "state": "A",
+   "rwp": 1.4508,
    "thr": 1.314,
    "veto": [],
    "resid": {
-    "acf": 0.553,
+    "acf": 0.554,
     "band": {
-     "low": 1.485,
-     "mid": 1.213,
-     "high": 1.572
+     "low": 1.486,
+     "mid": 1.19,
+     "high": 1.639
     },
-    "band_max_ratio": 1.79,
-    "bmr_loc": 1.79,
-    "bmr_d2": 1.11,
-    "trend": 0.088,
+    "band_max_ratio": 1.87,
+    "bmr_loc": 1.87,
+    "bmr_d2": 1.16,
+    "trend": 0.048,
     "run": 0.098,
-    "maxpt": 3.32
-   }
-  }
+    "maxpt": 3.564
+   },
+   "competition": {
+    "best": 1.4326,
+    "best_model": "P-3branch",
+    "gain": 0.0127,
+    "competitors": [
+     [
+      "P-3branch",
+      1.4326,
+      -1077.27
+     ],
+     [
+      "T16_bmdrt_nested2",
+      1.4508,
+      -1074.19
+     ],
+     [
+      "P-arcRL",
+      1.4672,
+      -1076.26
+     ],
+     [
+      "P-2arc-Win",
+      1.5387,
+      -1059.84
+     ],
+     [
+      "V-K2-ZARC",
+      1.5637,
+      -1065.52
+     ]
+    ],
+    "unrun_sentinels": []
+   },
+   "competition_ok": true,
+   "unrun_sentinels": [],
+   "stopped_by": "conditions"
+  },
+  "sentinels": [
+   "N-nested2-R",
+   "P-2arc-Win",
+   "P-par2-W"
+  ]
  },
  "batch2_res": {
   "chosen": "N-nested2-R",
@@ -338,11 +398,11 @@
   ],
   "equivalent": [],
   "fit_counts": {
-   "actual": 7,
+   "actual": 4,
    "cache": 0,
-   "reuse": 16,
+   "reuse": 19,
    "skipped": 0,
-   "secs": 2.81,
+   "secs": 4.31,
    "pool_n": 23
   },
   "fits": {
@@ -385,9 +445,9 @@
    "N-nested2-R": {
     "rwp_w": 1.4508,
     "bic": -1083.8,
-    "prefit": false,
-    "in_batch1": false,
-    "in_batch2": true,
+    "prefit": true,
+    "in_batch1": true,
+    "in_batch2": false,
     "hard": []
    },
    "P-2arc-LR": {
@@ -403,9 +463,9 @@
    "P-2arc-Win": {
     "rwp_w": 1.5387,
     "bic": -1059.84,
-    "prefit": false,
-    "in_batch1": false,
-    "in_batch2": true,
+    "prefit": true,
+    "in_batch1": true,
+    "in_batch2": false,
     "hard": []
    },
    "P-3arcRL": {
@@ -491,9 +551,9 @@
    "P-par2-W": {
     "rwp_w": 7.0892,
     "bic": -691.9,
-    "prefit": false,
-    "in_batch1": false,
-    "in_batch2": true,
+    "prefit": true,
+    "in_batch1": true,
+    "in_batch2": false,
     "hard": []
    },
    "T15_bmdrt_adr": {
@@ -548,7 +608,7 @@
    }
   }
  },
- "batch2_ran": 7,
+ "batch2_ran": 4,
  "batch2_new": {
   "P-4branch": {
    "rwp_w": 8.0522,
@@ -574,30 +634,6 @@
    "in_batch2": true,
    "hard": []
   },
-  "P-2arc-Win": {
-   "rwp_w": 1.5387,
-   "bic": -1059.84,
-   "prefit": false,
-   "in_batch1": false,
-   "in_batch2": true,
-   "hard": []
-  },
-  "P-par2-W": {
-   "rwp_w": 7.0892,
-   "bic": -691.9,
-   "prefit": false,
-   "in_batch1": false,
-   "in_batch2": true,
-   "hard": []
-  },
-  "N-nested2-R": {
-   "rwp_w": 1.4508,
-   "bic": -1083.8,
-   "prefit": false,
-   "in_batch1": false,
-   "in_batch2": true,
-   "hard": []
-  },
   "N-nested1-Wo": {
    "rwp_w": 4.2285,
    "bic": -827.59,
@@ -609,5 +645,5 @@
    ]
   }
  },
- "wall_s": 10.8
+ "wall_s": 21.5
 }

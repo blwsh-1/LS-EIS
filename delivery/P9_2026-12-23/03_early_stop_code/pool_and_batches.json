@@ -1,0 +1,308 @@
+{
+ "policy": "p9_v1",
+ "constants": {
+  "K_MULT": 1.4,
+  "VETO_ACF": 0.65,
+  "VETO_BMR": 2.5,
+  "VETO_TREND": 0.3,
+  "VETO_RUN": 0.28,
+  "VETO_BMR_FLOOR": 1.0,
+  "EARLY_STOP_RWP_MULT": 1.5,
+  "EARLY_STOP_GAP": 0.1,
+  "HF_PHASE_TRIGGER": 8.0,
+  "HF_PHASE_STRONG": 12.0,
+  "HF_PHASE_GREY": 4.0
+ },
+ "sentinels": [
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W"
+ ],
+ "low_priority": [
+  "P-4branch",
+  "T15_bmdrt_adr",
+  "P-RW",
+  "N-nested1-Wo"
+ ],
+ "batch1_core": [
+  "P-arcRL",
+  "P-3arcRL",
+  "P-arcRL1",
+  "P-arcLpar",
+  "P-3branch",
+  "P-ads",
+  "P-arcRL-mix",
+  "P-2arc-LR",
+  "V-K1-ZARC-W",
+  "N-nested1-W",
+  "N-nested1-Ws",
+  "T16_bmdrt_nested2",
+  "T17_bmdrt_nested1"
+ ],
+ "batch1_sentinels": [
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W"
+ ],
+ "batch1": [
+  "P-arcRL",
+  "P-3arcRL",
+  "P-arcRL1",
+  "P-arcLpar",
+  "P-3branch",
+  "P-ads",
+  "P-arcRL-mix",
+  "P-2arc-LR",
+  "V-K1-ZARC-W",
+  "N-nested1-W",
+  "N-nested1-Ws",
+  "T16_bmdrt_nested2",
+  "T17_bmdrt_nested1",
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W"
+ ],
+ "batch2_core": [
+  "P-4branch",
+  "T15_bmdrt_adr",
+  "P-RW",
+  "N-nested1-Wo"
+ ],
+ "pool": [
+  "P-arcRL",
+  "P-3arcRL",
+  "P-arcRL1",
+  "P-arcLpar",
+  "P-3branch",
+  "P-ads",
+  "P-arcRL-mix",
+  "P-2arc-LR",
+  "V-K1-ZARC-W",
+  "N-nested1-W",
+  "N-nested1-Ws",
+  "T16_bmdrt_nested2",
+  "T17_bmdrt_nested1",
+  "N-nested2-R",
+  "P-2arc-Win",
+  "P-par2-W",
+  "P-4branch",
+  "T15_bmdrt_adr",
+  "P-RW",
+  "N-nested1-Wo"
+ ],
+ "blocked": {
+  "pool": [
+   "P-arcRL",
+   "P-3arcRL",
+   "P-arcRL1",
+   "P-arcLpar",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL-mix",
+   "P-2arc-LR",
+   "V-K1-ZARC-W",
+   "N-nested1-W",
+   "N-nested1-Ws",
+   "T16_bmdrt_nested2",
+   "T17_bmdrt_nested1",
+   "N-nested2-R",
+   "P-4branch",
+   "T15_bmdrt_adr",
+   "N-nested1-Wo"
+  ],
+  "batch1": [
+   "P-arcRL",
+   "P-3arcRL",
+   "P-arcRL1",
+   "P-arcLpar",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL-mix",
+   "P-2arc-LR",
+   "V-K1-ZARC-W",
+   "N-nested1-W",
+   "N-nested1-Ws",
+   "T16_bmdrt_nested2",
+   "T17_bmdrt_nested1",
+   "N-nested2-R"
+  ],
+  "batch2": [
+   "P-4branch",
+   "T15_bmdrt_adr",
+   "N-nested1-Wo"
+  ],
+  "removed": [
+   "P-2arc-Win",
+   "P-par2-W",
+   "P-RW"
+  ]
+ },
+ "model_info": {
+  "P-arcRL": {
+   "family": "P",
+   "nparam": 8,
+   "circuit": "R+(Q|R)+(Q|(R+L))"
+  },
+  "P-3arcRL": {
+   "family": "P",
+   "nparam": 11,
+   "circuit": "R+(Q|R)+(Q|R)+(Q|(R+L))"
+  },
+  "P-arcRL1": {
+   "family": "P",
+   "nparam": 5,
+   "circuit": "R+(Q|(R+L))"
+  },
+  "P-arcLpar": {
+   "family": "P",
+   "nparam": 6,
+   "circuit": "R+(Q|(R+(L|R)))"
+  },
+  "P-3branch": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(Q|(R+(Q|R))|(R+L))"
+  },
+  "P-ads": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(Q|(R+(Q|R|(R+L))))"
+  },
+  "P-arcRL-mix": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(Q|((R|(R+L))+(Q|R)))"
+  },
+  "P-2arc-LR": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(Q|R)+(Q|R)+(L|R)"
+  },
+  "V-K1-ZARC-W": {
+   "family": null,
+   "nparam": 5,
+   "circuit": "R + ARC + W"
+  },
+  "N-nested1-W": {
+   "family": "NA",
+   "nparam": 5,
+   "circuit": "R + (Qw|(R+W))"
+  },
+  "N-nested1-Ws": {
+   "family": "NA",
+   "nparam": 6,
+   "circuit": "R + (Qw|(R+Wshort))"
+  },
+  "T16_bmdrt_nested2": {
+   "family": "NA",
+   "nparam": 9,
+   "circuit": "R + (Qw|(R+(Qw|(R+RL))))"
+  },
+  "T17_bmdrt_nested1": {
+   "family": "NA",
+   "nparam": 6,
+   "circuit": "R + (Qw|(R+RL))"
+  },
+  "N-nested2-R": {
+   "family": "NA",
+   "nparam": 7,
+   "circuit": "R + (Qw|(R+(Qw|(R))))"
+  },
+  "P-2arc-Win": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(Q|(R+W))+(Q|(R+W))"
+  },
+  "P-par2-W": {
+   "family": "P",
+   "nparam": 8,
+   "circuit": "R+((C|R)|(C|R))+(C|R)+W"
+  },
+  "P-4branch": {
+   "family": "P",
+   "nparam": 9,
+   "circuit": "R+(C|((C|R)+R)|(R+L)|(R+L))"
+  },
+  "T15_bmdrt_adr": {
+   "family": "P",
+   "nparam": 6,
+   "circuit": "R + (Qw | Rct | RL)"
+  },
+  "P-RW": {
+   "family": "P",
+   "nparam": 2,
+   "circuit": "R+W"
+  },
+  "N-nested1-Wo": {
+   "family": "NA",
+   "nparam": 6,
+   "circuit": "R + (Qw|(R+Wo))"
+  }
+ },
+ "total_models": 108,
+ "families": {
+  "P": [
+   "P-2arc-LR",
+   "P-2arc-Win",
+   "P-3arcRL",
+   "P-3branch",
+   "P-4branch",
+   "P-RW",
+   "P-ads",
+   "P-arcLpar",
+   "P-arcRL",
+   "P-arcRL-mix",
+   "P-arcRL1",
+   "P-par2-W",
+   "T15_bmdrt_adr"
+  ],
+  "NA": [
+   "N-nested1-W",
+   "N-nested1-Wo",
+   "N-nested1-Ws",
+   "N-nested2-Qb",
+   "N-nested2-R",
+   "T16_bmdrt_nested2",
+   "T17_bmdrt_nested1",
+   "T18_bmdrt_nested3"
+  ],
+  "X": [
+   "X-PALL-K1-ZARC-W",
+   "X-PALL-K1-ZARC-Wo",
+   "X-PALL-K1-ZARC-Ws",
+   "X-PALL-K2-ZARC-W",
+   "X-PALL-K2-ZARC-Wo",
+   "X-PALL-K2-ZARC-Ws",
+   "X-PALL-K3-ZARC-W",
+   "X-PALL-K3-ZARC-Wo",
+   "X-PALL-K3-ZARC-Ws",
+   "X-PALL-K4-ZARC-W",
+   "X-PALL-K4-ZARC-Wo",
+   "X-PALL-K4-ZARC-Ws",
+   "X-QSER-K1-ZARC-W",
+   "X-QSER-K1-ZARC-Wo",
+   "X-QSER-K1-ZARC-Ws",
+   "X-QSER-K2-ZARC-W",
+   "X-QSER-K2-ZARC-Wo",
+   "X-QSER-K2-ZARC-Ws",
+   "X-QSER-K3-ZARC-W",
+   "X-QSER-K3-ZARC-Wo",
+   "X-QSER-K3-ZARC-Ws",
+   "X-QSER-K4-ZARC-W",
+   "X-QSER-K4-ZARC-Wo",
+   "X-QSER-K4-ZARC-Ws",
+   "X-RSER-K1-ZARC-W",
+   "X-RSER-K1-ZARC-Wo",
+   "X-RSER-K1-ZARC-Ws",
+   "X-RSER-K2-ZARC-W",
+   "X-RSER-K2-ZARC-Wo",
+   "X-RSER-K2-ZARC-Ws",
+   "X-RSER-K3-ZARC-W",
+   "X-RSER-K3-ZARC-Wo",
+   "X-RSER-K3-ZARC-Ws",
+   "X-RSER-K4-ZARC-W",
+   "X-RSER-K4-ZARC-Wo",
+   "X-RSER-K4-ZARC-Ws"
+  ]
+ }
+}

@@ -6,7 +6,7 @@
   - 22 条真实谱（research/tools/new_models_regress.load_real22）
 输出：
   - research/synth_bank/p9_8deg_scan.json
-  - delivery/P9_2026-12-21/04_supplementary/8deg_sensitivity_scan.md（由本脚本写）
+  - delivery/P9_2026-12-23/04_supplementary/8deg_sensitivity_scan.md（由本脚本写）
 只读，不改任何生产文件。
 
 用法：python research/tools/p9_8deg_scan.py
@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BANK = ROOT / 'research' / 'synth_bank'
 OUTJ = BANK / 'p9_8deg_scan.json'
-OUTMD = (ROOT / 'delivery' / 'P9_2026-12-21' / '04_supplementary'
+DELIV = 'P9_2026-12-23'   # Stage C 交付目录（不覆盖 P9_2026-12-21 历史快照）
+OUTMD = (ROOT / 'delivery' / DELIV / '04_supplementary'
          / '8deg_sensitivity_scan.md')
 sys.path[:0] = [str(ROOT / 'app' / 'panel'), str(ROOT / 'app'),
                 str(ROOT / 'research' / 'tools')]

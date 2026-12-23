@@ -1,0 +1,2903 @@
+{
+  "summary": {
+    "timestamp": "2026-12-23 12:57:47",
+    "commit": "e456eb78b0f91872009c3289fee3c5bab87eda52",
+    "dirty": true,
+    "pool_kind": "legacy",
+    "pool_size": 30,
+    "pool_models": [
+      "V-K1-ZARC",
+      "V-K1-ZARC-W",
+      "V-K1-ZARC-Ws",
+      "V-K1-ZARC-Wo",
+      "V-K2-ZARC",
+      "V-K2-ZARC-W",
+      "V-K2-ZARC-Ws",
+      "V-K2-ZARC-Wo",
+      "V-K3-ZARC",
+      "V-K3-ZARC-W",
+      "V-K3-ZARC-Ws",
+      "V-K3-ZARC-Wo",
+      "V-K4-ZARC",
+      "V-K4-ZARC-W",
+      "V-K4-ZARC-Ws",
+      "V-K4-ZARC-Wo",
+      "V-K1-RC",
+      "V-K2-RC",
+      "T16_bmdrt_nested2",
+      "T17_bmdrt_nested1",
+      "T18_bmdrt_nested3",
+      "N-nested1-W",
+      "N-nested1-Ws",
+      "N-nested1-Wo",
+      "N-nested2-Qb",
+      "N-nested2-R",
+      "T15_bmdrt_adr",
+      "P-3branch",
+      "P-ads",
+      "P-4branch"
+    ],
+    "total": 92,
+    "success": 92,
+    "errors": 0,
+    "completion_rate": 100.0,
+    "sum_dt": 6017.7,
+    "wall_s": 1018.1,
+    "workers": 6,
+    "by_category": {
+      "original_42": 42,
+      "rc_zarc_26": 26,
+      "real_24": 24,
+      "literature_9": 0
+    },
+    "literature_9": {
+      "status": "unrecoverable",
+      "reason": "bench_run.load9 源码/谱数组/真值参数已随临时脚本删除，任何快照与 git 历史中均不存在；不伪造数据",
+      "tags": [
+        "P-3branch",
+        "P-ads",
+        "P-4branch",
+        "N-nested2-Qb",
+        "N-nested2-R",
+        "N-nested1-W",
+        "N-nested1-Ws",
+        "N-nested1-Wo",
+        "T17_bmdrt_nested1"
+      ]
+    },
+    "error_details": [],
+    "rc_zarc_analysis": {
+      "by_n_range": {
+        "n=0.94": [
+          {
+            "tag": "C43",
+            "truth_n": [
+              0.94
+            ],
+            "fitted_n": [
+              0.9396490554683169
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.273,
+            "param_boundary": []
+          },
+          {
+            "tag": "C44",
+            "truth_n": [
+              0.94
+            ],
+            "fitted_n": [
+              0.9437239089687073
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 1.03,
+            "param_boundary": []
+          }
+        ],
+        "n=0.95": [
+          {
+            "tag": "C45",
+            "truth_n": [
+              0.95
+            ],
+            "fitted_n": [
+              0.9495467891361906
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.303,
+            "param_boundary": []
+          },
+          {
+            "tag": "C46",
+            "truth_n": [
+              0.95
+            ],
+            "fitted_n": [
+              0.9494660469191936
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.293,
+            "param_boundary": []
+          },
+          {
+            "tag": "C47",
+            "truth_n": [
+              0.95
+            ],
+            "fitted_n": [
+              0.9510152987551808
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 1.057,
+            "param_boundary": []
+          },
+          {
+            "tag": "C59",
+            "truth_n": [
+              1.0,
+              0.95
+            ],
+            "fitted_n": [
+              0.9512669473836028
+            ],
+            "chosen": "V-K2-ZARC-RC",
+            "rwp_w": 0.292,
+            "param_boundary": []
+          },
+          {
+            "tag": "C64",
+            "truth_n": [
+              0.95,
+              0.85
+            ],
+            "fitted_n": [
+              0.8508758057723709,
+              0.9484644688054884
+            ],
+            "chosen": "V-K2-ZARC-W",
+            "rwp_w": 0.307,
+            "param_boundary": []
+          }
+        ],
+        "n=0.97": [
+          {
+            "tag": "C48",
+            "truth_n": [
+              0.97
+            ],
+            "fitted_n": [
+              0.9692674100870127
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.298,
+            "param_boundary": []
+          },
+          {
+            "tag": "C49",
+            "truth_n": [
+              0.97
+            ],
+            "fitted_n": [
+              0.9711058637261284
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.29,
+            "param_boundary": [
+              "n1=0.9711"
+            ]
+          },
+          {
+            "tag": "C50",
+            "truth_n": [
+              0.97
+            ],
+            "fitted_n": [
+              0.9703786221528847
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 1.015,
+            "param_boundary": [
+              "n1=0.9704"
+            ]
+          }
+        ],
+        "n=0.98": [
+          {
+            "tag": "C51",
+            "truth_n": [
+              0.98
+            ],
+            "fitted_n": [
+              0.9798618308996642
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.301,
+            "param_boundary": [
+              "n1=0.9799"
+            ]
+          },
+          {
+            "tag": "C52",
+            "truth_n": [
+              0.98
+            ],
+            "fitted_n": [
+              0.9787766432406633
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.288,
+            "param_boundary": [
+              "n1=0.9788"
+            ]
+          },
+          {
+            "tag": "C53",
+            "truth_n": [
+              0.98
+            ],
+            "fitted_n": [
+              0.9800435806453162
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.959,
+            "param_boundary": [
+              "n1=0.9800"
+            ]
+          },
+          {
+            "tag": "C60",
+            "truth_n": [
+              1.0,
+              0.98
+            ],
+            "fitted_n": [
+              0.9812169141407515,
+              0.9999999999999999
+            ],
+            "chosen": "V-K2-ZARC",
+            "rwp_w": 0.276,
+            "param_boundary": [
+              "n1=0.9812",
+              "n2=1.0000"
+            ]
+          },
+          {
+            "tag": "C62",
+            "truth_n": [
+              0.98,
+              0.85
+            ],
+            "fitted_n": [
+              0.8510707115870016,
+              0.98225945228892
+            ],
+            "chosen": "V-K2-ZARC",
+            "rwp_w": 0.264,
+            "param_boundary": [
+              "n2=0.9823"
+            ]
+          },
+          {
+            "tag": "C63",
+            "truth_n": [
+              0.98
+            ],
+            "fitted_n": [
+              0.9795333315294017
+            ],
+            "chosen": "V-K1-ZARC-W",
+            "rwp_w": 0.29,
+            "param_boundary": [
+              "n1=0.9795"
+            ]
+          },
+          {
+            "tag": "C66",
+            "truth_n": [
+              0.98
+            ],
+            "fitted_n": [
+              0.9800870312395065
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.282,
+            "param_boundary": [
+              "n1=0.9801"
+            ]
+          }
+        ],
+        "n=0.99": [
+          {
+            "tag": "C54",
+            "truth_n": [
+              0.99
+            ],
+            "fitted_n": [
+              0.9888961569723995
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.307,
+            "param_boundary": [
+              "n1=0.9889"
+            ]
+          },
+          {
+            "tag": "C55",
+            "truth_n": [
+              0.99
+            ],
+            "fitted_n": [
+              0.9891522832105603
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.327,
+            "param_boundary": [
+              "n1=0.9892"
+            ]
+          },
+          {
+            "tag": "C56",
+            "truth_n": [
+              0.99
+            ],
+            "fitted_n": [
+              0.9868512010570708
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.887,
+            "param_boundary": [
+              "n1=0.9869"
+            ]
+          },
+          {
+            "tag": "C61",
+            "truth_n": [
+              0.99,
+              0.8
+            ],
+            "fitted_n": [
+              0.800618409375637,
+              0.9913581793611327
+            ],
+            "chosen": "V-K2-ZARC",
+            "rwp_w": 0.312,
+            "param_boundary": [
+              "n2=0.9914"
+            ]
+          }
+        ],
+        "n=1.00": [
+          {
+            "tag": "C57",
+            "truth_n": [
+              1.0
+            ],
+            "fitted_n": [],
+            "chosen": "V-K1-RC",
+            "rwp_w": 0.273,
+            "param_boundary": []
+          },
+          {
+            "tag": "C58",
+            "truth_n": [
+              1.0
+            ],
+            "fitted_n": [],
+            "chosen": "V-K1-RC",
+            "rwp_w": 0.916,
+            "param_boundary": []
+          },
+          {
+            "tag": "C65",
+            "truth_n": [
+              1.0
+            ],
+            "fitted_n": [],
+            "chosen": "V-K1-RC",
+            "rwp_w": 5.114,
+            "param_boundary": []
+          }
+        ],
+        "n=0.96": [
+          {
+            "tag": "C67",
+            "truth_n": [
+              0.96
+            ],
+            "fitted_n": [
+              0.9604401798445596
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.323,
+            "param_boundary": []
+          },
+          {
+            "tag": "C68",
+            "truth_n": [
+              0.96
+            ],
+            "fitted_n": [
+              0.9589710577127345
+            ],
+            "chosen": "V-K1-ZARC",
+            "rwp_w": 0.959,
+            "param_boundary": []
+          }
+        ]
+      },
+      "boundary_cases": [
+        {
+          "tag": "C49",
+          "boundary_params": [
+            "n1=0.9711"
+          ]
+        },
+        {
+          "tag": "C50",
+          "boundary_params": [
+            "n1=0.9704"
+          ]
+        },
+        {
+          "tag": "C51",
+          "boundary_params": [
+            "n1=0.9799"
+          ]
+        },
+        {
+          "tag": "C52",
+          "boundary_params": [
+            "n1=0.9788"
+          ]
+        },
+        {
+          "tag": "C53",
+          "boundary_params": [
+            "n1=0.9800"
+          ]
+        },
+        {
+          "tag": "C54",
+          "boundary_params": [
+            "n1=0.9889"
+          ]
+        },
+        {
+          "tag": "C55",
+          "boundary_params": [
+            "n1=0.9892"
+          ]
+        },
+        {
+          "tag": "C56",
+          "boundary_params": [
+            "n1=0.9869"
+          ]
+        },
+        {
+          "tag": "C60",
+          "boundary_params": [
+            "n1=0.9812",
+            "n2=1.0000"
+          ]
+        },
+        {
+          "tag": "C61",
+          "boundary_params": [
+            "n2=0.9914"
+          ]
+        },
+        {
+          "tag": "C62",
+          "boundary_params": [
+            "n2=0.9823"
+          ]
+        },
+        {
+          "tag": "C63",
+          "boundary_params": [
+            "n1=0.9795"
+          ]
+        },
+        {
+          "tag": "C66",
+          "boundary_params": [
+            "n1=0.9801"
+          ]
+        }
+      ],
+      "non_converged": [
+        {
+          "tag": "C43",
+          "n_unc": 1
+        },
+        {
+          "tag": "C45",
+          "n_unc": 1
+        },
+        {
+          "tag": "C46",
+          "n_unc": 1
+        },
+        {
+          "tag": "C48",
+          "n_unc": 1
+        },
+        {
+          "tag": "C52",
+          "n_unc": 1
+        },
+        {
+          "tag": "C55",
+          "n_unc": 1
+        },
+        {
+          "tag": "C57",
+          "n_unc": 1
+        },
+        {
+          "tag": "C58",
+          "n_unc": 1
+        }
+      ],
+      "high_n_fitted": [
+        {
+          "tag": "C49",
+          "fitted_n": 0.9711058637261284
+        },
+        {
+          "tag": "C50",
+          "fitted_n": 0.9703786221528847
+        },
+        {
+          "tag": "C51",
+          "fitted_n": 0.9798618308996642
+        },
+        {
+          "tag": "C52",
+          "fitted_n": 0.9787766432406633
+        },
+        {
+          "tag": "C53",
+          "fitted_n": 0.9800435806453162
+        },
+        {
+          "tag": "C54",
+          "fitted_n": 0.9888961569723995
+        },
+        {
+          "tag": "C55",
+          "fitted_n": 0.9891522832105603
+        },
+        {
+          "tag": "C56",
+          "fitted_n": 0.9868512010570708
+        },
+        {
+          "tag": "C60",
+          "fitted_n": 0.9812169141407515
+        },
+        {
+          "tag": "C60",
+          "fitted_n": 0.9999999999999999
+        },
+        {
+          "tag": "C61",
+          "fitted_n": 0.9913581793611327
+        },
+        {
+          "tag": "C62",
+          "fitted_n": 0.98225945228892
+        },
+        {
+          "tag": "C63",
+          "fitted_n": 0.9795333315294017
+        },
+        {
+          "tag": "C66",
+          "fitted_n": 0.9800870312395065
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "tag": "C1",
+      "dt": 112.12,
+      "n_cand": 23,
+      "n_unc": 2,
+      "n_nan_bic": 7,
+      "rwp_w": 0.463,
+      "rwp_w_raw": 0.4632725626544732,
+      "bic": -1376.75,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8516382439767683
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C2",
+      "dt": 104.69,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.434,
+      "rwp_w_raw": 0.43351347576621524,
+      "bic": -1392.95,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8785783107444645
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C3",
+      "dt": 80.86,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.428,
+      "rwp_w_raw": 0.4278621326551105,
+      "bic": -1396.15,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7885494381436402
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C4",
+      "dt": 45.73,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.466,
+      "rwp_w_raw": 1.4664655689246648,
+      "bic": -1095.59,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7225580958770058
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C5",
+      "dt": 62.86,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.484,
+      "rwp_w_raw": 1.483848076092782,
+      "bic": -1092.72,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7945885053925423
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C6",
+      "dt": 45.32,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 1.492,
+      "rwp_w_raw": 1.491927814868247,
+      "bic": -1091.39,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7612381004900695
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C7",
+      "dt": 87.74,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.442,
+      "rwp_w_raw": 0.4422162607774597,
+      "bic": -1388.1,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7963107200982211
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C8",
+      "dt": 71.45,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.389,
+      "rwp_w_raw": 0.38936968731736527,
+      "bic": -1419.16,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7939405686558711
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C9",
+      "dt": 103.47,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.423,
+      "rwp_w_raw": 0.4231556972905804,
+      "bic": -1398.85,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9253285294463706
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C10",
+      "dt": 81.52,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.504,
+      "rwp_w_raw": 1.5041711057074574,
+      "bic": -1089.4,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8116916848903688
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C11",
+      "dt": 83.21,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 1.275,
+      "rwp_w_raw": 1.2745277254782574,
+      "bic": -1129.82,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8469334313599234
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C12",
+      "dt": 41.34,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 1.445,
+      "rwp_w_raw": 1.4454405145785423,
+      "bic": -1099.12,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8061000270762406
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C13",
+      "dt": 61.7,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 0.422,
+      "rwp_w_raw": 0.4217355559704617,
+      "bic": -1385.26,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7346001563176958,
+        0.7709230279105247
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C14",
+      "dt": 55.3,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 0.391,
+      "rwp_w_raw": 0.390883261933641,
+      "bic": -1403.8,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8433134481251449,
+        0.6988042014103031
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C15",
+      "dt": 44.24,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 0.417,
+      "rwp_w_raw": 0.4173195416627946,
+      "bic": -1387.83,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7894947925994763,
+        0.8172141393185013
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C16",
+      "dt": 52.03,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 1.412,
+      "rwp_w_raw": 1.4116223286049006,
+      "bic": -1090.48,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K1-ZARC-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9038071520977012,
+        0.7808130923174852
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C17",
+      "dt": 47.11,
+      "n_cand": 28,
+      "n_unc": 0,
+      "n_nan_bic": 2,
+      "rwp_w": 1.356,
+      "rwp_w_raw": 1.3564468826136231,
+      "bic": -1100.21,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7725688585674055,
+        0.7274338100248612
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C18",
+      "dt": 31.74,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.305,
+      "rwp_w_raw": 1.3047871403575833,
+      "bic": -1109.68,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested1-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8456751404683064,
+        0.7977528692805174
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C19",
+      "dt": 65.07,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.446,
+      "rwp_w_raw": 0.4455142267326217,
+      "bic": -1371.88,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested1-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7392884045009209,
+        0.805412862991326
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C20",
+      "dt": 49.6,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.372,
+      "rwp_w_raw": 0.3720112508601701,
+      "bic": -1415.87,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8912812463932124,
+        0.8200518595493165
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C21",
+      "dt": 64.05,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 0.4,
+      "rwp_w_raw": 0.400169405968532,
+      "bic": -1398.07,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested1-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8315514470111147,
+        0.732890296515763
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C22",
+      "dt": 65.0,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 1.483,
+      "rwp_w_raw": 1.4826793759347592,
+      "bic": -1083.3,
+      "chosen": "V-K1-ZARC-Ws",
+      "winner": "N-nested1-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7761205823962392
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C23",
+      "dt": 56.59,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 1.301,
+      "rwp_w_raw": 1.300985306454335,
+      "bic": -1115.2,
+      "chosen": "V-K1-ZARC-Ws",
+      "winner": "V-K1-ZARC-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8283941012564623
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C24",
+      "dt": 37.5,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 1.517,
+      "rwp_w_raw": 1.516819255062978,
+      "bic": -1077.75,
+      "chosen": "V-K1-ZARC-Ws",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9460448593341795
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C25",
+      "dt": 49.84,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 0.435,
+      "rwp_w_raw": 0.43547214031659126,
+      "bic": -1372.64,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7982758863905154,
+        0.79743391668025
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C26",
+      "dt": 80.22,
+      "n_cand": 26,
+      "n_unc": 0,
+      "n_nan_bic": 4,
+      "rwp_w": 0.389,
+      "rwp_w_raw": 0.3889295303967559,
+      "bic": -1390.61,
+      "chosen": "V-K3-ZARC",
+      "winner": "V-K3-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9151293169468261,
+        0.7850485042005552,
+        0.5800430403722155
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C27",
+      "dt": 41.89,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 0.413,
+      "rwp_w_raw": 0.4126017803707928,
+      "bic": -1385.8,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7495562601263372,
+        0.853624888706128
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C28",
+      "dt": 40.67,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 1.536,
+      "rwp_w_raw": 1.536103363370553,
+      "bic": -1065.06,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7390466868020783,
+        0.8674995726119967
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C29",
+      "dt": 60.23,
+      "n_cand": 27,
+      "n_unc": 0,
+      "n_nan_bic": 3,
+      "rwp_w": 1.518,
+      "rwp_w_raw": 1.517705220170256,
+      "bic": -1072.8,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7690661118393755,
+        0.6984159363043168
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C30",
+      "dt": 70.03,
+      "n_cand": 26,
+      "n_unc": 0,
+      "n_nan_bic": 4,
+      "rwp_w": 1.523,
+      "rwp_w_raw": 1.5229491366224561,
+      "bic": -1067.16,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "P-ads",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.886649803367606,
+        0.8918861885608748
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C31",
+      "dt": 48.46,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.397,
+      "rwp_w_raw": 0.39687573505342766,
+      "bic": -1400.09,
+      "chosen": "N-nested2-R",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.839831663706009,
+        0.6839593084497382
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C32",
+      "dt": 41.61,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.429,
+      "rwp_w_raw": 0.4286198859515528,
+      "bic": -1376.51,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7146738579165788,
+        0.7395665237975324
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C33",
+      "dt": 43.0,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.36,
+      "rwp_w_raw": 0.36010821409400773,
+      "bic": -1414.2,
+      "chosen": "V-K2-ZARC-Ws",
+      "winner": "T16_bmdrt_nested2",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.893273902294622,
+        0.8334590859454929
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C34",
+      "dt": 50.21,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.403,
+      "rwp_w_raw": 1.4030316444190938,
+      "bic": -1091.97,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8819121963563957,
+        0.7252909226107893
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C35",
+      "dt": 44.72,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 1.457,
+      "rwp_w_raw": 1.457326007049792,
+      "bic": -1082.71,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested2-R",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.953229658890295,
+        0.6836915280825535
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C36",
+      "dt": 36.65,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.542,
+      "rwp_w_raw": 1.5415710016333988,
+      "bic": -1068.99,
+      "chosen": "V-K2-ZARC",
+      "winner": "N-nested1-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7279542582963663,
+        0.7917742334691882
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C37",
+      "dt": 73.28,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 0.417,
+      "rwp_w_raw": 0.4169423235938721,
+      "bic": -1397.66,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K1-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8014690307993725
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C38",
+      "dt": 73.03,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.41,
+      "rwp_w_raw": 0.4096526896796934,
+      "bic": -1401.96,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K1-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8507805275030116
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C39",
+      "dt": 72.0,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 0.418,
+      "rwp_w_raw": 0.41842035162067154,
+      "bic": -1382.38,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7634481083745281,
+        0.7316537732831777
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C40",
+      "dt": 62.3,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 0.44,
+      "rwp_w_raw": 0.440245314228629,
+      "bic": -1369.98,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8931878055528834,
+        0.727364675717627
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C41",
+      "dt": 99.42,
+      "n_cand": 27,
+      "n_unc": 0,
+      "n_nan_bic": 3,
+      "rwp_w": 0.395,
+      "rwp_w_raw": 0.3952277773907253,
+      "bic": -1386.69,
+      "chosen": "V-K3-ZARC",
+      "winner": "V-K3-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9035951419071347,
+        0.9515547072258305,
+        0.9129327406072123
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C42",
+      "dt": 65.43,
+      "n_cand": 27,
+      "n_unc": 0,
+      "n_nan_bic": 3,
+      "rwp_w": 0.388,
+      "rwp_w_raw": 0.388475118579893,
+      "bic": -1390.89,
+      "chosen": "V-K3-ZARC",
+      "winner": "V-K3-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.797972577309032,
+        0.8171698761082654,
+        0.8079298215686025
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C43",
+      "dt": 117.93,
+      "n_cand": 22,
+      "n_unc": 1,
+      "n_nan_bic": 8,
+      "rwp_w": 0.273,
+      "rwp_w_raw": 0.2725721869208163,
+      "bic": -1506.17,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9396490554683169
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C44",
+      "dt": 77.83,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 1.03,
+      "rwp_w_raw": 1.029676471604258,
+      "bic": -1181.87,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9437239089687073
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C45",
+      "dt": 112.78,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.303,
+      "rwp_w_raw": 0.3027205602894857,
+      "bic": -1480.58,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9495467891361906
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C46",
+      "dt": 131.0,
+      "n_cand": 22,
+      "n_unc": 1,
+      "n_nan_bic": 8,
+      "rwp_w": 0.293,
+      "rwp_w_raw": 0.2926774880283305,
+      "bic": -1488.81,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9494660469191936
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C47",
+      "dt": 81.85,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.057,
+      "rwp_w_raw": 1.0570373115674987,
+      "bic": -1175.47,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9510152987551808
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C48",
+      "dt": 110.46,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.298,
+      "rwp_w_raw": 0.2976795135321527,
+      "bic": -1484.67,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9692674100870127
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C49",
+      "dt": 89.65,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.29,
+      "rwp_w_raw": 0.2900788467675331,
+      "bic": -1490.98,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9711058637261284
+      ],
+      "param_boundary": [
+        "n1=0.9711"
+      ]
+    },
+    {
+      "tag": "C50",
+      "dt": 96.88,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.015,
+      "rwp_w_raw": 1.0148434197035303,
+      "bic": -1185.41,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9703786221528847
+      ],
+      "param_boundary": [
+        "n1=0.9704"
+      ]
+    },
+    {
+      "tag": "C51",
+      "dt": 81.86,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.301,
+      "rwp_w_raw": 0.30088426603283897,
+      "bic": -1482.06,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9798618308996642
+      ],
+      "param_boundary": [
+        "n1=0.9799"
+      ]
+    },
+    {
+      "tag": "C52",
+      "dt": 97.25,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.288,
+      "rwp_w_raw": 0.2879840070458024,
+      "bic": -1492.75,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9787766432406633
+      ],
+      "param_boundary": [
+        "n1=0.9788"
+      ]
+    },
+    {
+      "tag": "C53",
+      "dt": 64.37,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.959,
+      "rwp_w_raw": 0.9591768272237924,
+      "bic": -1199.18,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9800435806453162
+      ],
+      "param_boundary": [
+        "n1=0.9800"
+      ]
+    },
+    {
+      "tag": "C54",
+      "dt": 118.83,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.307,
+      "rwp_w_raw": 0.3066743095814369,
+      "bic": -1477.41,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9888961569723995
+      ],
+      "param_boundary": [
+        "n1=0.9889"
+      ]
+    },
+    {
+      "tag": "C55",
+      "dt": 100.93,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.327,
+      "rwp_w_raw": 0.3271219580733928,
+      "bic": -1461.66,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9891522832105603
+      ],
+      "param_boundary": [
+        "n1=0.9892"
+      ]
+    },
+    {
+      "tag": "C56",
+      "dt": 69.47,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.887,
+      "rwp_w_raw": 0.8870435845605531,
+      "bic": -1218.26,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9868512010570708
+      ],
+      "param_boundary": [
+        "n1=0.9869"
+      ]
+    },
+    {
+      "tag": "C57",
+      "dt": 108.75,
+      "n_cand": 21,
+      "n_unc": 1,
+      "n_nan_bic": 9,
+      "rwp_w": 0.273,
+      "rwp_w_raw": 0.2734771131536567,
+      "bic": -1510.17,
+      "chosen": "V-K1-RC",
+      "winner": "V-K1-RC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 12,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [],
+      "param_boundary": []
+    },
+    {
+      "tag": "C58",
+      "dt": 115.46,
+      "n_cand": 23,
+      "n_unc": 1,
+      "n_nan_bic": 7,
+      "rwp_w": 0.916,
+      "rwp_w_raw": 0.9157932043781101,
+      "bic": -1215.28,
+      "chosen": "V-K1-RC",
+      "winner": "V-K1-RC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 12,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [],
+      "param_boundary": []
+    },
+    {
+      "tag": "C59",
+      "dt": 64.46,
+      "n_cand": 26,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 0.292,
+      "rwp_w_raw": 0.2923278474765692,
+      "bic": -1479.49,
+      "chosen": "V-K2-ZARC-RC",
+      "winner": "V-K2-ZARC-RC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9512669473836028
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C60",
+      "dt": 35.69,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.276,
+      "rwp_w_raw": 0.27634124303211105,
+      "bic": -1488.41,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9812169141407515,
+        0.9999999999999999
+      ],
+      "param_boundary": [
+        "n1=0.9812",
+        "n2=1.0000"
+      ]
+    },
+    {
+      "tag": "C61",
+      "dt": 61.43,
+      "n_cand": 28,
+      "n_unc": 0,
+      "n_nan_bic": 2,
+      "rwp_w": 0.312,
+      "rwp_w_raw": 0.3122730718954086,
+      "bic": -1458.58,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.800618409375637,
+        0.9913581793611327
+      ],
+      "param_boundary": [
+        "n2=0.9914"
+      ]
+    },
+    {
+      "tag": "C62",
+      "dt": 47.09,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 0.264,
+      "rwp_w_raw": 0.2636016471480377,
+      "bic": -1499.93,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8510707115870016,
+        0.98225945228892
+      ],
+      "param_boundary": [
+        "n2=0.9823"
+      ]
+    },
+    {
+      "tag": "C63",
+      "dt": 60.34,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.29,
+      "rwp_w_raw": 0.29008968549936615,
+      "bic": -1486.17,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K1-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9795333315294017
+      ],
+      "param_boundary": [
+        "n1=0.9795"
+      ]
+    },
+    {
+      "tag": "C64",
+      "dt": 40.75,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 0.307,
+      "rwp_w_raw": 0.3067451500964426,
+      "bic": -1458.14,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8508758057723709,
+        0.9484644688054884
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C65",
+      "dt": 77.88,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 5.114,
+      "rwp_w_raw": 5.113813372818872,
+      "bic": -795.62,
+      "chosen": "V-K1-RC",
+      "winner": "V-K1-RC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 12,
+      "n_starts_planned": 12,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [],
+      "param_boundary": []
+    },
+    {
+      "tag": "C66",
+      "dt": 106.51,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.282,
+      "rwp_w_raw": 0.2824785146354616,
+      "bic": -1497.46,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9800870312395065
+      ],
+      "param_boundary": [
+        "n1=0.9801"
+      ]
+    },
+    {
+      "tag": "C67",
+      "dt": 110.49,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 0.323,
+      "rwp_w_raw": 0.32324626533683243,
+      "bic": -1464.57,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9604401798445596
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "C68",
+      "dt": 97.72,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 0.959,
+      "rwp_w_raw": 0.9588617437755588,
+      "bic": -1199.26,
+      "chosen": "V-K1-ZARC",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9589710577127345
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "1",
+      "dt": 45.02,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 0.413,
+      "rwp_w_raw": 0.41260178037928386,
+      "bic": -1385.8,
+      "chosen": "V-K2-ZARC-W",
+      "winner": "V-K2-ZARC-W",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 4,
+      "n_starts_planned": 4,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7495562601252493,
+        0.853624888705966
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-0.8V",
+      "dt": 74.2,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 1.64,
+      "rwp_w_raw": 1.640176213893108,
+      "bic": -1053.87,
+      "chosen": "N-nested2-R",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": {
+        "ok": false,
+        "model": "N-nested2-R",
+        "rwp_w": 1.64,
+        "best": 0.705,
+        "ratio": 2.33,
+        "mid_flank": {
+          "model": "T18_bmdrt_nested3",
+          "mid": 0.473,
+          "mid_own": 1.158,
+          "mid_ratio": 2.45,
+          "rwp_w": 0.705,
+          "gap": 0.935
+        },
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7319093922010097,
+        0.8368367228743256
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-0.9V",
+      "dt": 52.04,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 1.463,
+      "rwp_w_raw": 1.4625143487047474,
+      "bic": -1072.23,
+      "chosen": "P-3branch",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": {
+        "ok": false,
+        "model": "P-3branch",
+        "rwp_w": 1.463,
+        "best": 0.801,
+        "ratio": 1.83,
+        "mid_flank": {
+          "model": "V-K3-ZARC",
+          "mid": 0.431,
+          "mid_own": 1.301,
+          "mid_ratio": 3.02,
+          "rwp_w": 1.008,
+          "gap": 0.455
+        },
+        "gate": "mid"
+      },
+      "state": "C",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7270479567767887,
+        0.7445186890825006
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-1.0V",
+      "dt": 58.79,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 3.205,
+      "rwp_w_raw": 3.204524494278966,
+      "bic": -900.05,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K3-ZARC-W",
+      "adopt": {
+        "ok": false,
+        "model": "V-K1-ZARC-W",
+        "rwp_w": 3.205,
+        "best": 1.698,
+        "ratio": 1.89,
+        "mid_flank": null,
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 7,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7195135627843529
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-1.1V",
+      "dt": 28.52,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.329,
+      "rwp_w_raw": 1.3294745733315203,
+      "bic": -1095.5,
+      "chosen": "P-3branch",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": {
+        "ok": false,
+        "model": "P-3branch",
+        "rwp_w": 1.329,
+        "best": 0.425,
+        "ratio": 3.13,
+        "mid_flank": null,
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.543752604094705,
+        0.8617733208341173
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-1.2V",
+      "dt": 67.69,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 1.332,
+      "rwp_w_raw": 1.3315748090128734,
+      "bic": -1104.72,
+      "chosen": "V-K2-ZARC",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.5601994537836115,
+        0.54732185903482
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-OER-1.3V",
+      "dt": 65.63,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 2.192,
+      "rwp_w_raw": 2.1921667117970127,
+      "bic": -987.89,
+      "chosen": "N-nested1-Ws",
+      "winner": "V-K1-ZARC-Ws",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.4479533796166296
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-1V",
+      "dt": 47.18,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 3.207,
+      "rwp_w_raw": 3.2066686722370252,
+      "bic": -895.08,
+      "chosen": "V-K1-ZARC-Ws",
+      "winner": "V-K3-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 10,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.6368877256518934
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0005mA",
+      "dt": 33.83,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 29.046,
+      "rwp_w_raw": 29.045690892634873,
+      "bic": -326.25,
+      "chosen": "T17_bmdrt_nested1",
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 10,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.5901985013236516
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0005mA_clean",
+      "dt": 33.78,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": null,
+      "rwp_w_raw": null,
+      "bic": null,
+      "chosen": null,
+      "winner": "V-K1-ZARC",
+      "adopt": null,
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": null,
+      "n_starts_planned": null,
+      "best_converged": null,
+      "n_unconv": null,
+      "fitted_n": [],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0050mA",
+      "dt": 47.03,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 27.914,
+      "rwp_w_raw": 27.914259848439116,
+      "bic": -344.59,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.6704123496830661
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0100mA",
+      "dt": 29.9,
+      "n_cand": 26,
+      "n_unc": 0,
+      "n_nan_bic": 4,
+      "rwp_w": 28.101,
+      "rwp_w_raw": 28.101085135879377,
+      "bic": -343.1,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-4branch",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7255964116084478
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0150mA",
+      "dt": 45.45,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 27.696,
+      "rwp_w_raw": 27.695971535729797,
+      "bic": -346.35,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.7747782313348426
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0200mA",
+      "dt": 35.9,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 27.947,
+      "rwp_w_raw": 27.947143224586878,
+      "bic": -344.33,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8363897677878391
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0350mA",
+      "dt": 34.41,
+      "n_cand": 23,
+      "n_unc": 0,
+      "n_nan_bic": 7,
+      "rwp_w": 27.719,
+      "rwp_w_raw": 27.719369875713017,
+      "bic": -346.16,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "adopt": {
+        "ok": false,
+        "model": "V-K1-ZARC",
+        "rwp_w": 27.719,
+        "best": 15.445,
+        "ratio": 1.79,
+        "mid_flank": null,
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9318259632347252
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0500mA",
+      "dt": 22.44,
+      "n_cand": 21,
+      "n_unc": 0,
+      "n_nan_bic": 9,
+      "rwp_w": 19.968,
+      "rwp_w_raw": 19.96792515453786,
+      "bic": -396.04,
+      "chosen": "P-4branch",
+      "winner": "P-3branch",
+      "adopt": {
+        "ok": false,
+        "model": "P-4branch",
+        "rwp_w": 19.968,
+        "best": 15.429,
+        "ratio": 1.29,
+        "mid_flank": {
+          "model": "P-3branch",
+          "mid": 5.314,
+          "mid_own": 15.678,
+          "mid_ratio": 2.95,
+          "rwp_w": 15.429,
+          "gap": 4.539
+        },
+        "gate": "mid"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [],
+      "param_boundary": []
+    },
+    {
+      "tag": "2EMC1-1_0670mA",
+      "dt": 33.66,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 30.568,
+      "rwp_w_raw": 30.567708581522336,
+      "bic": -324.25,
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "adopt": {
+        "ok": false,
+        "model": "V-K1-ZARC",
+        "rwp_w": 30.568,
+        "best": 15.955,
+        "ratio": 1.92,
+        "mid_flank": null,
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 8,
+      "n_starts_planned": 8,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9999999999999943
+      ],
+      "param_boundary": [
+        "n1=1.0000"
+      ]
+    },
+    {
+      "tag": "2EMC1-1_0750mA",
+      "dt": 43.02,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 33.257,
+      "rwp_w_raw": 33.25668201114222,
+      "bic": -300.64,
+      "chosen": "N-nested1-W",
+      "winner": "P-3branch",
+      "adopt": {
+        "ok": false,
+        "model": "N-nested1-W",
+        "rwp_w": 33.257,
+        "best": 18.495,
+        "ratio": 1.8,
+        "mid_flank": {
+          "model": "T16_bmdrt_nested2",
+          "mid": 5.58,
+          "mid_own": 13.748,
+          "mid_ratio": 2.46,
+          "rwp_w": 32.235,
+          "gap": 1.021
+        },
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 11,
+      "n_starts_planned": 11,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.9999999999798046
+      ],
+      "param_boundary": [
+        "n1=1.0000"
+      ]
+    },
+    {
+      "tag": "MoO3-环氧化-0.7V",
+      "dt": 60.75,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 5.1,
+      "rwp_w_raw": 5.099689368814186,
+      "bic": -781.88,
+      "chosen": "N-nested1-Ws",
+      "winner": "V-K3-ZARC",
+      "adopt": {
+        "ok": false,
+        "model": "N-nested1-Ws",
+        "rwp_w": 5.1,
+        "best": 2.27,
+        "ratio": 2.25,
+        "mid_flank": {
+          "model": "V-K3-ZARC",
+          "mid": 1.191,
+          "mid_own": 4.202,
+          "mid_ratio": 3.53,
+          "rwp_w": 2.27,
+          "gap": 2.829
+        },
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": false,
+      "n_starts_used": 10,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 3,
+      "fitted_n": [
+        0.7393575199620022
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-0.8V",
+      "dt": 79.87,
+      "n_cand": 23,
+      "n_unc": 1,
+      "n_nan_bic": 7,
+      "rwp_w": 1.707,
+      "rwp_w_raw": 1.706646779175151,
+      "bic": -1048.98,
+      "chosen": "V-K1-ZARC-Ws",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": null,
+      "state": "A",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 10,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.8604897144140373
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-0.9V",
+      "dt": 69.89,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 2.279,
+      "rwp_w_raw": 2.2787171486167876,
+      "bic": -973.64,
+      "chosen": "V-K2-ZARC",
+      "winner": "V-K2-ZARC",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.846043379798446,
+        0.45676170757461665
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-1.1V",
+      "dt": 41.3,
+      "n_cand": 22,
+      "n_unc": 0,
+      "n_nan_bic": 8,
+      "rwp_w": 1.974,
+      "rwp_w_raw": 1.9735498933738753,
+      "bic": -1018.33,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K3-ZARC",
+      "adopt": {
+        "ok": false,
+        "model": "V-K1-ZARC-W",
+        "rwp_w": 1.974,
+        "best": 0.801,
+        "ratio": 2.46,
+        "mid_flank": {
+          "model": "V-K3-ZARC",
+          "mid": 0.782,
+          "mid_own": 1.7,
+          "mid_ratio": 2.17,
+          "rwp_w": 0.812,
+          "gap": 1.162
+        },
+        "gate": "rwp"
+      },
+      "state": "C",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.657370486987507
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-1.2V",
+      "dt": 37.89,
+      "n_cand": 24,
+      "n_unc": 0,
+      "n_nan_bic": 6,
+      "rwp_w": 1.334,
+      "rwp_w_raw": 1.3335255893805786,
+      "bic": -1104.37,
+      "chosen": "V-K2-ZARC",
+      "winner": "T18_bmdrt_nested3",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 5,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.5657111800868094,
+        0.7018288088192836
+      ],
+      "param_boundary": []
+    },
+    {
+      "tag": "MoO3-环氧化-1.3V",
+      "dt": 48.66,
+      "n_cand": 25,
+      "n_unc": 0,
+      "n_nan_bic": 5,
+      "rwp_w": 1.78,
+      "rwp_w_raw": 1.7798981035316586,
+      "bic": -1043.53,
+      "chosen": "V-K1-ZARC-W",
+      "winner": "V-K3-ZARC-Ws",
+      "adopt": null,
+      "state": "B",
+      "early_stop_triggered": true,
+      "n_starts_used": 4,
+      "n_starts_planned": 7,
+      "best_converged": true,
+      "n_unconv": 0,
+      "fitted_n": [
+        0.4551933542875535
+      ],
+      "param_boundary": []
+    }
+  ]
+}

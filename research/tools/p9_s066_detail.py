@@ -37,8 +37,12 @@ def main(argv=None):
                                                      if isinstance(v, (bool, int)) and k != 'confidence'},
                first_pool=sel, first=dict(why=why))
     t0 = time.time()
-    # 首轮：reproduce
-    r0 = fit_spectrum(f, zre, zim, models=sel)
+    # 批次划分（Stage B：核心 13 + 哨兵 3 / 低优先级 4）
+    pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
+    out['pool'] = pool; out['batch1'] = b1; out['batch2'] = b2
+    out['pool_sizes'] = dict(pool=len(pool), b1=len(b1), b2=len(b2))
+    # 首轮：reproduce（Stage B：seed_basis=pool，与生产 fit_spectrum_auto 同口径）
+    r0 = fit_spectrum(f, zre, zim, models=sel, seed_basis=pool)
     out['first'].update(chosen=r0['chosen'], state=(r0['dec'] or {}).get('state'),
                         rwp_w=(r0['fits'].get(r0['chosen']) or {}).get('rwp_w'))
     out['first']['fits'] = {m: dict(rwp_w=round(float(v['rwp_w']), 4) if v.get('rwp_w') is not None else None,
@@ -48,9 +52,6 @@ def main(argv=None):
     out['need_escalate'] = dict(esc=esc, why=ewhy, meta={k: emeta.get(k) for k in
                                                         ('state','rwp','thr','k','noise','why','veto')})
     out['need_escalate']['meta']['resid'] = emeta.get('resid')
-    pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
-    out['pool'] = pool; out['batch1'] = b1; out['batch2'] = b2
-    out['pool_sizes'] = dict(pool=len(pool), b1=len(b1), b2=len(b2))
     # 批一
     rb1 = fit_spectrum(f, zre, zim, models=b1, prefit=r0['fits'], seed_basis=pool)
     dec1 = rb1['dec'] or {}
@@ -65,10 +66,11 @@ def main(argv=None):
                                            hard=[str(x) for x in ((dec1.get('gates') or {}).get(m) or {}).get('hard', [])]
                                            if isinstance((dec1.get('gates') or {}).get(m), dict) else [])
                                    for m, v in rb1['fits'].items()})
+    _sent = tuple(m for m in fr.SENTINEL_MODELS if m in set(pool))
     ok, fail, sm = fr.early_stop_check(rb1, ft, first=dict(
         state=emeta.get('state'), chosen=r0['chosen'], rwp=emeta.get('rwp')),
-        first_pool=sel)
-    out['early_stop'] = dict(ok=ok, fail=fail, meta=sm)
+        first_pool=sel, sentinels=_sent)
+    out['early_stop'] = dict(ok=ok, fail=fail, meta=sm, sentinels=list(_sent))
     # 批二（对完整池重跑，prefit 批一）
     # 用 full pool 而不是 batch2 only，是为了取到最终池内全部逐模型表
     rb2 = fit_spectrum(f, zre, zim, models=pool, prefit=rb1['fits'], seed_basis=pool)

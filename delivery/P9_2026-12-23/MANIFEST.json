@@ -1,0 +1,182 @@
+{
+ "generated": "2026-12-23 14:55:05",
+ "n_files": 35,
+ "total_bytes": 1702510,
+ "files": [
+  {
+   "path": "01_report/COMMIT_SHAS.md",
+   "bytes": 3672,
+   "sha1": "affb47f86b1a4c02ca609b98f189ccae45e076a3"
+  },
+  {
+   "path": "01_report/P9_ACCEPTANCE_2026-12-23.md",
+   "bytes": 12582,
+   "sha1": "049ac3940508b616c6175f877dad88784699d0e0"
+  },
+  {
+   "path": "01_report/P9_FINAL_REVIEW_2026-12-23.md",
+   "bytes": 11542,
+   "sha1": "9879cb10d83966ff6be64ac12054004daf9e21b4"
+  },
+  {
+   "path": "01_report/P9_PRODUCTION_CONFIG_AND_THRESHOLDS.md",
+   "bytes": 14229,
+   "sha1": "0d55cf1080e53bbeca60f38cffe8afbd6802ce2d"
+  },
+  {
+   "path": "01_report/P9_TASK_BOOK_2026-12-23.md",
+   "bytes": 7462,
+   "sha1": "9d1cef3aab5765c6a050735d2cabf517cece9aad"
+  },
+  {
+   "path": "02_regression_data/delivery_metrics.json",
+   "bytes": 13766,
+   "sha1": "ac7c93b4747b0906a6420a44f2f5c0d52da80511"
+  },
+  {
+   "path": "02_regression_data/per_spectrum_analysis.md",
+   "bytes": 6749,
+   "sha1": "70ec9fcb21eb11e76441f668e41542b88ad0043a"
+  },
+  {
+   "path": "02_regression_data/README.md",
+   "bytes": 5174,
+   "sha1": "f13af261ced1644c56c735c060f3d934e147404e"
+  },
+  {
+   "path": "02_regression_data/route_auto_gaps20.json",
+   "bytes": 21669,
+   "sha1": "f9a6e353e9a0731c2b05201f7bd3dddbf6f9dd92"
+  },
+  {
+   "path": "02_regression_data/route_auto_gaps20_p9.json",
+   "bytes": 70519,
+   "sha1": "51e8c35e0e81cd5809dee5055a5f2ddf26115aaa"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22.json",
+   "bytes": 138935,
+   "sha1": "b9966545fdaf4ccc9a846a4156afaa682ac569f0"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22_p9.json",
+   "bytes": 189096,
+   "sha1": "6fc4b41f784b1133dc3ad420d38654589a4f3b16"
+  },
+  {
+   "path": "02_regression_data/route_auto_real22_p9_rollback_ab.json",
+   "bytes": 138938,
+   "sha1": "3525a254a822337ef01339464f240e665d0fe2c9"
+  },
+  {
+   "path": "02_regression_data/route_auto_synth140.json",
+   "bytes": 137822,
+   "sha1": "d56415bc5b0f9b8df5bc82c631521b31cf0b4b30"
+  },
+  {
+   "path": "02_regression_data/route_auto_synth140_p9.json",
+   "bytes": 462043,
+   "sha1": "41623f34fb8d88ae2e50843ce85d14eced87c279"
+  },
+  {
+   "path": "03_early_stop_code/fit_cache.py",
+   "bytes": 10759,
+   "sha1": "6358c50a0620c41b25f812b49e26aa9cbf79ffce"
+  },
+  {
+   "path": "03_early_stop_code/fit_route.py",
+   "bytes": 58807,
+   "sha1": "b1a3e6fba4fa26932ab5e6269aa1d3f092596999"
+  },
+  {
+   "path": "03_early_stop_code/fit_route_p9_blocks.py.txt",
+   "bytes": 37351,
+   "sha1": "bed3c83f69bd2724b4113daa7680f4d866171fe5"
+  },
+  {
+   "path": "03_early_stop_code/pool_and_batches.json",
+   "bytes": 5341,
+   "sha1": "b82588e513d1c0908a78abc184708ddc74fc1bc0"
+  },
+  {
+   "path": "03_early_stop_code/POOL_AND_BATCHES.md",
+   "bytes": 6094,
+   "sha1": "66fdef5893f9910f32d829fea94a39d10b17961b"
+  },
+  {
+   "path": "03_early_stop_code/README.md",
+   "bytes": 6810,
+   "sha1": "87349989dd5ca9b327e7df80c8def2723e0c49b5"
+  },
+  {
+   "path": "03_early_stop_code/test_route.py",
+   "bytes": 57526,
+   "sha1": "4673d0855357cd54fd6e87b0dcd5ed5301ec0652"
+  },
+  {
+   "path": "04_supplementary/8deg_sensitivity_scan.md",
+   "bytes": 4322,
+   "sha1": "201622b774098d5edd07c28fc4cd377e0b4800a4"
+  },
+  {
+   "path": "04_supplementary/bench_101_baseline_report_2026-12-12.md",
+   "bytes": 5272,
+   "sha1": "3ef3cd542a41d35a07ab2cff43724a4bc32e7c37"
+  },
+  {
+   "path": "04_supplementary/bench_101_refresh.json",
+   "bytes": 67981,
+   "sha1": "a86a711780745f95ed6659314d8dfa4f2bdf1cbd"
+  },
+  {
+   "path": "04_supplementary/bench_101_refresh_legacy30.json",
+   "bytes": 65493,
+   "sha1": "b2170dd01ad9c62f96915e90dac59a5833cebf14"
+  },
+  {
+   "path": "04_supplementary/bench_101_refresh_report.md",
+   "bytes": 12550,
+   "sha1": "6459cfbf23fc6d185f5eb24581167b4cd37d4d50"
+  },
+  {
+   "path": "04_supplementary/p9_8deg_scan.json",
+   "bytes": 6594,
+   "sha1": "4217558c33943c9a568e1b129a5cf12c7f0c1536"
+  },
+  {
+   "path": "04_supplementary/p9_early_stop_verify.json",
+   "bytes": 43453,
+   "sha1": "52a845e6408dd77c3f3a2e961aea5701b85b0250"
+  },
+  {
+   "path": "04_supplementary/p9_early_stop_verify_gaps.json",
+   "bytes": 11110,
+   "sha1": "5f411c7cabcb18ec80f7fc5540bf0c55c0755117"
+  },
+  {
+   "path": "04_supplementary/real22_model_selection_changes.json",
+   "bytes": 35428,
+   "sha1": "13a5c897c7e23a69d8bf79bc8ef29d976772da6f"
+  },
+  {
+   "path": "04_supplementary/real22_model_selection_changes.md",
+   "bytes": 9102,
+   "sha1": "78e74b2194d2970051340efb017598cf259ff800"
+  },
+  {
+   "path": "04_supplementary/S066_batch1_batch2_detail.json",
+   "bytes": 11620,
+   "sha1": "79dfca841196bbd53fd36994ae9d3439e70d0ac1"
+  },
+  {
+   "path": "04_supplementary/S066_batch1_batch2_detail.md",
+   "bytes": 5911,
+   "sha1": "344440e8206c8efdc6db2c1d68e10ca4e9e19261"
+  },
+  {
+   "path": "README.md",
+   "bytes": 6788,
+   "sha1": "076bcdb5325a3da74c2b7f2fa1af8654d4e35d1f"
+  }
+ ]
+}

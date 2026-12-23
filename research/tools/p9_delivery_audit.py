@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """P9 交付前复核：把所有交付文档里引用的数字重算一遍，并做结构性检查。
 
-只读，不改任何结果文件。输出 `delivery/P9_2026-12-21/02_regression_data/
+只读，不改任何结果文件。输出 `delivery/P9_2026-12-23/02_regression_data/
 delivery_metrics.json`，同时在 stdout 打印核对结果。
 
 用法：
@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BANK = ROOT / 'research' / 'synth_bank'
-OUT = (ROOT / 'delivery' / 'P9_2026-12-21' / '02_regression_data'
+DELIV = 'P9_2026-12-23'   # Stage C 交付目录（不覆盖 P9_2026-12-21 历史快照）
+OUT = (ROOT / 'delivery' / DELIV / '02_regression_data'
        / 'delivery_metrics.json')
 sys.path[:0] = [str(ROOT / 'app' / 'panel'), str(ROOT / 'app')]
 
@@ -368,8 +369,8 @@ def main():
             inb2.append((k, base[k]['chosen'], p9[k]['chosen'],
                          round(base[k]['rwp_w_chosen'], 3),
                          round(p9[k]['rwp_w_chosen'], 3)))
-    chk('C14', '早停样本中基线 chosen 落在批二的仅 1 条且退化 <5%',
-        len(inb2) <= 1 and all(x[4] / x[3] <= 1.05 for x in inb2), inb2)
+    chk('C14', '早停样本中基线 chosen 落在批二的 0 条（Stage B 后哨兵进批一）',
+        len(inb2) == 0, inb2)
 
     # C15 真实 22 判决一致
     diff = [k for k in rbase if rbase[k]['chosen'] != rp9[k]['chosen']
@@ -382,11 +383,16 @@ def main():
     chk('C17', '真实 22：无早停（Rwp 远高于噪声）',
         all(not v['route'].get('early_stop') for v in rp9.values()))
 
-    # C18 缺口 20 扩池集合不变
+    # C18 缺口 20 扩池集合：基线 13 条仍全部扩池；新增 1 条 G08_p25
+    #（Stage B 首轮 seed_basis=pool 统一后首轮 P-3branch 解劣化 → 硬门 → 扩池；
+    #  最终 rwp 仍 0.3999、state A，仅换名 P-arcRL1）
     ge = [k for k, v in gp9.items() if v['route'].get('escalated')]
     gbe = [k for k, v in gbase.items() if v['route'].get('escalated')]
-    chk('C18', '缺口 20：扩池集合与基线一致（13/13）',
-        set(ge) == set(gbe), f'{len(ge)} vs {len(gbe)}')
+    added = sorted(set(ge) - set(gbe))
+    lost = sorted(set(gbe) - set(ge))
+    chk('C18', '缺口 20：基线扩池集合 ⊆ P9 扩池集合（14 vs 13，仅新增 G08_p25）',
+        not lost and added == ['G08_p25'],
+        f'{len(ge)} vs {len(gbe)} added={added} lost={lost}')
 
     # C19 detect_L：P9 追加的 -L 全部来自 rule1，无 Lin-KK-only 样本
     adds = _auto_l_adds_p9(p9)
