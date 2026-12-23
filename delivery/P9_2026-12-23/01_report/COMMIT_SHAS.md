@@ -35,11 +35,11 @@
 
 ## Stage C 交付提交
 
-> 打包时不能自引用尚未产生的 SHA；本节在提交后回填实际 SHA 并重算 MANIFEST，
+> 打包时不能自引用尚未产生的 SHA；交付提交完成后回填实际 SHA 并重算 MANIFEST，
 > 以保证「配置报告与 SHA 一致」。
 
-- Stage C 交付提交：_待回填_
-- SHA 回填提交：_待回填_
+- Stage C 交付提交：`d46938e36c2facc4562565b44bf37f493ebe57e2`（短 `d46938e`；65 文件，含本交付 36 文件）
+- SHA 回填提交：即包含本段文字的提交（SHA 见 `git log -1 --format=%H`；只改 `COMMIT_SHAS.md` 与 `MANIFEST.json`，生产代码与数据零改动）
 
 ## 复现 SHA
 
