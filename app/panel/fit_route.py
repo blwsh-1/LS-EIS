@@ -1107,6 +1107,8 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         route['search_scope'] = 'first_only'
         route['search_complete'] = False
         route['unrun_models'] = [m for m in _pl if m not in _ran0]
+        # Stage D1：C 态归因结构化标记（只读元数据，不改判决与数值）
+        route['diagnostics'] = dec.get('diagnostics')
         if dec.get('reason'):
             _vw = meta.get('veto') or []
             dec['reason'] = ('指纹路由：首轮 %d 候选（%s），状态 %s、Rwp %s%%'
@@ -1224,6 +1226,8 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         if isinstance(_f, dict) and _f.get('prefit'))
     dec2 = _fin.get('dec') or {}
     route.update(esc_chosen=ch_fin, esc_state=dec2.get('state'))
+    # Stage D1：C 态归因结构化标记（只读元数据，不改判决与数值）
+    route['diagnostics'] = dec2.get('diagnostics')
     dec2['route'] = route
     if dec2.get('reason'):
         _b2txt = ('批一后早停（%s），未跑批二' % ('；'.join(stop_fail) or '-')

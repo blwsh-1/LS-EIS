@@ -165,6 +165,54 @@ def test_export_state_and_notes():
     assert tabs2[0]['rows'][0][h2.index('state')] in ('A', 'B', 'C', 'D')
 
 
+def test_diagnostics_window_and_parameter_flags():
+    """Stage D1：窗口不足与参数不可辨识可同时成立，不误判为模型失配。"""
+    ad = dict(ok=False, model='P-par2-W', rwp_w=4.10, best=2.14, ratio=1.91)
+    gates = {
+        'P-par2-W': dict(hard=[], warn=['参数强相关（C2↔C1 ρ=1.0000）',
+                                       '近优多解（2 簇参数不同的解）']),
+        'P-3arcRL': dict(hard=['R1 标准误 ±60%（该电阻不可辨识）',
+                               '弧尾外推（最慢过程峰位 0.0315 Hz < f_min/2=0.05 Hz）']),
+    }
+    dec = dict(chosen='P-par2-W', winner='P-par2-W', adopt=ad, gates=gates,
+               ranking=[_row('P-3arcRL', -969.3, '剔除：弧尾外推'),
+                        _row('P-par2-W', -825.2, '采纳')])
+    r = fd.result_state(dec)
+    assert r['state'] == 'C'
+    d = r['diagnostics']
+    assert d['window_insufficient'] is True
+    assert d['tail_extrapolation_rejected'] is True
+    assert d['parameter_nonidentifiable'] is True
+    assert d['fit_quality_insufficient'] is False
+    assert d['model_mismatch_suspected'] is False
+    assert d['window_note'] and '0.003 Hz' in d['window_note']
+    # 不得改变原有四态与集合字段
+    assert r['admissible'] == ['P-par2-W'] and r['equivalent'] == []
+
+
+def test_diagnostics_mismatch_and_a_state():
+    """无可解释硬门时标记 model_mismatch_suspected；A 态全 False。"""
+    ad = dict(ok=False, model='V-K1-RC', rwp_w=34.39, best=2.27, ratio=15.2)
+    dec = dict(chosen='V-K1-RC', winner='V-K1-RC', adopt=ad,
+               gates={'V-K1-RC': dict(hard=[], warn=[])},
+               ranking=[_row('V-K1-RC', -100.0, '采纳')])
+    r = fd.result_state(dec)
+    assert r['state'] == 'C'
+    d = r['diagnostics']
+    assert d['model_mismatch_suspected'] is True
+    assert not (d['window_insufficient'] or d['parameter_nonidentifiable']
+                or d['fit_quality_insufficient'] or d['tail_extrapolation_rejected'])
+    assert d['window_note'] is None
+    clean = fd.result_state(dict(
+        chosen='V-K1-ZARC', winner='V-K1-ZARC',
+        gates={'V-K1-ZARC': dict(hard=[], warn=[])},
+        ranking=[_row('V-K1-ZARC', 100.0, '采纳')]))
+    assert clean['state'] == 'A'
+    assert all(v is False for k, v in clean['diagnostics'].items()
+               if k != 'window_note')
+    assert clean['diagnostics']['window_note'] is None
+
+
 if __name__ == '__main__':
     for _n, _f in list(globals().items()):
         if _n.startswith('test_') and callable(_f):

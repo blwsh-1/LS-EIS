@@ -714,6 +714,98 @@ STATE_LABELS = {
 STATE_EQUIV_DBIC = 6.0
 
 
+def _diagnostics(dec, state):
+    """Stage D1：C 态归因的结构化标记（非互斥；只读，不改任何判决）。
+
+    从现有 gates.hard / gates.warn / adopt / ranking 推导，零额外拟合。
+    五个标记允许同时成立，避免把「数据窗不足」与「模型失配」混为一谈：
+
+      window_insufficient         关键弛豫过程可能位于测量窗口外（弧尾外推硬门）
+      tail_extrapolation_rejected 窗口外推风险剔掉了比 chosen 更优的候选
+      parameter_nonidentifiable   参数标准误/贴界/强相关/多起点不稳
+      fit_quality_insufficient    优化未收敛或 Rs 偏差等拟合质量问题
+      model_mismatch_suspected    上述原因均无法解释的 C 态（疑似候选库失配）
+
+    window_note：window_insufficient 为真时给出频段扩展提示；0.01 Hz 不是
+    保证充分的固定下限（应结合特征频率与低频稳定性验证）。
+    """
+    gates = dec.get('gates') if isinstance(dec.get('gates'), dict) else {}
+    hard_all = []
+    for g in gates.values():
+        if isinstance(g, dict):
+            hard_all.extend(str(x) for x in (g.get('hard') or []))
+    g_ch = gates.get(dec.get('chosen'))
+    hard_ch = [str(x) for x in ((g_ch or {}).get('hard') or [])] \
+        if isinstance(g_ch, dict) else []
+    warn_ch = [str(x) for x in ((g_ch or {}).get('warn') or [])] \
+        if isinstance(g_ch, dict) else []
+    joined_h = ' | '.join(hard_all)
+    joined_ch = ' | '.join(hard_ch + warn_ch)
+    _param_keys = ('标准误', '不可辨识', '贴界', '贴下界', '多起点不稳',
+                   '共线', '重合退化', '参数强相关', '近优多解', '条件数')
+    _fitq_keys = ('未收敛', 'Rs 偏差', '优化')
+    param = (any(k in joined_ch for k in _param_keys)
+             or (state == 'C' and any(k in joined_h for k in _param_keys)))
+    fitq = (any(k in joined_ch for k in _fitq_keys)
+            or (state == 'C' and any(k in joined_h for k in _fitq_keys)))
+    win = ('弧尾外推' in joined_h) or ('弧尾外推' in str(dec.get('reason') or ''))
+
+    # 是否存在「被弧尾外推剔掉、但排序指标优于 chosen」的候选
+    # 不向 window_note 写入具体 f_c：退化候选会给出 1e-5 Hz 之类的极端外推峰位，
+    # 与 DRT 的真实慢过程（~0.027 Hz）不符，容易误导补测决策。
+    tail_better = False
+    rows = [r for r in (dec.get('ranking') or [])
+            if isinstance(r, dict) and r.get('model')]
+    chosen = dec.get('chosen')
+    ch_val = None
+    for r in rows:
+        if r.get('model') == chosen:
+            for k in ('value', 'bic'):
+                try:
+                    ch_val = float(r[k])
+                except (TypeError, ValueError, KeyError):
+                    continue
+                if np.isfinite(ch_val):
+                    break
+            break
+    for r in rows:
+        g = gates.get(r.get('model'))
+        hs = ' | '.join(str(x) for x in ((g or {}).get('hard') or []))
+        if '弧尾外推' not in hs:
+            continue
+        if ch_val is not None:
+            for k in ('value', 'bic'):
+                try:
+                    rv = float(r[k])
+                except (TypeError, ValueError, KeyError):
+                    continue
+                if np.isfinite(rv) and rv < ch_val:
+                    tail_better = True
+                break
+
+    adopt = dec.get('adopt')
+    adopt_failed = isinstance(adopt, dict) and adopt.get('ok') is False
+    mismatch = (state == 'C' and (adopt_failed or not
+                any(isinstance(g, dict) and not g.get('hard')
+                    for g in gates.values()))
+                and not (win or param or fitq))
+
+    note = None
+    if win:
+        note = ('检测到潜在窗外弛豫过程（多个候选因弧尾外推被硬门剔除）；'
+                '建议扩展低频测量范围（常需测至约 0.003 Hz 或更低），'
+                '具体下限须结合特征频率与低频稳定性验证，'
+                '不能把 0.01 Hz 当作充分条件')
+    return dict(
+        window_insufficient=bool(win),
+        tail_extrapolation_rejected=bool(tail_better),
+        parameter_nonidentifiable=bool(param),
+        fit_quality_insufficient=bool(fitq),
+        model_mismatch_suspected=bool(mismatch),
+        window_note=note,
+    )
+
+
 def result_state(dec):
     """dec（或 /api/results 的一行旧结果）→ 四态 + 候选集合。只读，不改判决。
 
@@ -835,7 +927,8 @@ def result_state(dec):
         note = '当前模型库无法解释：没有可用的候选结果'
 
     return dict(state=state, state_label=STATE_LABELS[state],
-                state_note=note, admissible=admissible, equivalent=equivalent)
+                state_note=note, admissible=admissible, equivalent=equivalent,
+                diagnostics=_diagnostics(dec, state))
 
 
 def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
