@@ -73,8 +73,7 @@ def _worker(task):
         fits = res.get('fits') or {}
         ft = fits.get(ch) or {}
         d7 = rt.get('d7_v2') or {}
-        v2ch = d7.get('v2_chosen')
-        ft2 = fits.get(v2ch) or {}
+        pref = d7.get('preferred_simpler_model')
         return tag, dict(
             corpus=corpus, sub=sub, tag=tag,
             chosen=ch, state=dec.get('state'),
@@ -82,11 +81,10 @@ def _worker(task):
                           if ft.get('rwp_w') is not None else None),
             bic_chosen=(round(float(ft['bic']), 2)
                         if ft.get('bic') is not None else None),
-            v2_chosen=v2ch,
-            v2_rwp_w=(round(float(ft2['rwp_w']), 4)
-                      if ft2.get('rwp_w') is not None else None),
-            v2_bic=(round(float(ft2['bic']), 2)
-                    if ft2.get('bic') is not None else None),
+            chosen_model=d7.get('chosen_model'),
+            reported_state=d7.get('reported_state'),
+            preferred_simpler_model=pref,
+            cons_pref=d7.get('conservative_simplicity_preference'),
             admissible=list(dec.get('admissible') or []),
             search_complete=rt.get('search_complete'),
             early_stop=rt.get('early_stop'),

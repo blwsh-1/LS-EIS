@@ -22,8 +22,9 @@ import re
 
 import numpy as np
 
-POLICY = 'd7_v2_shadow_20261224'
-THRESHOLD = 1.8               # 本轮 Shadow 暂定操作点（非物理规律）
+POLICY = 'd7_v2_shadow_norollback_20261224'
+CONSERVATIVE_SIMPLICITY_RATIO = 1.8   # 保守简约偏好提示比例（非统计检验、不替换模型）
+THRESHOLD = CONSERVATIVE_SIMPLICITY_RATIO  # 兼容旧引用
 NEAR_TIE_DBIC = 6.0           # = fit_decide.STATE_EQUIV_DBIC
 INDUCTOR_RE = re.compile(r'^L\d*$')
 
@@ -691,11 +692,102 @@ def adoption_diagnostics(dec, fits, chosen=None, state=None):
 
 
 # ---------------------------------------------------------------------------
-# 6. 主入口：生成只读 d7_v2 报告
+# 6. 主入口：生成只读 d7_v2 报告（chosen 恒为原始 AUTO chosen，不替换）
 # ---------------------------------------------------------------------------
-def build_report(dec, fits, f, z, ft=None, route=None):
+def paired_nonL_counterpart(model):
+    """严格去 L 对应模型（仅 V-K*-L → 去掉尾部 -L）；无严格对应返回 None。"""
+    if not model or not model.endswith('-L'):
+        return None
+    cand = model[:-2]
+    return cand if cand in _all_models() else None
+
+
+def _all_models():
+    try:
+        import fit_models as fm
+        return fm.MODELS
+    except Exception:
+        return {}
+
+
+def best_nonL_admissible(dec, fits):
+    """可采纳集合里 rwp_w 最小的非 L 模型（Q19 B 组口径）。"""
+    fits = fits or {}
+    adm = [m for m in ((dec or {}).get('admissible') or [])
+           if m in fits and not model_has_inductor(m)
+           and (_fin((fits.get(m) or {}).get('rwp_w')) or 0) > 0]
+    if not adm:
+        return None
+    return min(adm, key=lambda m: float(fits[m]['rwp_w']))
+
+
+def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict):
+    """D7.3 只作用于 preferred_simpler_model（不碰 chosen，也不升 A）。
+
+    L_consistent           → None（阻止简约推荐）
+    L_cv_only/nonL_consistent → 最佳非 L（保守简约偏好仍可展示）
+    inconclusive/optimization_unstable/fold_non_discriminative/None → None
+    其中 inconclusive 另置 policy_fallback=True：仅提示“若抛开 D7.3 单按保守简约政策
+    本会偏好非 L”，此时 preferred_simpler_model 仍为 None，政策展示替代模型只放
+    available_simpler_alternative，不把“不确定”冒充成非 L 胜出。
+    """
+    v = d73_verdict or 'inconclusive'
+    if not structure_unverified_L:
+        return None, dict(reason='not_structure_unverified_L',
+                          policy_fallback=False, d73_verdict=v)
+    if v == 'L_consistent':
+        return None, dict(reason='d73_L_consistent_blocks_simple',
+                          policy_fallback=False, d73_verdict=v)
+    if v in ('L_cv_only', 'nonL_consistent'):
+        return best_nonL, dict(reason=f'd73_{v}_allows_conservative_preference',
+                               policy_fallback=False, d73_verdict=v)
+    return None, dict(reason=f'd73_{v}_no_recommendation',
+                      policy_fallback=(v == 'inconclusive'), d73_verdict=v)
+
+
+def competition_set(dec, fits, chosen, best_nonL, paired, best_excluded):
+    """竞争模型集：被排除模型显式 admissible=False，不与候选胜者混栏。"""
+    fits = fits or {}
+    gates = _gates_of(dec)
+    rows = []
+    seen = set()
+    items = [(chosen, 'chosen'), (best_nonL, 'best_nonL_admissible'),
+             (paired, 'paired_nonL_model'),
+             (best_excluded, 'best_excluded_model')]
+    for m, role in items:
+        if not m or m not in fits:
+            continue
+        adm_flag = m in set((dec or {}).get('admissible') or [])
+        # 同一模型可能承担多个角色（如 chosen 同时是 best_nonL）
+        found = next((r for r in rows if r['model'] == m), None)
+        if found is not None:
+            if role not in found['roles']:
+                found['roles'].append(role)
+            continue
+        seen.add(m)
+        g = gates.get(m) or {}
+        rows.append(dict(
+            model=m, roles=[role],
+            rwp_w=_r((fits.get(m) or {}).get('rwp_w'), 4),
+            bic=_r((fits.get(m) or {}).get('bic'), 2),
+            admissible=bool(adm_flag),
+            hard_gates=[str(x) for x in (g.get('hard') or [])][:6],
+            is_excluded=bool(not adm_flag),
+        ))
+    return rows
+
+
+def build_report(dec, fits, f, z, ft=None, route=None, d73_verdict=None):
+    """只读 Shadow 报告：不改写 dec['chosen']/state；d73_verdict 为外部可选输入。
+
+    d73_verdict：None（视为 inconclusive）或 dict(verdict=...) / str。
+    """
     dec = dec or {}
     fits = fits or {}
+    if isinstance(d73_verdict, dict):
+        d73_label = d73_verdict.get('verdict')
+    else:
+        d73_label = d73_verdict
     if ft is None:
         try:
             import fit_route as fr
@@ -711,6 +803,7 @@ def build_report(dec, fits, f, z, ft=None, route=None):
     chosen = dec.get('chosen')
     if chosen in ('NONE', ''):
         chosen = None
+    chosen_model = chosen                       # 恒为原始 chosen
     hasL = model_has_inductor(chosen) if chosen else False
     adv = advantage(dec, fits, route)
     ident = (identifiability(chosen, fits.get(chosen) or {},
@@ -718,56 +811,38 @@ def build_report(dec, fits, f, z, ft=None, route=None):
                              f=f) if chosen else None)
     sbe = selection_by_exclusion(dec, fits)
     base_state = dec.get('state') or 'D'
-    v2_chosen = chosen
-    v2_fit_state = base_state
-    action = 'none'
+    action = 'keep_original'
     flags = []
-    reasons = []
+    state_reasons = []
     structure_unverified_L = False
-    l_rollback = False
-    l_rollback_unverified = False
 
-    ratio = adv.get('best_L_vs_best_nonL_ratio_raw')
-    if ratio is None:
-        ratio = adv.get('best_L_vs_best_nonL_ratio')
+    ratio_raw = adv.get('best_L_vs_best_nonL_ratio_raw')
+    if ratio_raw is None:
+        ratio_raw = adv.get('best_L_vs_best_nonL_ratio')
+    # 1.8 只作保守简约偏好提示，不再触发模型替换
+    cons_pref = bool(
+        hasL and not ind_ev and adv.get('l_advantage_valid')
+        and ratio_raw is not None and ratio_raw < CONSERVATIVE_SIMPLICITY_RATIO)
+
+    best_nonL = best_nonL_admissible(dec, fits)
+    paired = paired_nonL_counterpart(chosen_model)
+
     if hasL and not ind_ev:
         structure_unverified_L = True
         flags.append('structure_unverified_L')
-        reasons.append('chosen_has_L_without_inductive_evidence')
-        can_roll = bool(
-            adv.get('l_advantage_valid')
-            and ratio is not None and ratio < THRESHOLD
-            and adv.get('best_nonL_model'))
-        if can_roll:
-            fb = select_nonL_chosen(dec, fits)
-            if fb and fb != chosen:
-                v2_chosen = fb
-                l_rollback = True
-                l_rollback_unverified = True
-                flags += ['l_rollback', 'l_rollback_unverified']
-                reasons.append(f'ratio={ratio:.2f}<{THRESHOLD}')
-                v2_fit_state = rollback_state(dec, fits, fb, f, z)
-                action = 'rollback_nonL'
-            else:
-                action = 'keep_L_downgraded'
-                reasons.append('no_nonL_fallback')
-        else:
-            action = 'keep_L_downgraded'
-            if not adv.get('l_advantage_valid'):
-                reasons.append('l_advantage_invalid')
-            elif ratio is not None and ratio >= THRESHOLD:
-                reasons.append(f'ratio={ratio:.2f}>={THRESHOLD}')
+        state_reasons.append('structure_unverified_L')
+        action = 'keep_original_unverified_L'
     elif hasL and ind_ev:
-        action = 'keep_L'
-        reasons.append('inductive_evidence_present')
-    else:
-        action = 'none'
+        flags.append('inductive_evidence_present')
+        state_reasons.append('inductive_evidence_present')
+    if cons_pref:
+        flags.append('conservative_simplicity_preference')
 
     if sbe.get('selection_by_exclusion'):
         flags.append('selection_by_exclusion')
-        reasons.append('winner_excluded_by_hard_gate')
+        state_reasons.append('selection_by_exclusion')
 
-    # 可辨识性弱（只影响证据等级，不触发回退）
+    # 可辨识性（只进证据轴，不触发回退）
     weak_ident = False
     if ident:
         if (ident.get('multi_start_unstable') or ident.get('near_opt_multi')
@@ -777,53 +852,93 @@ def build_report(dec, fits, f, z, ft=None, route=None):
                 or (ident.get('rel_se_Qn_max') is not None
                     and ident['rel_se_Qn_max'] > 0.5)):
             weak_ident = True
+    severe_L_unident = bool(
+        hasL and ident and (
+            ident.get('L_at_bound') is True
+            or (ident.get('rel_se_L_max') is not None
+                and ident['rel_se_L_max'] > 1.0)))
     if hasL and weak_ident:
         flags.append('l_identifiability_weak')
-        reasons.append('L_identifiability_weak')
+        state_reasons.append('L_identifiability_weak')
+    if severe_L_unident:
+        state_reasons.append('L_severely_unidentifiable')
 
+    # ---- 分轴封顶，reported_state 取最严（不因 D7.3 升级）----
+    q11_ceiling = ('B' if (structure_unverified_L or sbe.get('selection_by_exclusion'))
+                   else base_state)
+    ident_ceiling = 'C' if severe_L_unident else base_state
+    d73_ceiling = base_state            # D7.3 永不提升 A
+    # STATE_RANK 越小越好（A=0），最严封顶取 rank 最大者
+    reported_state = max(
+        [base_state, q11_ceiling, ident_ceiling, d73_ceiling],
+        key=lambda s: STATE_RANK.get(s, 3))
+    # 只记录真正把 reported_state 压到 fit_state 之下的封顶项（fit_state 已更低时不重复标）
+    if STATE_RANK.get(q11_ceiling, 3) > STATE_RANK.get(base_state, 3):
+        state_reasons.append('q11_ceiling_' + q11_ceiling)
+    if STATE_RANK.get(ident_ceiling, 3) > STATE_RANK.get(base_state, 3):
+        state_reasons.append(f'ident_ceiling_{ident_ceiling}')
+    if d73_label:
+        state_reasons.append(f'D7.3_{d73_label}')
+    state_reasons = list(dict.fromkeys(state_reasons))
+
+    pref_model, pref_info = preferred_simpler_decision(
+        structure_unverified_L, best_nonL, d73_label)
     flags = list(dict.fromkeys(flags))
-    reasons = list(dict.fromkeys(reasons))
 
-    # 证据封顶：A 在结构未验证/回退/竞争被排除时封顶 B；不改 fit_state
-    ceiling = v2_fit_state
-    if (structure_unverified_L or l_rollback_unverified
-            or sbe.get('selection_by_exclusion')):
-        if STATE_RANK.get(v2_fit_state, 3) < STATE_RANK['B']:
-            ceiling = 'B'
-    reported_state = ceiling
+    adopt_diag = adoption_diagnostics(dec, fits, chosen_model, reported_state)
+    # basis 记录 adopted 对象（这里按 reported 用的 chosen）
+    adopt_diag['basis'] = 'chosen_model'
 
-    # Q11：采纳诊断（按 v2 后的 chosen/state 口径；只读，不改判决）
-    adopt_diag = adoption_diagnostics(dec, fits, v2_chosen, v2_fit_state)
+    best_excluded = (adopt_diag.get('best_overall_excluded') or
+                     (sbe.get('excluded_candidates') or [{}])[0].get('model'))
+    cset = competition_set(dec, fits, chosen_model, best_nonL, paired,
+                           best_excluded)
 
-    # 逐候选相位残差（只给关键候选，控制体积）
-    key_models = [m for m in (chosen, adv.get('best_L_model'),
-                              adv.get('best_nonL_model'), v2_chosen)
-                  if m and m in fits]
+    key_models = [m for m in (chosen_model, adv.get('best_L_model'),
+                              adv.get('best_nonL_model'), best_nonL,
+                              best_excluded) if m and m in fits]
     key_models = list(dict.fromkeys(key_models))
     phase = {}
     for m in key_models:
         zm = (fits.get(m) or {}).get('zmodel')
         phase[m] = phase_resid(f, z, zm) if zm is not None else None
 
-    info = model_info(chosen) if chosen else dict(
+    info = model_info(chosen_model) if chosen_model else dict(
         model=None, has_inductor=False, inductor_parameter_names=[],
         inductor_count=0, inductor_location=None)
     return dict(
         policy=POLICY,
-        threshold=THRESHOLD,
+        conservative_simplicity_preference=bool(cons_pref),
+        conservative_simplicity_preference_threshold=CONSERVATIVE_SIMPLICITY_RATIO,
         action=action,
         inductive_evidence=ind_ev,
+        # 原始与 Shadow 状态（绝不改生产 dec['state']）
         fit_state=base_state,
-        v2_fit_state=v2_fit_state,
-        evidence_ceiling=ceiling,
+        q11_ceiling=q11_ceiling,
+        identifiability_ceiling=ident_ceiling,
+        d73_ceiling=d73_ceiling,
+        evidence_ceiling=reported_state,
         reported_state=reported_state,
-        state_subreason=reasons,
+        state_reasons=state_reasons,
+        state_subreason=state_reasons,
         evidence_flags=flags,
-        chosen=chosen,
-        v2_chosen=v2_chosen,
+        chosen_model=chosen_model,
+        chosen=chosen_model,
+        # 不存在的字段（不再替换模型）；保留 False 兼容旧消费者
+        l_rollback=False,
+        l_rollback_unverified=False,
+        # 简约替代模型（政策偏好）与“可用替代”分开
+        preferred_simpler_model=pref_model,
+        preferred_simpler_info=pref_info,
+        available_simpler_alternative=best_nonL,
+        # 竞争模型集
+        competition_set=cset,
+        best_nonL_admissible_model=best_nonL,
+        paired_nonL_model=paired,
+        best_excluded_model=best_excluded,
         structure_unverified_L=bool(structure_unverified_L),
-        l_rollback=bool(l_rollback),
-        l_rollback_unverified=bool(l_rollback_unverified),
+        structure_verified=bool(not structure_unverified_L),
+        cross_topology_verdict=d73_label,
         **info,
         l_advantage=adv,
         identifiability=ident,
@@ -831,7 +946,9 @@ def build_report(dec, fits, f, z, ft=None, route=None):
         adoption_diagnostics=adopt_diag,
         bode=bode_summary(f, z, ft),
         phase_resid=phase,
-        note='只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点',
+        note=('只读 Shadow：chosen_model 恒为原始 AUTO chosen，不替换；'
+              'reported_state 分轴封顶（D7.3 不升 A）；'
+              'conservative_simplicity_preference 为政策提示非统计检验'),
     )
 
 

@@ -65,8 +65,8 @@ def main():
             acts[d7.get('action')] += 1
             for fl in (d7.get('evidence_flags') or []):
                 flags[fl] += 1
-            if d7.get('v2_chosen') != r.get('chosen'):
-                chosen_chg.append([tag, r.get('chosen'), d7.get('v2_chosen'),
+            if d7.get('chosen_model') != r.get('chosen'):
+                chosen_chg.append([tag, r.get('chosen'), d7.get('chosen_model'),
                                    r.get('rwp_w_chosen'), r.get('v2_rwp_w'),
                                    d7.get('l_advantage', {}).get('best_L_vs_best_nonL_ratio')])
             if d7.get('reported_state') != r.get('state'):
@@ -74,7 +74,7 @@ def main():
                                   d7.get('v2_fit_state'), d7.get('action')])
             out['rows'].append(dict(
                 corpus=corpus, tag=tag, chosen=r.get('chosen'),
-                v2_chosen=d7.get('v2_chosen'), state=r.get('state'),
+                v2_chosen=d7.get('chosen_model'), state=r.get('state'),
                 fit_state=d7.get('fit_state'),
                 v2_fit_state=d7.get('v2_fit_state'),
                 reported_state=d7.get('reported_state'),
@@ -108,7 +108,7 @@ def main():
             t = trec.get('tset') or set()
             tr['n'] += 1
             ch = r.get('chosen')
-            v2 = (r.get('d7_v2') or {}).get('v2_chosen')
+            v2 = (r.get('d7_v2') or {}).get('chosen_model')
             st = r.get('state')
             rs = (r.get('d7_v2') or {}).get('reported_state')
             adm = set(r.get('admissible') or [])

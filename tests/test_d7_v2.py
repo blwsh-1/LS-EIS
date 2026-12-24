@@ -91,22 +91,51 @@ def _dec_and_fits(chosen='P-arcRL-mix', state='A', nonL='N-nested2-R',
     return dec, fits
 
 
-def test_advantage_validity_and_rollback():
+def test_keep_original_chosen_no_rollback():
     dec, fits = _dec_and_fits(rL=1.0, rN=1.4)
+    dec_orig = dict(dec)
     f = np.logspace(-1, 4, 41)
     z = np.ones(41, complex)
     route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
                  search_complete=True, early_stop=False)
-    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
-                          route=route)
-    assert rep['action'] == 'rollback_nonL'
-    assert rep['v2_chosen'] == 'N-nested2-R'
-    assert rep['fit_state'] == 'A'          # 原始 fit_state 不覆盖
-    assert rep['l_rollback_unverified'] is True
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0), route=route)
+    # chosen 恒为原始，不替换
+    assert rep['chosen_model'] == 'P-arcRL-mix' == rep['chosen']
+    assert rep['fit_state'] == 'A' and dec['chosen'] == 'P-arcRL-mix'
+    assert rep['l_rollback'] is False and rep['l_rollback_unverified'] is False
+    assert 'v2_chosen' not in rep
     assert rep['structure_unverified_L'] is True
-    assert rep['reported_state'] == 'B'     # A 封顶 B
+    assert rep['reported_state'] == 'B'     # 结构未验证 A→B
+    assert rep['conservative_simplicity_preference'] is True
     assert rep['l_advantage']['best_L_vs_best_nonL_ratio'] == 1.4
     assert rep['l_advantage']['l_advantage_valid'] is True
+    # D7.3 verdict 决定 preferred_simpler_model
+    assert rep['preferred_simpler_model'] is None   # inconclusive 默认不推荐
+    rep_lc = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                             route=route, d73_verdict='L_consistent')
+    assert rep_lc['preferred_simpler_model'] is None
+    assert rep_lc['reported_state'] == 'B'          # L_consistent 也不升 A
+    for v in ('L_cv_only', 'nonL_consistent'):
+        r2 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                             route=route, d73_verdict=v)
+        assert r2['preferred_simpler_model'] == 'N-nested2-R'
+    for v in ('inconclusive', 'optimization_unstable', 'fold_non_discriminative'):
+        r3 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                             route=route, d73_verdict=v)
+        assert r3['preferred_simpler_model'] is None
+        assert r3['available_simpler_alternative'] == 'N-nested2-R'
+        assert r3['preferred_simpler_info']['policy_fallback'] == (v == 'inconclusive')
+    # 非 L 模型被 selection_by_exclusion 压到 B 时也必须写进 state_reasons
+    dec_sbe = dict(dec)
+    dec_sbe.update(chosen='N-nested2-R', state='A', admissible=['N-nested2-R'])
+    fits_sbe = dict(fits)
+    fits_sbe['N-nested2-R'] = dict(fits['N-nested2-R'])
+    # 构造一个被排除候选使 sbe 为真由 sbe 自身规则决定；此处直接验证封顶 reason 一致性：
+    rep_c = d7.build_report(dict(dec, state='C'), fits, f, z, ft=dict(hf_phase=-4.0),
+                            route=route)
+    assert rep_c['reported_state'] == 'C'
+    assert 'q11_ceiling_B' not in rep_c['state_reasons']
+    assert dec == dec_orig                 # 输入 dec 未被修改
 
 
 def test_early_stop_invalid_no_rollback():
@@ -119,8 +148,7 @@ def test_early_stop_invalid_no_rollback():
                           route=route)
     assert rep['l_advantage']['l_advantage_valid'] is False
     assert 'early_stop' in rep['l_advantage']['invalid_reasons']
-    assert rep['action'] == 'keep_L_downgraded'
-    assert rep['v2_chosen'] == 'P-arcRL-mix'
+    assert rep['chosen_model'] == 'P-arcRL-mix'
     assert rep['reported_state'] == 'B'
 
 
@@ -132,11 +160,12 @@ def test_strong_advantage_keeps_L_downgraded():
                  search_complete=True, early_stop=False)
     rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-0.5),
                           route=route)
-    assert rep['action'] == 'keep_L_downgraded'
-    assert rep['v2_chosen'] == 'P-arcRL-mix'
+    assert rep['chosen_model'] == 'P-arcRL-mix'
     assert rep['structure_unverified_L'] is True
     assert rep['l_rollback'] is False
     assert rep['reported_state'] == 'B'
+    # 2.35x 强优势且无感抗证据：ratio 不触发 cons_pref，但结构仍未验证
+    assert rep['conservative_simplicity_preference'] is False
 
 
 def test_inductive_evidence_keeps_normal():
@@ -150,7 +179,8 @@ def test_inductive_evidence_keeps_normal():
     rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=30.0),
                           route=route)
     assert rep['inductive_evidence'] is True
-    assert rep['action'] == 'keep_L'
+    assert rep['chosen_model'] == 'V-K1-ZARC-L'
+    assert rep['action'] == 'keep_original'
     assert rep['structure_unverified_L'] is False
     assert rep['reported_state'] == 'A'
 
@@ -232,13 +262,13 @@ def test_ratio_raw_boundary():
                           route=route(fits))
     assert rep['l_advantage']['best_L_vs_best_nonL_ratio'] == 1.8
     assert rep['l_advantage']['best_L_vs_best_nonL_ratio_raw'] < 1.8
-    assert rep['action'] == 'rollback_nonL'
+    assert rep['conservative_simplicity_preference'] is True
     dec2, fits2 = _dec_and_fits(rL=1.0, rN=1.80004)
     rep2 = d7.build_report(dec2, fits2, f, z, ft=dict(hf_phase=-4.0),
                            route=route(fits2))
     assert rep2['l_advantage']['best_L_vs_best_nonL_ratio'] == 1.8
     assert rep2['l_advantage']['best_L_vs_best_nonL_ratio_raw'] > 1.8
-    assert rep2['action'] == 'keep_L_downgraded'
+    assert rep2['conservative_simplicity_preference'] is False
 
 
 def test_search_complete_unknown_and_pool_unknown_invalid():
@@ -250,7 +280,7 @@ def test_search_complete_unknown_and_pool_unknown_invalid():
     rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0), route=route)
     assert rep['l_advantage']['l_advantage_valid'] is False
     assert 'search_complete_unknown' in rep['l_advantage']['invalid_reasons']
-    assert rep['action'] == 'keep_L_downgraded'
+    assert rep['conservative_simplicity_preference'] is False
     route2 = dict(unrun_models=[], skipped_models=[], search_complete=True,
                   early_stop=False)          # 没有 pool_models
     rep2 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
@@ -381,3 +411,41 @@ def test_adoption_among_admissible_and_reason_class():
     assert ad['excluded_reason_class'] == 'boundary_degenerate'
     assert ad['adopt_gate_among_admissible']['ok'] is True
     assert ad['c_subreason'] == 'C_excluded_competitor_better'
+
+
+def test_competition_set_and_paired_counterpart():
+    fits = {
+        'V-K1-ZARC-L': _fit('V-K1-ZARC-L', 1.0, -120.0),
+        'V-K1-ZARC': _fit('V-K1-ZARC', 1.2, -115.0),
+        'P-3arcRL': _fit('P-3arcRL', 0.5, -200.0),
+    }
+    dec = dict(chosen='V-K1-ZARC-L', state='A', winner='P-3arcRL',
+               admissible=['V-K1-ZARC-L', 'V-K1-ZARC'], equivalent=[],
+               gates={'V-K1-ZARC-L': dict(hard=[], warn=[]),
+                      'V-K1-ZARC': dict(hard=[], warn=[]),
+                      'P-3arcRL': dict(hard=['Rs 贴下界'], warn=[])},
+               ranking=[], adopt=None)
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 search_complete=True, early_stop=False)
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=30.0), route=route)
+    assert rep['paired_nonL_model'] == 'V-K1-ZARC'
+    assert rep['preferred_simpler_model'] is None   # 有感抗证据，不推荐非 L
+    be = [r for r in rep['competition_set'] if 'best_excluded_model' in r['roles']]
+    assert len(be) == 1 and be[0]['admissible'] is False and be[0]['is_excluded']
+    assert be[0]['hard_gates'] == ['Rs 贴下界']
+    # P 族无严格去 L 对应模型
+    assert d7.paired_nonL_counterpart('P-arcRL-mix') is None
+
+
+def test_production_dec_fields_untouched():
+    dec, fits = _dec_and_fits(rL=1.0, rN=1.3)
+    before = dict(dec)
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 search_complete=True, early_stop=False)
+    d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0), route=route,
+                    d73_verdict='nonL_consistent')
+    assert dec == before

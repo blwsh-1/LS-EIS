@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "note": "Stage A d7_v2_shadow_norollback_20261224 汇总（只读）",
+    "prod_keys_checked": [
+      "chosen",
+      "state",
+      "rwp_w_chosen",
+      "bic_chosen",
+      "admissible"
+    ]
+  },
+  "by_corpus": {
+    "real45": {
+      "n": 45,
+      "wall_secs": 633.8,
+      "errors": 0,
+      "prod_diffs_vs_r1": 0,
+      "prod_diffs_vs_r3": 0,
+      "v2_chosen_key_present": 0,
+      "chosen_model_ne_chosen": 0,
+      "l_rollback_true": 0,
+      "actions": {
+        "keep_original_unverified_L": 7,
+        "keep_original": 38
+      },
+      "cons_pref_true": 6,
+      "fit_state_dist": {
+        "C": 25,
+        "A": 15,
+        "B": 5
+      },
+      "reported_state_dist": {
+        "C": 25,
+        "B": 7,
+        "A": 13
+      },
+      "downgraded_from_fit_state_n": 2,
+      "downgrades": [
+        {
+          "tag": "MoO3-OER-0.8V",
+          "model": "P-arcRL-mix",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "z3633835:EIS_state_I_25C08__first",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        }
+      ],
+      "old_r1_rollback_n": 6,
+      "old_r1_rollback_tags": [
+        "MoO3-OER-0.8V",
+        "MoO3-OER-0.9V",
+        "MoO3-OER-1.0V",
+        "MoO3-环氧化-1.2V",
+        "MoO3-环氧化-1V",
+        "z3633835:EIS_state_I_25C08__first"
+      ],
+      "paired_nonL_nonnull": 14,
+      "preferred_simpler_nonnull": 0,
+      "available_alt_nonnull": 45,
+      "competition_set_rows_mean": 3.0
+    },
+    "gaps20": {
+      "n": 20,
+      "wall_secs": 331.5,
+      "errors": 0,
+      "prod_diffs_vs_r1": 0,
+      "prod_diffs_vs_r3": 0,
+      "v2_chosen_key_present": 0,
+      "chosen_model_ne_chosen": 0,
+      "l_rollback_true": 0,
+      "actions": {
+        "keep_original_unverified_L": 6,
+        "keep_original": 14
+      },
+      "cons_pref_true": 3,
+      "fit_state_dist": {
+        "B": 13,
+        "A": 7
+      },
+      "reported_state_dist": {
+        "C": 1,
+        "A": 5,
+        "B": 14
+      },
+      "downgraded_from_fit_state_n": 3,
+      "downgrades": [
+        {
+          "tag": "G03_p33",
+          "model": "P-arcRL",
+          "fit_state": "B",
+          "reported_state": "C",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "L_severely_unidentifiable",
+            "ident_ceiling_C"
+          ]
+        },
+        {
+          "tag": "G10_p45a",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "G17_p48c",
+          "model": "P-3branch",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        }
+      ],
+      "old_r1_rollback_n": 3,
+      "old_r1_rollback_tags": [
+        "G03_p33",
+        "G14_p28_3",
+        "G17_p48c"
+      ],
+      "paired_nonL_nonnull": 0,
+      "preferred_simpler_nonnull": 0,
+      "available_alt_nonnull": 20,
+      "competition_set_rows_mean": 2.75
+    },
+    "synth140": {
+      "n": 140,
+      "wall_secs": 1703.2,
+      "errors": 0,
+      "prod_diffs_vs_r1": 0,
+      "prod_diffs_vs_r3": 0,
+      "v2_chosen_key_present": 0,
+      "chosen_model_ne_chosen": 0,
+      "l_rollback_true": 0,
+      "actions": {
+        "keep_original": 103,
+        "keep_original_unverified_L": 37
+      },
+      "cons_pref_true": 12,
+      "fit_state_dist": {
+        "B": 76,
+        "A": 64
+      },
+      "reported_state_dist": {
+        "B": 102,
+        "C": 2,
+        "A": 36
+      },
+      "downgraded_from_fit_state_n": 29,
+      "downgrades": [
+        {
+          "tag": "S007_K1_v6",
+          "model": "P-arcRL1",
+          "fit_state": "B",
+          "reported_state": "C",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "L_severely_unidentifiable",
+            "ident_ceiling_C"
+          ]
+        },
+        {
+          "tag": "S029_K3_v8",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "C",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "L_severely_unidentifiable",
+            "q11_ceiling_B",
+            "ident_ceiling_C"
+          ]
+        },
+        {
+          "tag": "S030_K3_v9",
+          "model": "P-2arc-LR",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S049_RW_v8",
+          "model": "P-RW",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S063_arcRL_v2",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S069_arcRL_v8",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S072_arc3RL_v1",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S073_arc3RL_v2",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S074_arc3RL_v3",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S075_arc3RL_v4",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S076_arc3RL_v5",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S077_arc3RL_v6",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S078_arc3RL_v7",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S079_arc3RL_v8",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S080_arc3RL_v9",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S104_p39_v3",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S112_p40_v1",
+          "model": "P-arcRL-mix",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S116_p40_v5",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S117_p40_v6",
+          "model": "P-ads",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S118_p40_v7",
+          "model": "P-arcRL-mix",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S119_p40_v8",
+          "model": "P-arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S120_p40_v9",
+          "model": "P-3arcRL",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S121_p3branch_v0",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S126_p3branch_v5",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S129_p3branch_v8",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S132_pads_v1",
+          "model": "P-arcRL1",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S133_pads_v2",
+          "model": "P-3branch",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S134_pads_v3",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "selection_by_exclusion",
+            "q11_ceiling_B"
+          ]
+        },
+        {
+          "tag": "S136_pads_v5",
+          "model": "P-arcLpar",
+          "fit_state": "A",
+          "reported_state": "B",
+          "reasons": [
+            "structure_unverified_L",
+            "L_identifiability_weak",
+            "q11_ceiling_B"
+          ]
+        }
+      ],
+      "old_r1_rollback_n": 13,
+      "old_r1_rollback_tags": [
+        "S029_K3_v8",
+        "S030_K3_v9",
+        "S069_arcRL_v8",
+        "S071_arc3RL_v0",
+        "S073_arc3RL_v2",
+        "S076_arc3RL_v5",
+        "S113_p40_v2",
+        "S116_p40_v5",
+        "S117_p40_v6",
+        "S118_p40_v7",
+        "S119_p40_v8",
+        "S122_p3branch_v1",
+        "S136_pads_v5"
+      ],
+      "paired_nonL_nonnull": 10,
+      "preferred_simpler_nonnull": 0,
+      "available_alt_nonnull": 140,
+      "competition_set_rows_mean": 2.78
+    }
+  },
+  "total": {
+    "n": 205,
+    "prod_diffs_vs_r1": 0,
+    "prod_diffs_vs_r3": 0,
+    "old_r1_rollback_n": 22,
+    "downgraded_from_fit_state_n": 34,
+    "preferred_simpler_nonnull": 0
+  },
+  "truth": {
+    "synth140": {
+      "n": 140,
+      "chosen_hit": 31,
+      "accepted_fit_AB": 31,
+      "accepted_reported_AB": 31,
+      "r1_v2_chosen_hit": 28,
+      "r1_v2_accepted_AB": 28,
+      "L_total": 50,
+      "L_hit": 21,
+      "L_r1_v2_hit": 18,
+      "nonL_total": 90,
+      "nonL_hit": 10,
+      "nonL_r1_v2_hit": 10
+    }
+  }
+}

@@ -86,3 +86,14 @@
 - 不改全局 `rel_se_R>0.5` 硬门；不把 Q/n 高 rel_se 纳入全局硬门。
 - 不用 `frac_best<0.5` 单独决定回退；不把 1.8× 写成物理规律。
 - 不将 K3/K4-RC 加入正式核心池；不在补测前升级 QSER-W；不改 Stage C 快照。
+
+---
+
+## 附：2026-12-24 阶段 A 拍板后的口径更新（覆盖上文 1.8 自动回退与 v2_fit_state 设计）
+
+- 本文早期版本中“ratio < 1.8 回退 chosen / v2_chosen / v2_fit_state”的草案已被 reviewer 与 D7.3 首批结果否决，不再实现。
+- 现行权威口径见 `STAGE_D7_V2_STAGE_A_NOROLLBACK_2026-12-24.md`：
+  - `chosen` 恒为原始 AUTO chosen；1.8 改名 `conservative_simplicity_preference` 仅作政策提示（数值仍为 1.8）。
+  - D7.3 只作用于 `preferred_simpler_model`；`reported_state` 由 Q11/可辨识性/D7.3 三轴取最严封顶且不升 A；`adopt_gate` 不变。
+  - 阶段 A 代码与 205 条回放已完成，112 项测试全过，生产字段与 r1/r3 0 差异。
+- 下一阶段：阶段 B（D7.3 A/B/C 分组 + 共同参考模型重拟合 bootstrap B=300），冻结后再做阶段 C。
