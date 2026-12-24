@@ -39,6 +39,7 @@ SUITES = {
         'test_route.py',
         'test_complexity.py',
         'test_auto_real.py',
+        'test_d7_v2.py',
     ],
     'api': ['test_server_api.py'],
     'fuzz': ['test_fuzz_api.py'],

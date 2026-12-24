@@ -554,6 +554,16 @@ def fit_spectrum_auto_real(f, zre, zim, tokens, **kw):
     route['shadow'] = run_qser_w_shadow(f, zre, zim, pool, res_fin, kw)
     route['shadow_secs'] = round(time.time() - t_sh, 2)
 
+    # Stage D7 v2 Shadow（默认关，BMDRT_D7_V2=1）：只读追加 route['d7_v2']，
+    # 不改 chosen/state/ranking；开关关闭时输出逐位不变。
+    try:
+        import fit_d7_v2 as _d7v2
+        if _d7v2.d7_v2_enabled():
+            _d7v2.attach_to_route(route, dec, fits, res_fin.get('f'),
+                                  res_fin.get('z'), ft=ft)
+    except Exception:
+        pass
+
     dec['route'] = route
     if dec.get('reason'):
         _ct = ''
