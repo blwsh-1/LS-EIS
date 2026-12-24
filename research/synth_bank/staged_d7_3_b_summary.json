@@ -1,0 +1,3671 @@
+{
+  "meta": {
+    "script": "staged_d7_3_b_crosstopo.py",
+    "generated": "2026-12-24 14:59:31",
+    "n": 6,
+    "wall_secs": 1806.0,
+    "B_refit": 300,
+    "design": "guard 0.3 dec, K=4, embargo 4 (sens 8 and 0), coarse 16 -> refine <=5 basins (up to +16 extra); bootstrap 3-start local LS, block 4 primary (sens 2/8)",
+    "note": "只读研究：A/B/C 分组报告；C 组仅诊断 CV；B=300 为首轮探索预算；残差循环块 wrap"
+  },
+  "spectra": {
+    "S069_arcRL_v8": {
+      "L_model": "P-arcRL",
+      "orig_chosen": "P-arcRL",
+      "orig_state": "A",
+      "a_models": [],
+      "b_models": [
+        "P-2arc-Win"
+      ],
+      "c_models": [
+        "P-3arcRL"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-arcRL": 1.2157,
+        "P-2arc-Win": 2.0853,
+        "P-3arcRL": 1.1773
+      },
+      "full_spectrum_bic": {
+        "P-arcRL": -744.8,
+        "P-2arc-Win": -651.9,
+        "P-3arcRL": -736.84
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 2.0853,
+          "admissible": true
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 2.1146,
+          "admissible": true
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 2.116,
+          "admissible": true
+        },
+        {
+          "model": "V-K3-ZARC",
+          "rwp_w": 2.1388,
+          "admissible": false
+        },
+        {
+          "model": "N-nested1-Ws",
+          "rwp_w": 2.7987,
+          "admissible": true
+        }
+      ],
+      "stageA_cons_pref": true,
+      "stageA_ratio_raw": 1.7153275740662808,
+      "stageA_reported_state": "B",
+      "configs": {
+        "main": {
+          "P-arcRL": {
+            "wrms_pct": 6.095,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              2.125,
+              2.25,
+              1.75
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              23,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2387,
+              2.4359,
+              10.6318,
+              4.9624
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 9.7174,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              2.125,
+              2.25,
+              1.75
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.1994,
+              6.7281,
+              16.8794,
+              6.3739
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 6.911,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              2.125,
+              2.25,
+              1.75
+            ],
+            "basin_counts": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2135,
+              2.1811,
+              11.9244,
+              6.1521
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-arcRL": {
+            "wrms_pct": 14.9694,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.25,
+              3.125,
+              3.25,
+              2.25
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              21,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2324,
+              3.9161,
+              28.885,
+              4.6843
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 9.9304,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.25,
+              3.125,
+              3.25,
+              2.25
+            ],
+            "basin_counts": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              23,
+              24,
+              22,
+              24
+            ],
+            "fold_wrms": [
+              1.645,
+              6.5287,
+              17.9769,
+              4.4419
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 8.5784,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.25,
+              3.125,
+              3.25,
+              2.25
+            ],
+            "basin_counts": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2509,
+              4.6718,
+              15.6992,
+              4.3298
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-arcRL": {
+            "wrms_pct": 1.7429,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.25,
+              1.125,
+              1.25,
+              1.25
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              22,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2866,
+              1.6176,
+              2.4437,
+              1.3638
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 4.7338,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.25,
+              1.125,
+              1.25,
+              1.25
+            ],
+            "basin_counts": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              23,
+              24,
+              23
+            ],
+            "fold_wrms": [
+              1.3758,
+              2.1144,
+              6.5218,
+              6.2246
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 2.0452,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.25,
+              1.125,
+              1.25,
+              1.25
+            ],
+            "basin_counts": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.2679,
+              1.3878,
+              2.7721,
+              2.2939
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "P-2arc-Win",
+          "result": "conflict_cv_mixed_boot_uncertain",
+          "preferred_category": "inconclusive",
+          "cv_dir": "mixed",
+          "cv_valid_folds": [
+            "nonL",
+            "L",
+            "L",
+            "L"
+          ],
+          "boot_dir": "uncertain",
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 1.2387,
+              "N_wrms": 1.1994,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.75
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 2.4359,
+              "N_wrms": 6.7281,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.125
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 10.6318,
+              "N_wrms": 16.8794,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.25
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 4.9624,
+              "N_wrms": 6.3739,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.75
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.00512589633568068,
+              1.1170635399519027
+            ],
+            "mci": [
+              0.007234135188563456,
+              0.024830144861429974
+            ],
+            "mean_diff": 0.189155,
+            "median_diff": 0.013355,
+            "q01": -0.0067,
+            "q99": 2.38365,
+            "heavy_tail": true,
+            "prob_L_better": 0.253,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-arcRL",
+                2.1772,
+                300,
+                0,
+                0,
+                -8e-05,
+                0.00651
+              ],
+              [
+                "P-arcRL",
+                1.0602,
+                300,
+                0,
+                0,
+                -0.01014,
+                0.00075
+              ],
+              [
+                "P-arcRL",
+                1.0852,
+                300,
+                0,
+                0,
+                -0.01692,
+                4.46981
+              ],
+              [
+                "P-arcRL",
+                1.1573,
+                300,
+                0,
+                0,
+                -0.00338,
+                0.00729
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.007007,
+                1.665991
+              ],
+              "mci": [
+                0.004998,
+                0.018669
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.28,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            },
+            "4": {
+              "ci": [
+                -0.005126,
+                1.117064
+              ],
+              "mci": [
+                0.007234,
+                0.02483
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.253,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            },
+            "8": {
+              "ci": [
+                -0.005987,
+                1.522283
+              ],
+              "mci": [
+                0.00547,
+                0.023537
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.267,
+              "heavy_tail": false,
+              "n_boot_fail_total": 0
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": -0.009055,
+              "ci_hi": -0.002738,
+              "prob_L_better": 1.0
+            },
+            "4": {
+              "ci_lo": -0.01055,
+              "ci_hi": -0.002059,
+              "prob_L_better": 1.0
+            },
+            "8": {
+              "ci_lo": -0.011552,
+              "ci_hi": -0.001626,
+              "prob_L_better": 1.0
+            }
+          },
+          "emb8_cv": {
+            "dir": "mixed",
+            "winners": [
+              "L",
+              "L",
+              "nonL"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                1.2324,
+                1.645,
+                "L",
+                2.25
+              ],
+              [
+                1,
+                3.9161,
+                6.5287,
+                "L",
+                3.125
+              ],
+              [
+                2,
+                28.885,
+                17.9769,
+                "nonL",
+                3.25
+              ],
+              [
+                3,
+                4.6843,
+                4.4419,
+                null,
+                2.25
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "L",
+            "winners": [
+              "L",
+              "L",
+              "L",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                1.2866,
+                1.3758,
+                "L",
+                1.25
+              ],
+              [
+                1,
+                1.6176,
+                2.1144,
+                "L",
+                1.125
+              ],
+              [
+                2,
+                2.4437,
+                6.5218,
+                "L",
+                1.25
+              ],
+              [
+                3,
+                1.3638,
+                6.2246,
+                "L",
+                1.25
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "P-3arcRL",
+          "L_main_wrms": 6.095,
+          "C_main_wrms": 6.911,
+          "cv_dir": "mixed",
+          "n_bad": 0,
+          "full_spectrum_rwp_pct": 1.1773,
+          "hard_gates": [
+            "R1 标准误 ±258%（该电阻不可辨识）",
+            "R3 标准误 ±151%（该电阻不可辨识）"
+          ]
+        }
+      ]
+    },
+    "S073_arc3RL_v2": {
+      "L_model": "P-3arcRL",
+      "orig_chosen": "P-3arcRL",
+      "orig_state": "A",
+      "a_models": [],
+      "b_models": [
+        "V-K3-ZARC"
+      ],
+      "c_models": [
+        "T16_bmdrt_nested2"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-3arcRL": 0.428,
+        "V-K3-ZARC": 0.6488,
+        "T16_bmdrt_nested2": 0.9332
+      },
+      "full_spectrum_bic": {
+        "P-3arcRL": -1362.47,
+        "V-K3-ZARC": -1265.75,
+        "T16_bmdrt_nested2": -1181.87
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "V-K3-ZARC",
+          "rwp_w": 0.6488,
+          "admissible": true
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 0.9332,
+          "admissible": false
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 1.2262,
+          "admissible": true
+        },
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 1.7736,
+          "admissible": true
+        },
+        {
+          "model": "V-K2-ZARC",
+          "rwp_w": 1.7738,
+          "admissible": true
+        }
+      ],
+      "stageA_cons_pref": true,
+      "stageA_ratio_raw": 1.5160484746718699,
+      "stageA_reported_state": "B",
+      "configs": {
+        "main": {
+          "P-3arcRL": {
+            "wrms_pct": 2.7384,
+            "unstable_folds": 1,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.2167,
+              2.6833,
+              2.5667,
+              2.2167
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              40,
+              24
+            ],
+            "fold_wrms": [
+              1.2806,
+              3.3157,
+              3.6977,
+              2.0324
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 2.4041,
+            "unstable_folds": 1,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.2167,
+              2.6833,
+              2.5667,
+              2.2167
+            ],
+            "basin_counts": [
+              3,
+              3,
+              6,
+              3
+            ],
+            "n_starts_total": [
+              22,
+              22,
+              40,
+              22
+            ],
+            "fold_wrms": [
+              1.5871,
+              2.1079,
+              3.4325,
+              2.1919
+            ]
+          },
+          "T16_bmdrt_nested2": {
+            "wrms_pct": 3.3527,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.2167,
+              2.6833,
+              2.5667,
+              2.2167
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              22,
+              21,
+              21,
+              21
+            ],
+            "fold_wrms": [
+              1.9223,
+              4.3546,
+              3.5109,
+              3.1711
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-3arcRL": {
+            "wrms_pct": 4.8892,
+            "unstable_folds": 1,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.6833,
+              3.6167,
+              3.5,
+              2.6833
+            ],
+            "basin_counts": [
+              1,
+              2,
+              5,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              40,
+              24
+            ],
+            "fold_wrms": [
+              1.1956,
+              2.7033,
+              8.5818,
+              4.097
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 4.6281,
+            "unstable_folds": 1,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.6833,
+              3.6167,
+              3.5,
+              2.6833
+            ],
+            "basin_counts": [
+              3,
+              3,
+              3,
+              6
+            ],
+            "n_starts_total": [
+              22,
+              22,
+              22,
+              40
+            ],
+            "fold_wrms": [
+              1.2551,
+              3.0657,
+              8.5565,
+              2.278
+            ]
+          },
+          "T16_bmdrt_nested2": {
+            "wrms_pct": 3.9872,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.6833,
+              3.6167,
+              3.5,
+              2.6833
+            ],
+            "basin_counts": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "n_starts_total": [
+              21,
+              22,
+              22,
+              22
+            ],
+            "fold_wrms": [
+              2.07,
+              4.8391,
+              5.4553,
+              2.6685
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-3arcRL": {
+            "wrms_pct": 0.9931,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              1.75,
+              1.6333,
+              1.75
+            ],
+            "basin_counts": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.3715,
+              1.1785,
+              0.6323,
+              0.4832
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 1.7714,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              1.75,
+              1.6333,
+              1.75
+            ],
+            "basin_counts": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "n_starts_total": [
+              22,
+              22,
+              22,
+              22
+            ],
+            "fold_wrms": [
+              1.3476,
+              1.3274,
+              2.0314,
+              2.2177
+            ]
+          },
+          "T16_bmdrt_nested2": {
+            "wrms_pct": 2.2299,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.75,
+              1.75,
+              1.6333,
+              1.75
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              22,
+              21,
+              21,
+              21
+            ],
+            "fold_wrms": [
+              1.7855,
+              1.3404,
+              2.5373,
+              2.9277
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "V-K3-ZARC",
+          "result": "conflict_cv_mixed_boot_uncertain",
+          "preferred_category": "inconclusive",
+          "cv_dir": "mixed",
+          "cv_valid_folds": [
+            "L",
+            "nonL",
+            "L"
+          ],
+          "boot_dir": "uncertain",
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 1.2806,
+              "N_wrms": 1.5871,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2167
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 3.3157,
+              "N_wrms": 2.1079,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.6833
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 3.6977,
+              "N_wrms": 3.4325,
+              "winner": "nonL",
+              "nd": false,
+              "uL": true,
+              "uN": true,
+              "max_train_gap_dec": 2.5667
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 2.0324,
+              "N_wrms": 2.1919,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2167
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.0007914858226736961,
+              0.012615366849695274
+            ],
+            "mci": [
+              6.773589459557245e-05,
+              0.00014308324265373073
+            ],
+            "mean_diff": 0.00077,
+            "median_diff": 9.2e-05,
+            "q01": -0.00097,
+            "q99": 0.01546,
+            "heavy_tail": true,
+            "prob_L_better": 0.38,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-3arcRL",
+                0.5072,
+                300,
+                0,
+                0,
+                -0.00018,
+                6e-05
+              ],
+              [
+                "P-3arcRL",
+                0.4551,
+                300,
+                0,
+                0,
+                -0.00086,
+                0.00216
+              ],
+              [
+                "P-3arcRL",
+                0.3895,
+                300,
+                0,
+                0,
+                -0.00143,
+                0.00332
+              ],
+              [
+                "P-3arcRL",
+                0.412,
+                300,
+                0,
+                0,
+                -0.00203,
+                0.05063
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.000871,
+                0.01075
+              ],
+              "mci": [
+                6.6e-05,
+                0.000183
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.41,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            },
+            "4": {
+              "ci": [
+                -0.000791,
+                0.012615
+              ],
+              "mci": [
+                6.8e-05,
+                0.000143
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.38,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            },
+            "8": {
+              "ci": [
+                -0.000546,
+                0.001804
+              ],
+              "mci": [
+                7.8e-05,
+                0.000151
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.337,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": 6.7e-05,
+              "ci_hi": 0.000282,
+              "prob_L_better": 0.0
+            },
+            "4": {
+              "ci_lo": 3.1e-05,
+              "ci_hi": 0.000335,
+              "prob_L_better": 0.005
+            },
+            "8": {
+              "ci_lo": 2e-06,
+              "ci_hi": 0.000401,
+              "prob_L_better": 0.021
+            }
+          },
+          "emb8_cv": {
+            "dir": "L",
+            "winners": [
+              "L",
+              "L"
+            ],
+            "n_bad": 2,
+            "rows": [
+              [
+                0,
+                1.1956,
+                1.2551,
+                "L",
+                2.6833
+              ],
+              [
+                1,
+                2.7033,
+                3.0657,
+                "L",
+                3.6167
+              ],
+              [
+                2,
+                8.5818,
+                8.5565,
+                "nonL",
+                3.5
+              ],
+              [
+                3,
+                4.097,
+                2.278,
+                "nonL",
+                2.6833
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "mixed",
+            "winners": [
+              "nonL",
+              "L",
+              "L",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                1.3715,
+                1.3476,
+                "nonL",
+                1.75
+              ],
+              [
+                1,
+                1.1785,
+                1.3274,
+                "L",
+                1.75
+              ],
+              [
+                2,
+                0.6323,
+                2.0314,
+                "L",
+                1.6333
+              ],
+              [
+                3,
+                0.4832,
+                2.2177,
+                "L",
+                1.75
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "T16_bmdrt_nested2",
+          "L_main_wrms": 2.7384,
+          "C_main_wrms": 3.3527,
+          "cv_dir": "L",
+          "n_bad": 1,
+          "full_spectrum_rwp_pct": 0.9332,
+          "hard_gates": [
+            "CPE 指数贴界"
+          ]
+        }
+      ]
+    },
+    "S076_arc3RL_v5": {
+      "L_model": "P-3arcRL",
+      "orig_chosen": "P-3arcRL",
+      "orig_state": "A",
+      "a_models": [],
+      "b_models": [
+        "V-K3-ZARC"
+      ],
+      "c_models": [
+        "P-arcRL-mix"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-3arcRL": 0.4655,
+        "V-K3-ZARC": 0.6263,
+        "P-arcRL-mix": 1.1007
+      },
+      "full_spectrum_bic": {
+        "P-3arcRL": -1341.94,
+        "V-K3-ZARC": -1274.34,
+        "P-arcRL-mix": -1141.58
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "V-K3-ZARC",
+          "rwp_w": 0.6263,
+          "admissible": true
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 1.029,
+          "admissible": true
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 1.582,
+          "admissible": true
+        },
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 1.586,
+          "admissible": true
+        },
+        {
+          "model": "V-K2-ZARC",
+          "rwp_w": 1.586,
+          "admissible": true
+        }
+      ],
+      "stageA_cons_pref": true,
+      "stageA_ratio_raw": 1.3454628098778003,
+      "stageA_reported_state": "B",
+      "configs": {
+        "main": {
+          "P-3arcRL": {
+            "wrms_pct": 1.2571,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.3,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              0.5457,
+              1.021,
+              1.4772,
+              1.6857
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 1.8532,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.3,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              3,
+              3,
+              3,
+              2
+            ],
+            "n_starts_total": [
+              22,
+              23,
+              24,
+              21
+            ],
+            "fold_wrms": [
+              0.7198,
+              1.7115,
+              1.874,
+              2.6045
+            ]
+          },
+          "P-arcRL-mix": {
+            "wrms_pct": 3.1646,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.3,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              22
+            ],
+            "fold_wrms": [
+              2.6059,
+              4.021,
+              2.4806,
+              3.2666
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-3arcRL": {
+            "wrms_pct": 3.0431,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.1,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              23
+            ],
+            "fold_wrms": [
+              0.7249,
+              1.205,
+              4.688,
+              3.7411
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 4.2685,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.1,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              3,
+              2,
+              3
+            ],
+            "n_starts_total": [
+              22,
+              24,
+              21,
+              22
+            ],
+            "fold_wrms": [
+              0.6895,
+              5.5316,
+              4.3862,
+              4.7583
+            ]
+          },
+          "P-arcRL-mix": {
+            "wrms_pct": 4.045,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.1,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              3.0436,
+              5.6065,
+              4.0408,
+              2.9021
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-3arcRL": {
+            "wrms_pct": 0.9485,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.5,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              0.5435,
+              0.643,
+              0.3882,
+              1.6388
+            ]
+          },
+          "V-K3-ZARC": {
+            "wrms_pct": 1.291,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.5,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "n_starts_total": [
+              22,
+              22,
+              22,
+              22
+            ],
+            "fold_wrms": [
+              0.5679,
+              0.8444,
+              1.8856,
+              1.4869
+            ]
+          },
+          "P-arcRL-mix": {
+            "wrms_pct": 1.9647,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.5,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.3353,
+              1.5094,
+              2.0281,
+              2.6988
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "V-K3-ZARC",
+          "result": "L_cv_only",
+          "preferred_category": "L_cv_only",
+          "cv_dir": "L",
+          "cv_valid_folds": [
+            "L",
+            "L",
+            "L",
+            "L"
+          ],
+          "boot_dir": "uncertain",
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 0.5457,
+              "N_wrms": 0.7198,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 1.021,
+              "N_wrms": 1.7115,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.3
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 1.4772,
+              "N_wrms": 1.874,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 1.6857,
+              "N_wrms": 2.6045,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.0003909103610018686,
+              0.007436199870203371
+            ],
+            "mci": [
+              0.000169082335892761,
+              0.00033401204603298023
+            ],
+            "mean_diff": 0.002854,
+            "median_diff": 0.000258,
+            "q01": -0.00053,
+            "q99": 0.00978,
+            "heavy_tail": true,
+            "prob_L_better": 0.217,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-3arcRL",
+                0.4492,
+                300,
+                0,
+                0,
+                -7e-05,
+                1e-05
+              ],
+              [
+                "P-3arcRL",
+                0.4569,
+                300,
+                0,
+                0,
+                -0.00054,
+                0.00091
+              ],
+              [
+                "P-3arcRL",
+                0.4755,
+                300,
+                0,
+                0,
+                -0.00054,
+                0.00417
+              ],
+              [
+                "P-3arcRL",
+                0.4452,
+                300,
+                0,
+                0,
+                -0.00135,
+                0.02882
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.000397,
+                0.009067
+              ],
+              "mci": [
+                0.000147,
+                0.000275
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.244,
+              "heavy_tail": true,
+              "n_boot_fail_total": 1
+            },
+            "4": {
+              "ci": [
+                -0.000391,
+                0.007436
+              ],
+              "mci": [
+                0.000169,
+                0.000334
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.217,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            },
+            "8": {
+              "ci": [
+                -0.000336,
+                0.007008
+              ],
+              "mci": [
+                0.000234,
+                0.000429
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.233,
+              "heavy_tail": true,
+              "n_boot_fail_total": 0
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": -0.000237,
+              "ci_hi": -0.00014,
+              "prob_L_better": 1.0
+            },
+            "4": {
+              "ci_lo": -0.00026,
+              "ci_hi": -0.000126,
+              "prob_L_better": 1.0
+            },
+            "8": {
+              "ci_lo": -0.000291,
+              "ci_hi": -0.000109,
+              "prob_L_better": 1.0
+            }
+          },
+          "emb8_cv": {
+            "dir": "mixed",
+            "winners": [
+              "nonL",
+              "L",
+              "nonL",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                0.7249,
+                0.6895,
+                "nonL",
+                2.3
+              ],
+              [
+                1,
+                1.205,
+                5.5316,
+                "L",
+                3.1
+              ],
+              [
+                2,
+                4.688,
+                4.3862,
+                "nonL",
+                3.0
+              ],
+              [
+                3,
+                3.7411,
+                4.7583,
+                "L",
+                2.3
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "mixed",
+            "winners": [
+              "L",
+              "L",
+              "L",
+              "nonL"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                0.5435,
+                0.5679,
+                "L",
+                1.5
+              ],
+              [
+                1,
+                0.643,
+                0.8444,
+                "L",
+                1.5
+              ],
+              [
+                2,
+                0.3882,
+                1.8856,
+                "L",
+                1.4
+              ],
+              [
+                3,
+                1.6388,
+                1.4869,
+                "nonL",
+                1.5
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "P-arcRL-mix",
+          "L_main_wrms": 1.2571,
+          "C_main_wrms": 3.1646,
+          "cv_dir": "L",
+          "n_bad": 0,
+          "full_spectrum_rwp_pct": 1.1007,
+          "hard_gates": [
+            "R2 贴下界（该弧退化成短路，参数不被数据需要）"
+          ]
+        }
+      ]
+    },
+    "MoO3-OER-0.8V": {
+      "L_model": "P-arcRL-mix",
+      "orig_chosen": "P-arcRL-mix",
+      "orig_state": "A",
+      "a_models": [],
+      "b_models": [
+        "N-nested2-R"
+      ],
+      "c_models": [
+        "P-arcRL"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-arcRL-mix": 1.018,
+        "N-nested2-R": 1.6402,
+        "P-arcRL": 1.1399
+      },
+      "full_spectrum_bic": {
+        "P-arcRL-mix": -1160.63,
+        "N-nested2-R": -1053.87,
+        "P-arcRL": -1137.83
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 1.1949,
+          "admissible": false
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 1.6309,
+          "admissible": false
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 1.6402,
+          "admissible": true
+        },
+        {
+          "model": "V-K1-ZARC-W",
+          "rwp_w": 2.6597,
+          "admissible": true
+        },
+        {
+          "model": "N-nested1-Ws",
+          "rwp_w": 3.1205,
+          "admissible": false
+        }
+      ],
+      "stageA_cons_pref": true,
+      "stageA_ratio_raw": 1.611105893791018,
+      "stageA_reported_state": "B",
+      "configs": {
+        "main": {
+          "P-arcRL-mix": {
+            "wrms_pct": 3.0091,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.217,
+              2.7846,
+              2.7286,
+              3.987
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 3.6221,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              21,
+              21,
+              20,
+              23
+            ],
+            "fold_wrms": [
+              2.0688,
+              2.5896,
+              3.3079,
+              5.4713
+            ]
+          },
+          "P-arcRL": {
+            "wrms_pct": 2.2147,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.21,
+              2.121,
+              2.4932,
+              2.7395
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-arcRL-mix": {
+            "wrms_pct": 2.9152,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.113,
+              4.464,
+              2.7148,
+              1.7227
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 4.6992,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              21,
+              22,
+              20,
+              23
+            ],
+            "fold_wrms": [
+              3.2148,
+              4.8714,
+              3.18,
+              6.589
+            ]
+          },
+          "P-arcRL": {
+            "wrms_pct": 2.5972,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.2097,
+              2.1961,
+              3.6493,
+              2.0713
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-arcRL-mix": {
+            "wrms_pct": 2.0108,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.0325,
+              1.2976,
+              2.3477,
+              2.187
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 2.576,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              22,
+              21,
+              20,
+              22
+            ],
+            "fold_wrms": [
+              1.4754,
+              1.7142,
+              3.0435,
+              3.4769
+            ]
+          },
+          "P-arcRL": {
+            "wrms_pct": 1.7704,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              0.7461,
+              1.9977,
+              1.7422,
+              2.238
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "N-nested2-R",
+          "result": "conflict_cv_mixed_boot_uncertain",
+          "preferred_category": "inconclusive",
+          "cv_dir": "mixed",
+          "cv_valid_folds": [
+            "nonL",
+            "nonL",
+            "L",
+            "L"
+          ],
+          "boot_dir": "uncertain",
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 2.217,
+              "N_wrms": 2.0688,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 2.7846,
+              "N_wrms": 2.5896,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 2.7286,
+              "N_wrms": 3.3079,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 3.987,
+              "N_wrms": 5.4713,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.1625728737828381,
+              0.18582456892643295
+            ],
+            "mci": [
+              -0.0012704174183510485,
+              0.00503881607146898
+            ],
+            "mean_diff": 0.05859,
+            "median_diff": 0.000681,
+            "q01": -0.27816,
+            "q99": 1.94544,
+            "heavy_tail": true,
+            "prob_L_better": 0.48,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-arcRL-mix",
+                0.9011,
+                300,
+                0,
+                0,
+                -0.0091,
+                0.02714
+              ],
+              [
+                "P-arcRL-mix",
+                1.0342,
+                300,
+                0,
+                0,
+                -0.26423,
+                0.14802
+              ],
+              [
+                "P-arcRL-mix",
+                0.7736,
+                298,
+                2,
+                0,
+                -0.29209,
+                0.32677
+              ],
+              [
+                "P-arcRL-mix",
+                0.8436,
+                300,
+                0,
+                0,
+                -0.43246,
+                0.72594
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.1054,
+                0.274831
+              ],
+              "mci": [
+                0.002399,
+                0.010545
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.381,
+              "heavy_tail": true,
+              "n_boot_fail_total": 1
+            },
+            "4": {
+              "ci": [
+                -0.162573,
+                0.185825
+              ],
+              "mci": [
+                -0.00127,
+                0.005039
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.48,
+              "heavy_tail": true,
+              "n_boot_fail_total": 2
+            },
+            "8": {
+              "ci": [
+                -0.319388,
+                1.596872
+              ],
+              "mci": [
+                0.001392,
+                0.012021
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.391,
+              "heavy_tail": true,
+              "n_boot_fail_total": 6
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": -0.000641,
+              "ci_hi": -0.0002,
+              "prob_L_better": 1.0
+            },
+            "4": {
+              "ci_lo": -0.000754,
+              "ci_hi": -0.000123,
+              "prob_L_better": 0.998
+            },
+            "8": {
+              "ci_lo": -0.000888,
+              "ci_hi": -3e-05,
+              "prob_L_better": 0.984
+            }
+          },
+          "emb8_cv": {
+            "dir": "L",
+            "winners": [
+              "L",
+              "L",
+              "L",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                2.113,
+                3.2148,
+                "L",
+                2.3
+              ],
+              [
+                1,
+                4.464,
+                4.8714,
+                "L",
+                3.0
+              ],
+              [
+                2,
+                2.7148,
+                3.18,
+                "L",
+                3.0
+              ],
+              [
+                3,
+                1.7227,
+                6.589,
+                "L",
+                2.3
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "mixed",
+            "winners": [
+              "nonL",
+              "L",
+              "L",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                2.0325,
+                1.4754,
+                "nonL",
+                1.5
+              ],
+              [
+                1,
+                1.2976,
+                1.7142,
+                "L",
+                1.4
+              ],
+              [
+                2,
+                2.3477,
+                3.0435,
+                "L",
+                1.4
+              ],
+              [
+                3,
+                2.187,
+                3.4769,
+                "L",
+                1.5
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "P-arcRL",
+          "L_main_wrms": 3.0091,
+          "C_main_wrms": 2.2147,
+          "cv_dir": "nonL",
+          "n_bad": 0,
+          "full_spectrum_rwp_pct": 1.1399,
+          "hard_gates": [
+            "CPE 指数贴界",
+            "Rs 标准误 ±152%（该电阻不可辨识）",
+            "R1 标准误 ±122%（该电阻不可辨识）"
+          ]
+        }
+      ]
+    },
+    "MoO3-OER-0.9V": {
+      "L_model": "P-2arc-LR",
+      "orig_chosen": "P-2arc-LR",
+      "orig_state": "C",
+      "a_models": [],
+      "b_models": [
+        "N-nested2-R"
+      ],
+      "c_models": [
+        "P-3arcRL"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-2arc-LR": 1.2007,
+        "N-nested2-R": 1.9806,
+        "P-3arcRL": 0.3564
+      },
+      "full_spectrum_bic": {
+        "P-2arc-LR": -1120.36,
+        "N-nested2-R": -1007.85,
+        "P-3arcRL": -1407.09
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "V-K3-ZARC",
+          "rwp_w": 1.0078,
+          "admissible": false
+        },
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 1.0678,
+          "admissible": false
+        },
+        {
+          "model": "V-K2-ZARC",
+          "rwp_w": 1.3122,
+          "admissible": false
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 1.9806,
+          "admissible": true
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 1.9806,
+          "admissible": true
+        }
+      ],
+      "stageA_cons_pref": true,
+      "stageA_ratio_raw": 1.6494897403986828,
+      "stageA_reported_state": "C",
+      "configs": {
+        "main": {
+          "P-2arc-LR": {
+            "wrms_pct": 5.3331,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.4643,
+              8.473,
+              5.1868,
+              3.4622
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 5.1623,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              23,
+              23,
+              20,
+              22
+            ],
+            "fold_wrms": [
+              2.8681,
+              4.8053,
+              6.318,
+              6.0046
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 1.4396,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              0.9796,
+              1.9228,
+              1.763,
+              0.8455
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-2arc-LR": {
+            "wrms_pct": 9.6542,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              4.4809,
+              13.373,
+              12.0582,
+              6.192
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 7.4572,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              23,
+              21,
+              21,
+              23
+            ],
+            "fold_wrms": [
+              5.2259,
+              7.557,
+              8.2794,
+              8.3965
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 2.575,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              1.6627,
+              2.3683,
+              3.9294,
+              1.8071
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-2arc-LR": {
+            "wrms_pct": 2.3704,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.2156,
+              3.5125,
+              1.3421,
+              1.9065
+            ]
+          },
+          "N-nested2-R": {
+            "wrms_pct": 3.8255,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              22,
+              23,
+              21,
+              23
+            ],
+            "fold_wrms": [
+              2.8457,
+              3.2277,
+              4.4622,
+              4.4931
+            ]
+          },
+          "P-3arcRL": {
+            "wrms_pct": 0.7015,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              0.6779,
+              1.0884,
+              0.5335,
+              0.2722
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "N-nested2-R",
+          "result": "conflict_cv_mixed_boot_uncertain",
+          "preferred_category": "inconclusive",
+          "cv_dir": "mixed",
+          "cv_valid_folds": [
+            "L",
+            "nonL",
+            "L",
+            "L"
+          ],
+          "boot_dir": "uncertain",
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 2.4643,
+              "N_wrms": 2.8681,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 8.473,
+              "N_wrms": 4.8053,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 5.1868,
+              "N_wrms": 6.318,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 3.4622,
+              "N_wrms": 6.0046,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.02335698071095366,
+              0.03541198570158296
+            ],
+            "mci": [
+              0.002308658372444813,
+              0.004789316748300485
+            ],
+            "mean_diff": 0.004349,
+            "median_diff": 0.003828,
+            "q01": -0.04706,
+            "q99": 0.06292,
+            "heavy_tail": false,
+            "prob_L_better": 0.35,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-2arc-LR",
+                1.1081,
+                300,
+                0,
+                0,
+                -0.00544,
+                0.00216
+              ],
+              [
+                "P-2arc-LR",
+                0.997,
+                300,
+                0,
+                0,
+                -0.06184,
+                0.03274
+              ],
+              [
+                "N-nested2-R",
+                1.3051,
+                300,
+                0,
+                0,
+                -0.07313,
+                0.13654
+              ],
+              [
+                "P-2arc-LR",
+                1.2448,
+                300,
+                0,
+                0,
+                -0.01934,
+                0.02064
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.035905,
+                0.040075
+              ],
+              "mci": [
+                0.003078,
+                0.005664
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.277,
+              "heavy_tail": false,
+              "n_boot_fail_total": 0
+            },
+            "4": {
+              "ci": [
+                -0.023357,
+                0.035412
+              ],
+              "mci": [
+                0.002309,
+                0.004789
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.35,
+              "heavy_tail": false,
+              "n_boot_fail_total": 0
+            },
+            "8": {
+              "ci": [
+                -0.05857,
+                0.054895
+              ],
+              "mci": [
+                0.002971,
+                0.005013
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.293,
+              "heavy_tail": false,
+              "n_boot_fail_total": 0
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": -0.000803,
+              "ci_hi": 0.001195,
+              "prob_L_better": 0.379
+            },
+            "4": {
+              "ci_lo": -0.001195,
+              "ci_hi": 0.001633,
+              "prob_L_better": 0.396
+            },
+            "8": {
+              "ci_lo": -0.00154,
+              "ci_hi": 0.002157,
+              "prob_L_better": 0.424
+            }
+          },
+          "emb8_cv": {
+            "dir": "mixed",
+            "winners": [
+              "L",
+              "nonL",
+              "nonL",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                4.4809,
+                5.2259,
+                "L",
+                2.3
+              ],
+              [
+                1,
+                13.373,
+                7.557,
+                "nonL",
+                3.0
+              ],
+              [
+                2,
+                12.0582,
+                8.2794,
+                "nonL",
+                3.0
+              ],
+              [
+                3,
+                6.192,
+                8.3965,
+                "L",
+                2.3
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "mixed",
+            "winners": [
+              "L",
+              "nonL",
+              "L",
+              "L"
+            ],
+            "n_bad": 0,
+            "rows": [
+              [
+                0,
+                2.2156,
+                2.8457,
+                "L",
+                1.5
+              ],
+              [
+                1,
+                3.5125,
+                3.2277,
+                "nonL",
+                1.4
+              ],
+              [
+                2,
+                1.3421,
+                4.4622,
+                "L",
+                1.4
+              ],
+              [
+                3,
+                1.9065,
+                4.4931,
+                "L",
+                1.5
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "P-3arcRL",
+          "L_main_wrms": 5.3331,
+          "C_main_wrms": 1.4396,
+          "cv_dir": "nonL",
+          "n_bad": 0,
+          "full_spectrum_rwp_pct": 0.3564,
+          "hard_gates": [
+            "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+          ]
+        }
+      ]
+    },
+    "MoO3-环氧化-0.7V": {
+      "L_model": "P-3arcRL",
+      "orig_chosen": "T15_bmdrt_adr",
+      "orig_state": "C",
+      "a_models": [],
+      "b_models": [
+        "N-nested1-Ws"
+      ],
+      "c_models": [
+        "P-2arc-Win"
+      ],
+      "a_group_note": "no_strict_paired_nonL_model",
+      "full_spectrum_rwp_pct": {
+        "P-3arcRL": 2.1435,
+        "N-nested1-Ws": 5.0996
+      },
+      "full_spectrum_bic": {
+        "P-3arcRL": -969.34,
+        "N-nested1-Ws": -781.88
+      },
+      "top5_nonL_fullspectrum": [
+        {
+          "model": "P-2arc-Win",
+          "rwp_w": 2.4107,
+          "admissible": false
+        },
+        {
+          "model": "N-nested2-R",
+          "rwp_w": 2.6476,
+          "admissible": false
+        },
+        {
+          "model": "T16_bmdrt_nested2",
+          "rwp_w": 2.8237,
+          "admissible": false
+        },
+        {
+          "model": "P-par2-W",
+          "rwp_w": 4.1047,
+          "admissible": false
+        },
+        {
+          "model": "V-K1-ZARC-W",
+          "rwp_w": 4.4183,
+          "admissible": false
+        }
+      ],
+      "stageA_cons_pref": false,
+      "stageA_ratio_raw": null,
+      "stageA_reported_state": "C",
+      "configs": {
+        "main": {
+          "P-3arcRL": {
+            "wrms_pct": 4.0479,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              5.1599,
+              4.1303,
+              2.1236,
+              4.0679
+            ]
+          },
+          "N-nested1-Ws": {
+            "wrms_pct": 7.5762,
+            "unstable_folds": 3,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              22,
+              13,
+              5,
+              3
+            ],
+            "n_starts_total": [
+              40,
+              40,
+              38,
+              24
+            ],
+            "fold_wrms": [
+              4.7017,
+              10.2684,
+              7.4721,
+              7.0382
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 4.3484,
+            "unstable_folds": 2,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.9,
+              2.2,
+              2.2,
+              1.9
+            ],
+            "basin_counts": [
+              7,
+              4,
+              3,
+              2
+            ],
+            "n_starts_total": [
+              40,
+              40,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              4.107,
+              5.7719,
+              3.0692,
+              4.0478
+            ]
+          }
+        },
+        "sens_emb8": {
+          "P-3arcRL": {
+            "wrms_pct": 4.3409,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              4.046,
+              6.1997,
+              2.1241,
+              4.0534
+            ]
+          },
+          "N-nested1-Ws": {
+            "wrms_pct": 10.8118,
+            "unstable_folds": 3,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              20,
+              11,
+              1,
+              6
+            ],
+            "n_starts_total": [
+              40,
+              40,
+              22,
+              40
+            ],
+            "fold_wrms": [
+              4.7579,
+              16.4568,
+              11.2935,
+              7.6374
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 5.1243,
+            "unstable_folds": 1,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              2.3,
+              3.0,
+              3.0,
+              2.3
+            ],
+            "basin_counts": [
+              3,
+              4,
+              3,
+              3
+            ],
+            "n_starts_total": [
+              24,
+              40,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              3.9042,
+              5.7153,
+              6.6004,
+              3.9057
+            ]
+          }
+        },
+        "sens_emb0": {
+          "P-3arcRL": {
+            "wrms_pct": 2.9276,
+            "unstable_folds": 0,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "n_starts_total": [
+              24,
+              24,
+              24,
+              24
+            ],
+            "fold_wrms": [
+              2.4386,
+              2.4395,
+              2.4585,
+              3.9967
+            ]
+          },
+          "N-nested1-Ws": {
+            "wrms_pct": 6.1087,
+            "unstable_folds": 3,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              19,
+              16,
+              2,
+              21
+            ],
+            "n_starts_total": [
+              40,
+              40,
+              22,
+              40
+            ],
+            "fold_wrms": [
+              3.8374,
+              6.9557,
+              6.0974,
+              7.0541
+            ]
+          },
+          "P-2arc-Win": {
+            "wrms_pct": 3.5598,
+            "unstable_folds": 3,
+            "failed_folds": 0,
+            "max_train_gap_dec_per_fold": [
+              1.5,
+              1.4,
+              1.4,
+              1.5
+            ],
+            "basin_counts": [
+              5,
+              5,
+              2,
+              6
+            ],
+            "n_starts_total": [
+              40,
+              40,
+              24,
+              40
+            ],
+            "fold_wrms": [
+              3.8815,
+              3.77,
+              2.3756,
+              3.9209
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "group": "B",
+          "nonL_model": "N-nested1-Ws",
+          "result": "optimization_unstable",
+          "preferred_category": "optimization_unstable",
+          "cv_dir": "L",
+          "cv_valid_folds": [
+            "L"
+          ],
+          "boot_dir": null,
+          "cv_folds": [
+            {
+              "fold_id": 0,
+              "L_wrms": 5.1599,
+              "N_wrms": 4.7017,
+              "winner": "nonL",
+              "nd": false,
+              "uL": false,
+              "uN": true,
+              "max_train_gap_dec": 1.9
+            },
+            {
+              "fold_id": 1,
+              "L_wrms": 4.1303,
+              "N_wrms": 10.2684,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": true,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 2,
+              "L_wrms": 2.1236,
+              "N_wrms": 7.4721,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": true,
+              "max_train_gap_dec": 2.2
+            },
+            {
+              "fold_id": 3,
+              "L_wrms": 4.0679,
+              "N_wrms": 7.0382,
+              "winner": "L",
+              "nd": false,
+              "uL": false,
+              "uN": false,
+              "max_train_gap_dec": 1.9
+            }
+          ],
+          "boot_b4": {
+            "ci": [
+              -0.16127692367209748,
+              158.2629343644825
+            ],
+            "mci": [
+              0.007983712236904772,
+              0.017308823199033
+            ],
+            "mean_diff": 14.538445,
+            "median_diff": 0.011793,
+            "q01": -0.33667,
+            "q99": 259.06802,
+            "heavy_tail": true,
+            "prob_L_better": 0.3,
+            "n_reliable_folds": 4,
+            "per_fold_ref": [
+              [
+                "P-3arcRL",
+                2.2851,
+                300,
+                0,
+                0,
+                -0.03064,
+                0.1046
+              ],
+              [
+                "P-3arcRL",
+                2.3402,
+                300,
+                0,
+                0,
+                -0.26168,
+                4.07186
+              ],
+              [
+                "P-3arcRL",
+                1.8119,
+                300,
+                0,
+                0,
+                -0.68546,
+                497.29999
+              ],
+              [
+                "P-3arcRL",
+                1.1815,
+                280,
+                20,
+                0,
+                -0.22781,
+                0.79645
+              ]
+            ]
+          },
+          "block_sensitivity": {
+            "2": {
+              "ci": [
+                -0.206307,
+                2.52587
+              ],
+              "mci": [
+                0.007846,
+                0.01797
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.324,
+              "heavy_tail": true,
+              "n_boot_fail_total": 25
+            },
+            "4": {
+              "ci": [
+                -0.161277,
+                158.262934
+              ],
+              "mci": [
+                0.007984,
+                0.017309
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.3,
+              "heavy_tail": true,
+              "n_boot_fail_total": 20
+            },
+            "8": {
+              "ci": [
+                -0.120835,
+                1237.094189
+              ],
+              "mci": [
+                0.008947,
+                0.02386
+              ],
+              "boot_dir": "uncertain",
+              "prob_L_better": 0.304,
+              "heavy_tail": true,
+              "n_boot_fail_total": 24
+            }
+          },
+          "oof_bootstrap": {
+            "2": {
+              "ci_lo": -0.005341,
+              "ci_hi": -0.002903,
+              "prob_L_better": 1.0
+            },
+            "4": {
+              "ci_lo": -0.005856,
+              "ci_hi": -0.002548,
+              "prob_L_better": 1.0
+            },
+            "8": {
+              "ci_lo": -0.006502,
+              "ci_hi": -0.002314,
+              "prob_L_better": 1.0
+            }
+          },
+          "emb8_cv": {
+            "dir": "L",
+            "winners": [
+              "L"
+            ],
+            "n_bad": 3,
+            "rows": [
+              [
+                0,
+                4.046,
+                4.7579,
+                "L",
+                2.3
+              ],
+              [
+                1,
+                6.1997,
+                16.4568,
+                "L",
+                3.0
+              ],
+              [
+                2,
+                2.1241,
+                11.2935,
+                "L",
+                3.0
+              ],
+              [
+                3,
+                4.0534,
+                7.6374,
+                "L",
+                2.3
+              ]
+            ]
+          },
+          "emb0_cv": {
+            "dir": "L",
+            "winners": [
+              "L"
+            ],
+            "n_bad": 3,
+            "rows": [
+              [
+                0,
+                2.4386,
+                3.8374,
+                "L",
+                1.5
+              ],
+              [
+                1,
+                2.4395,
+                6.9557,
+                "L",
+                1.4
+              ],
+              [
+                2,
+                2.4585,
+                6.0974,
+                "L",
+                1.4
+              ],
+              [
+                3,
+                3.9967,
+                7.0541,
+                "L",
+                1.5
+              ]
+            ]
+          }
+        }
+      ],
+      "c_group": [
+        {
+          "model": "P-2arc-Win",
+          "L_main_wrms": 4.0479,
+          "C_main_wrms": 4.3484,
+          "cv_dir": "mixed",
+          "n_bad": 2,
+          "full_spectrum_rwp_pct": 2.4107,
+          "hard_gates": [
+            "CPE 指数贴界",
+            "R1 标准误 ±168%（该电阻不可辨识）",
+            "R2 标准误 ±119%（该电阻不可辨识）"
+          ]
+        }
+      ]
+    }
+  },
+  "preferred_mapping": {
+    "S069_arcRL_v8": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-arcRL"
+      },
+      "stageB_main_verdict": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-arcRL"
+      }
+    },
+    "S073_arc3RL_v2": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-3arcRL"
+      },
+      "stageB_main_verdict": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-3arcRL"
+      }
+    },
+    "S076_arc3RL_v5": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-3arcRL"
+      },
+      "stageB_main_verdict": {
+        "verdict": "L_cv_only",
+        "preferred_simpler_model": "V-K3-ZARC",
+        "info": {
+          "reason": "d73_L_cv_only_allows_conservative_preference",
+          "policy_fallback": false,
+          "d73_verdict": "L_cv_only"
+        },
+        "chosen_unchanged": "P-3arcRL"
+      }
+    },
+    "MoO3-OER-0.8V": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-arcRL-mix"
+      },
+      "stageB_main_verdict": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-arcRL-mix"
+      }
+    },
+    "MoO3-OER-0.9V": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-2arc-LR"
+      },
+      "stageB_main_verdict": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "d73_inconclusive_no_recommendation",
+          "policy_fallback": true,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "P-2arc-LR"
+      }
+    },
+    "MoO3-环氧化-0.7V": {
+      "before_stageB_inconclusive": {
+        "verdict": "inconclusive",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "not_structure_unverified_L",
+          "policy_fallback": false,
+          "d73_verdict": "inconclusive"
+        },
+        "chosen_unchanged": "T15_bmdrt_adr"
+      },
+      "stageB_main_verdict": {
+        "verdict": "optimization_unstable",
+        "preferred_simpler_model": null,
+        "info": {
+          "reason": "not_structure_unverified_L",
+          "policy_fallback": false,
+          "d73_verdict": "optimization_unstable"
+        },
+        "chosen_unchanged": "T15_bmdrt_adr"
+      }
+    }
+  }
+}
