@@ -1,0 +1,1992 @@
+{
+ "generated": "2026-12-24 21:53:57",
+ "part_a": {
+  "rows": [
+   {
+    "tag": "MoO3-OER-0.7V",
+    "state": "C",
+    "chosen": "V-K1-ZARC-W",
+    "chosen_rwp": 2.9738,
+    "best_model": "P-2arc-LR",
+    "best_rwp": 1.1874,
+    "best_hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ],
+    "best_flags": [
+     "rs_at_lo"
+    ],
+    "n_better_excluded": 5,
+    "better_excluded": [
+     {
+      "model": "P-2arc-LR",
+      "rwp_w": 1.1874,
+      "bic": -1123.08,
+      "hard": [
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "rs_at_lo"
+      ]
+     },
+     {
+      "model": "T16_bmdrt_nested2",
+      "rwp_w": 1.7614,
+      "bic": -1026.86,
+      "hard": [
+       "Rs 偏差 -100.0% >25%",
+       "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+       "多起点不稳（最优起点占比 0.25）"
+      ],
+      "flags": [
+       "rs_dev",
+       "elem_at_lo",
+       "multistart"
+      ]
+     },
+     {
+      "model": "P-ads",
+      "rwp_w": 1.8066,
+      "bic": -1020.67,
+      "hard": [
+       "弧尾外推（最慢过程峰位 1.85e-05 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-3branch",
+      "rwp_w": 1.8077,
+      "bic": -1020.53,
+      "hard": [
+       "弧尾外推（最慢过程峰位 1.84e-05 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-arcRL-mix",
+      "rwp_w": 1.8974,
+      "bic": -1008.71,
+      "hard": [
+       "R1 标准误 ±1146%（该电阻不可辨识）",
+       "R2 标准误 ±8168%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "rel_se",
+       "rel_se"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-2arc-LR",
+      "reason": "rs_at_lo",
+      "rwp_w": 1.1874
+     }
+    ],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": true,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": true,
+     "better_blocked_by_multistart": true
+    },
+    "primary": "clean_rescue:rs_at_lo",
+    "n_admissible": 8,
+    "n_fits": 21,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.004527830952384891,
+    "drt_n_supported": 0,
+    "drt_outside_rp": 1.0,
+    "n_peaks": 1,
+    "band_open": true
+   },
+   {
+    "tag": "MoO3-OER-0.8V",
+    "state": "A",
+    "chosen": "P-arcRL-mix",
+    "chosen_rwp": 1.018,
+    "best_model": "P-arcRL-mix",
+    "best_rwp": 1.018,
+    "best_hard": [],
+    "best_flags": [],
+    "n_better_excluded": 0,
+    "better_excluded": [],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 10,
+    "n_fits": 21,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.0011962154263462084,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.488,
+    "n_peaks": 3,
+    "band_open": true
+   },
+   {
+    "tag": "MoO3-OER-0.9V",
+    "state": "C",
+    "chosen": "P-2arc-LR",
+    "chosen_rwp": 1.2007,
+    "best_model": "P-3arcRL",
+    "best_rwp": 0.3564,
+    "best_hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ],
+    "best_flags": [
+     "rs_at_lo"
+    ],
+    "n_better_excluded": 1,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 0.3564,
+      "bic": -1407.09,
+      "hard": [
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "rs_at_lo"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-3arcRL",
+      "reason": "rs_at_lo",
+      "rwp_w": 0.3564
+     }
+    ],
+    "flags": {
+     "window": false,
+     "band_open": false,
+     "drt_outside_ge30": false,
+     "better_blocked_by_rs_lo": true,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:rs_at_lo",
+    "n_admissible": 14,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.001018639495477634,
+    "drt_n_supported": 2,
+    "drt_outside_rp": 0.0,
+    "n_peaks": 2,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-OER-1.0V",
+    "state": "C",
+    "chosen": "P-arcLpar",
+    "chosen_rwp": 2.7335,
+    "best_model": "P-3arcRL",
+    "best_rwp": 1.6107,
+    "best_hard": [
+     "CPE 指数贴界"
+    ],
+    "best_flags": [
+     "cpe_bound"
+    ],
+    "n_better_excluded": 1,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 1.6107,
+      "bic": -1039.08,
+      "hard": [
+       "CPE 指数贴界"
+      ],
+      "flags": [
+       "cpe_bound"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-3arcRL",
+      "reason": "cpe_bound",
+      "rwp_w": 1.6107
+     }
+    ],
+    "flags": {
+     "window": false,
+     "band_open": false,
+     "drt_outside_ge30": false,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": true,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:cpe_bound",
+    "n_admissible": 9,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.019018544129884244,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.296,
+    "n_peaks": 5,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-OER-1.1V",
+    "state": "C",
+    "chosen": "V-K1-ZARC-W",
+    "chosen_rwp": 1.6229,
+    "best_model": "P-2arc-Win",
+    "best_rwp": 0.5225,
+    "best_hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ],
+    "best_flags": [
+     "rs_at_lo"
+    ],
+    "n_better_excluded": 3,
+    "better_excluded": [
+     {
+      "model": "P-2arc-Win",
+      "rwp_w": 0.5225,
+      "bic": -1323.37,
+      "hard": [
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "rs_at_lo"
+      ]
+     },
+     {
+      "model": "V-K3-ZARC",
+      "rwp_w": 0.5501,
+      "bic": -1306.02,
+      "hard": [
+       "Q 贴界（对数空间）",
+       "Rs 标准误 ±163%（该电阻不可辨识）",
+       "R1 标准误 ±144%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "q_bound",
+       "rel_se",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 0.8861,
+      "bic": -1184.9,
+      "hard": [
+       "CPE 指数贴界",
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "rs_at_lo"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-2arc-Win",
+      "reason": "rs_at_lo",
+      "rwp_w": 0.5225
+     }
+    ],
+    "flags": {
+     "window": true,
+     "band_open": false,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": true,
+     "better_blocked_by_cpe_bound": true,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:rs_at_lo",
+    "n_admissible": 13,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.0010225528861978895,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.321,
+    "n_peaks": 3,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-OER-1.2V",
+    "state": "B",
+    "chosen": "V-K2-ZARC",
+    "chosen_rwp": 1.3316,
+    "best_model": "P-3arcRL",
+    "best_rwp": 0.8348,
+    "best_hard": [
+     "Rs 标准误 ±54%（该电阻不可辨识）",
+     "R2 标准误 ±133%（该电阻不可辨识）",
+     "R3 标准误 ±72%（该电阻不可辨识）"
+    ],
+    "best_flags": [
+     "rel_se",
+     "rel_se",
+     "rel_se"
+    ],
+    "n_better_excluded": 1,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 0.8348,
+      "bic": -1199.43,
+      "hard": [
+       "Rs 标准误 ±54%（该电阻不可辨识）",
+       "R2 标准误 ±133%（该电阻不可辨识）",
+       "R3 标准误 ±72%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "rel_se",
+       "rel_se",
+       "rel_se"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": false,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 14,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.007612366091880649,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.375,
+    "n_peaks": 2,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-OER-1.3V",
+    "state": "A",
+    "chosen": "N-nested1-Ws",
+    "chosen_rwp": 2.1922,
+    "best_model": "P-3arcRL",
+    "best_rwp": 2.1158,
+    "best_hard": [
+     "CPE 指数贴界",
+     "R2 标准误 ±85%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0367 Hz < f_min/2=0.05 Hz）"
+    ],
+    "best_flags": [
+     "cpe_bound",
+     "rel_se",
+     "arc_tail"
+    ],
+    "n_better_excluded": 0,
+    "better_excluded": [],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 5,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.019212034613053628,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.676,
+    "n_peaks": 4,
+    "band_open": true
+   },
+   {
+    "tag": "MoO3-环氧化-0.7V",
+    "state": "C",
+    "chosen": "P-par2-W",
+    "chosen_rwp": 4.1047,
+    "best_model": "P-3arcRL",
+    "best_rwp": 2.1435,
+    "best_hard": [
+     "R1 标准误 ±60%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0315 Hz < f_min/2=0.05 Hz）"
+    ],
+    "best_flags": [
+     "rel_se",
+     "arc_tail"
+    ],
+    "n_better_excluded": 8,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 2.1435,
+      "bic": -969.34,
+      "hard": [
+       "R1 标准误 ±60%（该电阻不可辨识）",
+       "弧尾外推（最慢过程峰位 0.0315 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "rel_se",
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-2arc-LR",
+      "rwp_w": 2.3858,
+      "bic": -952.82,
+      "hard": [
+       "弧尾外推（最慢过程峰位 0.00521 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-2arc-Win",
+      "rwp_w": 2.4107,
+      "bic": -950.29,
+      "hard": [
+       "CPE 指数贴界",
+       "R1 标准误 ±168%（该电阻不可辨识）",
+       "R2 标准误 ±119%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "rel_se",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "P-3branch",
+      "rwp_w": 2.6071,
+      "bic": -931.18,
+      "hard": [
+       "弧尾外推（最慢过程峰位 1.38e-05 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "T16_bmdrt_nested2",
+      "rwp_w": 2.619,
+      "bic": -930.06,
+      "hard": [
+       "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+       "多起点不稳（最优起点占比 0.25）"
+      ],
+      "flags": [
+       "elem_at_lo",
+       "multistart"
+      ]
+     },
+     {
+      "model": "N-nested2-R",
+      "rwp_w": 2.6476,
+      "bic": -937.02,
+      "hard": [
+       "弧尾外推（最慢过程峰位 0.0229 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-ads",
+      "rwp_w": 2.6476,
+      "bic": -927.42,
+      "hard": [
+       "R2 标准误 ±9496%（该电阻不可辨识）",
+       "R3 标准误 ±770%（该电阻不可辨识）",
+       "弧尾外推（最慢过程峰位 0.000973 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "rel_se",
+       "rel_se",
+       "arc_tail"
+      ]
+     },
+     {
+      "model": "P-arcRL-mix",
+      "rwp_w": 2.6476,
+      "bic": -927.41,
+      "hard": [
+       "弧尾外推（最慢过程峰位 0.00105 Hz < f_min/2=0.05 Hz）"
+      ],
+      "flags": [
+       "arc_tail"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": true,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": true,
+     "better_blocked_by_multistart": true
+    },
+    "primary": "blocked_rel_se",
+    "n_admissible": 4,
+    "n_fits": 22,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.008516971436546821,
+    "drt_n_supported": 0,
+    "drt_outside_rp": 0.94,
+    "n_peaks": 2,
+    "band_open": true
+   },
+   {
+    "tag": "MoO3-环氧化-0.8V",
+    "state": "C",
+    "chosen": "V-K1-ZARC-W",
+    "chosen_rwp": 2.1196,
+    "best_model": "P-3arcRL",
+    "best_rwp": 0.5393,
+    "best_hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ],
+    "best_flags": [
+     "rs_at_lo"
+    ],
+    "n_better_excluded": 6,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 0.5393,
+      "bic": -1306.04,
+      "hard": [
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "rs_at_lo"
+      ]
+     },
+     {
+      "model": "P-2arc-LR",
+      "rwp_w": 1.0923,
+      "bic": -1143.44,
+      "hard": [
+       "CPE 指数贴界",
+       "Rs 标准误 ±56%（该电阻不可辨识）",
+       "R1 标准误 ±106%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "rel_se",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "P-arcRL",
+      "rwp_w": 1.1665,
+      "bic": -1132.21,
+      "hard": [
+       "R1 标准误 ±316%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "rel_se"
+      ]
+     },
+     {
+      "model": "P-2arc-Win",
+      "rwp_w": 1.3032,
+      "bic": -1100.37,
+      "hard": [
+       "CPE 指数贴界",
+       "R2 标准误 ±176%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "V-K2-ZARC",
+      "rwp_w": 1.3058,
+      "bic": -1109.49,
+      "hard": [
+       "CPE 指数贴界",
+       "R2 标准误 ±115%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "V-K3-ZARC",
+      "rwp_w": 1.3059,
+      "bic": -1095.06,
+      "hard": [
+       "CPE 指数贴界",
+       "Q 贴界（对数空间）",
+       "R2 标准误 ±353%（该电阻不可辨识）",
+       "R3 标准误 ±257%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "cpe_bound",
+       "q_bound",
+       "rel_se",
+       "rel_se"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-3arcRL",
+      "reason": "rs_at_lo",
+      "rwp_w": 0.5393
+     }
+    ],
+    "flags": {
+     "window": false,
+     "band_open": false,
+     "drt_outside_ge30": false,
+     "better_blocked_by_rs_lo": true,
+     "better_blocked_by_cpe_bound": true,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:rs_at_lo",
+    "n_admissible": 8,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.003315860228844989,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.0,
+    "n_peaks": 1,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-环氧化-0.9V",
+    "state": "B",
+    "chosen": "V-K2-ZARC",
+    "chosen_rwp": 2.2787,
+    "best_model": "P-ads",
+    "best_rwp": 2.2143,
+    "best_hard": [
+     "CPE 指数贴界",
+     "Rs 标准误 ±52%（该电阻不可辨识）",
+     "R1 标准误 ±56%（该电阻不可辨识）"
+    ],
+    "best_flags": [
+     "cpe_bound",
+     "rel_se",
+     "rel_se"
+    ],
+    "n_better_excluded": 0,
+    "better_excluded": [],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": false,
+     "band_open": false,
+     "drt_outside_ge30": false,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 12,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.004057448940352753,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.0,
+    "n_peaks": 2,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-环氧化-1V",
+    "state": "C",
+    "chosen": "P-arcLpar",
+    "chosen_rwp": 3.3475,
+    "best_model": "P-3arcRL",
+    "best_rwp": 2.208,
+    "best_hard": [
+     "CPE 指数贴界"
+    ],
+    "best_flags": [
+     "cpe_bound"
+    ],
+    "n_better_excluded": 1,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 2.208,
+      "bic": -962.11,
+      "hard": [
+       "CPE 指数贴界"
+      ],
+      "flags": [
+       "cpe_bound"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-3arcRL",
+      "reason": "cpe_bound",
+      "rwp_w": 2.208
+     }
+    ],
+    "flags": {
+     "window": true,
+     "band_open": false,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": true,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:cpe_bound",
+    "n_admissible": 8,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.026743674895162137,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.395,
+    "n_peaks": 6,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-环氧化-1.1V",
+    "state": "C",
+    "chosen": "V-K1-ZARC-W",
+    "chosen_rwp": 1.9735,
+    "best_model": "P-3arcRL",
+    "best_rwp": 0.5776,
+    "best_hard": [
+     "R1 标准误 ±109%（该电阻不可辨识）"
+    ],
+    "best_flags": [
+     "rel_se"
+    ],
+    "n_better_excluded": 3,
+    "better_excluded": [
+     {
+      "model": "P-3arcRL",
+      "rwp_w": 0.5776,
+      "bic": -1289.32,
+      "hard": [
+       "R1 标准误 ±109%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "rel_se"
+      ]
+     },
+     {
+      "model": "V-K3-ZARC",
+      "rwp_w": 0.8116,
+      "bic": -1211.12,
+      "hard": [
+       "Q 贴界（对数空间）",
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+       "Rs 标准误 ±622%（该电阻不可辨识）",
+       "R1 标准误 ±248%（该电阻不可辨识）",
+       "R3 标准误 ±58%（该电阻不可辨识）"
+      ],
+      "flags": [
+       "q_bound",
+       "rs_at_lo",
+       "rel_se",
+       "rel_se",
+       "rel_se"
+      ]
+     },
+     {
+      "model": "P-2arc-Win",
+      "rwp_w": 0.8628,
+      "bic": -1201.0,
+      "hard": [
+       "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+      ],
+      "flags": [
+       "rs_at_lo"
+      ]
+     }
+    ],
+    "clean_rescue_candidates": [
+     {
+      "model": "P-2arc-Win",
+      "reason": "rs_at_lo",
+      "rwp_w": 0.8628
+     }
+    ],
+    "flags": {
+     "window": true,
+     "band_open": false,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": true,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": true,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "clean_rescue:rs_at_lo",
+    "n_admissible": 9,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.005682546388191717,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.345,
+    "n_peaks": 4,
+    "band_open": false
+   },
+   {
+    "tag": "MoO3-环氧化-1.2V",
+    "state": "B",
+    "chosen": "P-3branch",
+    "chosen_rwp": 1.2267,
+    "best_model": "P-3arcRL",
+    "best_rwp": 0.8259,
+    "best_hard": [
+     "Rs 标准误 ±94%（该电阻不可辨识）",
+     "R2 标准误 ±164%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0386 Hz < f_min/2=0.05 Hz）"
+    ],
+    "best_flags": [
+     "rel_se",
+     "rel_se",
+     "arc_tail"
+    ],
+    "n_better_excluded": 0,
+    "better_excluded": [],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 14,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.005537925035663337,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.394,
+    "n_peaks": 2,
+    "band_open": true
+   },
+   {
+    "tag": "MoO3-环氧化-1.3V",
+    "state": "B",
+    "chosen": "V-K1-ZARC-W",
+    "chosen_rwp": 1.7799,
+    "best_model": "P-3arcRL",
+    "best_rwp": 1.6206,
+    "best_hard": [
+     "CPE 指数贴界",
+     "R3 标准误 ±64%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0283 Hz < f_min/2=0.05 Hz）"
+    ],
+    "best_flags": [
+     "cpe_bound",
+     "rel_se",
+     "arc_tail"
+    ],
+    "n_better_excluded": 0,
+    "better_excluded": [],
+    "clean_rescue_candidates": [],
+    "flags": {
+     "window": true,
+     "band_open": true,
+     "drt_outside_ge30": true,
+     "better_blocked_by_rs_lo": false,
+     "better_blocked_by_cpe_bound": false,
+     "better_blocked_by_rel_se": false,
+     "better_blocked_by_arc_tail": false,
+     "better_blocked_by_multistart": false
+    },
+    "primary": "not_C",
+    "n_admissible": 5,
+    "n_fits": 23,
+    "kk_status": "ok",
+    "kk_rms_mid": 0.012265711071680572,
+    "drt_n_supported": 1,
+    "drt_outside_rp": 0.638,
+    "n_peaks": 4,
+    "band_open": true
+   }
+  ],
+  "tally": {
+   "state": {
+    "C": 8,
+    "A": 2,
+    "B": 4
+   },
+   "primary": {
+    "clean_rescue:rs_at_lo": 5,
+    "not_C": 6,
+    "clean_rescue:cpe_bound": 2,
+    "blocked_rel_se": 1
+   },
+   "flags": {
+    "window": 10,
+    "rs_lo": 5,
+    "cpe_bound": 5,
+    "rel_se": 6,
+    "arc_tail": 2,
+    "multistart": 2
+   }
+  }
+ },
+ "part_b": [
+  {
+   "tag": "MoO3-OER-0.7V",
+   "model": "P-2arc-LR",
+   "variant": "fix",
+   "rs_hf": 9.556826454429967,
+   "rs_fit": 9.556825498747324,
+   "rwp_w": 72.7861,
+   "bic": -118.83,
+   "rel_se": {
+    "Q1": 31947.7751,
+    "n1": 3715.4063,
+    "R1": 4630.0242,
+    "Q2": 317190.3652,
+    "n2": 76298.7195,
+    "R2": 221067.474,
+    "L1": 10.1651,
+    "R3": 1.2304
+   },
+   "cond_number": 548020.7158324365,
+   "max_corr": 0.991424300686805,
+   "cpe_bound": false,
+   "cpe_near_rc": true,
+   "q_bound": true,
+   "params": {
+    "Rs": 9.556825498747324,
+    "Q1": 0.11312842335190042,
+    "n1": 0.8812174232761926,
+    "R1": 0.0014386633930260268,
+    "Q2": 99.99999999462634,
+    "n2": 0.999999986349601,
+    "R2": 0.0010000004499906325,
+    "L1": 0.0032792270745140664,
+    "R3": 1.7622154155621343
+   },
+   "hard_after_constraint": [
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±463002%",
+    "R2 标准误 ±22106747%",
+    "R3 标准误 ±123%"
+   ],
+   "frac_best": 1.0,
+   "secs": 2.2,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 1.1874062869241822,
+    "bic": -1123.0770856474794,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-OER-0.7V",
+   "model": "P-2arc-LR",
+   "variant": "floor",
+   "rs_hf": 9.556826454429967,
+   "rs_fit": 9.36568992534137,
+   "rwp_w": 72.7387,
+   "bic": -118.99,
+   "rel_se": {
+    "Rs": 3.0799,
+    "Q1": 11875.2109,
+    "n1": 100335.114,
+    "R1": 23803.1748,
+    "Q2": 86.6821,
+    "n2": 9.2123,
+    "R2": 11.8889,
+    "L1": 13.1905,
+    "R3": 5.6002
+   },
+   "cond_number": 46188587386.51765,
+   "max_corr": 1.0000009316719585,
+   "cpe_bound": false,
+   "cpe_near_rc": true,
+   "q_bound": false,
+   "params": {
+    "Rs": 9.36568992534137,
+    "Q1": 0.001318983913669847,
+    "n1": 0.5816469170847921,
+    "R1": 0.001238529090365359,
+    "Q2": 8.493239388744534e-05,
+    "n2": 0.9999999999282322,
+    "R2": 0.4699043606506206,
+    "L1": 0.0030774825526255385,
+    "R3": 1.8096729286713684
+   },
+   "hard_after_constraint": [
+    "Rs 标准误 ±308%",
+    "R1 标准误 ±2380317%",
+    "R2 标准误 ±1189%",
+    "R3 标准误 ±560%"
+   ],
+   "frac_best": 1.0,
+   "secs": 1.0,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 1.1874062869241822,
+    "bic": -1123.0770856474794,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "model": "P-3arcRL",
+   "variant": "fix",
+   "rs_hf": 9.573369571338475,
+   "rs_fit": 9.573368933449574,
+   "rwp_w": 67.925,
+   "bic": -126.09,
+   "rel_se": {
+    "Q1": 0.0,
+    "n1": 0.0,
+    "R1": 17.5381,
+    "Q2": 1.0448,
+    "n2": 0.4039,
+    "R2": 0.5186,
+    "Q3": 3.7003,
+    "n3": 1.8585,
+    "R3": 5473.3504,
+    "L1": 2.3478
+   },
+   "cond_number": 2.780401401365861e+300,
+   "max_corr": 1.0009257669354383,
+   "cpe_bound": true,
+   "cpe_near_rc": true,
+   "q_bound": true,
+   "params": {
+    "Rs": 9.573368933449574,
+    "Q1": 1.0000036214926371e-12,
+    "n1": 0.3000000049839216,
+    "R1": 0.20795570911729608,
+    "Q2": 0.0012896470194299126,
+    "n2": 0.9999999999999999,
+    "R2": 155.87959677529528,
+    "Q3": 0.029113157692479665,
+    "n3": 0.30000000000000004,
+    "R3": 0.001000000000013332,
+    "L1": 0.0039691452160797855
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±1754%",
+    "R2 标准误 ±52%",
+    "R3 标准误 ±547335%"
+   ],
+   "frac_best": 0.8,
+   "secs": 6.0,
+   "baseline": {
+    "chosen": "P-2arc-LR",
+    "state": "C",
+    "rwp_w": 0.3564316398276042,
+    "bic": -1407.0947758389482,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "model": "P-3arcRL",
+   "variant": "floor",
+   "rs_hf": 9.573369571338475,
+   "rs_fit": 9.780332176709804,
+   "rwp_w": 67.925,
+   "bic": -126.09,
+   "rel_se": {
+    "Rs": 0.3729,
+    "Q1": 0.0,
+    "n1": 0.0,
+    "R1": 0.0001,
+    "Q2": 1.0447,
+    "n2": 0.4039,
+    "R2": 0.5186,
+    "Q3": 3.7003,
+    "n3": 1.8585,
+    "R3": 5473.8149,
+    "L1": 2.3478
+   },
+   "cond_number": 4.3338299259074515e+17,
+   "max_corr": 7.206080212887403e+281,
+   "cpe_bound": true,
+   "cpe_near_rc": true,
+   "q_bound": true,
+   "params": {
+    "Rs": 9.780332176709804,
+    "Q1": 1.0659043693427602e-12,
+    "n1": 0.41002157000294315,
+    "R1": 0.0010089048199502099,
+    "Q2": 0.0012896793961786966,
+    "n2": 0.9999999999999999,
+    "R2": 155.88133181025674,
+    "Q3": 0.029113815121504794,
+    "n3": 0.3000000000016676,
+    "R3": 0.0010000000002394012,
+    "L1": 0.003969866561000918
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2 标准误 ±52%",
+    "R3 标准误 ±547381%"
+   ],
+   "frac_best": 1.0,
+   "secs": 8.4,
+   "baseline": {
+    "chosen": "P-2arc-LR",
+    "state": "C",
+    "rwp_w": 0.3564316398276042,
+    "bic": -1407.0947758389482,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "model": "P-2arc-Win",
+   "variant": "fix",
+   "rs_hf": 9.607816242481176,
+   "rs_fit": 9.607816833901229,
+   "rwp_w": 17.9184,
+   "bic": -460.85,
+   "rel_se": {
+    "Q1": 0.7783,
+    "n1": 0.2224,
+    "R1": 0.1341,
+    "sigma1": 0.0,
+    "Q2": 0.0,
+    "n2": 0.0,
+    "R2": 0.6676,
+    "sigma2": 0.0
+   },
+   "cond_number": 3.0119228304864107e+300,
+   "max_corr": 1.0,
+   "cpe_bound": true,
+   "cpe_near_rc": false,
+   "q_bound": true,
+   "params": {
+    "Rs": 9.607816833901229,
+    "Q1": 0.004305909750386525,
+    "n1": 0.52786416409346,
+    "R1": 7.99827618964435,
+    "sigma1": 1.6531569074395375e-32,
+    "Q2": 1.000000000000004e-12,
+    "n2": 0.30000000000000004,
+    "R2": 0.7222605583336241,
+    "sigma2": 2.279721056870861e-25
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2 标准误 ±67%"
+   ],
+   "frac_best": 0.8,
+   "secs": 2.8,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.5225138179071729,
+    "bic": -1323.3706313427579,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "model": "P-2arc-Win",
+   "variant": "floor",
+   "rs_hf": 9.607816242481176,
+   "rs_fit": 10.455957201309756,
+   "rwp_w": 17.8878,
+   "bic": -461.26,
+   "rel_se": {
+    "Rs": 0.0439,
+    "Q1": 11.9429,
+    "n1": 1.539,
+    "R1": 4.2896,
+    "sigma1": 0.0,
+    "Q2": 1.0427,
+    "n2": 0.6075,
+    "R2": 0.8001,
+    "sigma2": 0.0
+   },
+   "cond_number": 6.400863207592054e+300,
+   "max_corr": 1.609478934696372,
+   "cpe_bound": false,
+   "cpe_near_rc": false,
+   "q_bound": false,
+   "params": {
+    "Rs": 10.455957201309756,
+    "Q1": 0.00011328387467857343,
+    "n1": 0.9437207965187002,
+    "R1": 1.093071422202412,
+    "sigma1": 4.161970659453603e-37,
+    "Q2": 0.004277632933219445,
+    "n2": 0.6084565180365453,
+    "R2": 6.658852853270694,
+    "sigma2": 6.156099276194605e-53
+   },
+   "hard_after_constraint": [
+    "R1 标准误 ±429%",
+    "R2 标准误 ±80%"
+   ],
+   "frac_best": 1.0,
+   "secs": 0.9,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.5225138179071729,
+    "bic": -1323.3706313427579,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "model": "P-3arcRL",
+   "variant": "fix",
+   "rs_hf": 8.614330815201264,
+   "rs_fit": 8.614329953768232,
+   "rwp_w": 70.5496,
+   "bic": -116.84,
+   "rel_se": {
+    "Q1": 0.0,
+    "n1": 0.0,
+    "R1": 1607.0555,
+    "Q2": 0.0,
+    "n2": 0.0,
+    "R2": 1607.032,
+    "Q3": 3.1053,
+    "n3": 1.613,
+    "R3": 4851.125,
+    "L1": 2.1046
+   },
+   "cond_number": 3.0057587019681235e+300,
+   "max_corr": 8.615026592154114e+293,
+   "cpe_bound": true,
+   "cpe_near_rc": false,
+   "q_bound": true,
+   "params": {
+    "Rs": 8.614329953768232,
+    "Q1": 1.960727868122745e-12,
+    "n1": 0.4306350288744156,
+    "R1": 0.0010000157812522171,
+    "Q2": 1.3181854743860259e-12,
+    "n2": 0.30017898472052523,
+    "R2": 0.0010000012168676306,
+    "Q3": 0.030418250915279475,
+    "n3": 0.30000000000000004,
+    "R3": 0.001000000000000001,
+    "L1": 0.0057546622234204235
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±160706%",
+    "R2 标准误 ±160703%",
+    "R3 标准误 ±485113%"
+   ],
+   "frac_best": 0.6,
+   "secs": 0.5,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.5393127498937644,
+    "bic": -1306.041400944588,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "model": "P-3arcRL",
+   "variant": "floor",
+   "rs_hf": 8.614330815201264,
+   "rs_fit": 8.607991679031832,
+   "rwp_w": 70.5496,
+   "bic": -116.84,
+   "rel_se": {
+    "Rs": 0.3734,
+    "Q1": 0.0,
+    "n1": 0.0,
+    "R1": 0.0003,
+    "Q2": 0.0,
+    "n2": 0.0,
+    "R2": 0.0001,
+    "Q3": 3.0985,
+    "n3": 1.6094,
+    "R3": 4850.1592,
+    "L1": 2.1
+   },
+   "cond_number": 6.024693165354204e+26,
+   "max_corr": 3.381709624710141e+291,
+   "cpe_bound": true,
+   "cpe_near_rc": false,
+   "q_bound": true,
+   "params": {
+    "Rs": 8.607991679031832,
+    "Q1": 8.286019405841658e-12,
+    "n1": 0.33439131705163716,
+    "R1": 0.0013197601381787346,
+    "Q2": 1.0289508642550192e-12,
+    "n2": 0.30528284685582135,
+    "R2": 0.0015163055596901208,
+    "Q3": 0.03034910430859447,
+    "n3": 0.3000000000000003,
+    "R3": 0.0010000000000012332,
+    "L1": 0.005764527422570841
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R3 标准误 ±485016%"
+   ],
+   "frac_best": 0.8,
+   "secs": 0.6,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.5393127498937644,
+    "bic": -1306.041400944588,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "model": "P-2arc-Win",
+   "variant": "fix",
+   "rs_hf": 9.447338043681512,
+   "rs_fit": 9.447337958314368,
+   "rwp_w": 19.3709,
+   "bic": -441.83,
+   "rel_se": {
+    "Q1": 0.0,
+    "n1": 0.0,
+    "R1": 0.6318,
+    "sigma1": 0.0,
+    "Q2": 0.8024,
+    "n2": 0.2259,
+    "R2": 0.1362,
+    "sigma2": 0.0
+   },
+   "cond_number": 3.142680684491248e+300,
+   "max_corr": 1.9558907734375677,
+   "cpe_bound": true,
+   "cpe_near_rc": false,
+   "q_bound": true,
+   "params": {
+    "Rs": 9.447337958314368,
+    "Q1": 1.0000000314082046e-12,
+    "n1": 0.30000000002255856,
+    "R1": 0.7875275089712639,
+    "sigma1": 2.621335844266947e-15,
+    "Q2": 0.004064039627115784,
+    "n2": 0.5363880991549906,
+    "R2": 8.433784907603062,
+    "sigma2": 6.52249296028812e-27
+   },
+   "hard_after_constraint": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±63%"
+   ],
+   "frac_best": 0.6,
+   "secs": 0.5,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.8627754301292522,
+    "bic": -1201.003897399729,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "model": "P-2arc-Win",
+   "variant": "floor",
+   "rs_hf": 9.447338043681512,
+   "rs_fit": 10.34752377315783,
+   "rwp_w": 19.3314,
+   "bic": -442.33,
+   "rel_se": {
+    "Rs": 0.0449,
+    "Q1": 1.0752,
+    "n1": 0.5222,
+    "R1": 0.5766,
+    "sigma1": 0.0,
+    "Q2": 11.3613,
+    "n2": 1.3244,
+    "R2": 3.2812,
+    "sigma2": 0.0
+   },
+   "cond_number": 6.376235476459593e+300,
+   "max_corr": 1.2660306212295966,
+   "cpe_bound": false,
+   "cpe_near_rc": true,
+   "q_bound": false,
+   "params": {
+    "Rs": 10.34752377315783,
+    "Q1": 0.0035960379673779914,
+    "n1": 0.6310928420993818,
+    "R1": 7.084654343328987,
+    "sigma1": 2.0363865576184113e-36,
+    "Q2": 6.365227941640777e-05,
+    "n2": 0.988325326000406,
+    "R2": 1.0707285792164556,
+    "sigma2": 5.317504391054309e-52
+   },
+   "hard_after_constraint": [
+    "R1 标准误 ±58%",
+    "R2 标准误 ±328%"
+   ],
+   "frac_best": 1.0,
+   "secs": 0.9,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "rwp_w": 0.8627754301292522,
+    "bic": -1201.003897399729,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   }
+  }
+ ],
+ "baselines": [
+  {
+   "tag": "MoO3-OER-0.7V",
+   "model": "P-2arc-LR",
+   "secs": 54.2,
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "p": [
+    0.001000000000000003,
+    0.00012097715582905265,
+    0.41495889025015376,
+    6.415033641733093,
+    0.0002981076629997021,
+    0.7585530221916974,
+    6502.031707432865,
+    0.007936900260237124,
+    3.8050373955463015
+   ],
+   "rwp_w": 1.1874062869241822,
+   "bic": -1123.0770856474794,
+   "hard": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "warn": [
+    "Rs 贴下界 0.001（该元件退化成短路）",
+    "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+    "条件数 3.0e+07（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Rs/Q1（区间不可靠）",
+    "参数强相关（Q1↔Rs ρ=0.9929）"
+   ],
+   "rs_hf": 9.556826454429967
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "model": "P-3arcRL",
+   "secs": 63.9,
+   "chosen": "P-2arc-LR",
+   "state": "C",
+   "p": [
+    0.0010000361653078106,
+    1.0998229626203142e-08,
+    0.9999999999999999,
+    9.307768387158584,
+    0.007284641535210951,
+    0.45442089008914666,
+    134.10680141491613,
+    0.0002990051598663484,
+    0.8443961980020528,
+    297.46847084481135,
+    0.9100140364448879
+   ],
+   "rwp_w": 0.3564316398276042,
+   "bic": -1407.0947758389482,
+   "hard": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "warn": [
+    "Rs 贴下界 0.001（该元件退化成短路）",
+    "n1 贴上界 1（该支路近乎开路/失效）",
+    "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+    "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+    "条件数 7.8e+07（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Rs/n1（区间不可靠）"
+   ],
+   "rs_hf": 9.573369571338475
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "model": "P-2arc-Win",
+   "secs": 57.5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "p": [
+    0.001000000000337374,
+    0.000633992142259517,
+    0.6995879880307729,
+    8.379835781446028,
+    1.5458279431881043,
+    3.1478546750786195e-07,
+    0.7609354610754309,
+    9.763152633850508,
+    1.8974904989272571e-19
+   ],
+   "rwp_w": 0.5225138179071729,
+   "bic": -1323.3706313427579,
+   "hard": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "warn": [
+    "Rs 贴下界 0.001（该元件退化成短路）",
+    "条件数 6.8e+300（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Rs（区间不可靠）",
+    "参数强相关（sigma2↔sigma2 ρ=1.0000）"
+   ],
+   "rs_hf": 9.607816242481176
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "model": "P-3arcRL",
+   "secs": 62.8,
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "p": [
+    0.0010000002335426939,
+    0.009743067525343712,
+    0.4411477174445592,
+    15.102228644658942,
+    1.4265165238922397e-08,
+    0.9822338913623925,
+    8.376601130482573,
+    0.00041108161299219416,
+    0.807494808357721,
+    1378.9285514289525,
+    26.715282911352837
+   ],
+   "rwp_w": 0.5393127498937644,
+   "bic": -1306.041400944588,
+   "hard": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "warn": [
+    "Rs 贴下界 0.001（该元件退化成短路）",
+    "CPE 指数接近理想电容（n=0.9822≥0.98），降维待 ΔBIC/RWP 证据判定",
+    "R1 标准误 ±28%",
+    "条件数 1.1e+08（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Rs/Q2/n2（区间不可靠）",
+    "参数强相关（Rs↔Q2 ρ=0.9999）"
+   ],
+   "rs_hf": 8.614330815201264
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "model": "P-2arc-Win",
+   "secs": 53.9,
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "p": [
+    0.0010000000005877625,
+    2.382096877815102e-05,
+    0.46167155986390085,
+    10.012223744791845,
+    1.5111377554848837,
+    0.0005695344493675067,
+    0.7313638166882037,
+    8.57813845063232,
+    3.4931981617606956e-83
+   ],
+   "rwp_w": 0.8627754301292522,
+   "bic": -1201.003897399729,
+   "hard": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "warn": [
+    "Rs 贴下界 0.001（该元件退化成短路）",
+    "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+    "条件数 6.7e+300（参数尺度病态，CI 可能偏窄）",
+    "95% CI 越界：Rs/Q1（区间不可靠）",
+    "参数强相关（sigma2↔sigma2 ρ=1.0000）"
+   ],
+   "rs_hf": 9.447338043681512
+  }
+ ],
+ "part_b_constrained": [
+  {
+   "tag": "MoO3-OER-0.7V",
+   "model": "P-2arc-LR",
+   "mode": "fix",
+   "rs_hf": 9.556826454429967,
+   "rs_fit": 9.556826454429967,
+   "rwp_w": 2.2497,
+   "bic": -967.15,
+   "baseline_rwp": 1.1874,
+   "rel_se_R": {
+    "R1": 0.117,
+    "R2": 0.018,
+    "R3": 0.0
+   },
+   "params": {
+    "Rs": 9.556826454429967,
+    "Q1": 0.00010531714465306631,
+    "n1": 0.8664581163772206,
+    "R1": 0.8019418970723852,
+    "Q2": 0.00028947307850977165,
+    "n2": 0.7736543672352905,
+    "R2": 6067.936522970044,
+    "L1": 4.581347429858194e-20,
+    "R3": 0.0014447878941973816
+   },
+   "at_bound_params": [],
+   "hard_after": [],
+   "secs": 11.4
+  },
+  {
+   "tag": "MoO3-OER-0.7V",
+   "model": "P-2arc-LR",
+   "mode": "floor",
+   "rs_hf": 9.556826454429967,
+   "rs_fit": 9.36568992534137,
+   "rwp_w": 2.0958,
+   "bic": -984.45,
+   "baseline_rwp": 1.1874,
+   "rel_se_R": {
+    "Rs": 0.041,
+    "R1": 0.259,
+    "R2": 0.018,
+    "R3": 355.299
+   },
+   "params": {
+    "Rs": 9.36568992534137,
+    "Q1": 0.00019653917551429878,
+    "n1": 0.7607213532744018,
+    "R1": 0.9928033486979533,
+    "Q2": 0.00028952810964924075,
+    "n2": 0.7736188121451614,
+    "R2": 6069.579896533312,
+    "L1": 8.549951314919162e-07,
+    "R3": 0.0010000000004324735
+   },
+   "at_bound_params": [
+    "R3"
+   ],
+   "hard_after": [
+    "R3 标准误 ±35530%"
+   ],
+   "secs": 7.7
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "model": "P-3arcRL",
+   "mode": "fix",
+   "rs_hf": 9.573369571338475,
+   "rs_fit": 9.573369571338475,
+   "rwp_w": 1.5985,
+   "bic": -1040.93,
+   "baseline_rwp": 0.3564,
+   "rel_se_R": {
+    "R1": 0.262,
+    "R2": 0.649,
+    "R3": 0.037
+   },
+   "params": {
+    "Rs": 9.573369571338475,
+    "Q1": 0.0011609434936720767,
+    "n1": 0.6515990824957918,
+    "R1": 2.331249064747084,
+    "Q2": 0.030454852440577267,
+    "n2": 0.8895186567724951,
+    "R2": 45.34911671026307,
+    "Q3": 0.00027973535377294684,
+    "n3": 0.8061391821326889,
+    "R3": 350.886789539217,
+    "L1": 0.09305790690952945
+   },
+   "at_bound_params": [],
+   "hard_after": [
+    "R2 标准误 ±65%"
+   ],
+   "secs": 13.7
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "model": "P-3arcRL",
+   "mode": "floor",
+   "rs_hf": 9.573369571338475,
+   "rs_fit": 9.381902179911709,
+   "rwp_w": 1.3181,
+   "bic": -1087.99,
+   "baseline_rwp": 0.3564,
+   "rel_se_R": {
+    "Rs": 0.009,
+    "R1": 0.57,
+    "R2": 0.14,
+    "R3": 0.104
+   },
+   "params": {
+    "Rs": 9.381902179911709,
+    "Q1": 1.7217333264614603e-05,
+    "n1": 0.9999999999999999,
+    "R1": 0.2901574689158686,
+    "Q2": 0.00282065299805704,
+    "n2": 0.5574545376559537,
+    "R2": 152.19356256455177,
+    "Q3": 0.00031740240942810545,
+    "n3": 0.8658902020127137,
+    "R3": 251.81813373368556,
+    "L1": 0.8591365296040436
+   },
+   "at_bound_params": [
+    "n1"
+   ],
+   "hard_after": [
+    "R1 标准误 ±57%"
+   ],
+   "secs": 19.2
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "model": "P-2arc-Win",
+   "mode": "fix",
+   "rs_hf": 9.607816242481176,
+   "rs_fit": 9.607816242481178,
+   "rwp_w": 1.5373,
+   "bic": -1060.06,
+   "baseline_rwp": 0.5225,
+   "rel_se_R": {
+    "R1": 0.388,
+    "R2": 0.02
+   },
+   "params": {
+    "Rs": 9.607816242481178,
+    "Q1": 2.3877154395749273e-05,
+    "n1": 0.9999999999999999,
+    "R1": 0.32724900098337395,
+    "sigma1": 1.470311933370624e-19,
+    "Q2": 0.0005760772343228499,
+    "n2": 0.7185048191250573,
+    "R2": 8.167019513460952,
+    "sigma2": 1.5862194221926171
+   },
+   "at_bound_params": [
+    "n1"
+   ],
+   "hard_after": [],
+   "secs": 2.1
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "model": "P-2arc-Win",
+   "mode": "floor",
+   "rs_hf": 9.607816242481176,
+   "rs_fit": 9.415659917631555,
+   "rwp_w": 1.2399,
+   "bic": -1112.51,
+   "baseline_rwp": 0.5225,
+   "rel_se_R": {
+    "Rs": 0.01,
+    "R1": 0.356,
+    "R2": 0.013
+   },
+   "params": {
+    "Rs": 9.415659917631555,
+    "Q1": 8.814650196445894e-06,
+    "n1": 0.9999999999999999,
+    "R1": 0.4300139662256909,
+    "sigma1": 1.6007116553090473e-24,
+    "Q2": 0.0006037554444376204,
+    "n2": 0.7087411652442106,
+    "R2": 8.277470992121607,
+    "sigma2": 1.5661925186028451
+   },
+   "at_bound_params": [
+    "n1"
+   ],
+   "hard_after": [],
+   "secs": 19.6
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "model": "P-3arcRL",
+   "mode": "fix",
+   "rs_hf": 8.614330815201264,
+   "rs_fit": 8.614330815201264,
+   "rwp_w": 1.5052,
+   "bic": -1055.61,
+   "baseline_rwp": 0.5393,
+   "rel_se_R": {
+    "R1": 0.371,
+    "R2": 0.702,
+    "R3": 0.008
+   },
+   "params": {
+    "Rs": 8.614330815201264,
+    "Q1": 0.0018929094540383236,
+    "n1": 0.6984056637492784,
+    "R1": 5.176422246928617,
+    "Q2": 0.00016661186196039045,
+    "n2": 0.8376674702670084,
+    "R2": 0.7214177926566375,
+    "Q3": 0.0004051856910779014,
+    "n3": 0.802580558855547,
+    "R3": 1391.0476082176647,
+    "L1": 21.258737375747067
+   },
+   "at_bound_params": [],
+   "hard_after": [
+    "R2 标准误 ±70%"
+   ],
+   "secs": 1.2
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "model": "P-3arcRL",
+   "mode": "floor",
+   "rs_hf": 8.614330815201264,
+   "rs_fit": 8.44204419889724,
+   "rwp_w": 1.2429,
+   "bic": -1102.32,
+   "baseline_rwp": 0.5393,
+   "rel_se_R": {
+    "Rs": 0.008,
+    "R1": 0.249,
+    "R2": 0.574,
+    "R3": 0.007
+   },
+   "params": {
+    "Rs": 8.44204419889724,
+    "Q1": 0.003520840459172833,
+    "n1": 0.581748319563815,
+    "R1": 6.734953413714306,
+    "Q2": 1.3511934772416173e-05,
+    "n2": 0.9999999999999999,
+    "R2": 0.3651382945060415,
+    "Q3": 0.00040626565886087385,
+    "n3": 0.8033198259473973,
+    "R3": 1389.7390266279947,
+    "L1": 22.382843675533454
+   },
+   "at_bound_params": [
+    "n2"
+   ],
+   "hard_after": [
+    "R2 标准误 ±57%"
+   ],
+   "secs": 3.1
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "model": "P-2arc-Win",
+   "mode": "fix",
+   "rs_hf": 9.447338043681512,
+   "rs_fit": 9.447338043681512,
+   "rwp_w": 1.6566,
+   "bic": -1041.82,
+   "baseline_rwp": 0.8628,
+   "rel_se_R": {
+    "R1": 0.327,
+    "R2": 0.059
+   },
+   "params": {
+    "Rs": 9.447338043681512,
+    "Q1": 0.00024300521359100092,
+    "n1": 0.7826708070367863,
+    "R1": 1.3096251098062184,
+    "sigma1": 1.6079672767150854,
+    "Q2": 0.00046994037559721405,
+    "n2": 0.7899451617795984,
+    "R2": 7.73375744502778,
+    "sigma2": 1.0097625286277753e-29
+   },
+   "at_bound_params": [],
+   "hard_after": [],
+   "secs": 1.3
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "model": "P-2arc-Win",
+   "mode": "floor",
+   "rs_hf": 9.447338043681512,
+   "rs_fit": 9.258391282807883,
+   "rwp_w": 1.4203,
+   "bic": -1079.38,
+   "baseline_rwp": 0.8628,
+   "rel_se_R": {
+    "Rs": 0.011,
+    "R1": 0.428,
+    "R2": 0.074
+   },
+   "params": {
+    "Rs": 9.258391282807883,
+    "Q1": 0.0005020132936033266,
+    "n1": 0.6825760641763984,
+    "R1": 1.4787775931309788,
+    "sigma1": 1.5959991985502846,
+    "Q2": 0.0004840732209600838,
+    "n2": 0.7832204115022168,
+    "R2": 7.767691652160025,
+    "sigma2": 1.0548578517705638e-49
+   },
+   "at_bound_params": [],
+   "hard_after": [],
+   "secs": 1.1
+  }
+ ],
+ "part_b_note": "v2：修正虚部符号后用生产同款 z=zre - j*nzim；约束 Rs=rs_hf 或 Rs>=0.98*rs_hf；起点含 p_orig 置约束 + Rs→R1 转移守恒起点 + 随机扰动"
+}
