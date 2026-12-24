@@ -58,6 +58,10 @@ VARIANTS = {
 # 通用：加载数据 / 单谱基线
 # ---------------------------------------------------------------------------
 def _load(tag):
+    # 合成验证用：'SYN*' 标签从 _joint_synth_data.json 读（见 moo3_joint_synth_validation.py）
+    if str(tag).startswith('SYN'):
+        d = json.loads((BANK / '_joint_synth_data.json').read_text(encoding='utf-8'))[tag]
+        return np.asarray(d['f'], float), np.asarray(d['zre'], float) - 1j * np.asarray(d['nzim'], float)
     import moo3_d4_boundary as mb
     s = mb.load_spectra()[tag]
     f = np.asarray(s['f'], float)
@@ -195,7 +199,7 @@ def _run_joint(args):
     """对一个 (series, variant) 做联合拟合。args=(series, variant, single_p[, extra_starts])"""
     series, variant, single_p = args[:3]
     extra_starts = int(args[3]) if len(args) > 3 else 0
-    tags = SERIES[series]
+    tags = list(args[4]) if len(args) > 4 and args[4] else SERIES[series]
     shared_names = VARIANTS[variant]
     t0 = time.time()
     try:
