@@ -1,7 +1,7 @@
 # Stage D7 v2 Shadow 设计与验证任务书（含 L 模型降级 + 证据化）
 
 - 日期：2026-12-24
-- 状态：**D7.2-A 基础设施 + D7.2-B 全池 Shadow 回放已完成；默认关闭（`BMDRT_D7_V2=1` 才出 `route['d7_v2']`），不改生产 chosen/state/ranking/硬门。回放结果见 `STAGE_D7_V2_SHADOW_RESULT_2026-12-24.md`。**
+- 状态：**D7.2-A/B + 阶段0完整性修正 + 阶段1 Q11 诊断 + 阶段2 L profile 已完成；默认关闭（`BMDRT_D7_V2=1`），不改生产。结果见 RESULT、Q11_AND_INTEGRITY、L_PROFILE 三份 2026-12-24 报告。**
 - 依据：`STAGE_D7_FEATURE_GATE_2026-12-23.md`、`STAGE_D6_AUTO_REAL_IMPL_2026-12-23.md`、外部评审两轮意见。
 - 代码：`app/panel/fit_d7_v2.py`（新增，纯函数）、`app/panel/fit_auto_real.py`（开关打开时只读追加 `route['d7_v2']`）、`tests/test_d7_v2.py`。
 

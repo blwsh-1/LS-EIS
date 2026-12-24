@@ -26,8 +26,9 @@ import fit_d7_v2 as d7
 
 
 def _fit(model, rwp, bic, **kw):
-    d = dict(model=model, rwp_w=rwp, rwp=rwp, bic=bic, params={}, p=None,
-             frac_best=1.0, rel_se={}, opt=dict(n_starts=8, n_starts_planned=8),
+    d = dict(model=model, rwp_w=rwp, rwp=rwp, bic=bic, params={}, p=[0.0],
+             frac_best=1.0, rel_se={},
+             opt=dict(n_starts=8, n_starts_planned=8, converged=True),
              band={'mid': rwp})
     d.update(kw)
     return d
@@ -217,3 +218,166 @@ def test_selection_by_exclusion_not_for_v_chosen():
     assert rep['selection_by_exclusion']['selection_by_exclusion'] is False
     assert 'selection_by_exclusion' not in rep['evidence_flags']
     assert rep['reported_state'] == 'A'
+
+
+def test_ratio_raw_boundary():
+    # 1.79996 显示成 1.8，但原始值 <1.8 → 必须回退；1.80004 不回退
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = lambda fits: dict(pool_models=list(fits), unrun_models=[],
+                              skipped_models=[], search_complete=True,
+                              early_stop=False)
+    dec, fits = _dec_and_fits(rL=1.0, rN=1.79996)
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                          route=route(fits))
+    assert rep['l_advantage']['best_L_vs_best_nonL_ratio'] == 1.8
+    assert rep['l_advantage']['best_L_vs_best_nonL_ratio_raw'] < 1.8
+    assert rep['action'] == 'rollback_nonL'
+    dec2, fits2 = _dec_and_fits(rL=1.0, rN=1.80004)
+    rep2 = d7.build_report(dec2, fits2, f, z, ft=dict(hf_phase=-4.0),
+                           route=route(fits2))
+    assert rep2['l_advantage']['best_L_vs_best_nonL_ratio'] == 1.8
+    assert rep2['l_advantage']['best_L_vs_best_nonL_ratio_raw'] > 1.8
+    assert rep2['action'] == 'keep_L_downgraded'
+
+
+def test_search_complete_unknown_and_pool_unknown_invalid():
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    dec, fits = _dec_and_fits(rL=1.0, rN=1.2)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 early_stop=False)          # 没有 search_complete
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0), route=route)
+    assert rep['l_advantage']['l_advantage_valid'] is False
+    assert 'search_complete_unknown' in rep['l_advantage']['invalid_reasons']
+    assert rep['action'] == 'keep_L_downgraded'
+    route2 = dict(unrun_models=[], skipped_models=[], search_complete=True,
+                  early_stop=False)          # 没有 pool_models
+    rep2 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                           route=route2)
+    assert rep2['l_advantage']['l_advantage_valid'] is False
+    assert 'pool_unknown' in rep2['l_advantage']['invalid_reasons']
+
+
+def test_invalid_fit_entries_make_advantage_invalid():
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    for bad in (dict(error='boom'), dict(skipped=True), dict(p=None),
+                dict(opt=dict(n_starts=8, n_starts_planned=8,
+                              converged=False)),
+                dict(rwp_w=float('inf'))):
+        dec, fits = _dec_and_fits(rL=1.0, rN=1.2)
+        fits['N-nested2-R'] = _fit('N-nested2-R', 1.2, -90.0, **bad)
+        route = dict(pool_models=list(fits), unrun_models=[],
+                     skipped_models=[], search_complete=True,
+                     early_stop=False)
+        rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                              route=route)
+        assert rep['l_advantage']['l_advantage_valid'] is False, bad
+        assert 'nonL_incomplete' in rep['l_advantage']['invalid_reasons']
+
+
+def test_inductor_model_coverage():
+    import re
+    import fit_models as fm
+    R = re.compile(r'^L\d*$')
+    got = {m for m, md in fm.MODELS.items()
+           if any(R.match(str(x)) for x in (md.get('param_names') or []))}
+    exp_p = {'P-2arc-LR', 'P-3arcRL', 'P-3branch', 'P-4branch', 'P-ads',
+             'P-arcLpar', 'P-arcRL', 'P-arcRL-mix', 'P-arcRL1'}
+    exp_t = {'T06_RQ_L', 'T13_L_RQ'}
+    exp_v = {f'V-K{k}-ZARC{s}-L' for k in range(1, 5)
+             for s in ('', '-W', '-Wo', '-Ws')}
+    assert got == exp_p | exp_t | exp_v
+    assert all(d7.model_has_inductor(m) for m in got)
+    none_models = {m for m in got if fm.MODELS[m].get('with_L') is None}
+    assert exp_p | exp_t <= none_models
+
+
+def test_l_sensitivity_detail():
+    import fit_models as fm
+    m = 'P-arcRL'
+    md = fm.MODELS[m]
+    f = np.logspace(-1, 4, 41)
+    z = 1 / (1j * 2 * np.pi * f * 1e-4) + 10
+    p = np.asarray(md['init'](2 * np.pi * f, z), float)
+    d = d7.l_sensitivity_detail(m, dict(p=p), f)
+    assert set(d) == {'all', 'high', 'weighted', 'fisher_high_frac'}
+    assert d['all'] is not None and d['high'] is not None
+    assert 0 <= d['fisher_high_frac'] <= 1
+
+
+def test_adoption_diagnostics_excluded_competitor():
+    # OER-0.9 式：chosen N-nested2-R 1.98，被 Rs 贴下界剔除的 P-3arcRL 1.008
+    fits = {
+        'N-nested2-R': _fit('N-nested2-R', 1.98, -1007.8),
+        'P-3arcRL': _fit('P-3arcRL', 1.008, -1080.0),
+        'V-K1-ZARC-W': _fit('V-K1-ZARC-W', 3.415, -884.5),
+    }
+    dec = dict(chosen='N-nested2-R', state='C', winner='P-3arcRL',
+               admissible=['N-nested2-R', 'V-K1-ZARC-W'],
+               equivalent=[],
+               gates={'N-nested2-R': dict(hard=[], warn=[]),
+                      'P-3arcRL': dict(hard=['Rs 贴下界'], warn=[]),
+                      'V-K1-ZARC-W': dict(hard=[], warn=[])},
+               ranking=[], adopt=None)
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 search_complete=True, early_stop=False)
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                          route=route)
+    ad = rep['adoption_diagnostics']
+    assert ad['best_admissible'] == 'N-nested2-R'
+    assert ad['best_overall'] == 'P-3arcRL'
+    assert ad['best_overall_excluded'] == 'P-3arcRL'
+    assert 'Rs 贴下界' in ad['excluded_reason']
+    assert ad['gap_to_best_excluded']['ratio'] > 1.5
+    assert ad['c_subreason'] == 'C_excluded_competitor_better'
+    assert ad['adopt_gate_result']['ok'] is False
+    # 被剔除候选清单（selection_by_exclusion 里）应含原因
+    exc = rep['selection_by_exclusion']['excluded_candidates']
+    assert any(x['model'] == 'P-3arcRL' and x['hard'] == ['Rs 贴下界']
+               for x in exc)
+
+
+def test_c_subreason_fit_insufficient():
+    fits = {
+        'P-arcRL': _fit('P-arcRL', 1.2, -100.0),
+        'N-nested2-R': _fit('N-nested2-R', 1.5, -95.0),
+    }
+    dec = dict(chosen='P-arcRL', state='C', winner='P-arcRL',
+               admissible=['N-nested2-R'], equivalent=[],
+               gates={'P-arcRL': dict(hard=['未收敛'], warn=[]),
+                      'N-nested2-R': dict(hard=[], warn=[])},
+               ranking=[], adopt=None)
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 search_complete=True, early_stop=False)
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                          route=route)
+    assert rep['adoption_diagnostics']['c_subreason'] == 'C_fit_insufficient'
+
+
+def test_adoption_among_admissible_and_reason_class():
+    # 全池最优被 Rs 贴下界剔除：去掉它后，可采纳集合内部 adopt_gate 通过
+    fits = {
+        'N-nested2-R': _fit('N-nested2-R', 1.98, -1007.8),
+        'P-3arcRL': _fit('P-3arcRL', 0.356, -1200.0),
+    }
+    dec = dict(chosen='N-nested2-R', state='C', winner='P-3arcRL',
+               admissible=['N-nested2-R'], equivalent=[],
+               gates={'N-nested2-R': dict(hard=[], warn=[]),
+                      'P-3arcRL': dict(hard=['Rs 贴下界'], warn=[])},
+               ranking=[], adopt=None)
+    f = np.logspace(-1, 4, 41)
+    z = np.ones(41, complex)
+    route = dict(pool_models=list(fits), unrun_models=[], skipped_models=[],
+                 search_complete=True, early_stop=False)
+    rep = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                          route=route)
+    ad = rep['adoption_diagnostics']
+    assert ad['excluded_reason_class'] == 'boundary_degenerate'
+    assert ad['adopt_gate_among_admissible']['ok'] is True
+    assert ad['c_subreason'] == 'C_excluded_competitor_better'

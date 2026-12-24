@@ -547,6 +547,8 @@ def fit_spectrum_auto_real(f, zre, zim, tokens, **kw):
         data_quality=dq, data_quality_secs=dq_secs, fit_secs=fit_secs,
         evidence=ev, diagnostics=dec.get('diagnostics'),
     )
+    # 显式写入 pool_models / executed_models / skipped_models / unrun_models /
+    # search_complete（D7 v2 的比较完整性依赖这些字段，不能靠 fits 键默认推断）
     route.update(boundary)
     route['search_boundary'] = boundary
 
