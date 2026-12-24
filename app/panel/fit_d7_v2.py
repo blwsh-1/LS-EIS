@@ -721,15 +721,16 @@ def best_nonL_admissible(dec, fits):
     return min(adm, key=lambda m: float(fits[m]['rwp_w']))
 
 
-def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict):
+def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict,
+                               cons_pref=False):
     """D7.3 只作用于 preferred_simpler_model（不碰 chosen，也不升 A）。
 
     L_consistent           → None（阻止简约推荐）
     L_cv_only/nonL_consistent → 最佳非 L（保守简约偏好仍可展示）
     inconclusive/optimization_unstable/fold_non_discriminative/None → None
-    其中 inconclusive 另置 policy_fallback=True：仅提示“若抛开 D7.3 单按保守简约政策
-    本会偏好非 L”，此时 preferred_simpler_model 仍为 None，政策展示替代模型只放
-    available_simpler_alternative，不把“不确定”冒充成非 L 胜出。
+    其中仅当 cons_pref=True（1.8 保守简约政策本身倾向非 L）且 verdict=inconclusive 时
+    置 policy_fallback=True：仅提示纯政策本会偏好非 L，preferred_simpler_model 仍为 None，
+    政策展示替代模型只放 available_simpler_alternative，不把“不确定”冒充成非 L 胜出。
     """
     v = d73_verdict or 'inconclusive'
     if not structure_unverified_L:
@@ -742,7 +743,8 @@ def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict):
         return best_nonL, dict(reason=f'd73_{v}_allows_conservative_preference',
                                policy_fallback=False, d73_verdict=v)
     return None, dict(reason=f'd73_{v}_no_recommendation',
-                      policy_fallback=(v == 'inconclusive'), d73_verdict=v)
+                      policy_fallback=(v == 'inconclusive' and bool(cons_pref)),
+                      d73_verdict=v)
 
 
 def competition_set(dec, fits, chosen, best_nonL, paired, best_excluded):
@@ -882,7 +884,7 @@ def build_report(dec, fits, f, z, ft=None, route=None, d73_verdict=None):
     state_reasons = list(dict.fromkeys(state_reasons))
 
     pref_model, pref_info = preferred_simpler_decision(
-        structure_unverified_L, best_nonL, d73_label)
+        structure_unverified_L, best_nonL, d73_label, cons_pref=cons_pref)
     flags = list(dict.fromkeys(flags))
 
     adopt_diag = adoption_diagnostics(dec, fits, chosen_model, reported_state)

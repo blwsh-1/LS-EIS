@@ -71,6 +71,7 @@
       ],
       "paired_nonL_nonnull": 14,
       "preferred_simpler_nonnull": 0,
+      "policy_fallback_true": 6,
       "available_alt_nonnull": 45,
       "competition_set_rows_mean": 3.0
     },
@@ -142,6 +143,7 @@
       ],
       "paired_nonL_nonnull": 0,
       "preferred_simpler_nonnull": 0,
+      "policy_fallback_true": 3,
       "available_alt_nonnull": 20,
       "competition_set_rows_mean": 2.75
     },
@@ -506,6 +508,7 @@
       ],
       "paired_nonL_nonnull": 10,
       "preferred_simpler_nonnull": 0,
+      "policy_fallback_true": 12,
       "available_alt_nonnull": 140,
       "competition_set_rows_mean": 2.78
     }

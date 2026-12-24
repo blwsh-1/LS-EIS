@@ -7,7 +7,8 @@
   "wall_secs": 331.5,
   "model": "AUTO_REAL",
   "env": "BMDRT_D7_V2=1",
-  "state_reasons_synced": true
+  "state_reasons_synced": true,
+  "policy_fallback_cons_pref_synced": true
  },
  "results": {
   "G03_p33": {
@@ -2396,7 +2397,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -3348,7 +3349,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -5946,7 +5947,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "T17_bmdrt_nested1",

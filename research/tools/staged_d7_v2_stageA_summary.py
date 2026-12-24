@@ -72,6 +72,7 @@ def main():
             old_r1_rollback_n=len(old_rb), old_r1_rollback_tags=old_rb,
             paired_nonL_nonnull=sum(1 for r in res.values() if r['d7_v2'].get('paired_nonL_model')),
             preferred_simpler_nonnull=sum(1 for r in res.values() if r['preferred_simpler_model'] is not None),
+            policy_fallback_true=sum(1 for r in res.values() if (r['d7_v2'].get('preferred_simpler_info') or {}).get('policy_fallback')),
             available_alt_nonnull=sum(1 for r in res.values() if r['d7_v2'].get('available_simpler_alternative')),
             competition_set_rows_mean=round(sum(len(r['d7_v2']['competition_set']) for r in res.values()) / len(res), 2),
         )

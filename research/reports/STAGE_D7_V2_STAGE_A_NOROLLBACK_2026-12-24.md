@@ -90,7 +90,8 @@
 
 ### 5.3 简约推荐字段与 `competition_set`
 
-- 本次回放未把外部 D7.3 verdict 注入 `build_report`（hook 内默认 `d73_verdict=None`），因此 `preferred_simpler_model` **205/205 全部为 `None`**，`preferred_simpler_info.reason='d73_inconclusive_no_recommendation'`，其中属于 `structure_unverified_L` 的 50 条标 `policy_fallback=True`。
+- 本次回放未把外部 D7.3 verdict 注入 `build_report`（hook 内默认 `d73_verdict=None`），因此 `preferred_simpler_model` **205/205 全部为 `None`**，`preferred_simpler_info.reason='d73_inconclusive_no_recommendation'`。
+- `policy_fallback=True` 仅出现在 `inconclusive` **且** `conservative_simplicity_preference=True` 时（即纯 1.8 政策本身也倾向非 L）：共 **21 条**（real45 6、gaps20 3、synth140 12）。像 S063（ratio≈21.8）这种虽 `structure_unverified_L` 但 L 优势远超 1.8 的谱，`policy_fallback` 为 `False`（提交 `35f3943` 后补的 `cons_pref` 门控修正，已确定性同步到回放 JSON 该标志位）。
 - 纯政策展示模型 `available_simpler_alternative` 在 205/205 条中非空（供 UI 或后续展示层按需取用，不与 `preferred_simpler_model` 混同）。
 - `competition_set` 每条平均约 2.8 个模型，角色合并去重（`chosen` / `best_nonL_admissible` / `paired_nonL_model` / `best_excluded_model`），被硬门排除的模型显式带 `admissible=False`、`is_excluded=True` 与 `hard_gates` 列表。
 - `paired_nonL_model`（严格去尾部 `-L` 对应）非空 24 条（real45 14、synth140 10），P 族全部为空。

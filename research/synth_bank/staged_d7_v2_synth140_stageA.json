@@ -7,7 +7,8 @@
   "wall_secs": 1703.2,
   "model": "AUTO_REAL",
   "env": "BMDRT_D7_V2=1",
-  "state_reasons_synced": true
+  "state_reasons_synced": true,
+  "policy_fallback_cons_pref_synced": true
  },
  "results": {
   "S004_K1_v3": {
@@ -1434,7 +1435,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested1-W",
@@ -20839,7 +20840,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-par2-W",
@@ -21437,7 +21438,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested2-R",
@@ -21791,7 +21792,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "T16_bmdrt_nested2",
@@ -22769,7 +22770,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested2-R",
@@ -23367,7 +23368,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -24255,7 +24256,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -24539,7 +24540,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -24849,7 +24850,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -25199,7 +25200,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "V-K3-ZARC",
@@ -25487,7 +25488,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -26125,7 +26126,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -27477,7 +27478,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested1-Wo",
@@ -32587,7 +32588,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "T17_bmdrt_nested1",
@@ -34274,7 +34275,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -37263,7 +37264,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "V-K3-ZARC",
@@ -39159,7 +39160,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested2-R",
@@ -39793,7 +39794,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested1-W",
@@ -41889,7 +41890,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -42588,7 +42589,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "P-2arc-Win",
@@ -43270,7 +43271,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "V-K2-ZARC",
@@ -43576,7 +43577,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "V-K1-ZARC-W",
@@ -43927,7 +43928,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "N-nested1-Wo",
@@ -44636,7 +44637,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "V-K2-ZARC",
@@ -45293,7 +45294,7 @@
     "preferred_simpler_model": null,
     "preferred_simpler_info": {
      "reason": "d73_inconclusive_no_recommendation",
-     "policy_fallback": true,
+     "policy_fallback": false,
      "d73_verdict": "inconclusive"
     },
     "available_simpler_alternative": "T17_bmdrt_nested1",
