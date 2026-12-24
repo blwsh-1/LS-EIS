@@ -1,0 +1,338 @@
+{
+ "MoO3-OER-0.8V": {
+  "L_model": "P-arcRL-mix",
+  "corr_lag": {
+   "P-arcRL-mix": 4,
+   "N-nested2-R": 5
+  },
+  "full_rwp": {
+   "P-arcRL-mix": 1.018,
+   "N-nested2-R": 1.6402
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-arcRL-mix",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "L",
+     "L",
+     "nonL"
+    ],
+    "K5_interior_wrms_L": 2.2973,
+    "K5_interior_wrms_nonL": 2.7154,
+    "boot_b4_ci": [
+     -0.0002745,
+     5.6e-06
+    ],
+    "boot_b4_prob_L": 0.966,
+    "verdict": "L_cv_only"
+   }
+  ]
+ },
+ "MoO3-OER-0.9V": {
+  "L_model": "P-2arc-LR",
+  "corr_lag": {
+   "P-2arc-LR": 5,
+   "N-nested2-R": 5
+  },
+  "full_rwp": {
+   "P-2arc-LR": 1.2007,
+   "N-nested2-R": 1.9806
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-2arc-LR",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 1.8275,
+    "K5_interior_wrms_nonL": 3.4318,
+    "boot_b4_ci": [
+     -0.0010511,
+     -0.000543
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   }
+  ]
+ },
+ "MoO3-环氧化-0.7V": {
+  "L_model": "P-3arcRL",
+  "corr_lag": {
+   "P-3arcRL": 5,
+   "N-nested2-R": 4,
+   "N-nested1-Ws": 9,
+   "T15_bmdrt_adr": 9
+  },
+  "full_rwp": {
+   "P-3arcRL": 2.1435,
+   "N-nested2-R": 2.6476,
+   "N-nested1-Ws": 5.0996,
+   "T15_bmdrt_adr": 5.1027
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-3arcRL",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 2.6323,
+    "K5_interior_wrms_nonL": 2.8987,
+    "boot_b4_ci": [
+     -0.0041956,
+     0.0020887
+    ],
+    "boot_b4_prob_L": 0.72,
+    "verdict": "L_cv_only"
+   },
+   {
+    "L": "P-3arcRL",
+    "nonL": "N-nested1-Ws",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 2.6323,
+    "K5_interior_wrms_nonL": 6.7156,
+    "boot_b4_ci": [
+     -0.0110369,
+     0.0055747
+    ],
+    "boot_b4_prob_L": 0.807,
+    "verdict": "L_cv_only"
+   },
+   {
+    "L": "P-3arcRL",
+    "nonL": "T15_bmdrt_adr",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 2.6323,
+    "K5_interior_wrms_nonL": 6.902,
+    "boot_b4_ci": [
+     -0.765207,
+     -0.006954
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   }
+  ]
+ },
+ "S069_arcRL_v8": {
+  "L_model": "P-arcRL",
+  "corr_lag": {
+   "P-arcRL": 1,
+   "N-nested2-R": 2,
+   "P-2arc-Win": 2
+  },
+  "full_rwp": {
+   "P-arcRL": 1.2157,
+   "N-nested2-R": 2.116,
+   "P-2arc-Win": 2.0853
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-arcRL",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "nonL",
+     "L"
+    ],
+    "K5_interior_wrms_L": 1.6581,
+    "K5_interior_wrms_nonL": 3.764,
+    "boot_b4_ci": [
+     -0.0011357,
+     0.0013868
+    ],
+    "boot_b4_prob_L": 0.529,
+    "verdict": "L_cv_only"
+   },
+   {
+    "L": "P-arcRL",
+    "nonL": "P-2arc-Win",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "nonL",
+     "L"
+    ],
+    "K5_interior_wrms_L": 1.6581,
+    "K5_interior_wrms_nonL": 3.5266,
+    "boot_b4_ci": [
+     -0.0010518,
+     0.0024049
+    ],
+    "boot_b4_prob_L": 0.362,
+    "verdict": "L_cv_only"
+   }
+  ]
+ },
+ "S073_arc3RL_v2": {
+  "L_model": "P-3arcRL",
+  "corr_lag": {
+   "P-3arcRL": 1,
+   "N-nested2-R": 4,
+   "V-K3-ZARC": 2
+  },
+  "full_rwp": {
+   "P-3arcRL": 0.428,
+   "N-nested2-R": 1.2262,
+   "V-K3-ZARC": 0.6488
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-3arcRL",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 0.863,
+    "K5_interior_wrms_nonL": 2.8,
+    "boot_b4_ci": [
+     -0.0080181,
+     -0.0010403
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   },
+   {
+    "L": "P-3arcRL",
+    "nonL": "V-K3-ZARC",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 0.863,
+    "K5_interior_wrms_nonL": 1.7457,
+    "boot_b4_ci": [
+     -0.0005378,
+     -0.0001436
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   }
+  ]
+ },
+ "S076_arc3RL_v5": {
+  "L_model": "P-3arcRL",
+  "corr_lag": {
+   "P-3arcRL": 1,
+   "N-nested2-R": 4,
+   "V-K3-ZARC": 2
+  },
+  "full_rwp": {
+   "P-3arcRL": 0.4655,
+   "N-nested2-R": 1.582,
+   "V-K3-ZARC": 0.6263
+  },
+  "failed_folds": 0,
+  "rows": [
+   {
+    "L": "P-3arcRL",
+    "nonL": "N-nested2-R",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "L",
+     "L"
+    ],
+    "K5_interior_wrms_L": 0.8,
+    "K5_interior_wrms_nonL": 2.9514,
+    "boot_b4_ci": [
+     -0.0150907,
+     -0.0017907
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   },
+   {
+    "L": "P-3arcRL",
+    "nonL": "V-K3-ZARC",
+    "interior_votes": [
+     "L",
+     "L",
+     "L"
+    ],
+    "all_votes": [
+     "nonL",
+     "L",
+     "nonL"
+    ],
+    "K5_interior_wrms_L": 0.8,
+    "K5_interior_wrms_nonL": 0.9492,
+    "boot_b4_ci": [
+     -0.0051604,
+     -4.4e-05
+    ],
+    "boot_b4_prob_L": 1.0,
+    "verdict": "L_consistent"
+   }
+  ]
+ }
+}
