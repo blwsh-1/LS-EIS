@@ -115,10 +115,17 @@ def test_keep_original_chosen_no_rollback():
                              route=route, d73_verdict='L_consistent')
     assert rep_lc['preferred_simpler_model'] is None
     assert rep_lc['reported_state'] == 'B'          # L_consistent 也不升 A
-    for v in ('L_cv_only', 'nonL_consistent'):
-        r2 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
-                             route=route, d73_verdict=v)
-        assert r2['preferred_simpler_model'] == 'N-nested2-R'
+    # L_cv_only 只说明 CV 倾向 L 但扰动证据不足：不推荐非 L 替代，仅记录在 available_simpler_alternative
+    r_lcvo = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                             route=route, d73_verdict='L_cv_only')
+    assert r_lcvo['preferred_simpler_model'] is None
+    assert r_lcvo['available_simpler_alternative'] == 'N-nested2-R'
+    assert r_lcvo['preferred_simpler_info']['policy_fallback'] is False
+    # 只有 nonL_consistent 才填最佳非 L 候选
+    r2 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
+                         route=route, d73_verdict='nonL_consistent')
+    assert r2['preferred_simpler_model'] == 'N-nested2-R'
+    assert r2['available_simpler_alternative'] == 'N-nested2-R'
     for v in ('inconclusive', 'optimization_unstable', 'fold_non_discriminative'):
         r3 = d7.build_report(dec, fits, f, z, ft=dict(hf_phase=-4.0),
                              route=route, d73_verdict=v)

@@ -3592,9 +3592,9 @@
       },
       "stageB_main_verdict": {
         "verdict": "L_cv_only",
-        "preferred_simpler_model": "V-K3-ZARC",
+        "preferred_simpler_model": null,
         "info": {
-          "reason": "d73_L_cv_only_allows_conservative_preference",
+          "reason": "d73_L_cv_only_cv_supports_L_but_robustness_insufficient",
           "policy_fallback": false,
           "d73_verdict": "L_cv_only"
         },

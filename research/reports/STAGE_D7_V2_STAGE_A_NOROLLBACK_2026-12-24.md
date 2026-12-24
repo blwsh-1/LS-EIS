@@ -21,7 +21,8 @@
 | D7.3 verdict | `preferred_simpler_model` | `policy_fallback` 标记 | 说明 |
 |---|---|---|---|
 | `L_consistent` | `None` | `False` | L 跨拓扑一致占优，阻止简约推荐 |
-| `L_cv_only` / `nonL_consistent` | `best_nonL_admissible` | `False` | 允许保守展示非 L 替代 |
+| `L_cv_only`（2026-12-24 reviewer 复审后更新） | `None` | `False` | CV 倾向 L 但跨训练扰动证据不足，不推荐替代；最佳非 L 只记于 `available_simpler_alternative` |
+| `nonL_consistent` | `best_nonL_admissible` | `False` | 有稳健证据的非 L 替代才填入推荐位 |
 | `inconclusive`（含未提供 verdict 的默认） | `None` | `True` | 不冒充非 L 胜出；纯政策替代只放 `available_simpler_alternative` |
 | `optimization_unstable` / `fold_non_discriminative` / 其他冲突类 | `None` | `False` | 不确定或不可区分不给推荐 |
 

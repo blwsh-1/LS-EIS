@@ -54,7 +54,7 @@
 |---|---|---|
 | `cv_dir=L` 且 `boot_dir=L` | `L_consistent` | `None`（阻止简约推荐） |
 | `cv_dir=nonL` 且 `boot_dir=nonL` | `nonL_consistent` | 最佳可采纳非 L |
-| `cv_dir=L` 且 `boot_dir∈{uncertain, inconclusive}` | `L_cv_only` | 按拍板表填最佳非 L（本阶段实测出现 1 例并暴露政策张力，见 §5.2） |
+| `cv_dir=L` 且 `boot_dir∈{uncertain, inconclusive}` | `L_cv_only` | 按拍板表填最佳非 L（**注：此映射在 2026-12-24 reviewer 复审后已改为 `None`，见 §5.2 末尾更新；本表保留当时原始运行记录**） |
 | 失败/不稳定折过半 | `optimization_unstable` | `None` |
 | 其余（CV 分歧、CV 与 bootstrap 冲突、bootstrap 不定且 CV 非纯 L 等） | `inconclusive` | `None` |
 
@@ -162,6 +162,8 @@
 OOF 区间很窄，是因为它固定了已拟合曲线、只重采样误差序列块，**不包含重新优化参数的不确定性**。两者回答的问题不同，报告与 UI 不能把 OOF 区间当作“跨拓扑训练扰动显著性”的证据。
 
 ---
+
+> **2026-12-24 reviewer 复审后更新**：reviewer 同意上述政策张力质疑，已拍板将 `L_cv_only` 的 `preferred_simpler_model` 冻结为 **`None`**，最佳非 L 候选只放在 `available_simpler_alternative`，语义改为“CV 结果倾向 L，但尚未获得足够稳健的跨训练扰动证据，因此不推荐替代模型”。代码（`fit_d7_v2.preferred_simpler_decision`）、单测和 `staged_d7_3_b_summary.json` 已按新口径更新；现在 6 条谱接入阶段 B 主 verdict 后 **`preferred_simpler_model` 全部保持 `None`**，`chosen` 与 `available_simpler_alternative` 不变。
 
 ## 6. C 组诊断（被硬门排除模型；仅诊断 CV，不进 verdict）
 

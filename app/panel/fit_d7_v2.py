@@ -725,8 +725,11 @@ def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict,
                                cons_pref=False):
     """D7.3 只作用于 preferred_simpler_model（不碰 chosen，也不升 A）。
 
-    L_consistent           → None（阻止简约推荐）
-    L_cv_only/nonL_consistent → 最佳非 L（保守简约偏好仍可展示）
+    冻结语义表（reviewer 2026-12-24 复审拍板）：
+    L_consistent           → None（阻止简约推荐；非 L 仅可记录于 available_simpler_alternative）
+    L_cv_only              → None（CV 倾向 L 但跨训练扰动证据不足，不推荐替代模型；
+                               最佳非 L 仍记录在 available_simpler_alternative，不再标“支持简约偏好”）
+    nonL_consistent        → best_nonL（available_simpler_alternative 为同一候选）
     inconclusive/optimization_unstable/fold_non_discriminative/None → None
     其中仅当 cons_pref=True（1.8 保守简约政策本身倾向非 L）且 verdict=inconclusive 时
     置 policy_fallback=True：仅提示纯政策本会偏好非 L，preferred_simpler_model 仍为 None，
@@ -739,8 +742,11 @@ def preferred_simpler_decision(structure_unverified_L, best_nonL, d73_verdict,
     if v == 'L_consistent':
         return None, dict(reason='d73_L_consistent_blocks_simple',
                           policy_fallback=False, d73_verdict=v)
-    if v in ('L_cv_only', 'nonL_consistent'):
-        return best_nonL, dict(reason=f'd73_{v}_allows_conservative_preference',
+    if v == 'L_cv_only':
+        return None, dict(reason='d73_L_cv_only_cv_supports_L_but_robustness_insufficient',
+                          policy_fallback=False, d73_verdict=v)
+    if v == 'nonL_consistent':
+        return best_nonL, dict(reason='d73_nonL_consistent_allows_simple_alternative',
                                policy_fallback=False, d73_verdict=v)
     return None, dict(reason=f'd73_{v}_no_recommendation',
                       policy_fallback=(v == 'inconclusive' and bool(cons_pref)),
