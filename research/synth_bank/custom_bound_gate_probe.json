@@ -1,0 +1,850 @@
+{
+ "G01_p18b": {
+  "tag": "G01_p18b",
+  "source": "gaps20",
+  "secs": 39.2,
+  "chosen": "N-nested1-W",
+  "state": "A",
+  "winner": "N-nested1-W",
+  "rwp_w_chosen": 0.3406,
+  "admissible": [
+   "N-nested1-W",
+   "N-nested2-R",
+   "P-arcRL-mix",
+   "T16_bmdrt_nested2",
+   "P-arcRL",
+   "V-K2-ZARC",
+   "P-par2-W",
+   "V-K1-ZARC-W",
+   "P-arcRL1",
+   "V-K1-ZARC"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-ads",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.882% > 0.500%、残差结构否决命中（bmr/acf/trend） → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 19 次、缓存/复用命中 3）。BIC 最优且通过可用门",
+  "baseline": {
+   "source": "gaps20",
+   "chosen": "N-nested1-W",
+   "state": "A",
+   "rwp_w_chosen": 0.3405594235777619,
+   "admissible": [
+    "N-nested1-W",
+    "N-nested2-R",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL-mix",
+    "T16_bmdrt_nested2",
+    "P-arcRL",
+    "V-K2-ZARC",
+    "P-par2-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "P-arcLpar",
+    "V-K1-ZARC"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "G12_p28_1": {
+  "tag": "G12_p28_1",
+  "source": "gaps20",
+  "secs": 3.5,
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "winner": "V-K1-ZARC",
+  "rwp_w_chosen": 0.4514,
+  "admissible": [
+   "V-K1-ZARC"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "V-K2-ZARC"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.4514%（噪声 0.371%、阈值 0.519%、残差否决未命中），无需扩池。BIC 最优且通过可用门；BIC 前瞻：K3 档最好 rms 只比 K2 好 -0.3%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "baseline": {
+   "source": "gaps20",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "rwp_w_chosen": 0.4514256467108855,
+   "admissible": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "G06_p39": {
+  "tag": "G06_p39",
+  "source": "gaps20",
+  "secs": 60.1,
+  "chosen": "P-arcLpar",
+  "state": "B",
+  "winner": "P-arcLpar",
+  "rwp_w_chosen": 0.4486,
+  "admissible": [
+   "P-arcLpar",
+   "T17_bmdrt_nested1",
+   "P-arcRL1",
+   "V-K1-ZARC",
+   "N-nested1-W",
+   "V-K1-ZARC-W",
+   "N-nested1-Ws",
+   "P-par2-W"
+  ],
+  "equivalent": [
+   "T17_bmdrt_nested1"
+  ],
+  "newly_flagged": [
+   "P-arcRL-mix"
+  ],
+  "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳 → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 19 次、缓存/复用命中 5）。BIC 最优且通过可用门；争议谱已做 DE 全局复核；BIC 前瞻：K3 档最好 rms 只比 K2 好 -0.0%（打平线需 5.7%），更高的 K 不可能追回 BIC 惩罚",
+  "baseline": {
+   "source": "gaps20",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "rwp_w_chosen": 0.4486289694008947,
+   "admissible": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-arcRL-mix",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "G17_p48c": {
+  "tag": "G17_p48c",
+  "source": "gaps20",
+  "secs": 21.0,
+  "chosen": "P-ads",
+  "state": "A",
+  "winner": "P-arcRL-mix",
+  "rwp_w_chosen": 0.5099,
+  "admissible": [
+   "P-ads",
+   "P-arcRL",
+   "N-nested2-R",
+   "P-2arc-Win",
+   "P-2arc-LR",
+   "T16_bmdrt_nested2",
+   "N-nested1-Ws",
+   "P-par2-W",
+   "P-arcRL1",
+   "N-nested1-W",
+   "N-nested1-Wo",
+   "V-K1-ZARC-W",
+   "V-K1-ZARC",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-4branch",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 4 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、T16_bmdrt_nested2）→ Rwp 0.592% > 0.500%、残差结构否决命中（bmr） → 二档筛选池 23 模型（批一 19 / 批二 4；批一未停（Rwp 0.510% > 0.500%）→ 补跑批二 4 个；实跑 23 次、缓存/复用命中 19）。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；参数强相关（R3↔R2 ρ=0.9930）；BIC 最优的 P-arcRL-mix 被剔除：R2 标准误 ±109%（该电阻不可辨识）；",
+  "baseline": {
+   "source": "gaps20",
+   "chosen": "P-3branch",
+   "state": "A",
+   "rwp_w_chosen": 0.44996437409034107,
+   "admissible": [
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "N-nested2-R",
+    "P-2arc-Win",
+    "P-2arc-LR",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-arcRL1",
+    "P-arcLpar",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T17_bmdrt_nested1"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": true,
+  "changed_state": false
+ },
+ "S007_K1_v6": {
+  "tag": "S007_K1_v6",
+  "source": "synth140",
+  "secs": 23.1,
+  "chosen": "P-arcRL1",
+  "state": "B",
+  "winner": "V-K1-ZARC",
+  "rwp_w_chosen": 0.4093,
+  "admissible": [
+   "P-arcRL1",
+   "N-nested1-W",
+   "P-par2-W"
+  ],
+  "equivalent": [
+   "N-nested1-W"
+  ],
+  "newly_flagged": [
+   "P-3arcRL",
+   "P-arcRL-mix"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 18 次、缓存/复用命中 2）。BIC 最优且通过可用门；BIC 最优的 V-K1-ZARC 被剔除：Q 贴界（对数空间）；C4 剪枝跳过 K3（无扩散）",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-arcRL1",
+   "state": "B",
+   "rwp_w_chosen": 0.4093195233822861,
+   "admissible": [
+    "P-arcRL1",
+    "N-nested1-W",
+    "P-3arcRL",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "N-nested1-W"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "S048_RW_v7": {
+  "tag": "S048_RW_v7",
+  "source": "synth140",
+  "secs": 30.9,
+  "chosen": "P-RW",
+  "state": "A",
+  "winner": "P-RW",
+  "rwp_w_chosen": 0.8537,
+  "admissible": [
+   "P-RW",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1",
+   "P-4branch"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "V-K1-ZARC",
+   "P-3arcRL",
+   "P-arcLpar",
+   "P-arcRL-mix",
+   "P-arcRL1"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 0.854% > 0.683% → 二档筛选池 21 模型（批一 18 / 批二 3；批一未停（Rwp 0.854% > 0.732%）→ 补跑批二 3 个；实跑 21 次、缓存/复用命中 18）。BIC 最优且通过可用门",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-RW",
+   "state": "A",
+   "rwp_w_chosen": 0.8536991434253578,
+   "admissible": [
+    "P-RW",
+    "P-arcRL1",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "P-4branch"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "S065_arcRL_v4": {
+  "tag": "S065_arcRL_v4",
+  "source": "synth140",
+  "secs": 14.7,
+  "chosen": "P-arcRL",
+  "state": "A",
+  "winner": "P-arcRL",
+  "rwp_w_chosen": 0.6735,
+  "admissible": [
+   "P-arcRL",
+   "N-nested2-R",
+   "T16_bmdrt_nested2",
+   "P-2arc-LR",
+   "P-2arc-Win",
+   "P-arcRL1",
+   "N-nested1-W",
+   "T17_bmdrt_nested1",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 18 次、缓存/复用命中 2）。BIC 最优且通过可用门；告警：95% CI 越界：n1（区间不可靠）；C4 剪枝跳过 K3（无扩散）",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "rwp_w_chosen": 0.6735303753366939,
+   "admissible": [
+    "P-arcRL",
+    "P-3branch",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-2arc-LR",
+    "P-2arc-Win",
+    "P-arcRL1",
+    "P-arcLpar",
+    "N-nested1-W",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "P-3branch"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": true
+ },
+ "S066_arcRL_v5": {
+  "tag": "S066_arcRL_v5",
+  "source": "synth140",
+  "secs": 12.4,
+  "chosen": "N-nested2-R",
+  "state": "A",
+  "winner": "N-nested2-R",
+  "rwp_w_chosen": 1.4508,
+  "admissible": [
+   "N-nested2-R",
+   "P-arcRL",
+   "T16_bmdrt_nested2",
+   "V-K2-ZARC",
+   "P-2arc-Win",
+   "N-nested1-Ws",
+   "P-arcRL1",
+   "V-K1-ZARC",
+   "N-nested1-W",
+   "V-K1-ZARC-W",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1",
+   "P-par2-W",
+   "P-4branch",
+   "P-RW"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.564% > 1.226% → 二档筛选池 23 模型（批一 19 / 批二 4；批一未停（Rwp 1.451% > 1.314%）→ 补跑批二 4 个；实跑 23 次、缓存/复用命中 19）。BIC 最优且通过可用门",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "N-nested2-R",
+   "state": "A",
+   "rwp_w_chosen": 1.4508214635221985,
+   "admissible": [
+    "N-nested2-R",
+    "P-3branch",
+    "P-arcRL",
+    "T16_bmdrt_nested2",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-arcRL1",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "S082_nested1_v1": {
+  "tag": "S082_nested1_v1",
+  "source": "synth140",
+  "secs": 25.4,
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "winner": "V-K1-ZARC",
+  "rwp_w_chosen": 1.3299,
+  "admissible": [
+   "V-K1-ZARC",
+   "P-arcRL1",
+   "V-K1-ZARC-W",
+   "T17_bmdrt_nested1",
+   "P-par2-W"
+  ],
+  "equivalent": [
+   "P-arcRL1",
+   "V-K1-ZARC-W"
+  ],
+  "newly_flagged": [
+   "P-arcRL"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.330% > 1.302% → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 18 次、缓存/复用命中 2）。BIC 最优且通过可用门；C4 剪枝跳过 K3（无扩散）",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "rwp_w_chosen": 1.3299341163483667,
+   "admissible": [
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "T17_bmdrt_nested1",
+    "P-arcRL",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "P-arcRL1",
+    "V-K1-ZARC-W"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "S084_nested1_v3": {
+  "tag": "S084_nested1_v3",
+  "source": "synth140",
+  "secs": 30.9,
+  "chosen": "P-arcRL1",
+  "state": "A",
+  "winner": "N-nested2-R",
+  "rwp_w_chosen": 0.8054,
+  "admissible": [
+   "P-arcRL1",
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "N-nested1-Ws",
+   "T17_bmdrt_nested1",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.970% > 0.862% → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 18 次、缓存/复用命中 2）。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；BIC 最优的 N-nested2-R 被剔除：R1 标准误 ±110%（该电阻不可辨识）；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（无扩散）",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-arcRL1",
+   "state": "B",
+   "rwp_w_chosen": 0.8053968400664632,
+   "admissible": [
+    "P-arcRL1",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T17_bmdrt_nested1",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "P-arcLpar"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": true
+ },
+ "S113_p40_v2": {
+  "tag": "S113_p40_v2",
+  "source": "synth140",
+  "secs": 18.2,
+  "chosen": "P-arcRL",
+  "state": "A",
+  "winner": "P-arcRL",
+  "rwp_w_chosen": 0.4514,
+  "admissible": [
+   "P-arcRL",
+   "P-2arc-Win",
+   "P-arcRL-mix",
+   "P-arcLpar",
+   "T17_bmdrt_nested1",
+   "V-K1-ZARC",
+   "P-arcRL1",
+   "N-nested1-W",
+   "V-K1-ZARC-W",
+   "N-nested1-Ws",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-ads"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 19 次、缓存/复用命中 3）。BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "rwp_w_chosen": 0.4514415954663785,
+   "admissible": [
+    "P-arcRL",
+    "P-ads",
+    "P-2arc-Win",
+    "P-arcRL-mix",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "P-ads"
+   ]
+  },
+  "changed_chosen": false,
+  "changed_state": true
+ },
+ "S117_p40_v6": {
+  "tag": "S117_p40_v6",
+  "source": "synth140",
+  "secs": 25.9,
+  "chosen": "P-arcRL",
+  "state": "A",
+  "winner": "P-arcRL-mix",
+  "rwp_w_chosen": 0.9888,
+  "admissible": [
+   "P-arcRL",
+   "T16_bmdrt_nested2",
+   "V-K2-ZARC",
+   "P-2arc-Win",
+   "N-nested1-Ws",
+   "P-arcLpar",
+   "T17_bmdrt_nested1",
+   "P-par2-W",
+   "V-K1-ZARC",
+   "P-arcRL1",
+   "N-nested1-W",
+   "V-K1-ZARC-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-ads"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 1.174% > 1.156% → 二档筛选池 23 模型（批一 19 / 批二 4；批一后早停（-），未跑批二；实跑 19 次、缓存/复用命中 3）。BIC 最优且通过可用门；BIC 最优的 P-arcRL-mix 被剔除：R2 贴下界（该弧退化成短路，参数不被数据需要）；更优但被剔除：P-ads（R2 贴上界（该支路开路/失效））；P-3arcRL（R1 标准误 ±102%（该电阻不可辨识）/R3 标准误 ±193%（该电阻不可辨识））；争议谱已做 DE 全局复核",
+  "baseline": {
+   "source": "synth140",
+   "chosen": "P-ads",
+   "state": "A",
+   "rwp_w_chosen": 0.8455167209822685,
+   "admissible": [
+    "P-ads",
+    "P-arcRL",
+    "T16_bmdrt_nested2",
+    "V-K2-ZARC",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": true,
+  "changed_state": false
+ },
+ "MoO3-OER-0.9V": {
+  "tag": "MoO3-OER-0.9V",
+  "source": "real23",
+  "secs": 43.8,
+  "chosen": "P-3branch",
+  "state": "C",
+  "winner": "P-3arcRL",
+  "rwp_w_chosen": 1.4625,
+  "admissible": [
+   "P-3branch",
+   "N-nested2-R",
+   "T16_bmdrt_nested2",
+   "P-arcLpar",
+   "P-arcRL1",
+   "V-K1-ZARC-W",
+   "V-K1-ZARC",
+   "N-nested1-W",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1",
+   "P-par2-W",
+   "P-4branch",
+   "P-RW"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "V-K2-ZARC",
+   "P-2arc-LR",
+   "P-arcRL"
+  ],
+  "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 23 模型（批一 19 / 批二 4；批一未停（批一状态 C 不可采纳）→ 补跑批二 4 个；实跑 23 次、缓存/复用命中 19）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-3branch 的加权 Rwp 1.46% 是全池最优 0.36% 的 4.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起",
+  "baseline": {
+   "source": "real23",
+   "chosen": "P-2arc-LR",
+   "state": "C",
+   "rwp_w_chosen": 1.2007,
+   "admissible": [
+    "P-2arc-LR",
+    "P-3branch",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-arcLpar",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": true,
+  "changed_state": false
+ },
+ "MoO3-OER-0.7V": {
+  "tag": "MoO3-OER-0.7V",
+  "source": "real23",
+  "secs": 35.6,
+  "chosen": "V-K1-ZARC-W",
+  "state": "C",
+  "winner": "P-2arc-LR",
+  "rwp_w_chosen": 2.9738,
+  "admissible": [
+   "V-K1-ZARC-W",
+   "P-arcRL1",
+   "V-K1-ZARC",
+   "T17_bmdrt_nested1",
+   "P-par2-W",
+   "P-4branch",
+   "P-RW"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-ads",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ Rwp 3.274% > 0.500%、残差结构否决命中（bmr/trend/run） → 二档筛选池 21 模型（批一 17 / 批二 4；批一未停（批一状态 C 不可采纳）→ 补跑批二 4 个；实跑 21 次、缓存/复用命中 17）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-W 的加权 Rwp 2.97% 是全池最优 1.19% 的 2.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。弧尾轻度超窗（最慢过程峰位 0.084 Hz ≈ f_min 0.",
+  "baseline": {
+   "source": "real23",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp_w_chosen": 2.9738,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "2EMC1-1_200mA": {
+  "tag": "2EMC1-1_200mA",
+  "source": "real23",
+  "secs": 16.8,
+  "chosen": "V-K1-ZARC-L",
+  "state": "C",
+  "winner": "V-K1-ZARC-L",
+  "rwp_w_chosen": 8.5427,
+  "admissible": [
+   "V-K1-ZARC-L",
+   "V-K1-ZARC",
+   "P-arcRL1",
+   "V-K1-ZARC-W",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1",
+   "P-4branch",
+   "P-RW",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-arcLpar"
+  ],
+  "reason": "指纹路由：首轮 8 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳 → 二档筛选池 26 模型（批一 22 / 批二 4；批一未停（批一状态 C 不可采纳）→ 补跑批二 4 个；实跑 26 次、缓存/复用命中 22）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-L 的全谱加权 Rwp 8.54% 与池最优 8.16% 几乎持平（1.05×，未过 1.5× 全谱门），但**中段**（结构证据）2.441% vs V-K3-ZARC",
+  "baseline": {
+   "source": "real23",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "rwp_w_chosen": 8.5427,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "2EMC1-1_5mA": {
+  "tag": "2EMC1-1_5mA",
+  "source": "real23",
+  "secs": 18.5,
+  "chosen": "P-RW",
+  "state": "C",
+  "winner": "V-K2-ZARC-L",
+  "rwp_w_chosen": 30.1131,
+  "admissible": [
+   "P-RW",
+   "T15_bmdrt_adr",
+   "T17_bmdrt_nested1"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "V-K3-ZARC-L",
+   "V-K1-ZARC-W",
+   "P-2arc-LR",
+   "P-3branch",
+   "P-arcLpar",
+   "P-arcRL",
+   "P-arcRL1"
+  ],
+  "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L）→ 首轮状态 C 不可采纳 → 二档筛选池 24 模型（批一 21 / 批二 3；批一未停（批一状态 C 不可采纳）→ 补跑批二 3 个；实跑 24 次、缓存/复用命中 21）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-RW 的加权 Rwp 30.11% 是全池最优 8.50% 的 3.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；BIC 最",
+  "baseline": {
+   "source": "real23",
+   "chosen": "P-RW",
+   "state": "C",
+   "rwp_w_chosen": 30.1131,
+   "admissible": [
+    "P-RW",
+    "P-arcRL1",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "2EMC1-1_500mA": {
+  "tag": "2EMC1-1_500mA",
+  "source": "real23",
+  "secs": 23.3,
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "winner": "V-K1-ZARC-L",
+  "rwp_w_chosen": 10.6385,
+  "admissible": [
+   "V-K1-ZARC-L",
+   "V-K1-ZARC",
+   "N-nested1-W",
+   "V-K1-ZARC-W",
+   "T15_bmdrt_adr",
+   "N-nested1-Wo",
+   "P-RW",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "P-3branch",
+   "P-4branch",
+   "P-ads"
+  ],
+  "reason": "指纹路由：首轮 8 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、P-arcRL、P-3arcRL）→ Rwp 10.639% > 1.051%、残差结构否决命中（bmr） → 二档筛选池 26 模型（批一 22 / 批二 4；批一未停（Rwp 10.639% > 1.127%；残差结构未清（bmr））→ 补跑批二 4 个；实跑 23 次、缓存/复用命中 19）。BIC 最优且通过可用门；告警：95% CI 越界：Q1/n1（区间不可靠）；C4 剪枝跳过 K2（无扩散）、K3（无扩散）、K3（无扩散）",
+  "baseline": {
+   "source": "real23",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp_w_chosen": 10.6385,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-4branch",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ },
+ "2EMC1-1_750mA": {
+  "tag": "2EMC1-1_750mA",
+  "source": "real23",
+  "secs": 11.2,
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "winner": "V-K1-ZARC-L",
+  "rwp_w_chosen": 17.4907,
+  "admissible": [
+   "V-K1-ZARC-L",
+   "P-arcRL1",
+   "P-4branch",
+   "P-RW",
+   "N-nested1-W",
+   "P-par2-W"
+  ],
+  "equivalent": [],
+  "newly_flagged": [
+   "V-K2-ZARC",
+   "V-K1-ZARC-W",
+   "P-ads"
+  ],
+  "reason": "指纹路由：首轮 8 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、P-arcRL、P-3arcRL）→ Rwp 17.491% > 3.063%、残差结构否决命中（bmr/run） → 二档筛选池 26 模型（批一 22 / 批二 4；批一未停（Rwp 17.491% > 3.282%；残差结构未清（bmr/run））→ 补跑批二 4 个；实跑 24 次、缓存/复用命中 20）。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R",
+  "baseline": {
+   "source": "real23",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "rwp_w_chosen": 17.4907,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-arcRL1",
+    "P-4branch",
+    "P-RW",
+    "N-nested1-W",
+    "P-par2-W"
+   ],
+   "equivalent": []
+  },
+  "changed_chosen": false,
+  "changed_state": false
+ }
+}
