@@ -5,7 +5,7 @@
   - zenodo_3633835  : LCO/graphite 扣式电池，state I–IX × 25/35/45 °C，0.02 Hz–20 kHz，60 点
   - zenodo_15422339 : 54 只 21700 NMC811（SoC 30%"），0.05 Hz–10 kHz，44 点
   - zenodo_24564758 : 10 F EDLC 超级电容，0.1 Hz–10 kHz，4 条
-  - zenodo_15528138 : 16-cell 模组（Gamry），仅 4–163 Hz、26 点（中频窗口，低频缺失）
+  - zenodo_15528138 : 16-cell 模组（Gamry），0.1 Hz–10 kHz、22–26 点（2026-12-25 修复列偏移后实测）
   - zenodo_15795175 : 生物阻抗汇编 1457 条（1 Hz–6.3 MHz），超出电池 EIS 域，仅作压力样本
 
 子集（22 条）：电池谱 18 条（qick view 覆盖 state/温度/老化前后/单体离散）+ 超容 2 + 模组 2
@@ -56,7 +56,7 @@ SUBSET = [
      '10F EDLC 0.30 V'),
     ('zenodo_24564758', '20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965',
      '10F EDLC 2.70 V'),
-    # --- 16-cell 模组（仅中频 4–163 Hz） ---
+    # --- 16-cell 模组（0.1 Hz–10 kHz，22–26 点） ---
     ('zenodo_15528138', 'RECIRCULATE_cell_01_2Arms_072_cycles',
      'RECIRCULATE 模组 cell01 072 cycles'),
     ('zenodo_15528138', 'RECIRCULATE_cell_01_970_CYCLES',

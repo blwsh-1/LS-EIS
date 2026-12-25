@@ -1,0 +1,46 @@
+{
+ "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+  "AUTO": {
+   "chosen": null,
+   "state": "C",
+   "rwp_w_chosen": null,
+   "bic_chosen": null,
+   "admissible": [],
+   "n_fits": 26,
+   "secs": 12.4,
+   "state_note": "拟合最优但不可采纳：无候选通过可用门（共 26 条）：BIC 最优 T15_bmdrt_adr 被剔除：Q 贴界（对数空间）；N-nested1-W: Q 贴界（对数空间）/R1 ；建议扩池或检查数据质量"
+  },
+  "AUTO_REAL": {
+   "chosen": null,
+   "state": "C",
+   "rwp_w_chosen": null,
+   "bic_chosen": null,
+   "admissible": [],
+   "n_fits": 26,
+   "secs": 11.2,
+   "state_note": "拟合最优但不可采纳：无候选通过可用门（共 26 条）：BIC 最优 T15_bmdrt_adr 被剔除：Q 贴界（对数空间）；N-nested1-W: Q 贴界（对数空间）/R1 ；建议扩池或检查数据质量"
+  }
+ },
+ "z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+  "AUTO": {
+   "chosen": null,
+   "state": "C",
+   "rwp_w_chosen": null,
+   "bic_chosen": null,
+   "admissible": [],
+   "n_fits": 26,
+   "secs": 8.3,
+   "state_note": "拟合最优但不可采纳：无候选通过可用门（共 26 条）：BIC 最优 T15_bmdrt_adr 被剔除：Q 贴界（对数空间）；N-nested1-W: Q 贴界（对数空间）/R1 ；建议扩池或检查数据质量"
+  },
+  "AUTO_REAL": {
+   "chosen": null,
+   "state": "C",
+   "rwp_w_chosen": null,
+   "bic_chosen": null,
+   "admissible": [],
+   "n_fits": 26,
+   "secs": 8.6,
+   "state_note": "拟合最优但不可采纳：无候选通过可用门（共 26 条）：BIC 最优 T15_bmdrt_adr 被剔除：Q 贴界（对数空间）；N-nested1-W: Q 贴界（对数空间）/R1 ；建议扩池或检查数据质量"
+  }
+ }
+}
