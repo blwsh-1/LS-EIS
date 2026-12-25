@@ -35,6 +35,7 @@ SUITES = {
         'test_state_safety.py',
         'test_result_state.py',
         'test_rs_gate.py',
+        'test_r_bound_gate.py',
         'test_cache.py',
         'test_route.py',
         'test_complexity.py',

@@ -1072,6 +1072,29 @@ def result_state(dec, f=None, z=None):
                 diagnostics=_diagnostics(dec, state, f=f, z=z))
 
 
+def _effective_bounds(md, f, z):
+    """模型参数的有效上下界 (lo, hi)：callable bounds 按该谱 w,z 求值。
+
+    取不到（f 缺失 / bounds 形态不符 / 求值异常）时返回 (None, None)。
+    """
+    bnd = (md or {}).get('bounds')
+    if bnd is None:
+        return None, None
+    if callable(bnd):
+        if f is None:
+            return None, None
+        try:
+            w = 2 * np.pi * np.asarray(f, float)
+            b = bnd(w, np.asarray(z))
+        except Exception:
+            return None, None
+    else:
+        b = bnd
+    if not (isinstance(b, (tuple, list)) and len(b) == 2):
+        return None, None
+    return b[0], b[1]
+
+
 def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
            allow_extrapolate=False, style='bmdrt', f=None):
     """模型决策。
@@ -1156,9 +1179,26 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
                 hard.append(f'Rs 偏差 {rs_dev:+.1f}% >{RS_DEV_HARD:g}%')
         elif np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_WARN:
             warn.append(f'Rs 偏差 {rs_dev:+.1f}%')
-        # 自定义拓扑：逐参数看是否贴上/下界。文献电路照抄过来最常见的失败
-        # 就是「多出来的那一支」被优化器推到 1e7（开路）或 1e-3（短路），
-        # 此时 BIC 再低也是靠退化挣来的，必须写出来。
+        # R/Rs 贴有效上界：电阻支路退化为开路/纯电抗（并联时只剩 CPE/电感，
+        # 串联时支路断开），参数落在参数空间边界、不可辨识；与已硬剔的
+        # arc_at_lo / rs_at_lo（R 贴下界 = 退化短路）对称。覆盖全部模型
+        # （2026-12-25 门控普查：183 条谱 73 个 hard-empty R@hi 全在
+        # admissible，3 条谱 chosen 即边界解，其中 2 条 state A）。
+        _pnb = md_.get('param_names') or []
+        _, _hib = _effective_bounds(md_, f, z)
+        if _pnb and _hib is not None and len(_pnb) <= len(_hib):
+            for _nm, _h in zip(_pnb, _hib):
+                _v = p.get(_nm)
+                if _v is None:
+                    continue
+                if not (re.fullmatch(r'R\d+', str(_nm)) or _nm == 'Rs'):
+                    continue
+                if (_h is not None and float(_h) > 0
+                        and float(_v) >= float(_h)*(1 - 1e-3)):
+                    hard.append(f'{_nm} 贴上界（电阻支路退化为开路/纯电抗，'
+                                f'参数不可辨识）')
+        # 自定义拓扑：逐参数看是否贴上/下界（R/Rs 贴上界已由上一条硬门处理，
+        # 此处只保留非电阻参数贴界与贴下界的告警）。
         if md_.get('custom') and dg.get('p') is not None:
             pn2 = md_.get('param_names') or []
             bnd = md_.get('bounds')
@@ -1166,8 +1206,10 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
                     and len(bnd[0]) == len(pn2) == len(dg['p'])):
                 hits = []
                 for nm2, v2, h2, l2 in zip(pn2, dg['p'], bnd[1], bnd[0]):
+                    _is_r = bool(re.fullmatch(r'R\d+', str(nm2))) or nm2 == 'Rs'
                     if h2 > 0 and v2 >= h2*(1 - 1e-3):
-                        hits.append(f'{nm2} 贴上界 {h2:.3g}（该支路近乎开路/失效）')
+                        if not _is_r:
+                            hits.append(f'{nm2} 贴上界 {h2:.3g}（该支路近乎开路/失效）')
                     elif l2 and (v2 <= l2*(1 + 1e-3) if l2 > 0
                                  else v2 <= l2*(1 - 1e-3)):
                         hits.append(f'{nm2} 贴下界 {l2:.3g}（该元件退化成短路）')

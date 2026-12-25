@@ -104,3 +104,11 @@
 - 真实谱用 D6 12-23 的 auto 臂结果（非 12-25 重跑）；D6 23 条已覆盖 real22 与 OER-0.7，且与已发布 real22_p9 一致，但未单独重跑 real45 全部 45 条。
 - 探针 monkeypatch 通过 `skipped` 通道触发既有硬门，未逐行复制拟议门控；G17 加门后路由批二候选集与基线略异（多出 N-nested1-Wo、T15），但新 chosen P-ads 在基线 fits/admissible 中已存在，结论不依赖该差异。
 - 仅统计 R/Rs 上界；Q/n/L 贴界等其他边界仍未纳入本轮（CPE n 贴界已有硬门、L1=0 无门，可另普查）。
+
+
+## 8. 205 补全（2026-12-25 落地轮）
+
+本报告 §3 的 183 条（synth140 + gaps20 + D6 real23）随后补齐 real45 中 `real_eis_new` 22 条：
+新增 R@hi 拟合 77 个、hard-empty 9 个（7 条谱，全部 admissible，0 chosen，0 个 |ΔBIC|<6）。
+205 条合计：256 个 R@hi 拟合、82 个 hard-empty（50 条谱，82/82 admissible）、3 条 chosen、6 个 |ΔBIC|<6。
+硬门已落地并通过最小验收，详见 `research/reports/CUSTOM_R_BOUND_GATE_LANDING_2026-12-25.md`。

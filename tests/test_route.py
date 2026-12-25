@@ -771,6 +771,8 @@ def test_s066_early_stop_regression():
     批一最好 P-3branch B 1.4326 > 早停线 1.314（1.5×0.876）→ 不停 → 跑批二；
     批二 N-nested2-R A 1.4508 按状态优先取代批一 B（A 优于 B）；
     若把 1.50 放宽到 1.70 会误停，此测试即守住该边界。
+    2026-12-25：R/Rs 贴有效上界硬门后 P-3branch（R2=1e7）被硬剔，不再进入
+    早停竞争集；chosen/状态/早停结果不变，竞争基准改为 N-nested2-R 1.4508。
 
     同时守住 Stage B：哨兵 N-nested2-R / P-2arc-Win 已在批一（b1 18 个），
     搜索边界字段如实：full_pool / search_complete=True / unrun=[]。
@@ -808,8 +810,14 @@ def test_s066_early_stop_regression():
     assert det['stopped_by'] == 'conditions'
     assert det['competition_ok'] is True and det['unrun_sentinels'] == []
     comp = det['competition']
-    assert comp['best_model'] == 'P-3branch'
-    assert abs(comp['best'] - 1.4326) < 0.002
+    # 2026-12-25 R/Rs 贴有效上界硬门落地后：批一原最优 P-3branch（R2=1e7 贴
+    # 上界，退化为开路/纯电抗支路）已被硬剔，不再作为早停竞争候选；早停仍
+    # 由 chosen N-nested2-R 1.4508 > 1.314 判"不停"（reasons 中 1.45）。
+    g3 = (dec.get('gates') or {}).get('P-3branch') or {}
+    assert any('R2 贴上界' in h for h in (g3.get('hard') or [])), g3
+    assert comp['best_model'] == 'N-nested2-R', comp
+    assert abs(comp['best'] - 1.4508) < 0.002
+    assert all(c[0] != 'P-3branch' for c in comp['competitors']), comp
     assert any(c[0] == 'P-2arc-Win' for c in comp['competitors']), comp
     # chosen 本身（N-nested2-R）不进竞争者列表；批二哨兵 P-2arc-Win 在批一已跑
     assert all(c[0] != 'N-nested2-R' for c in comp['competitors']), comp
