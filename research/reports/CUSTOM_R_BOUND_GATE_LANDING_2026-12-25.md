@@ -62,3 +62,13 @@
 - **未做**：205 条全量“改后快照”重跑（按前述论证非必需；如评审要归档快照可另行后台跑）。
 - 旧 D7/D7.3、AUTO_REAL 等路径未改动；`AUTO_REAL` 走同一 `fit_decide.decide`，其 45 条真实谱同样受此门影响（本轮仅在 AUTO 路径统计/验证，未对 AUTO_REAL 输出的 chosen/state 做逐条差异统计——若后续启用该模式需复核）。
 - 可选后续：为退化后的简化拓扑（如 `P-3branch R2@hi`、`P-ads R2@hi` 的纯 CPE 支路变体）补独立模型进池，让它们靠正常 BIC 参与比较（目前只有 `P-arcLpar→P-arcRL1` 已有现成替代）。
+
+
+## 6. 补记：AUTO_REAL 45 条真实谱复核（2026-12-25 15:55）
+
+- 脚本 `research/tools/auto_real_gate_recheck.py`，数据 `research/synth_bank/auto_real_gate_recheck.json`，报告 `research/reports/AUTO_REAL_GATE_RECHECK_2026-12-25.md`。
+- 45/45、0 失败（wall 632 s，3 并发单线程）；29/45 chosen+state+admissible 全同；state 变化 0；chosen 变化 2：
+  - `MoO3-OER-0.9V` P-2arc-LR→P-3branch（C，1.2007→1.4625），**由本轮新硬门**（R2 贴上界），与 AUTO 路径一致；
+  - `MoO3-环氧化-0.7V` P-par2-W→T15_bmdrt_adr（C，4.1047→5.1027），**不是本轮新门**：P-par2-W 现犯 `弧尾外推`，来自更早的 `abc71b0`（12-23 23:19，理想 C 弧纳入 `_slow_tau`），基线 `staged_d6_auto_real_shadow.json`（12-23 22:28）早于该提交，属基线过期；现场重跑 AUTO 同谱也为 T15。
+- admissible 变化 16 条谱、移除 20 个拟合（16 个新门 R@hi + 4 个旧门弧尾外推），无新增；新门在 real45 命中 128 个拟合/33 条谱，残留 admissible=0。
+- 待办：启用 AUTO_REAL/D7 shadow 前刷新 12-23 的旧基线（`staged_d6_auto_real_shadow.json`、`staged_d6_pool_rc_x_eval.json`、`staged_d7_v2_real45*`），它们早于 `abc71b0`。
