@@ -95,3 +95,35 @@ Git HEAD：`79d360116852ca39ebf4a634d9b4eb33c69eba86`（工作区有未提交改
 1. 不再扩大模型池，不再发明新的硬门。`V-K2-ZARC-W` 与 `X-QSER-K2-ZARC-W` 作为长期配对候选维护，不得只保留其中一个。
 2. 本报告的 Q1 不可辨识警示与第 3 节搜索覆盖语义，同步写入 `docs/软件使用指南.md`。
 3. 生产默认开关保持关闭，等待对「环氧化-0.7V 保守回退」与「两条 A 态升级（含 Q1 警示）」的最终确认；确认后再决定基线冻结与提交。
+
+---
+
+## 6. 提交后溯源补记（2026-12-27）
+
+> 本节为**提交后补记**，不改写上文审计时的历史状态。第 1–5 节记录的是审计冻结时的工作区快照，其时间状态截至父提交 `79d360116852ca39ebf4a634d9b4eb33c69eba86`。
+
+| 项目 | 提交后实际状态 |
+|---|---|
+| 分支 | `d7-v2-shadow` |
+| 父提交 | `79d360116852ca39ebf4a634d9b4eb33c69eba86` |
+| 功能入库提交 | `232663f0e8ac07dc6102644efb8b02d3a4d64baf`（`feat(auto): V/X pool parity and window-gate symmetry shadow, Q1 credibility & release audit`） |
+| 变更规模 | 2137 个文件（2128 新增 + 9 修改，0 删除），35.35 MB |
+| 远端同步 | 已推送至 `origin/d7-v2-shadow`；推送后本地与远端 HEAD 一致 |
+| 影子开关 | `BMDRT_POOL_PARITY=False`、`BMDRT_WINDOW_GATE_SHADOW=False`，**仍默认关闭** |
+| 本地排除项 | 44 项原始二进制、缓存、`partial`、`.sheet-materials`、`output` 等未纳入提交 |
+
+### 6.1 默认生效代码逻辑（不受两开关控制）
+
+关闭两个影子开关**不等于**回到父提交 `79d36011...` 的行为。以下默认生效逻辑已随提交入库，并有对应专项测试：
+
+1. **V/K ZARC Q 包络下界修正**（`tau_lo**0.3/r_max` → `tau_lo/r_max`）及 X 族同步，修复 V→P 误判（`tests/test_v_q_bound.py`）；
+2. **P/X 替代拟合保护**与 P surrogate guard，避免 P 族以更差拟合替代 V（`tests/test_p_surrogate_guard.py`）；
+3. **X 的 A 态封顶**（`x_state_cap_reasons`、采纳比 1.4×）与同族 `simple_rank_key` 排序，防止跨族 `_simp` 误升 A 态（`tests/test_x_state_guard.py`、`tests/test_stage_a_hygiene.py`）；
+4. **X-RSER-K1 别名归一**到 `N-nested1`，避免重复计数；`search_complete=plan_complete` 条件计划池语义与 Q1 不可辨识警示写入 `docs/软件使用指南.md` §9.4。
+
+### 6.2 提交后收尾（不回滚、不重开科学判据）
+
+- 72 个阶段 `.log` / `.out` 文件归档至 `research/archive/run_logs_20261227/`，保持原相对路径；逐行敏感扫描未见凭据、邮箱、UNC 路径或公司数据，仅含本机项目/测试路径与测试函数名，详见该目录 `README.md`。正式报告、快照与代码未改动。
+- `docs/软件使用指南.md` 版本日期更新为 `2026-12-27`；§3.1 X 族描述更正为「特殊连接结构（PALL/QSER/RSER），含 W/Ws/Wo 变体；扩散耦合为数学阻抗结构描述，不应解释为独立物理扩散过程」。
+- `app/panel/panel.js` AUTO 说明同步更正过时的「X 族不在路由范围内」，写明二档池含 `X-QSER-K1/K2-ZARC-W` 与 parity 开关下的 `V-K2-ZARC-W`。
+- 未新增模型池、硬门或大规模拟合实验；Stage A–D 判据与回归结论保持不变。
