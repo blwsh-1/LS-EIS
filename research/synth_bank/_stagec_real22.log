@@ -1,0 +1,38 @@
+real spectra 22
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+MoO3-OER-1.3V            A  N-nested1-Ws     rwp=2.1922 equiv=0 adm=5 esc=True 75.08s 
+MoO3-OER-1.0V            C  P-arcLpar        rwp=2.7335 equiv=0 adm=9 esc=True 79.54s 
+MoO3-OER-1.2V            B  V-K2-ZARC        rwp=1.3316 equiv=3 adm=14 esc=True 89.98s 
+MoO3-OER-1.1V            C  V-K1-ZARC-W      rwp=1.6229 equiv=0 adm=13 esc=True 96.51s 
+MoO3-环氧化-1V              C  P-arcLpar        rwp=3.3475 equiv=0 adm=8 esc=True 98.78s 
+MoO3-OER-0.8V            A  P-arcRL-mix      rwp=1.018 equiv=0 adm=10 esc=True 105.3s 
+MoO3-OER-0.9V            C  P-2arc-LR        rwp=1.2007 equiv=0 adm=14 esc=True 111.0s 
+MoO3-环氧化-0.7V            C  P-par2-W         rwp=4.1047 equiv=0 adm=5 esc=True 76.17s 
+2EMC1-1_5mA              C  P-RW             rwp=30.1131 equiv=0 adm=5 esc=True 50.76s 
+MoO3-环氧化-1.2V            B  P-3branch        rwp=1.2267 equiv=1 adm=14 esc=True 66.73s 
+MoO3-环氧化-1.3V            B  V-K1-ZARC-W      rwp=1.7799 equiv=2 adm=5 esc=True 69.04s 
+MoO3-环氧化-0.9V            B  V-K2-ZARC        rwp=2.2787 equiv=1 adm=12 esc=True 84.84s 
+MoO3-环氧化-0.8V            C  V-K1-ZARC-W      rwp=2.1196 equiv=0 adm=8 esc=True 102.48s 
+MoO3-环氧化-1.1V            C  V-K1-ZARC-W      rwp=1.9735 equiv=0 adm=9 esc=True 88.26s 
+2EMC1-1_150mA            A  V-K1-ZARC-L      rwp=7.5044 equiv=0 adm=10 esc=True 45.74s 
+2EMC1-1_200mA            C  V-K1-ZARC-L      rwp=8.5427 equiv=0 adm=10 esc=True 39.08s 
+2EMC1-1_100mA            A  V-K1-ZARC-L      rwp=6.5815 equiv=0 adm=10 esc=True 57.54s 
+2EMC1-1_350mA            A  V-K1-ZARC-L      rwp=8.4133 equiv=0 adm=6 esc=True 48.44s 
+2EMC1-1_670mA            A  V-K1-ZARC-L      rwp=13.1044 equiv=0 adm=8 esc=True 40.34s 
+2EMC1-1_500mA            A  V-K1-ZARC-L      rwp=10.6385 equiv=0 adm=9 esc=True 48.03s 
+2EMC1-1_750mA            A  V-K1-ZARC-L      rwp=17.4907 equiv=0 adm=6 esc=True 20.94s 
+2EMC1-1_50mA             C  V-K1-ZARC-L      rwp=7.5052 equiv=0 adm=7 esc=True 81.54s 
+wrote research/synth_bank/route_auto_real22_p9.json n 22 wall 234.5

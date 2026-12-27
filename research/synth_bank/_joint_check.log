@@ -1,0 +1,8 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+OER V2_shareRs_n secs 106.5 rwp_tot 1.4749 was 1.5254 frac_best 0.045 err None
+  shared {'Rs': 8.335, 'n1': 0.3, 'n2': 0.821, 'n3': 0.745} rel {'Rs': 0.014, 'n1': 0.0552, 'n2': 0.0074, 'n3': 0.01}
+OER V3_shareRs_nL secs 149.6 rwp_tot 1.5254 was 1.5254 frac_best 0.091 err None
+  shared {'Rs': 8.711, 'n1': 0.395, 'n2': 0.805, 'n3': 0.793, 'L1': 0.001} rel {'Rs': 0.0072, 'n1': 0.0304, 'n2': 0.0036, 'n3': 0.0156, 'L1': 0.4311}
+EPO V2_shareRs_n secs 117.4 rwp_tot 1.8152 was 1.8152 frac_best 0.045 err None
+  shared {'Rs': 8.197, 'n1': 0.819, 'n2': 0.387, 'n3': 0.803} rel {'Rs': 0.007, 'n1': 0.0095, 'n2': 0.0244, 'n3': 0.0041}

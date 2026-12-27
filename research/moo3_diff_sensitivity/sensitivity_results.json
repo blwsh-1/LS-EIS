@@ -1,0 +1,5476 @@
+[
+  {
+    "name": "MoO3-环氧化-0.8V",
+    "cond": "环氧化",
+    "pot": 0.8,
+    "sha256": "dd62314595cc6d02f87783f1bfcbd37228f5d53321aaedd805e27e2cbda1f8cb",
+    "candidates": {
+      "A_base": {
+        "model": "V-K1-ZARC-Ws",
+        "spec": "R + ARC + Ws",
+        "group": null,
+        "nparam": 6,
+        "params": {
+          "Rs": 8.446831849704102,
+          "R1": 999.1479284996266,
+          "Q1": 0.00040431217346633915,
+          "n1": 0.8604898209269611,
+          "Rws1": 343.6860622934215,
+          "taus1": 2.8710875609066457
+        },
+        "rwp_w": 1.7066467791564133,
+        "rwp": 1.2366569038379631,
+        "acf": 0.8270581705416561,
+        "bic": -1048.975913756529,
+        "rss_w": 0.01776712369571025,
+        "rmse_w": 0.017066467791564132,
+        "rel_se": {
+          "Rs": 0.0036528827579648195,
+          "R1": 0.013823573968214821,
+          "Q1": 0.008374424509226167,
+          "n1": 0.004494158001305603,
+          "Rws1": 0.05370585843403718,
+          "taus1": 0.08530178627981103
+        },
+        "max_corr": 0.8727921060869933,
+        "cond_number": 104.92195686674604,
+        "at_bound": {
+          "Rs": true,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.3845045747133715,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.014451333759916132,
+          "mid": 0.01007130303009141,
+          "high": 0.01627051494433936,
+          "all": 0.013641533600512745
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 2.05,
+        "tau1": 0.34875790460534417,
+        "tau2": null,
+        "tau_diff": 2.8710875609066457,
+        "base_model_name": "V-K1-ZARC-Ws"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 8.476994893709747,
+          "R1": 1038.6568761783903,
+          "Q1": 0.000404648418166445,
+          "n1": 0.8563431538251632,
+          "sigma1": 195.1546640150675
+        },
+        "rwp_w": 2.1196247347288106,
+        "rwp": 3.4620769935859377,
+        "acf": 0.7504697054225734,
+        "bic": -1000.9030452785395,
+        "rss_w": 0.027406134998052504,
+        "rmse_w": 0.021196247347288106,
+        "rel_se": {
+          "Rs": 0.0044692396238957275,
+          "R1": 0.015894009292231465,
+          "Q1": 0.00937214091092222,
+          "n1": 0.005241801446952064,
+          "sigma1": 0.03437917295063915
+        },
+        "max_corr": 0.8886852533156555,
+        "cond_number": 32.97952195776154,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 8.474189409788183e-13,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.022322968709362245,
+          "mid": 0.010282271497437665,
+          "high": 0.01755193739957032,
+          "all": 0.016732712943065164
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 9,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.03,
+        "tau1": 0.3634110506726657,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.446831842157154,
+          "R1": 999.1479190995952,
+          "Q1": 0.0004043121694505449,
+          "n1": 0.8604898246572682,
+          "Rws1": 343.6861118501866,
+          "taus1": 2.8710882960174158
+        },
+        "rwp_w": 1.7066467791582371,
+        "rwp": 1.2366569570749544,
+        "acf": 0.8270582519811749,
+        "bic": -1048.9759137562683,
+        "rss_w": 0.017767123695748226,
+        "rmse_w": 0.01706646779158237,
+        "rel_se": {
+          "Rs": 0.003652882744338434,
+          "R1": 0.013823573191395398,
+          "Q1": 0.008374424041609561,
+          "n1": 0.004494157811124363,
+          "Rws1": 0.05370585643579456,
+          "taus1": 0.08530179175206373
+        },
+        "max_corr": 0.8727920870346048,
+        "cond_number": 104.92196001653123,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.3845045742935365,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.014451335451836213,
+          "mid": 0.01007130203700915,
+          "high": 0.01627051452672739,
+          "all": 0.013641533685871845
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.14,
+        "tau1": 0.34875789835922616,
+        "tau2": null,
+        "tau_diff": 2.8710882960174158
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.473950849724309,
+          "R1": 1038.219705606202,
+          "Q1": 0.00040501034728580225,
+          "n1": 0.8564721211407139,
+          "Rw1": 690.088915921302,
+          "taud1": 12.422064578543061
+        },
+        "rwp_w": 2.0792364793476907,
+        "rwp": 3.253647607831636,
+        "acf": 0.7376521447648917,
+        "bic": -1000.7931723637316,
+        "rss_w": 0.026371668456006095,
+        "rmse_w": 0.020792364793476906,
+        "rel_se": {
+          "Rs": 0.004410252210020069,
+          "R1": 0.01696790985252852,
+          "Q1": 0.009799086483319367,
+          "n1": 0.005324103108698419,
+          "Rw1": 0.3252807387110525,
+          "taud1": 0.6385312353298498
+        },
+        "max_corr": 0.9946013477036403,
+        "cond_number": 637.0208621804521,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.03879360054538233,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.021845406896174428,
+          "mid": 0.01032062001253654,
+          "high": 0.017412996296807832,
+          "all": 0.01654087640011777
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 25,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.15,
+        "tau1": 0.36366724851114235,
+        "tau2": null,
+        "tau_diff": 12.422064578543061
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 7.868417624337382,
+          "R1": 1367.8459495259567,
+          "Q1": 0.0003902777647570978,
+          "n1": 0.8056465970330747,
+          "R2": 16.30952369151702,
+          "Q2": 0.026280303711475057,
+          "n2": 0.30360364545002017,
+          "sigma1": 9.302632288956646e-17
+        },
+        "rwp_w": 1.3058334461827947,
+        "rwp": 1.1176907086109091,
+        "acf": 0.720451820296426,
+        "bic": -1104.6839887596823,
+        "rss_w": 0.010401726033934765,
+        "rmse_w": 0.013058334461827947,
+        "rel_se": {
+          "Rs": 0.021314787846258888,
+          "R1": 0.013302526705449156,
+          "Q1": 0.006031560866654214,
+          "n1": 0.0057591448298294195,
+          "R2": 1.1538319061594697,
+          "Q2": 0.553653782078573,
+          "n2": 0.1835737274945496,
+          "sigma1": 0.0
+        },
+        "max_corr": 1.0,
+        "cond_number": 1.6890343034482669e+301,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.4718972695289221,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.0099123425618825,
+          "mid": 0.011217394297405845,
+          "high": 0.011339218196177682,
+          "all": 0.010831447857467185
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 35,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.21,
+        "tau1": 0.458830090321537,
+        "tau2": 0.06139448581632278,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 8.365845810510242,
+          "R1": 1225.3100151471863,
+          "Q1": 0.0002484459527907259,
+          "n1": 0.9548035271672749,
+          "Rws1": 3775.859442570186,
+          "taus1": 1.5784856375146474,
+          "sigma1": 243.60731350792796
+        },
+        "rwp_w": 1.8055461631733782,
+        "rwp": 3.4576719194341603,
+        "acf": 0.6983850536366527,
+        "bic": -1030.4267305004091,
+        "rss_w": 0.01988598137883565,
+        "rmse_w": 0.01805546163173378,
+        "rel_se": {
+          "Rs": 0.004314673127528562,
+          "R1": 0.04498530357615754,
+          "Q1": 0.07863161483800474,
+          "n1": 0.017079906522128988,
+          "Rws1": 0.19269576237201272,
+          "taus1": 0.11331318907662905,
+          "sigma1": 0.03320865394048479
+        },
+        "max_corr": 0.9804721216529878,
+        "cond_number": 202.850039064424,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.957848418828102,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.016961251159975956,
+          "mid": 0.007432514904349427,
+          "high": 0.012392608645228561,
+          "all": 0.012264263980923073
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 11,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.12,
+        "tau1": 0.287758312427488,
+        "tau2": null,
+        "tau_diff": 1.5784856375146474
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.477633817960738,
+          "R1": 1330.512649649751,
+          "Q1": 0.00038970772750285536,
+          "n1": 0.858763058889922,
+          "Rws1": 739.5408324496472,
+          "taus1": 14.541542337492775
+        },
+        "rwp_w": 1.945172744120181,
+        "rwp": 2.0046399478009924,
+        "acf": 0.6974555536916538,
+        "bic": -1017.0557629704351,
+        "rss_w": 0.023080551727255014,
+        "rmse_w": 0.01945172744120181,
+        "rel_se": {
+          "Rs": 0.00409508323516636,
+          "R1": 0.008545725176398533,
+          "Q1": 0.009025885326001752,
+          "n1": 0.004750811270161543,
+          "Rws1": 3.271312581359147,
+          "taus1": 6.540082998790808
+        },
+        "max_corr": 0.9999547502787585,
+        "cond_number": 7090.517857160467,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.0016247085570733114,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.018613345194407414,
+          "mid": 0.012850562117614922,
+          "high": 0.01785009492812095,
+          "all": 0.016461149831655517
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 28,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.14,
+        "tau1": 0.46542054071549077,
+        "tau2": null,
+        "tau_diff": 14.541542337492775
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.730762301640288,
+          "R1": 1462.5174818795551,
+          "Q1": 0.0003755575863816923,
+          "n1": 0.7355155479386729,
+          "Rw1": 115.20623593783189,
+          "taud1": 0.004775163677347672
+        },
+        "rwp_w": 2.417439398045349,
+        "rwp": 1.8574663310960244,
+        "acf": 0.911648422950821,
+        "bic": -964.0203884199439,
+        "rss_w": 0.03564848078365334,
+        "rmse_w": 0.024174393980453488,
+        "rel_se": {
+          "Rs": 0.0046161446419606955,
+          "R1": 0.010982865077722389,
+          "Q1": 0.013257028667343868,
+          "n1": 0.004312119188394547,
+          "Rw1": 0.08118223191737024,
+          "taud1": 0.0673207567775259
+        },
+        "max_corr": 0.794675051211736,
+        "cond_number": 79.40444650700597,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 7,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 6.313430685632138,
+          "frac_best": 0.14285714285714285
+        },
+        "band": {
+          "low": 0.01133094173863448,
+          "mid": 0.019223399945328744,
+          "high": 0.030395030380734316,
+          "all": 0.02048167986351943
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 759,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 7,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 6
+        },
+        "elapsed_s": 8.32,
+        "tau1": 0.4427964059444221,
+        "tau2": null,
+        "tau_diff": 0.004775163677347672
+      }
+    }
+  },
+  {
+    "name": "MoO3-环氧化-1V",
+    "cond": "环氧化",
+    "pot": 1.0,
+    "sha256": "46de2b68a4be2c82ef64f594b37fe7a2ca9b827eadb638fe88b7640ef5030bc4",
+    "candidates": {
+      "A_base": {
+        "model": "V-K1-ZARC-Ws",
+        "spec": "R + ARC + Ws",
+        "group": null,
+        "nparam": 6,
+        "params": {
+          "Rs": 9.26041269912658,
+          "R1": 13.362857386430294,
+          "Q1": 0.002643738727989054,
+          "n1": 0.6368827837021661,
+          "Rws1": 19.532857905214442,
+          "taus1": 0.008298266014973476
+        },
+        "rwp_w": 3.20666867224428,
+        "rwp": 3.804538813444987,
+        "acf": 0.8926831304144908,
+        "bic": -895.0846003873755,
+        "rss_w": 0.06272461623867263,
+        "rmse_w": 0.0320666867224428,
+        "rel_se": {
+          "Rs": 0.008688105476161282,
+          "R1": 0.15260214396438385,
+          "Q1": 0.4034004442620086,
+          "n1": 0.04534638270449464,
+          "Rws1": 0.10779645353284395,
+          "taus1": 0.062367329854359034
+        },
+        "max_corr": 0.9876638218968882,
+        "cond_number": 103.66324256177174,
+        "at_bound": {
+          "Rs": false,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.4673593763905797,
+          "frac_best": 0.16666666666666666
+        },
+        "band": {
+          "low": 0.03633835559340819,
+          "mid": 0.030256864234807952,
+          "high": 0.018073670983398977,
+          "all": 0.02805658175763445
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 19,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.31,
+        "tau1": 0.005252072277085458,
+        "tau2": null,
+        "tau_diff": 0.008298266014973476,
+        "base_model_name": "V-K1-ZARC-Ws"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.787606494382574,
+          "R1": 32.10803535077718,
+          "Q1": 0.0004715327550276166,
+          "n1": 0.7290378190822727,
+          "sigma1": 1.4278907197471866
+        },
+        "rwp_w": 4.259033589700959,
+        "rwp": 4.028104410544506,
+        "acf": 0.9309285962759779,
+        "bic": -830.6390604348331,
+        "rss_w": 0.11065013942102633,
+        "rmse_w": 0.04259033589700959,
+        "rel_se": {
+          "Rs": 0.00807286218078163,
+          "R1": 0.014130573535376136,
+          "Q1": 0.07393315529610363,
+          "n1": 0.014984172121097133,
+          "sigma1": 0.44004766746781226
+        },
+        "max_corr": 0.9664340043254831,
+        "cond_number": 142.35193688950136,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.0638056793275696e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.029419112076151815,
+          "mid": 0.041148366986606906,
+          "high": 0.04508085987368917,
+          "all": 0.038656518665617166
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.14,
+        "tau1": 0.0031895627157766497,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.260413991581945,
+          "R1": 13.362887453050053,
+          "Q1": 0.002643716868415274,
+          "n1": 0.6368834075708389,
+          "Rws1": 19.532823178400946,
+          "taus1": 0.008298269619989486
+        },
+        "rwp_w": 3.2066686722094535,
+        "rwp": 3.804538913407195,
+        "acf": 0.8926830295546544,
+        "bic": -895.0846003900256,
+        "rss_w": 0.06272461623731018,
+        "rmse_w": 0.032066686722094534,
+        "rel_se": {
+          "Rs": 0.008688104417104608,
+          "R1": 0.15260177688274282,
+          "Q1": 0.4033986946998188,
+          "n1": 0.045346126242383634,
+          "Rws1": 0.10779658321195755,
+          "taus1": 0.06236757836880392
+        },
+        "max_corr": 0.9876638493925649,
+        "cond_number": 103.66289538222263,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.45354073148373936,
+          "frac_best": 0.08333333333333333
+        },
+        "band": {
+          "low": 0.036338372070889156,
+          "mid": 0.030256818821447477,
+          "high": 0.018073714292707203,
+          "all": 0.02805658718022269
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 22,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.34,
+        "tau1": 0.005252049651278405,
+        "tau2": null,
+        "tau_diff": 0.008298269619989486
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.779448759428726,
+          "R1": 32.61145234561425,
+          "Q1": 0.0004839773472735346,
+          "n1": 0.725142654534224,
+          "Rw1": 0.16041547792898778,
+          "taud1": 0.07381742464532794
+        },
+        "rwp_w": 3.983877242470371,
+        "rwp": 3.507674161503088,
+        "acf": 0.9417346921900948,
+        "bic": -842.1310066470228,
+        "rss_w": 0.0968147950867473,
+        "rmse_w": 0.03983877242470371,
+        "rel_se": {
+          "Rs": 0.007575469503300995,
+          "R1": 0.09406806076700082,
+          "Q1": 0.08544556849356338,
+          "n1": 0.02194106105846165,
+          "Rw1": 52.946142337456344,
+          "taud1": 52.89918015643768
+        },
+        "max_corr": 0.9999920975185542,
+        "cond_number": 25794.709068942633,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.1277005578660275,
+          "frac_best": 0.16666666666666666
+        },
+        "band": {
+          "low": 0.02328903901897295,
+          "mid": 0.03939071843751814,
+          "high": 0.04438997417135514,
+          "all": 0.03583253453652917
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 24,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.31,
+        "tau1": 0.0032752230309294637,
+        "tau2": null,
+        "tau_diff": 0.07381742464532794
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 8.968791810223408,
+          "R1": 25.858867049466017,
+          "Q1": 0.00027612074958357233,
+          "n1": 0.8725580395691782,
+          "R2": 5.895789067371615,
+          "Q2": 0.003512598213027813,
+          "n2": 0.4693667745947401,
+          "sigma1": 2.5095292825632325
+        },
+        "rwp_w": 2.6029545100300067,
+        "rwp": 2.955888115151283,
+        "acf": 0.9083704589002176,
+        "bic": -936.371408480332,
+        "rss_w": 0.041329770305841874,
+        "rmse_w": 0.026029545100300068,
+        "rel_se": {
+          "Rs": 0.026099730561429887,
+          "R1": 0.15753626311663863,
+          "Q1": 0.09100916366749666,
+          "n1": 0.04860195648507221,
+          "R2": 0.8085358256406671,
+          "Q2": 1.2099647444059614,
+          "n2": 0.2490615915877252,
+          "sigma1": 0.199910892675763
+        },
+        "max_corr": 0.9959270545944262,
+        "cond_number": 668.4165890468095,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 7.496802152460457e-10,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.0266360594467202,
+          "mid": 0.02898125229467031,
+          "high": 0.015511519842661052,
+          "all": 0.02357521559874906
+        },
+        "identifiable": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 92,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.3,
+        "tau1": 0.0034692110210659912,
+        "tau2": 0.0002585535651449376,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 9.26585373994757,
+          "R1": 141.75580204547828,
+          "Q1": 0.0002415533602823729,
+          "n1": 0.6399595197333801,
+          "Rws1": 40.26039264517215,
+          "taus1": 0.008286745254837162,
+          "sigma1": 2.6149581585934416
+        },
+        "rwp_w": 2.7876654472442124,
+        "rwp": 3.006213335869603,
+        "acf": 0.9059922345345661,
+        "bic": -924.4474389519611,
+        "rss_w": 0.04740357973913157,
+        "rmse_w": 0.027876654472442124,
+        "rel_se": {
+          "Rs": 0.011014047574193829,
+          "R1": 0.4116567852628984,
+          "Q1": 0.27441108162758854,
+          "n1": 0.07765580408597218,
+          "Rws1": 0.1104080306097937,
+          "taus1": 0.10444833683818579,
+          "sigma1": 0.17194710694511195
+        },
+        "max_corr": 0.9912740562726285,
+        "cond_number": 128.06756181876668,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 6,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.0535508659632424,
+          "frac_best": 0.16666666666666666
+        },
+        "band": {
+          "low": 0.026855552550137385,
+          "mid": 0.03127303828848604,
+          "high": 0.017308806782910285,
+          "all": 0.025017323921534173
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 22,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 6,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 3
+        },
+        "elapsed_s": 5.5,
+        "tau1": 0.005129743778667538,
+        "tau2": null,
+        "tau_diff": 0.008286745254837162
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.273393180559907,
+          "R1": 32.139858232172614,
+          "Q1": 0.0001644772260854988,
+          "n1": 0.9999999999999999,
+          "Rws1": 69.67430714299405,
+          "taus1": 0.061510304097345155
+        },
+        "rwp_w": 3.272901239147044,
+        "rwp": 3.991971740215097,
+        "acf": 0.8956497569114288,
+        "bic": -890.096210902157,
+        "rss_w": 0.06534248337938257,
+        "rmse_w": 0.03272901239147044,
+        "rel_se": {
+          "Rs": 0.008250518815754284,
+          "R1": 0.0075648715601350355,
+          "Q1": 0.15528559671514272,
+          "n1": 0.031381276576786625,
+          "Rws1": 0.32786608513871,
+          "taus1": 0.6738542805643343
+        },
+        "max_corr": 0.9818178884574023,
+        "cond_number": 197.427840059812,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.013782728447180047,
+          "frac_best": 0.6666666666666666
+        },
+        "band": {
+          "low": 0.04137455583799205,
+          "mid": 0.023821347484231606,
+          "high": 0.020463917503771047,
+          "all": 0.0284206612135027
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 85,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.64,
+        "tau1": 0.005286274728808929,
+        "tau2": null,
+        "tau_diff": 0.061510304097345155
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.764213072877904,
+          "R1": 32.790951003735366,
+          "Q1": 0.0004989656725042891,
+          "n1": 0.7205231801721029,
+          "Rw1": 9999999.862523604,
+          "taud1": 1.000000000000002e-06
+        },
+        "rwp_w": 4.354285279750108,
+        "rwp": 4.382082466511314,
+        "acf": 0.9440373629560583,
+        "bic": -820.4381975407662,
+        "rss_w": 0.11565478181443571,
+        "rmse_w": 0.04354285279750108,
+        "rel_se": {
+          "Rs": 0.008295317060600084,
+          "R1": 0.010608027078713165,
+          "Q1": 0.06942441257473642,
+          "n1": 0.014307536415122892,
+          "Rw1": 8.617627807599524e-11,
+          "taud1": 8.837617204101505e-11
+        },
+        "max_corr": 0.999999442108227,
+        "cond_number": 344304196115.5091,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.331544411221806,
+          "frac_best": 0.8333333333333334
+        },
+        "band": {
+          "low": 0.03441170555226523,
+          "mid": 0.039815608319805205,
+          "high": 0.04345815894486594,
+          "all": 0.03929782975874743
+        },
+        "identifiable": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 35,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 7
+        },
+        "elapsed_s": 9.36,
+        "tau1": 0.0033189620153902906,
+        "tau2": null,
+        "tau_diff": 1.000000000000002e-06
+      }
+    }
+  },
+  {
+    "name": "MoO3-OER-0.7V",
+    "cond": "OER",
+    "pot": 0.7,
+    "sha256": "5b17521d4921f0fd47a0a826cf6da30c7bf4e055521839b689eb45ff078f1827",
+    "candidates": {
+      "A_base": {
+        "model": "V-K2-ZARC-W",
+        "spec": "R + ARC + ARC + W",
+        "group": null,
+        "nparam": 8,
+        "params": {
+          "Rs": 9.412063170641112,
+          "R1": 78.46941525966132,
+          "Q1": 0.0007164458263530925,
+          "n1": 0.9597793516543478,
+          "R2": 4809.765510062145,
+          "Q2": 0.0003130233749960452,
+          "n2": 0.8444780304212482,
+          "sigma1": 195.0298912773916
+        },
+        "rwp_w": 2.018064128529814,
+        "rwp": 2.931608627238429,
+        "acf": 0.5418939666845046,
+        "bic": -998.4714703278986,
+        "rss_w": 0.02484275524383867,
+        "rmse_w": 0.020180641285298142,
+        "rel_se": {
+          "Rs": 0.004987457659085829,
+          "R1": 0.4425091975985028,
+          "Q1": 0.09754484259339728,
+          "n1": 0.07565895511693546,
+          "R2": 0.046620506885926796,
+          "Q2": 0.016039689145736148,
+          "n2": 0.021744030474281424,
+          "sigma1": 0.0812934597775595
+        },
+        "max_corr": 0.9677752700269495,
+        "cond_number": 432.5844162941222,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": false,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 5.017110206546145e-10,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.017977940276430227,
+          "mid": 0.011632398508046642,
+          "high": 0.019455315104994018,
+          "all": 0.01640603922777724
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 49,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.22,
+        "tau1": 0.049830612702579706,
+        "tau2": 1.62340410107932,
+        "tau_diff": null,
+        "base_model_name": "V-K2-ZARC-W"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.639588938378989,
+          "R1": 5630.497555368306,
+          "Q1": 0.00029364668041614476,
+          "n1": 0.7873263799874801,
+          "sigma1": 76.76581257949316
+        },
+        "rwp_w": 2.973837430929404,
+        "rwp": 2.674705816103887,
+        "acf": 0.6587747980257921,
+        "bic": -918.2811995084018,
+        "rss_w": 0.05394662530014047,
+        "rmse_w": 0.02973837430929404,
+        "rel_se": {
+          "Rs": 0.0064692896609541434,
+          "R1": 0.030413183916514642,
+          "Q1": 0.008124425096801682,
+          "n1": 0.005641385136272454,
+          "sigma1": 0.19441715162019957
+        },
+        "max_corr": 0.9133365237422028,
+        "cond_number": 168.03261921445403,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 4.279102188700965e-12,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.025318138429681263,
+          "mid": 0.027036414072821174,
+          "high": 0.030840126348436664,
+          "all": 0.02778251972733145
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 11,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.04,
+        "tau1": 1.8939074909365998,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.639588659380335,
+          "R1": 5630.496293299473,
+          "Q1": 0.00029364667027148035,
+          "n1": 0.7873264184108743,
+          "Rws1": 1102.7776336446184,
+          "taus1": 206.3663509365302
+        },
+        "rwp_w": 2.9738374238191927,
+        "rwp": 2.67470862488809,
+        "acf": 0.6587748823524818,
+        "bic": -913.4771790470531,
+        "rss_w": 0.0539466250421762,
+        "rmse_w": 0.029738374238191926,
+        "rel_se": {
+          "Rs": 0.00649711462153156,
+          "R1": 0.030543988717613327,
+          "Q1": 0.008159369612851878,
+          "n1": 0.005665648953372115,
+          "Rws1": 0.15620241218917608,
+          "taus1": 0.0781012087279394
+        },
+        "max_corr": 1.0000000000000004,
+        "cond_number": 320630769.9500545,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 4.782294024754498e-09,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.025318153810036513,
+          "mid": 0.027036412033766645,
+          "high": 0.030840112702065044,
+          "all": 0.0277825194035972
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 12,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.07,
+        "tau1": 1.8939068096178224,
+        "tau2": null,
+        "tau_diff": 206.3663509365302
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.639588972767676,
+          "R1": 5630.497670136574,
+          "Q1": 0.0002936466812893782,
+          "n1": 0.7873263755547544,
+          "Rw1": 1780.5262302222484,
+          "taud1": 537.97390104902
+        },
+        "rwp_w": 2.9738374309290316,
+        "rwp": 2.674705611897306,
+        "acf": 0.6587747993129621,
+        "bic": -913.4771784636989,
+        "rss_w": 0.05394662530012694,
+        "rmse_w": 0.02973837430929031,
+        "rel_se": {
+          "Rs": 0.006497114696586132,
+          "R1": 0.030543994564735197,
+          "Q1": 0.00815936895767399,
+          "n1": 0.005665649304105009,
+          "Rw1": 0.15620271937562052,
+          "taud1": 0.07810135969253362
+        },
+        "max_corr": 1.0000000000000018,
+        "cond_number": 717030527711.2585,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.638959791249035e-09,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.025318136386326177,
+          "mid": 0.027036414180980774,
+          "high": 0.030840128036602438,
+          "all": 0.027782519674012955
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.06,
+        "tau1": 1.8939075539316488,
+        "tau2": null,
+        "tau_diff": 537.97390104902
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 0.0010000063256913865,
+          "R1": 6068.014422631432,
+          "Q1": 0.000289571377355976,
+          "n1": 0.7737762597659941,
+          "R2": 10.48349510009933,
+          "Q2": 0.00014247917480743284,
+          "n2": 0.34178232042106016,
+          "sigma1": 2.3032184389558805e-94
+        },
+        "rwp_w": 1.8420236601268452,
+        "rwp": 2.312562743634379,
+        "acf": 0.6611110934300704,
+        "bic": -1020.7423061084952,
+        "rss_w": 0.020697612103249306,
+        "rmse_w": 0.01842023660126845,
+        "rel_se": {
+          "Rs": 0.00010315575949285471,
+          "R1": 0.01457195063763308,
+          "Q1": 0.005256730393919526,
+          "n1": 0.001694392351347706,
+          "R2": 0.013216767558972364,
+          "Q2": 0.789705287508284,
+          "n2": 0.16043271660524971,
+          "sigma1": 0.0
+        },
+        "max_corr": 1.0,
+        "cond_number": 1.9831102086730912e+301,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.174118348530672,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.02236320059703941,
+          "mid": 0.018735202662202383,
+          "high": 0.010563317642392862,
+          "all": 0.017111438289755507
+        },
+        "identifiable": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "ci_outside": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 254,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.55,
+        "tau1": 2.071922053390929,
+        "tau2": 5.399240909976286e-09,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 9.357339557340051,
+          "R1": 10154.519563908429,
+          "Q1": 0.00014985997598822323,
+          "n1": 0.9280550743448875,
+          "Rws1": 7646.780143519259,
+          "taus1": 3.7816178458836296,
+          "sigma1": 230.31452925550298
+        },
+        "rwp_w": 2.1542963319075397,
+        "rwp": 3.1752369965804723,
+        "acf": 0.5016930867700631,
+        "bic": -987.3360834198131,
+        "rss_w": 0.02831005538258871,
+        "rmse_w": 0.021542963319075396,
+        "rel_se": {
+          "Rs": 0.005337869043629352,
+          "R1": 0.10410806423337726,
+          "Q1": 0.056684632426871606,
+          "n1": 0.013374914354242302,
+          "Rws1": 0.10354078389417068,
+          "taus1": 0.07997199257396459,
+          "sigma1": 0.05487634710397106
+        },
+        "max_corr": 0.9680835842129452,
+        "cond_number": 154.35410453745507,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.21183471636724463,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.025045430693671527,
+          "mid": 0.011698083363693384,
+          "high": 0.017352174144396947,
+          "all": 0.018020753084912033
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 18,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.14,
+        "tau1": 1.5721024288004577,
+        "tau2": null,
+        "tau_diff": 3.7816178458836296
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.631233636911029,
+          "R1": 5867.04428869408,
+          "Q1": 0.00029154475269831245,
+          "n1": 0.7894481485281091,
+          "Rws1": 1784.9541194735637,
+          "taus1": 486.1565771743737
+        },
+        "rwp_w": 2.9570772041540114,
+        "rwp": 2.715727370722824,
+        "acf": 0.6553177902303639,
+        "bic": -914.8562258689274,
+        "rss_w": 0.05334026410709654,
+        "rmse_w": 0.02957077204154011,
+        "rel_se": {
+          "Rs": 0.006503953618507658,
+          "R1": 0.025108928457796574,
+          "Q1": 0.008495981494472607,
+          "n1": 0.006006387198040379,
+          "Rws1": 0.15056693890484477,
+          "taus1": 0.07528346944901423
+        },
+        "max_corr": 1.0000000000000009,
+        "cond_number": 384538056691.49896,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 4.197188910062806e-09,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.025285420813083444,
+          "mid": 0.026942506983845114,
+          "high": 0.030448313465352303,
+          "all": 0.02760611702804868
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.06,
+        "tau1": 1.9737889183301314,
+        "tau2": null,
+        "tau_diff": 486.1565771743737
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.845212358952658,
+          "R1": 6276.35837024435,
+          "Q1": 0.00029462480168488195,
+          "n1": 0.7676839542164733,
+          "Rw1": 9999999.749616379,
+          "taud1": 1.0000000000000654e-06
+        },
+        "rwp_w": 3.2742582550498542,
+        "rwp": 2.0590646611454493,
+        "acf": 0.6063390236176045,
+        "bic": -889.9950641727025,
+        "rss_w": 0.06539667943664891,
+        "rmse_w": 0.03274258255049854,
+        "rel_se": {
+          "Rs": 0.0052292438988739195,
+          "R1": 0.02588296553766307,
+          "Q1": 0.00857092545363224,
+          "n1": 0.00241710362526289,
+          "Rw1": 1.6807319700944606e-11,
+          "taud1": 1.6969995746086317e-11
+        },
+        "max_corr": 0.9999947826580391,
+        "cond_number": 504792041342.0612,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 11.217885494591592,
+          "frac_best": 0.9166666666666666
+        },
+        "band": {
+          "low": 0.01918859098933393,
+          "mid": 0.02716890006385118,
+          "high": 0.04166979232077911,
+          "all": 0.02954451573442727
+        },
+        "identifiable": [
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 3,
+          "nfev": 16,
+          "message": "`xtol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 10
+        },
+        "elapsed_s": 13.23,
+        "tau1": 2.2272525395939824,
+        "tau2": null,
+        "tau_diff": 1.0000000000000654e-06
+      }
+    }
+  },
+  {
+    "name": "MoO3-环氧化-1.2V",
+    "cond": "环氧化",
+    "pot": 1.2,
+    "sha256": "6154b14968332ce9c3edb2f1954cc1e6d2de3fcab6bfc0ba99fafed1c47f1840",
+    "candidates": {
+      "A_base": {
+        "model": "V-K2-ZARC",
+        "spec": "R + ARC + ARC",
+        "group": null,
+        "nparam": 7,
+        "params": {
+          "Rs": 8.901416006442952,
+          "R1": 7.584165027904531,
+          "Q1": 0.001345256362331318,
+          "n1": 0.5657109049025639,
+          "R2": 6.115791769365041,
+          "Q2": 0.30457441005744473,
+          "n2": 0.701833449170172
+        },
+        "rwp_w": 1.3335255893945623,
+        "rwp": 1.2471992149199898,
+        "acf": 0.47880117405336736,
+        "bic": -1104.3677280951358,
+        "rss_w": 0.010847572035177703,
+        "rmse_w": 0.013335255893945625,
+        "rel_se": {
+          "Rs": 0.005221837260602715,
+          "R1": 0.017650953562853993,
+          "Q1": 0.09157682019140963,
+          "n1": 0.019934949172377186,
+          "R2": 0.21012540735987853,
+          "Q2": 0.06073126804497055,
+          "n2": 0.09362268328773002
+        },
+        "max_corr": 0.9754590881683282,
+        "cond_number": 158.1818905857436,
+        "at_bound": {
+          "Rs": false,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "R2": false,
+          "Q2": true,
+          "n2": false
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.5224693749273386,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.009955048801428217,
+          "mid": 0.006387098058149722,
+          "high": 0.012510647056857832,
+          "all": 0.009665025006320872
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 41,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.21,
+        "tau1": 0.00030201387414320027,
+        "tau2": 2.4261342486441446,
+        "tau_diff": null,
+        "base_model_name": "V-K2-ZARC"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 8.907269605596744,
+          "R1": 7.427204474150629,
+          "Q1": 0.0013002692525434,
+          "n1": 0.5697086650009017,
+          "sigma1": 2.4893257879870676
+        },
+        "rwp_w": 1.45913091651898,
+        "rwp": 1.4684394553164843,
+        "acf": 0.572231282982473,
+        "bic": -1092.0121732049645,
+        "rss_w": 0.012987284492403267,
+        "rmse_w": 0.014591309165189801,
+        "rel_se": {
+          "Rs": 0.00526774137943701,
+          "R1": 0.011594756952120264,
+          "Q1": 0.07754101018517197,
+          "n1": 0.01746150243026432,
+          "sigma1": 0.036276580689673446
+        },
+        "max_corr": 0.9628104265207195,
+        "cond_number": 50.618055687364325,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.2883048344589267e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.011604588738902747,
+          "mid": 0.007174583043189323,
+          "high": 0.01266297774138589,
+          "all": 0.010516491282146639
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.05,
+        "tau1": 0.0002903062965087931,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.91256273809048,
+          "R1": 7.412897479223135,
+          "Q1": 0.0012814992825585028,
+          "n1": 0.5714869286014771,
+          "Rws1": 4.458931123016996,
+          "taus1": 3.6825933908050636
+        },
+        "rwp_w": 1.3394332031865182,
+        "rwp": 1.2366671662647626,
+        "acf": 0.47524495187993077,
+        "bic": -1108.0931989457665,
+        "rss_w": 0.010943895965370827,
+        "rmse_w": 0.01339433203186518,
+        "rel_se": {
+          "Rs": 0.004851889873069092,
+          "R1": 0.010919350589355349,
+          "Q1": 0.07267549357558355,
+          "n1": 0.016263147544731123,
+          "Rws1": 0.06262406550656387,
+          "taus1": 0.10994974432054866
+        },
+        "max_corr": 0.9638676391788431,
+        "cond_number": 83.16175355840947,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.0583034461725973e-12,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.010161777157848939,
+          "mid": 0.0066519852790149145,
+          "high": 0.012619289375722905,
+          "all": 0.00985705451848292
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 10,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.08,
+        "tau1": 0.00028929938953485795,
+        "tau2": null,
+        "tau_diff": 3.6825933908050636
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.910062320907908,
+          "R1": 7.41492544332453,
+          "Q1": 0.0012892563139136487,
+          "n1": 0.5707300386511094,
+          "Rw1": 9.596117195650264,
+          "taud1": 14.706956489041165
+        },
+        "rwp_w": 1.4424618581998803,
+        "rwp": 1.4374102677360299,
+        "acf": 0.5631095609354986,
+        "bic": -1090.011643407914,
+        "rss_w": 0.012692246895404848,
+        "rmse_w": 0.0144246185819988,
+        "rel_se": {
+          "Rs": 0.0052558056922771615,
+          "R1": 0.01214478433824582,
+          "Q1": 0.07941852919480047,
+          "n1": 0.01775831743205753,
+          "Rw1": 0.35081287911372333,
+          "taud1": 0.741939123380822
+        },
+        "max_corr": 0.9947438111129258,
+        "cond_number": 512.5382888800231,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.9962025453847693e-10,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.0114602738907086,
+          "mid": 0.007052910440171802,
+          "high": 0.012659143454206363,
+          "all": 0.010427962281244945
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 24,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.1,
+        "tau1": 0.00028937097343594047,
+        "tau2": null,
+        "tau_diff": 14.706956489041165
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 4.308588762714569,
+          "R1": 7.174776830752793,
+          "Q1": 0.0010603020639804214,
+          "n1": 0.602804348477723,
+          "R2": 4.761712189585614,
+          "Q2": 3.5760660564732565e-08,
+          "n2": 0.9999999999999999,
+          "sigma1": 2.5706339813433443
+        },
+        "rwp_w": 1.0328055764941342,
+        "rwp": 1.3167222993105152,
+        "acf": 0.3704894374377476,
+        "bic": -1161.9172468286877,
+        "rss_w": 0.006506792888908022,
+        "rmse_w": 0.01032805576494134,
+        "rel_se": {
+          "Rs": 3.3810242676854396,
+          "R1": 0.014958029067465338,
+          "Q1": 0.06690271520159133,
+          "n1": 0.017649627864797218,
+          "R2": 3.069780580249845,
+          "Q2": 3.5712148738060088,
+          "n2": 0.23949993489284646,
+          "sigma1": 0.02546064077062815
+        },
+        "max_corr": 0.9999904238753988,
+        "cond_number": 4047.3523716165823,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.2548704035818656,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.011446292670710612,
+          "mid": 0.006518220577330593,
+          "high": 0.0028775842425832103,
+          "all": 0.006880648099263467
+        },
+        "identifiable": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "ci_outside": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 65,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.36,
+        "tau1": 0.000305603325422345,
+        "tau2": 1.7028197331872005e-07,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 8.628746392221311,
+          "R1": 7.995477367540238,
+          "Q1": 1.0000000000293186e-12,
+          "n1": 0.30000000000000027,
+          "Rws1": 11156.542598909276,
+          "taus1": 584.0414222023691,
+          "sigma1": 2.23441823778664
+        },
+        "rwp_w": 1.711977797102176,
+        "rwp": 1.7122742820953556,
+        "acf": 0.6767474177179525,
+        "bic": -1043.4109027849236,
+        "rss_w": 0.017878294664401995,
+        "rmse_w": 0.01711977797102176,
+        "rel_se": {
+          "Rs": 0.005019284568362908,
+          "R1": 0.007801495803188502,
+          "Q1": 2.244758155997003e-12,
+          "n1": 5.799371984127814e-12,
+          "Rws1": 0.020545725199033835,
+          "taus1": 0.010272862599571456,
+          "sigma1": 0.04540245850085646
+        },
+        "max_corr": 1.0,
+        "cond_number": 148658902342.45502,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.3441484090269136,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.013437327353075715,
+          "mid": 0.015257762376211991,
+          "high": 0.01723203171850852,
+          "all": 0.01534056492908907
+        },
+        "identifiable": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 18,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 3
+        },
+        "elapsed_s": 5.41,
+        "tau1": 1.0220716159700863e-37,
+        "tau2": null,
+        "tau_diff": 584.0414222023691
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.599015709538332,
+          "R1": 14.17989420872502,
+          "Q1": 0.04615836873446569,
+          "n1": 0.30000000000000004,
+          "Rws1": 8.710879908072368,
+          "taus1": 0.0014709884573273926
+        },
+        "rwp_w": 1.9752584413518743,
+        "rwp": 2.220090569673081,
+        "acf": 0.7384835825432482,
+        "bic": -1013.3107390748371,
+        "rss_w": 0.023800040051804198,
+        "rmse_w": 0.019752584413518744,
+        "rel_se": {
+          "Rs": 0.02317854228998734,
+          "R1": 0.16861736532722582,
+          "Q1": 0.3517935647382961,
+          "n1": 0.20866628882801444,
+          "Rws1": 0.15263621463298252,
+          "taus1": 0.14658129010475415
+        },
+        "max_corr": 0.9891651138574241,
+        "cond_number": 187.4731717221252,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 8,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.8312286580664315,
+          "frac_best": 0.125
+        },
+        "band": {
+          "low": 0.02131240449431337,
+          "mid": 0.015599048193979562,
+          "high": 0.011632838465823261,
+          "all": 0.01610686330406799
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 28,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 8,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 3
+        },
+        "elapsed_s": 3.83,
+        "tau1": 0.24345095156927893,
+        "tau2": null,
+        "tau_diff": 0.0014709884573273926
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.475293719985398,
+          "R1": 9.611263714259563,
+          "Q1": 0.00480496607722153,
+          "n1": 0.3000000000006065,
+          "Rw1": 577.344201333655,
+          "taud1": 0.6973320181189295
+        },
+        "rwp_w": 3.530818094241994,
+        "rwp": 4.2306629994892955,
+        "acf": 0.8552684369361033,
+        "bic": -871.5881330247805,
+        "rss_w": 0.07604672612922266,
+        "rmse_w": 0.035308180942419935,
+        "rel_se": {
+          "Rs": 0.02276739031273417,
+          "R1": 0.0421366584459124,
+          "Q1": 0.6507524815486615,
+          "n1": 0.5345679534561381,
+          "Rw1": 1.1511090666254826,
+          "taud1": 2.21870277317873
+        },
+        "max_corr": 0.9366281764390197,
+        "cond_number": 527.5787687736739,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.12932961261112613,
+          "frac_best": 0.3333333333333333
+        },
+        "band": {
+          "low": 0.04385213327664752,
+          "mid": 0.024525917431865083,
+          "high": 0.019176614397366336,
+          "all": 0.02902081830352369
+        },
+        "identifiable": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 51,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 1.4,
+        "tau1": 3.5337519821176674e-05,
+        "tau2": null,
+        "tau_diff": 0.6973320181189295
+      }
+    }
+  },
+  {
+    "name": "MoO3-环氧化-0.7V",
+    "cond": "环氧化",
+    "pot": 0.7,
+    "sha256": "060c45d6eb83a6ed5404cc076e6fa88b65e44943a5750db8e96e81af93457e5f",
+    "candidates": {
+      "A_base": {
+        "model": "V-K1-ZARC-Wo",
+        "spec": "R + ARC + Wo",
+        "group": null,
+        "nparam": 6,
+        "params": {
+          "Rs": 9.010443058542064,
+          "R1": 10020.35127505585,
+          "Q1": 0.0004969178647643254,
+          "n1": 0.7902136360988765,
+          "Rw1": 172.46711575902063,
+          "taud1": 1.6477787997592355
+        },
+        "rwp_w": 4.302219704549305,
+        "rwp": 5.081761459385027,
+        "acf": 0.5082167106173554,
+        "bic": -823.3733667729509,
+        "rss_w": 0.1129054757558951,
+        "rmse_w": 0.04302219704549305,
+        "rel_se": {
+          "Rs": 0.009094488964756973,
+          "R1": 0.2256855416295945,
+          "Q1": 0.013816296608873539,
+          "n1": 0.010527958153249981,
+          "Rw1": 0.6047490804344702,
+          "taud1": 1.2015063379849746
+        },
+        "max_corr": 0.9769898826535987,
+        "cond_number": 649.1774752512612,
+        "at_bound": {
+          "Rs": true,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.05230315647044652,
+          "frac_best": 0.16666666666666666
+        },
+        "band": {
+          "low": 0.038518527453356474,
+          "mid": 0.028536421420925606,
+          "high": 0.051624110425689373,
+          "all": 0.039757463875821616
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 31,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.43,
+        "tau1": 7.625213269647872,
+        "tau2": null,
+        "tau_diff": 1.6477787997592355,
+        "base_model_name": "V-K1-ZARC-Wo"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.040670256692426,
+          "R1": 12149.667340728782,
+          "Q1": 0.0005021490697510683,
+          "n1": 0.7831667414638268,
+          "sigma1": 122.23311477616619
+        },
+        "rwp_w": 4.418286212331567,
+        "rwp": 5.047846575332382,
+        "acf": 0.5217993379038262,
+        "bic": -821.68191596894,
+        "rss_w": 0.11907964362988327,
+        "rmse_w": 0.04418286212331567,
+        "rel_se": {
+          "Rs": 0.009186155574920673,
+          "R1": 0.1281272265228114,
+          "Q1": 0.011797693060526429,
+          "n1": 0.00986996977669629,
+          "sigma1": 0.14327660490074892
+        },
+        "max_corr": 0.9214758209713125,
+        "cond_number": 82.43755818988372,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.3755926337774912e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.039889050681423,
+          "mid": 0.029341601041931564,
+          "high": 0.05309399409521695,
+          "all": 0.040976834597813885
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 11,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.13,
+        "tau1": 10.065788652781567,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.039279842819502,
+          "R1": 12045.693029882756,
+          "Q1": 0.0005020774713261322,
+          "n1": 0.7834021992157586,
+          "Rws1": 432.00079586152174,
+          "taus1": 12.390470675726393
+        },
+        "rwp_w": 4.411652693464132,
+        "rwp": 5.023790306671721,
+        "acf": 0.516094981930529,
+        "bic": -817.2445064999877,
+        "rss_w": 0.11872234487527093,
+        "rmse_w": 0.044116526934641326,
+        "rel_se": {
+          "Rs": 0.009253606347290003,
+          "R1": 0.1308970681981556,
+          "Q1": 0.012131405602552235,
+          "n1": 0.010199931114645547,
+          "Rws1": 2.341153551393021,
+          "taus1": 4.619441793968888
+        },
+        "max_corr": 0.9981317250629975,
+        "cond_number": 2462.289798431247,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 5.570612510110695,
+          "frac_best": 0.8333333333333334
+        },
+        "band": {
+          "low": 0.03976621522906048,
+          "mid": 0.029327638567635532,
+          "high": 0.053027339457678714,
+          "all": 0.04090903614008481
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 22,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.33,
+        "tau1": 9.947243447711934,
+        "tau2": null,
+        "tau_diff": 12.390470675726393
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.01044266152071,
+          "R1": 10020.29664527854,
+          "Q1": 0.0004969177465211483,
+          "n1": 0.7902137539821932,
+          "Rw1": 172.46627706516048,
+          "taud1": 1.647758599738916
+        },
+        "rwp_w": 4.302219704546633,
+        "rwp": 5.081799089599766,
+        "acf": 0.5082181347653526,
+        "bic": -823.3733667731026,
+        "rss_w": 0.11290547575575482,
+        "rmse_w": 0.04302219704546632,
+        "rel_se": {
+          "Rs": 0.009094488531957205,
+          "R1": 0.2256837848830469,
+          "Q1": 0.013816228241711066,
+          "n1": 0.010527934441133435,
+          "Rw1": 0.6047446612152022,
+          "taud1": 1.2014952701315804
+        },
+        "max_corr": 0.9769896249716851,
+        "cond_number": 649.1715321812208,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 5.584167282721823,
+          "frac_best": 0.16666666666666666
+        },
+        "band": {
+          "low": 0.03851854121381405,
+          "mid": 0.028536401956344614,
+          "high": 0.05162409219786882,
+          "all": 0.03975745573046588
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 33,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 1
+        },
+        "elapsed_s": 1.71,
+        "tau1": 7.625156054490845,
+        "tau2": null,
+        "tau_diff": 1.647758599738916
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 8.556602226773006,
+          "R1": 16688.44615805466,
+          "Q1": 0.0004826781024669182,
+          "n1": 0.7512568011761797,
+          "R2": 1.7412578714975375,
+          "Q2": 0.00015073617899536825,
+          "n2": 0.7540483426761793,
+          "sigma1": 4.7773989518290226e-33
+        },
+        "rwp_w": 2.856399025247354,
+        "rwp": 4.28157169501392,
+        "acf": 0.4763352454629692,
+        "bic": -913.7002461880332,
+        "rss_w": 0.0497699938877476,
+        "rmse_w": 0.02856399025247354,
+        "rel_se": {
+          "Rs": 0.016214050268703064,
+          "R1": 0.0875077772092276,
+          "Q1": 0.007745390132084908,
+          "n1": 0.0028294621359593835,
+          "R2": 0.13477072467402842,
+          "Q2": 1.0095299987609057,
+          "n2": 0.13516251471538498,
+          "sigma1": 0.0
+        },
+        "max_corr": 1.0,
+        "cond_number": 1.790031312351978e+301,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.04865266237273927,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.030366390442390444,
+          "mid": 0.01741422251987334,
+          "high": 0.02859800117614486,
+          "all": 0.025510988261382258
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 31,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.2,
+        "tau1": 16.072259394109643,
+        "tau2": 1.7826845346505234e-05,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 8.804259529236091,
+          "R1": 9999999.99999998,
+          "Q1": 0.0002745118165262037,
+          "n1": 0.9298710031519171,
+          "Rws1": 7483.037402278874,
+          "taus1": 7.095392886938225,
+          "sigma1": 234.55888013547934
+        },
+        "rwp_w": 3.184173043892112,
+        "rwp": 4.286843066994099,
+        "acf": 0.35185404795138653,
+        "bic": -891.998336167692,
+        "rss_w": 0.06184764363803985,
+        "rmse_w": 0.03184173043892112,
+        "rel_se": {
+          "Rs": 0.007269541892501461,
+          "R1": 173.3475438178487,
+          "Q1": 0.07602431131811145,
+          "n1": 0.020402835690283925,
+          "Rws1": 0.17835768362474952,
+          "taus1": 0.18128290423016144,
+          "sigma1": 0.05650963399870673
+        },
+        "max_corr": 0.9574981227099693,
+        "cond_number": 87842.80864552988,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 11.104004638041049,
+          "frac_best": 0.8333333333333334
+        },
+        "band": {
+          "low": 0.023781813644151044,
+          "mid": 0.01388250961667432,
+          "high": 0.041656364583907306,
+          "all": 0.026689674122599358
+        },
+        "identifiable": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 19,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 1
+        },
+        "elapsed_s": 2.84,
+        "tau1": 4987.585882050142,
+        "tau2": null,
+        "tau_diff": 7.095392886938225
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.029717504026692,
+          "R1": 12952.594561018908,
+          "Q1": 0.0004983322921634356,
+          "n1": 0.7863829620210252,
+          "Rws1": 482.8132905386969,
+          "taus1": 14.44932794242302
+        },
+        "rwp_w": 4.388211525768216,
+        "rwp": 5.0704068201472525,
+        "acf": 0.5196400834473967,
+        "bic": -818.5444489318284,
+        "rss_w": 0.11746404240879858,
+        "rmse_w": 0.04388211525768216,
+        "rel_se": {
+          "Rs": 0.009247614445997037,
+          "R1": 0.12090729814782922,
+          "Q1": 0.012492580095724836,
+          "n1": 0.010615479921462357,
+          "Rws1": 3.3925891732461935,
+          "taus1": 6.732510331220844
+        },
+        "max_corr": 0.9991565731041565,
+        "cond_number": 3586.607568666318,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.0018562662046367618,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.039801288278515666,
+          "mid": 0.029023629462597494,
+          "high": 0.05256502760031964,
+          "all": 0.04066170384309795
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 25,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.35,
+        "tau1": 10.712098409841957,
+        "tau2": null,
+        "tau_diff": 14.44932794242302
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.966721783074215,
+          "R1": 60811.56052934627,
+          "Q1": 0.0004782840717212915,
+          "n1": 0.684829863722465,
+          "Rw1": 57.16234342608436,
+          "taud1": 0.0023447762924991094
+        },
+        "rwp_w": 3.4912952660527194,
+        "rwp": 4.0486417324763275,
+        "acf": 0.6602000212435932,
+        "bic": -874.3347910223367,
+        "rss_w": 0.07435377007204899,
+        "rmse_w": 0.0349129526605272,
+        "rel_se": {
+          "Rs": 0.00719736243841128,
+          "R1": 0.485199405651835,
+          "Q1": 0.011565299127912213,
+          "n1": 0.009135677956042216,
+          "Rw1": 0.11279197076493688,
+          "taud1": 0.08324944146078886
+        },
+        "max_corr": 0.7805011639096249,
+        "cond_number": 250.68847719261657,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.5619934889363474,
+          "frac_best": 0.08333333333333333
+        },
+        "band": {
+          "low": 0.01681945882116283,
+          "mid": 0.025027422157111207,
+          "high": 0.04581036194024947,
+          "all": 0.029491069185421628
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 579,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 10
+        },
+        "elapsed_s": 13.02,
+        "tau1": 137.17607946636662,
+        "tau2": null,
+        "tau_diff": 0.0023447762924991094
+      }
+    }
+  },
+  {
+    "name": "MoO3-OER-1.0V",
+    "cond": "OER",
+    "pot": 1.0,
+    "sha256": "063a378ec80654893816a21d1ffdddbc1df454e3328224795b81d25ec923a917",
+    "candidates": {
+      "A_base": {
+        "model": "V-K1-ZARC-W",
+        "spec": "R + ARC + W",
+        "group": null,
+        "nparam": 5,
+        "params": {
+          "Rs": 9.681109694384485,
+          "R1": 16.574696232534528,
+          "Q1": 0.0005169759976415313,
+          "n1": 0.7195135627839617,
+          "sigma1": 1.1059103548990474
+        },
+        "rwp_w": 3.204524494278967,
+        "rwp": 2.924162245789185,
+        "acf": 0.9359419629623118,
+        "bic": -900.0518295680839,
+        "rss_w": 0.06264076113004657,
+        "rmse_w": 0.032045244942789666,
+        "rel_se": {
+          "Rs": 0.006590700850882665,
+          "R1": 0.01248899939995078,
+          "Q1": 0.0858381792395269,
+          "n1": 0.016598687552537985,
+          "sigma1": 0.26029378600260394
+        },
+        "max_corr": 0.968119626633131,
+        "cond_number": 90.31704206861838,
+        "at_bound": {
+          "Rs": false,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.2820846457598315e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.02166979620246633,
+          "mid": 0.029789243146780903,
+          "high": 0.03466515203589332,
+          "all": 0.028805720979323015
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.13,
+        "tau1": 0.0013400129495984273,
+        "tau2": null,
+        "tau_diff": null,
+        "base_model_name": "V-K1-ZARC-W"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.681108994498082,
+          "R1": 16.57469773562497,
+          "Q1": 0.0005169765698184456,
+          "n1": 0.7195133790859843,
+          "sigma1": 1.1059096232365488
+        },
+        "rwp_w": 3.2045244942790205,
+        "rwp": 2.9241636282949384,
+        "acf": 0.9359420134783539,
+        "bic": -900.0518295680798,
+        "rss_w": 0.06264076113004871,
+        "rmse_w": 0.03204524494279021,
+        "rel_se": {
+          "Rs": 0.006590702925101388,
+          "R1": 0.012489001818328556,
+          "Q1": 0.08583817678869826,
+          "n1": 0.016598690949546496,
+          "sigma1": 0.2602939783756922
+        },
+        "max_corr": 0.9681196232560867,
+        "cond_number": 90.31710548829521,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.01285295473138e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.02166979829057751,
+          "mid": 0.02978927976252139,
+          "high": 0.0346651102807414,
+          "all": 0.028805719294386016
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 18,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.14,
+        "tau1": 0.0013400129166075483,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.68087218681249,
+          "R1": 16.57903359275697,
+          "Q1": 0.000517403209353882,
+          "n1": 0.7194016913410304,
+          "Rws1": 3.6428195096292244,
+          "taus1": 11.004045512654162
+        },
+        "rwp_w": 3.1997208239753805,
+        "rwp": 2.916147290830543,
+        "acf": 0.9347017272652373,
+        "bic": -895.6138456489264,
+        "rss_w": 0.062453101443428305,
+        "rmse_w": 0.031997208239753806,
+        "rel_se": {
+          "Rs": 0.006623660775396333,
+          "R1": 0.01336586995192275,
+          "Q1": 0.08752952210392108,
+          "n1": 0.016909209466366027,
+          "Rws1": 2.09210588087425,
+          "taus1": 3.6711812559213217
+        },
+        "max_corr": 0.9923704543076992,
+        "cond_number": 1448.3998849202871,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.003001804582593471,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.02159301493711389,
+          "mid": 0.02975971590505997,
+          "high": 0.034648401817520186,
+          "all": 0.028765099262481983
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 20,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.29,
+        "tau1": 0.0013406606446714432,
+        "tau2": null,
+        "tau_diff": 11.004045512654162
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.659764704205022,
+          "R1": 16.99099294035912,
+          "Q1": 0.0005566906730697603,
+          "n1": 0.7094368567617486,
+          "Rw1": 0.04290290058723778,
+          "taud1": 0.03299666754085468
+        },
+        "rwp_w": 2.9757742928456605,
+        "rwp": 2.5931674327866587,
+        "acf": 0.955546530870408,
+        "bic": -913.3183128616081,
+        "rss_w": 0.05401691911596267,
+        "rmse_w": 0.029757742928456607,
+        "rel_se": {
+          "Rs": 0.0061676056918668135,
+          "R1": 0.07806201150691501,
+          "Q1": 0.08937834868661451,
+          "n1": 0.019881280117618656,
+          "Rw1": 86.22914806753771,
+          "taud1": 86.20394954013342
+        },
+        "max_corr": 0.9999981190501332,
+        "cond_number": 45124.47737574344,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.14258167090382945,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.01846965011932853,
+          "mid": 0.02723573489311315,
+          "high": 0.033175379364078585,
+          "all": 0.02640640437531941
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 37,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.13,
+        "tau1": 0.001402158478109224,
+        "tau2": null,
+        "tau_diff": 0.03299666754085468
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 8.598192107451471,
+          "R1": 3.5701674450852514,
+          "Q1": 0.004254981238917691,
+          "n1": 0.4086747142954559,
+          "R2": 13.704127365307704,
+          "Q2": 0.00030524340098970587,
+          "n2": 0.8445692341243491,
+          "sigma1": 1.4888344590720268
+        },
+        "rwp_w": 2.034594782919684,
+        "rwp": 2.1568860370801954,
+        "acf": 0.9068617178583205,
+        "bic": -996.4809243041135,
+        "rss_w": 0.02525141317717238,
+        "rmse_w": 0.020345947829196843,
+        "rel_se": {
+          "Rs": 0.05218201451908039,
+          "R1": 0.6675642533700807,
+          "Q1": 1.8182817914705678,
+          "n1": 0.41743163282897866,
+          "R2": 0.12608979252640992,
+          "Q2": 0.12302671092573346,
+          "n2": 0.0442557501085374,
+          "sigma1": 0.17410160205724073
+        },
+        "max_corr": 0.9906968866041818,
+        "cond_number": 940.8337317559075,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.0144314977466817e-09,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.02009663079307598,
+          "mid": 0.020329107306578553,
+          "high": 0.015317482532599791,
+          "all": 0.018527572052093214
+        },
+        "identifiable": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 76,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.38,
+        "tau1": 3.551908503059092e-05,
+        "tau2": 0.0015267526375599661,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 9.213738192733489,
+          "R1": 42.33072981893019,
+          "Q1": 0.00031730317547286335,
+          "n1": 0.5762116572133784,
+          "Rws1": 27.190473158547757,
+          "taus1": 0.005302156917601454,
+          "sigma1": 1.5919609989712167
+        },
+        "rwp_w": 2.157250610852373,
+        "rwp": 2.1655994338993367,
+        "acf": 0.8814956313209873,
+        "bic": -987.0017049774945,
+        "rss_w": 0.028387754207939916,
+        "rmse_w": 0.02157250610852373,
+        "rel_se": {
+          "Rs": 0.00986849470236919,
+          "R1": 0.21183247413147804,
+          "Q1": 0.4580434233133887,
+          "n1": 0.1617374429516575,
+          "Rws1": 0.12202484958114572,
+          "taus1": 0.10298759266645796,
+          "sigma1": 0.13767591312878177
+        },
+        "max_corr": 0.989850951957209,
+        "cond_number": 180.94000860354907,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.6336880063019493,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.01990573864121585,
+          "mid": 0.02181919548620118,
+          "high": 0.014739747487929259,
+          "all": 0.01875464557040746
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 34,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 2
+        },
+        "elapsed_s": 3.57,
+        "tau1": 0.000564182644597962,
+        "tau2": null,
+        "tau_diff": 0.005302156917601454
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.281222313778565,
+          "R1": 16.962119182071405,
+          "Q1": 0.00015491059481643796,
+          "n1": 0.9999999999999999,
+          "Rws1": 39.16831546577316,
+          "taus1": 0.022555388066094483
+        },
+        "rwp_w": 2.8293757571067313,
+        "rwp": 3.227813876051348,
+        "acf": 0.9393350832877504,
+        "bic": -925.6276650827776,
+        "rss_w": 0.048832739766910056,
+        "rmse_w": 0.02829375757106731,
+        "rel_se": {
+          "Rs": 0.007868426883622758,
+          "R1": 0.00796273319517802,
+          "Q1": 0.24264749202319155,
+          "n1": 0.04436477438096495,
+          "Rws1": 0.24167018416432884,
+          "taus1": 0.506355609714682
+        },
+        "max_corr": 0.9810455796077431,
+        "cond_number": 157.49757649434304,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.02321910964335739,
+          "frac_best": 0.5
+        },
+        "band": {
+          "low": 0.036806317066752206,
+          "mid": 0.01749539369775327,
+          "high": 0.017486944535676934,
+          "all": 0.023823935254743033
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 75,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.19,
+        "tau1": 0.00262761197184199,
+        "tau2": null,
+        "tau_diff": 0.022555388066094483
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.219400282671005,
+          "R1": 17.405507104928514,
+          "Q1": 0.0005914149533508572,
+          "n1": 0.5967096473730796,
+          "Rw1": 16.65576984969575,
+          "taud1": 0.0006540838515188269
+        },
+        "rwp_w": 2.724165812589389,
+        "rwp": 3.02540950737589,
+        "acf": 0.9306451469570513,
+        "bic": -934.8737643282495,
+        "rss_w": 0.045268584184332904,
+        "rmse_w": 0.027241658125893888,
+        "rel_se": {
+          "Rs": 0.010545397204674583,
+          "R1": 0.011354632107079692,
+          "Q1": 0.17229935133650234,
+          "n1": 0.05733627739568236,
+          "Rw1": 0.14001238679327838,
+          "taud1": 0.11378464721972714
+        },
+        "max_corr": 0.8742340110291479,
+        "cond_number": 63.772226303706674,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 8,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 2.2219572775459002,
+          "frac_best": 0.125
+        },
+        "band": {
+          "low": 0.03147543140717393,
+          "mid": 0.021395309044615535,
+          "high": 0.016947891884009945,
+          "all": 0.023169189157377017
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 24,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 8,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 1
+        },
+        "elapsed_s": 1.6,
+        "tau1": 0.0004670535812550583,
+        "tau2": null,
+        "tau_diff": 0.0006540838515188269
+      }
+    }
+  },
+  {
+    "name": "MoO3-OER-0.8V",
+    "cond": "OER",
+    "pot": 0.8,
+    "sha256": "833112141d737b33f5766c7c21db353bcb0930b0e0717512f8d39fbe7206bc77",
+    "candidates": {
+      "A_base": {
+        "model": "V-K1-ZARC-W",
+        "spec": "R + ARC + W",
+        "group": null,
+        "nparam": 5,
+        "params": {
+          "Rs": 9.607366791836576,
+          "R1": 3577.9775070378673,
+          "Q1": 0.0002906475294810389,
+          "n1": 0.7985739912293666,
+          "sigma1": 103.16858966627183
+        },
+        "rwp_w": 2.6596756120761387,
+        "rwp": 2.6432498464352516,
+        "acf": 0.7480688794945547,
+        "bic": -945.5235599233639,
+        "rss_w": 0.043150633604982766,
+        "rmse_w": 0.02659675612076139,
+        "rel_se": {
+          "Rs": 0.00580197688983584,
+          "R1": 0.022015719197120153,
+          "Q1": 0.007977160993957169,
+          "n1": 0.0052331025899591726,
+          "sigma1": 0.12481228542240425
+        },
+        "max_corr": 0.9086151880246246,
+        "cond_number": 116.3255416394052,
+        "at_bound": {
+          "Rs": true,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.8458955632499983e-12,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.017629386117021573,
+          "mid": 0.024518448062744627,
+          "high": 0.02890671019707996,
+          "all": 0.023770452421868902
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 15,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.04,
+        "tau1": 1.0502513724826832,
+        "tau2": null,
+        "tau_diff": null,
+        "base_model_name": "V-K1-ZARC-W"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.607366817430535,
+          "R1": 3577.977455985588,
+          "Q1": 0.00029064752799645986,
+          "n1": 0.7985739894446149,
+          "sigma1": 103.16858129374607
+        },
+        "rwp_w": 2.6596756120762466,
+        "rwp": 2.6432501453651707,
+        "acf": 0.748068914222935,
+        "bic": -945.5235599233541,
+        "rss_w": 0.04315063360498624,
+        "rmse_w": 0.02659675612076246,
+        "rel_se": {
+          "Rs": 0.005801976891356667,
+          "R1": 0.0220157192317231,
+          "Q1": 0.00797716100682243,
+          "n1": 0.005233102610885877,
+          "sigma1": 0.12481229747762032
+        },
+        "max_corr": 0.9086151894653464,
+        "cond_number": 116.32555401055237,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.2743379613969664e-12,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.0176293841090906,
+          "mid": 0.024518447412524742,
+          "high": 0.028906711445594018,
+          "all": 0.023770451980160347
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 13,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.03,
+        "tau1": 1.050251347114852,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.607363536001,
+          "R1": 3577.964872008571,
+          "Q1": 0.0002906473477717964,
+          "n1": 0.7985744643064278,
+          "Rws1": 912.3392605610878,
+          "taus1": 78.20005127269737
+        },
+        "rwp_w": 2.659665023681665,
+        "rwp": 2.643178897991339,
+        "acf": 0.7480573342013088,
+        "bic": -940.7205102652849,
+        "rss_w": 0.04315029003299311,
+        "rmse_w": 0.02659665023681665,
+        "rel_se": {
+          "Rs": 0.005836030308528734,
+          "R1": 0.02389253027660353,
+          "Q1": 0.008062529504475993,
+          "n1": 0.005303735301320317,
+          "Rws1": 307.4130307214453,
+          "taus1": 614.8524507690133
+        },
+        "max_corr": 0.999999916870262,
+        "cond_number": 631586.4603208182,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 7.959875115358936e-06,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.01762937873919494,
+          "mid": 0.02451842877558899,
+          "high": 0.028906555878381656,
+          "all": 0.023770390553142513
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 32,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.1,
+        "tau1": 1.0502458755039226,
+        "tau2": null,
+        "tau_diff": 78.20005127269737
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.607366641743607,
+          "R1": 3577.9770403262146,
+          "Q1": 0.00029064752333414024,
+          "n1": 0.798574011587928,
+          "Rw1": 1205.3784002876425,
+          "taud1": 136.50592807968334
+        },
+        "rwp_w": 2.6596752041300813,
+        "rwp": 2.643246764741264,
+        "acf": 0.7480684988569835,
+        "bic": -940.7195763038135,
+        "rss_w": 0.04315062036793278,
+        "rmse_w": 0.026596752041300815,
+        "rel_se": {
+          "Rs": 0.005826932061111027,
+          "R1": 0.022110441198615164,
+          "Q1": 0.008011471806835476,
+          "n1": 0.005255613593038242,
+          "Rw1": 0.10027933508463724,
+          "taud1": 0.05013955465765909
+        },
+        "max_corr": 0.9999999999999801,
+        "cond_number": 11604231.725941585,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.139425004862018e-07,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.017629389740545492,
+          "mid": 0.024518438032385084,
+          "high": 0.028906710171835378,
+          "all": 0.023770450312576304
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 80,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.17,
+        "tau1": 1.0502511718063101,
+        "tau2": null,
+        "tau_diff": 136.50592807968334
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 3.4866472918467686,
+          "R1": 3967.121622604917,
+          "Q1": 0.00028661840752757043,
+          "n1": 0.7783241241721636,
+          "R2": 7.271148129000914,
+          "Q2": 0.000676171354493815,
+          "n2": 0.30000000000000004,
+          "sigma1": 4.4466259671610634e-41
+        },
+        "rwp_w": 1.4205285646688053,
+        "rwp": 2.1320274839211244,
+        "acf": 0.6463394704115536,
+        "bic": -1084.1422294891815,
+        "rss_w": 0.012309198558544095,
+        "rmse_w": 0.01420528564668805,
+        "rel_se": {
+          "Rs": 3.950548968018255,
+          "R1": 0.008636688471758826,
+          "Q1": 0.004636237777961873,
+          "n1": 0.0016920290881728389,
+          "R2": 1.9354806075946702,
+          "Q2": 1.9761915606395883,
+          "n2": 0.5712263072972316,
+          "sigma1": 0.0
+        },
+        "max_corr": 1.0,
+        "cond_number": 1.9593470295525072e+301,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "R2": true,
+          "Q2": true,
+          "n2": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.44459989209208717,
+          "frac_best": 0.25
+        },
+        "band": {
+          "low": 0.011656579494088201,
+          "mid": 0.015183991595919436,
+          "high": 0.011374657217886658,
+          "all": 0.012716052842225777
+        },
+        "identifiable": [
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "ci_outside": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 127,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.37,
+        "tau1": 1.1794140008412783,
+        "tau2": 2.0208428169910285e-08,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 9.401054537710328,
+          "R1": 4307.240109147586,
+          "Q1": 0.0001806385991122803,
+          "n1": 0.8996384117503796,
+          "Rws1": 33181.79068021519,
+          "taus1": 37.183196374885384,
+          "sigma1": 214.65697458849615
+        },
+        "rwp_w": 1.9063626281806092,
+        "rwp": 1.511381201642903,
+        "acf": 0.8862203237025935,
+        "bic": -1017.1692555398722,
+        "rss_w": 0.02216873266775445,
+        "rmse_w": 0.019063626281806093,
+        "rel_se": {
+          "Rs": 0.0046046342839656685,
+          "R1": 0.027039463595487586,
+          "Q1": 0.040510195825927645,
+          "n1": 0.010360525123442323,
+          "Rws1": 2.0620159713993935,
+          "taus1": 4.139731923009449,
+          "sigma1": 0.05054827020115616
+        },
+        "max_corr": 0.999337678741221,
+        "cond_number": 4894.566832087133,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.026920520616475926,
+          "frac_best": 0.5
+        },
+        "band": {
+          "low": 0.016774485697427677,
+          "mid": 0.012835932190844918,
+          "high": 0.018969201336254862,
+          "all": 0.016238714521750883
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 21,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.29,
+        "tau1": 0.7565731514564882,
+        "tau2": null,
+        "tau_diff": 37.183196374885384
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.610031517840325,
+          "R1": 3833.689076692756,
+          "Q1": 0.0002875268060604791,
+          "n1": 0.8000915944772191,
+          "Rws1": 1053.5537696169677,
+          "taus1": 103.56230668664581
+        },
+        "rwp_w": 2.678047048204868,
+        "rwp": 2.9288028057634605,
+        "acf": 0.7207147355305139,
+        "bic": -939.0399281527284,
+        "rss_w": 0.04374880955363273,
+        "rmse_w": 0.026780470482048683,
+        "rel_se": {
+          "Rs": 0.005881130421703048,
+          "R1": 0.016601936778562948,
+          "Q1": 0.00854172516854153,
+          "n1": 0.005594885866009404,
+          "Rws1": 0.10225112334296821,
+          "taus1": 0.051125430048729284
+        },
+        "max_corr": 0.9999999999999692,
+        "cond_number": 8776304.957454005,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 5.16523555522051e-07,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.01748564758561237,
+          "mid": 0.024384172152077496,
+          "high": 0.029066900462271086,
+          "all": 0.023734447614122793
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 20,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.09,
+        "tau1": 1.129439525127451,
+        "tau2": null,
+        "tau_diff": 103.56230668664581
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.583175691251881,
+          "R1": 4312.007253018693,
+          "Q1": 0.0002839731862452161,
+          "n1": 0.7331367148019703,
+          "Rw1": 60.335952856475814,
+          "taud1": 0.0011587048931497412
+        },
+        "rwp_w": 1.926711628710924,
+        "rwp": 1.341403492207326,
+        "acf": 0.7380024913732508,
+        "bic": -1019.3825609124153,
+        "rss_w": 0.0226445279712804,
+        "rmse_w": 0.01926711628710924,
+        "rel_se": {
+          "Rs": 0.0039689901443308445,
+          "R1": 0.013742560389026427,
+          "Q1": 0.006809022630725943,
+          "n1": 0.0045832144388982445,
+          "Rw1": 0.0969302032987516,
+          "taud1": 0.06708357555011381
+        },
+        "max_corr": 0.8026043844904946,
+        "cond_number": 122.14951465170448,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 9,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.6985026791322672,
+          "frac_best": 0.1111111111111111
+        },
+        "band": {
+          "low": 0.009818974217998225,
+          "mid": 0.009408205541268954,
+          "high": 0.023757660706326626,
+          "all": 0.014482860164232832
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 470,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 9,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 8
+        },
+        "elapsed_s": 10.24,
+        "tau1": 1.3181756380254237,
+        "tau2": null,
+        "tau_diff": 0.0011587048931497412
+      }
+    }
+  },
+  {
+    "name": "MoO3-OER-1.2V",
+    "cond": "OER",
+    "pot": 1.2,
+    "sha256": "3933bcd95edca2a1b286d1bd3d35b8465cf3f2ae460c866052f81f29f9a3d063",
+    "candidates": {
+      "A_base": {
+        "model": "V-K2-ZARC",
+        "spec": "R + ARC + ARC",
+        "group": null,
+        "nparam": 7,
+        "params": {
+          "Rs": 9.268349830556613,
+          "R1": 7.742638427811262,
+          "Q1": 0.0013823931921421984,
+          "n1": 0.5601998219736337,
+          "R2": 8.817662895874715,
+          "Q2": 0.2819111137827725,
+          "n2": 0.5473194864990257
+        },
+        "rwp_w": 1.3315748090156214,
+        "rwp": 1.1895666766533948,
+        "acf": 0.4967479961125558,
+        "bic": -1104.724930771444,
+        "rss_w": 0.010815857979230433,
+        "rmse_w": 0.013315748090156215,
+        "rel_se": {
+          "Rs": 0.005497319408893502,
+          "R1": 0.028614003490818586,
+          "Q1": 0.10778378222053135,
+          "n1": 0.023627537334896594,
+          "R2": 0.38126174805189506,
+          "Q2": 0.07857569469636107,
+          "n2": 0.1511442056842325
+        },
+        "max_corr": 0.9814457154047347,
+        "cond_number": 278.8455104997877,
+        "at_bound": {
+          "Rs": false,
+          "R1": false,
+          "Q1": true,
+          "n1": false,
+          "R2": false,
+          "Q2": true,
+          "n2": false
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 1.485299764928423,
+          "frac_best": 0.5
+        },
+        "band": {
+          "low": 0.010040686002362763,
+          "mid": 0.007400433793685728,
+          "high": 0.013207936677330825,
+          "all": 0.010265394526965855
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 36,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.22,
+        "tau1": 0.00030376787295184106,
+        "tau2": 5.2789796628481325,
+        "tau_diff": null,
+        "base_model_name": "V-K2-ZARC"
+      },
+      "B_W": {
+        "model": "DIFF_B_W",
+        "spec": "R + (R|Q) + W",
+        "group": "B",
+        "nparam": 5,
+        "params": {
+          "Rs": 9.201828513360542,
+          "R1": 8.033057873472154,
+          "Q1": 0.0016682138989149331,
+          "n1": 0.5378929869228795,
+          "sigma1": 2.5153781016365886
+        },
+        "rwp_w": 1.4774160211961391,
+        "rwp": 1.4461688395928045,
+        "acf": 0.6455717336155352,
+        "bic": -1088.9734864079571,
+        "rss_w": 0.013314824408090883,
+        "rmse_w": 0.01477416021196139,
+        "rel_se": {
+          "Rs": 0.005745795296270454,
+          "R1": 0.012504655072352542,
+          "Q1": 0.07611052820421303,
+          "n1": 0.01850060993607356,
+          "sigma1": 0.03915057950784011
+        },
+        "max_corr": 0.9600657319154781,
+        "cond_number": 49.532052944269665,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.314062559590253e-12,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.011394578857452119,
+          "mid": 0.010135316501918245,
+          "high": 0.013464438176033267,
+          "all": 0.011694280473509932
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 14,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.05,
+        "tau1": 0.00032971698011081924,
+        "tau2": null,
+        "tau_diff": null
+      },
+      "B_Ws": {
+        "model": "DIFF_B_Ws",
+        "spec": "R + (R|Q) + Ws",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.215639140767182,
+          "R1": 7.984125772575468,
+          "Q1": 0.0016109562570027047,
+          "n1": 0.5421644175755815,
+          "Rws1": 4.217704599304536,
+          "taus1": 3.203887557243502
+        },
+        "rwp_w": 1.4091679092875367,
+        "rwp": 1.3256321156378983,
+        "acf": 0.6586179982039114,
+        "bic": -1095.7095027769503,
+        "rss_w": 0.012113100599051423,
+        "rmse_w": 0.014091679092875366,
+        "rel_se": {
+          "Rs": 0.005478171531326505,
+          "R1": 0.012425730005647846,
+          "Q1": 0.07529342346783045,
+          "n1": 0.018032802043864423,
+          "Rws1": 0.06002500014653855,
+          "taus1": 0.10881468305565233
+        },
+        "max_corr": 0.9621910138825426,
+        "cond_number": 76.7943193286518,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 4.34337467789333e-11,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.010549931584721074,
+          "mid": 0.009210222672969445,
+          "high": 0.01333405566677813,
+          "all": 0.011069151707477888
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 16,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.07,
+        "tau1": 0.0003256132075743677,
+        "tau2": null,
+        "tau_diff": 3.203887557243502
+      },
+      "B_Wo": {
+        "model": "DIFF_B_Wo",
+        "spec": "R + (R|Q) + Wo",
+        "group": "B",
+        "nparam": 6,
+        "params": {
+          "Rs": 9.209705677588948,
+          "R1": 7.998108523650184,
+          "Q1": 0.0016337099668175656,
+          "n1": 0.5404250439224519,
+          "Rw1": 8.530292956034302,
+          "taud1": 11.023289802028057
+        },
+        "rwp_w": 1.4503137453476336,
+        "rwp": 1.3996008792730286,
+        "acf": 0.6351480883547502,
+        "bic": -1088.6870573136864,
+        "rss_w": 0.012830800755660112,
+        "rmse_w": 0.014503137453476336,
+        "rel_se": {
+          "Rs": 0.005668029655438769,
+          "R1": 0.012971992426869298,
+          "Q1": 0.07753029156238403,
+          "n1": 0.01863411488664447,
+          "Rw1": 0.23955649489000772,
+          "taud1": 0.5368148618923071
+        },
+        "max_corr": 0.9870977182745487,
+        "cond_number": 363.1100465238948,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 3.7857429478504297e-10,
+          "frac_best": 1.0
+        },
+        "band": {
+          "low": 0.010984241229463353,
+          "mid": 0.00983437309856329,
+          "high": 0.013416944540513124,
+          "all": 0.01144472331002145
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 19,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.09,
+        "tau1": 0.00032670467469254156,
+        "tau2": null,
+        "tau_diff": 11.023289802028057
+      },
+      "C_2arc_W": {
+        "model": "DIFF_C_2arc_W",
+        "spec": "R + (R|Q) + (R|Q) + W",
+        "group": "C",
+        "nparam": 8,
+        "params": {
+          "Rs": 8.47211426370438,
+          "R1": 6.612599692455925,
+          "Q1": 0.014813941406174222,
+          "n1": 0.30000000000000004,
+          "R2": 3.037904714368722,
+          "Q2": 0.00040562617842824177,
+          "n2": 0.8230580715016041,
+          "sigma1": 2.0631662582836188
+        },
+        "rwp_w": 1.139674525355125,
+        "rwp": 1.1452106388970054,
+        "acf": 0.4756842984734134,
+        "bic": -1137.8920899649727,
+        "rss_w": 0.007923033944834923,
+        "rmse_w": 0.011396745253551253,
+        "rel_se": {
+          "Rs": 0.040871659821681595,
+          "R1": 0.06636333470805196,
+          "Q1": 0.6621638183708723,
+          "n1": 0.2486650794138488,
+          "R2": 0.3140246519440266,
+          "Q2": 0.3808373256483479,
+          "n2": 0.09804737387685006,
+          "sigma1": 0.07898876591339575
+        },
+        "max_corr": 0.9913504155056573,
+        "cond_number": 575.3554943008353,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "R2": true,
+          "Q2": true,
+          "n2": false,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.33142138729760845,
+          "frac_best": 0.5
+        },
+        "band": {
+          "low": 0.01124024390264002,
+          "mid": 0.007820571856844203,
+          "high": 0.009365104220578964,
+          "all": 0.00947350006265316
+        },
+        "identifiable": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 28,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.96,
+        "tau1": 0.0004333207808448524,
+        "tau2": 0.0002919144812085992,
+        "tau_diff": null
+      },
+      "D1_arcpar_Ws_W": {
+        "model": "DIFF_D1_arcpar_Ws_W",
+        "spec": "R + ((R|Q)|Ws) + W",
+        "group": "D",
+        "nparam": 7,
+        "params": {
+          "Rs": 9.223455071512104,
+          "R1": 8.028588918380219,
+          "Q1": 0.00039674347542093967,
+          "n1": 0.598547407086451,
+          "Rws1": 1051.220631244001,
+          "taus1": 2.1928558296771192,
+          "sigma1": 2.5153190017782454
+        },
+        "rwp_w": 1.4718835124188112,
+        "rwp": 1.4292758534420829,
+        "acf": 0.635728278024845,
+        "bic": -1080.2808709882534,
+        "rss_w": 0.013215290552195053,
+        "rmse_w": 0.01471883512418811,
+        "rel_se": {
+          "Rs": 0.01084066952820288,
+          "R1": 0.01352666680423725,
+          "Q1": 4.088070800392924,
+          "n1": 0.37774679061331123,
+          "Rws1": 2.2255808818625673,
+          "taus1": 4.452210528184124,
+          "sigma1": 0.06629154924896373
+        },
+        "max_corr": 0.9977318949459149,
+        "cond_number": 2730.0113300145254,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": false,
+          "Rws1": true,
+          "taus1": true,
+          "sigma1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 4,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.11217470558721399,
+          "frac_best": 0.75
+        },
+        "band": {
+          "low": 0.011265989847146229,
+          "mid": 0.00996860988727868,
+          "high": 0.013571792887121256,
+          "all": 0.01163442041504991
+        },
+        "identifiable": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 38,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 4,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.28,
+        "tau1": 6.737247424863164e-05,
+        "tau2": null,
+        "tau_diff": 2.1928558296771192
+      },
+      "D2_Qseries_Ws": {
+        "model": "DIFF_D2_Qseries_Ws",
+        "spec": "R + (R|(Q+Ws))",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.880518894351118,
+          "R1": 14.477905714266798,
+          "Q1": 0.036595705553717196,
+          "n1": 0.30000000000000004,
+          "Rws1": 8.42671061140956,
+          "taus1": 0.001508126388848254
+        },
+        "rwp_w": 1.802372139590739,
+        "rwp": 1.9460650605842122,
+        "acf": 0.7794656652444395,
+        "bic": -1035.6600639014482,
+        "rss_w": 0.019816126510394678,
+        "rmse_w": 0.01802372139590739,
+        "rel_se": {
+          "Rs": 0.020221519437068826,
+          "R1": 0.11231874787598124,
+          "Q1": 0.2506219148948717,
+          "n1": 0.14342717890189627,
+          "Rws1": 0.09845000614340838,
+          "taus1": 0.09768152054800978
+        },
+        "max_corr": 0.9826863970482566,
+        "cond_number": 140.59365975763822,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rws1": true,
+          "taus1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 8,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.9086353270121056,
+          "frac_best": 0.125
+        },
+        "band": {
+          "low": 0.018531278054103185,
+          "mid": 0.015050259574554697,
+          "high": 0.011503863436412206,
+          "all": 0.01497068663504613
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 23,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 8,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 2
+        },
+        "elapsed_s": 2.59,
+        "tau1": 0.12035188464503008,
+        "tau2": null,
+        "tau_diff": 0.001508126388848254
+      },
+      "D3_arcpar_Wo": {
+        "model": "DIFF_D3_arcpar_Wo",
+        "spec": "R + ((R|Q)|Wo)",
+        "group": "D",
+        "nparam": 6,
+        "params": {
+          "Rs": 8.795569631416765,
+          "R1": 10.431302953348581,
+          "Q1": 0.005944270878365792,
+          "n1": 0.3000000000103948,
+          "Rw1": 657.5390049694648,
+          "taud1": 0.6482720190918814
+        },
+        "rwp_w": 3.261592487342714,
+        "rwp": 3.8051134035338365,
+        "acf": 0.8890111518884124,
+        "bic": -890.9407562672759,
+        "rss_w": 0.06489171187629163,
+        "rmse_w": 0.03261592487342714,
+        "rel_se": {
+          "Rs": 0.022962096993128133,
+          "R1": 0.03858448230968369,
+          "Q1": 0.4508841788373231,
+          "n1": 0.37319485469620833,
+          "Rw1": 1.1491869414939537,
+          "taud1": 2.151276070380922
+        },
+        "max_corr": 0.9351632177063052,
+        "cond_number": 554.8976371056526,
+        "at_bound": {
+          "Rs": true,
+          "R1": true,
+          "Q1": true,
+          "n1": true,
+          "Rw1": true,
+          "taud1": true
+        },
+        "multi": {
+          "n_starts": 12,
+          "n_success": 12,
+          "converged": true,
+          "success": true,
+          "cost_spread_rel": 0.23135368573868884,
+          "frac_best": 0.3333333333333333
+        },
+        "band": {
+          "low": 0.03911798467087011,
+          "mid": 0.025086875895803516,
+          "high": 0.01997027996579521,
+          "all": 0.02792578837074052
+        },
+        "identifiable": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "ci_outside": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "opt": {
+          "converged": true,
+          "success": true,
+          "status": 2,
+          "nfev": 25,
+          "message": "`ftol` termination condition is satisfied.",
+          "n_starts": 12,
+          "n_starts_planned": 12,
+          "n_struct": 0,
+          "n_unconv": 0
+        },
+        "elapsed_s": 0.55,
+        "tau1": 9.436055832310378e-05,
+        "tau2": null,
+        "tau_diff": 0.6482720190918814
+      }
+    }
+  }
+]

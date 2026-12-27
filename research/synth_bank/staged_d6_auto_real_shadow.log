@@ -1,0 +1,29 @@
+specs 45 done 0 todo 45
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  3/45  122s
+  6/45  152s
+  9/45  237s
+  12/45  266s
+  15/45  325s
+  18/45  364s
+  21/45  388s
+  24/45  460s
+  27/45  507s
+  30/45  572s
+  33/45  614s
+  36/45  658s
+  39/45  681s
+  42/45  769s
+  45/45  899s
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d6_auto_real_shadow.json n 45 errors 0 wall 898.8

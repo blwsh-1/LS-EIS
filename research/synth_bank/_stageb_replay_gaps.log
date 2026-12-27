@@ -1,0 +1,45 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+gap early-stop samples 14
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  1/14 G03_p33 early-stopped 45s
+  2/14 G09_p41 early-stopped 46s
+  3/14 G07_p40 early-stopped 50s
+  4/14 G04_p44a early-stopped 53s
+  5/14 G01_p18b early-stopped 53s
+  6/14 G08_p25 early-stopped 67s
+  7/14 G06_p39 early-stopped 82s
+  8/14 G17_p48c early-stopped 89s
+  9/14 G11_p45d early-stopped 96s
+  10/14 G10_p45a early-stopped 100s
+  11/14 G14_p28_3 early-stopped 102s
+  12/14 G15_p06 early-stopped 103s
+  13/14 G18_p48d early-stopped 111s
+  14/14 G20_p51g early-stopped 115s
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+replayed 14 chosen_changed [] state_changed [] gain>5% [] gain>10% []
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\p9_early_stop_verify_gaps_stageb.json wall 115.6

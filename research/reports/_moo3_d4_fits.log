@@ -1,0 +1,39 @@
+fits tasks 168 todo 168
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+[8/168] 63s orig/MoO3-环氧化-0.7V/V
+[16/168] 94s orig/MoO3-OER-0.9V/AUTO
+[24/168] 140s drop_lo1/MoO3-OER-0.8V/V
+[32/168] 171s drop_lo1/MoO3-OER-1.1V/V
+[40/168] 223s drop_lo1/MoO3-OER-1.1V/AUTO
+[48/168] 242s drop_lo1/MoO3-环氧化-1.2V/V
+[56/168] 296s drop_lo2/MoO3-OER-0.9V/V
+[64/168] 346s drop_lo2/MoO3-OER-0.9V/AUTO
+[72/168] 370s drop_lo2/MoO3-环氧化-0.9V/V
+[80/168] 420s drop_lo3/MoO3-OER-0.7V/V
+[88/168] 444s drop_lo3/MoO3-OER-1.1V/V
+[96/168] 500s drop_lo3/MoO3-OER-1.3V/AUTO
+[104/168] 548s drop_lo3/MoO3-环氧化-0.9V/AUTO
+[112/168] 576s drop_lo3/MoO3-环氧化-1.2V/AUTO
+[120/168] 623s drop_hi3/MoO3-OER-1.3V/V
+[128/168] 657s drop_hi3/MoO3-OER-1.3V/AUTO
+[136/168] 707s drop_hi3/MoO3-环氧化-1.1V/AUTO
+[144/168] 737s drop_hi3/MoO3-环氧化-1V/AUTO
+[152/168] 778s drop_hi6/MoO3-OER-1.0V/AUTO
+[160/168] 827s drop_hi6/MoO3-环氧化-0.9V/AUTO
+[168/168] 857s drop_hi6/MoO3-环氧化-1.3V/AUTO
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\moo3_d4_fits.json n 168 wall 857.8

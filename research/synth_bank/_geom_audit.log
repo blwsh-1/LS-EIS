@@ -1,0 +1,23 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d7_3_geometry_audit.json grids: 19 audited: 21
+grid groups:
+  (26, 0.7, 2.11, 0.0435) count= 1 rep= z15528138:RECIRCULATE_cell_01_2Arms_072_cycles step= 0.0435 k4 test_span= [0.1627, 0.1597, 0.1326, 0.1659]
+  (26, 0.7, 2.11, 0.0446) count= 1 rep= z15528138:RECIRCULATE_cell_01_970_CYCLES step= 0.0446 k4 test_span= [0.1761, 0.1576, 0.1703, 0.1796]
+  (41, -2.0, 4.0, 0.15) count= 12 rep= S001_K1_v0 step= 0.15 k4 test_span= [1.35, 1.2, 1.2, 1.2]
+  (41, -2.0, 5.0, 0.175) count= 10 rep= S009_K1_v8 step= 0.175 k4 test_span= [1.4, 1.4, 1.575, 1.225]
+  (41, -1.0, 5.0, 0.15) count= 5 rep= S031_K1W_v0 step= 0.15 k4 test_span= [1.35, 1.05, 1.35, 1.2]
+  (41, -1.0, 6.0, 0.175) count= 6 rep= S015_K2_v4 step= 0.175 k4 test_span= [1.575, 1.225, 1.4, 1.575]
+  (41, 0.0, 5.0, 0.125) count= 9 rep= S069_arcRL_v8 step= 0.125 k4 test_span= [1.0, 0.875, 1.0, 1.0]
+  (44, -1.3, 4.0, 0.125) count= 6 rep= z15422339:ID01 step= 0.125 k4 test_span= [1.0016, 1.0, 1.0, 1.125]
+  (50, -1.0, 3.9, 0.1) count= 1 rep= z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965 step= 0.1 k4 test_span= [0.9985, 1.0, 0.9003, 0.9999]
+  (50, 0.7, 3.0, 0.0469) count= 1 rep= z15795175:ID1275 step= 0.0469 k4 test_span= [0.3979, 0.3789, 0.3729, 0.3979]
+  (51, -1.0, 4.0, 0.1) count= 1 rep= z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963 step= 0.1 k4 test_span= [0.9985, 1.0, 1.0004, 1.0]
+  (56, 0.0, 5.0, 0.0906) count= 9 rep= 2EMC1-1_100mA step= 0.0906 k4 test_span= [0.9893, 1.0122, 1.0035, 1.0012]
+  (60, -1.7, 4.3, 0.1017) count= 10 rep= z3633835:EIS_state_III_25C01__first step= 0.1017 k4 test_span= [1.3215, 1.2206, 1.2201, 1.3221]
+  (61, -2.0, 4.0, 0.1) count= 19 rep= S076_arc3RL_v5 step= 0.1 k4 test_span= [1.3, 1.3, 1.2, 1.3]
+  (61, -2.0, 5.0, 0.1167) count= 18 rep= S073_arc3RL_v2 step= 0.1167 k4 test_span= [1.5167, 1.5167, 1.4, 1.5167]
+  (61, -1.0, 5.0, 0.1) count= 52 rep= MoO3-OER-0.8V step= 0.1 k4 test_span= [1.3, 1.2, 1.2, 1.3]
+  (61, -1.0, 6.0, 0.1167) count= 23 rep= S017_K2_v6 step= 0.1167 k4 test_span= [1.5167, 1.5167, 1.4, 1.5167]
+  (61, 0.0, 5.0, 0.0833) count= 20 rep= S004_K1_v3 step= 0.0833 k4 test_span= [1.0, 1.0, 1.0833, 1.0]
+  (256, 4.29, 6.8, 0.0099) count= 1 rep= z15795175:ID0001 step= 0.0099 k4 test_span= [0.4734, 0.4631, 0.4632, 0.4731]

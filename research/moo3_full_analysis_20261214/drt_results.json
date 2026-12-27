@@ -1,0 +1,953 @@
+[
+  {
+    "name": "MoO3-OER-0.7V",
+    "cond": "OER",
+    "pot": 0.7,
+    "lambda_": 0.00478630092322638,
+    "lambda_method": "cv1se",
+    "rp": 6126.978186569922,
+    "rs": 9.512257238763558,
+    "rmse": 10.224841049108496,
+    "relative_rmse": 0.016238897489429926,
+    "n_peaks": 1,
+    "n_supported": 0,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 2.6274849063056447,
+        "f": 0.06057311412520118,
+        "resistance": 6125.987115846868,
+        "frac_rp": 0.9998382447769723,
+        "height": 2331.8684778872894,
+        "prominence": 2331.8684580046965,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/2%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 2.7703123342457788e-05,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.5
+  },
+  {
+    "name": "MoO3-OER-0.8V",
+    "cond": "OER",
+    "pot": 0.8,
+    "lambda_": 9.549925860214369e-06,
+    "lambda_method": "cv1se",
+    "rp": 4478.552917774843,
+    "rs": 9.440321177214004,
+    "rmse": 1.1417575967762108,
+    "relative_rmse": 0.002102973523011378,
+    "n_peaks": 3,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.11264816923358856,
+        "f": 1.4128497975130851,
+        "resistance": 277.19099980428297,
+        "frac_rp": 0.06189298304462249,
+        "height": 189.77070337516545,
+        "prominence": 52.37923212642113,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/8%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.009610779662375921,
+        "basin_hi": 0.1912534135876119
+      },
+      {
+        "index": 2,
+        "tau": 0.6634971786198302,
+        "f": 0.23987282571865726,
+        "resistance": 1884.8391892881145,
+        "frac_rp": 0.420858974738785,
+        "height": 1533.9476892638502,
+        "prominence": 1533.947674634392,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/6%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.2697953640072998,
+        "basin_hi": 1.5890934050810874
+      },
+      {
+        "index": 3,
+        "tau": 4.230939172613494,
+        "f": 0.037616930094880964,
+        "resistance": 2186.10138678294,
+        "frac_rp": 0.48812672908397803,
+        "height": 1420.125554476183,
+        "prominence": 649.3496015740867,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/7%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 1.6754749189233413,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.51
+  },
+  {
+    "name": "MoO3-OER-0.9V",
+    "cond": "OER",
+    "pot": 0.9,
+    "lambda_": 0.0013803842646028838,
+    "lambda_method": "cv1se",
+    "rp": 397.6594286830618,
+    "rs": 9.438181671469433,
+    "rmse": 0.5403692125599692,
+    "relative_rmse": 0.004384559168121392,
+    "n_peaks": 2,
+    "n_supported": 2,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.05660744629680058,
+        "f": 2.8115549014068613,
+        "resistance": 330.29542940138555,
+        "frac_rp": 0.8305987626025436,
+        "height": 149.26745374808422,
+        "prominence": 149.26745369077176,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/1%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.0001507165414147113,
+        "basin_hi": 0.2844611677266124
+      },
+      {
+        "index": 2,
+        "tau": 1.467799267622069,
+        "f": 0.1084310004798795,
+        "resistance": 58.29518917494453,
+        "frac_rp": 0.14659576755919532,
+        "height": 38.75623215711081,
+        "prominence": 27.65956638359654,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/10%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.4460928756319684,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.5
+  },
+  {
+    "name": "MoO3-OER-1.0V",
+    "cond": "OER",
+    "pot": 1.0,
+    "lambda_": 0.01096478196143185,
+    "lambda_method": "cv1se",
+    "rp": 22.62518066740131,
+    "rs": 9.435569259384676,
+    "rmse": 0.2853251344590469,
+    "relative_rmse": 0.020421465056265783,
+    "n_peaks": 5,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 1.013321194595715e-05,
+        "f": 15706.268056042532,
+        "resistance": 0.8809391023305329,
+        "frac_rp": 0.038936223992226626,
+        "height": 1.3878370873438903,
+        "prominence": 1.3646895011646933,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/21%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 2.697953640072996e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.00010404983103657841,
+        "f": 1529.603090234187,
+        "resistance": 1.4280274877033712,
+        "frac_rp": 0.0631167330195464,
+        "height": 1.04456124577742,
+        "prominence": 0.2401299329447919,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/22%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 3.247089451854816e-05,
+        "basin_hi": 0.0002183134333781554
+      },
+      {
+        "index": 3,
+        "tau": 0.0017665520446848324,
+        "f": 90.09354893944827,
+        "resistance": 13.216298234722899,
+        "frac_rp": 0.5841411137885468,
+        "height": 6.702744559329702,
+        "prominence": 6.702744506221426,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/4%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.00042309391726134943,
+        "basin_hi": 0.01589093405081087
+      },
+      {
+        "index": 4,
+        "tau": 0.146779926762207,
+        "f": 1.0843100047987944,
+        "resistance": 0.5603657702058933,
+        "frac_rp": 0.02476735007969578,
+        "height": 0.38293838779078665,
+        "prominence": 0.3826170585974928,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/8%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.02070579710287558,
+        "basin_hi": 0.6292896294217347
+      },
+      {
+        "index": 5,
+        "tau": 5.512889788770676,
+        "f": 0.02886960363620573,
+        "resistance": 5.816876649522234,
+        "frac_rp": 0.2570974674205928,
+        "height": 3.791241204111816,
+        "prominence": 3.7912352136941685,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/23%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.8877197088985861,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.48
+  },
+  {
+    "name": "MoO3-OER-1.1V",
+    "cond": "OER",
+    "pot": 1.1,
+    "lambda_": 0.057543993733715666,
+    "lambda_method": "cv1se",
+    "rp": 11.905643740433211,
+    "rs": 9.546902549646545,
+    "rmse": 0.10676999867249871,
+    "relative_rmse": 0.009909195227643709,
+    "n_peaks": 3,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 1.0404983103657849e-05,
+        "f": 15296.030902341858,
+        "resistance": 0.8675080366695118,
+        "frac_rp": 0.07286527764335285,
+        "height": 0.8217354696833683,
+        "prominence": 0.5655669274244639,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/23%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 3.6097012876068006e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.0006461670787466967,
+        "f": 246.3061773443978,
+        "resistance": 7.034564829042983,
+        "frac_rp": 0.59085967818377,
+        "height": 2.4851073518877342,
+        "prominence": 2.4851073304218074,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/2%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 8.199608244604938e-05,
+        "basin_hi": 0.012195704601594404
+      },
+      {
+        "index": 3,
+        "tau": 2.5588567684495853,
+        "f": 0.0621976755613123,
+        "resistance": 2.948736184040639,
+        "frac_rp": 0.24767549309629713,
+        "height": 1.1444431365799599,
+        "prominence": 0.9846632078009465,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/9%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.20705797102875606,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.51
+  },
+  {
+    "name": "MoO3-OER-1.2V",
+    "cond": "OER",
+    "pot": 1.2,
+    "lambda_": 0.1995262314968879,
+    "lambda_method": "cv1se",
+    "rp": 12.421109379947213,
+    "rs": 9.656393698155536,
+    "rmse": 0.1442708598872945,
+    "relative_rmse": 0.013734289370243537,
+    "n_peaks": 2,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.00031622776601683783,
+        "f": 503.29212104487056,
+        "resistance": 6.390467361432699,
+        "frac_rp": 0.5144844285607488,
+        "height": 1.575331363597983,
+        "prominence": 1.5753313499859511,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/4%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 2.0705797102875586e-05,
+        "basin_hi": 0.01429461338356844
+      },
+      {
+        "index": 2,
+        "tau": 1.96382800192977,
+        "f": 0.08104321912891585,
+        "resistance": 4.65616226699227,
+        "frac_rp": 0.3748588088684924,
+        "height": 1.529227826924892,
+        "prominence": 1.1279455225469919,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/9%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.093597525641837,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.5
+  },
+  {
+    "name": "MoO3-OER-1.3V",
+    "cond": "OER",
+    "pot": 1.3,
+    "lambda_": 0.016595869074375595,
+    "lambda_method": "cv1se",
+    "rp": 30.29904395875186,
+    "rs": 9.762874005965003,
+    "rmse": 0.3003741175477914,
+    "relative_rmse": 0.025683522252529577,
+    "n_peaks": 4,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 1.013321194595715e-05,
+        "f": 15706.268056042532,
+        "resistance": 1.3520300817058126,
+        "frac_rp": 0.044622862805388276,
+        "height": 1.5711976561199847,
+        "prominence": 1.1639186988425119,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/21%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 3.079681095415387e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.0001589093405081086,
+        "f": 1001.5455515893618,
+        "resistance": 4.215475756549471,
+        "frac_rp": 0.13912900229750758,
+        "height": 1.6177578995901962,
+        "prominence": 1.5951924554441312,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/5%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 4.012807031942775e-05,
+        "basin_hi": 0.0012195704601594402
+      },
+      {
+        "index": 3,
+        "tau": 0.10404983103657857,
+        "f": 1.5296030902341844,
+        "resistance": 2.6367631469309147,
+        "frac_rp": 0.08702463188345214,
+        "height": 1.5514252636461396,
+        "prominence": 0.880573985291845,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/16%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.023018073130224664,
+        "basin_hi": 0.3805921006815756
+      },
+      {
+        "index": 4,
+        "tau": 3.247089451854817,
+        "f": 0.04901464694820223,
+        "resistance": 19.1259294826157,
+        "frac_rp": 0.631238711975636,
+        "height": 9.48179351926056,
+        "prominence": 9.481793432102132,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/9%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.5812564914271068,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.56
+  },
+  {
+    "name": "MoO3-环氧化-0.7V",
+    "cond": "环氧化",
+    "pot": 0.7,
+    "lambda_": 0.0001148153621496883,
+    "lambda_method": "cv1se",
+    "rp": 9560.55668857363,
+    "rs": 8.82275964198166,
+    "rmse": 10.39156691281448,
+    "relative_rmse": 0.022131495846844953,
+    "n_peaks": 2,
+    "n_supported": 0,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.3162277660168378,
+        "f": 0.5032921210448706,
+        "resistance": 444.3421915809703,
+        "frac_rp": 0.046476602362708556,
+        "height": 631.1117692091027,
+        "prominence": 631.1016225849594,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/12%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.11877161003250072,
+        "basin_hi": 0.9868539268035049
+      },
+      {
+        "index": 2,
+        "tau": 5.968456995122305,
+        "f": 0.026666011537314252,
+        "resistance": 8982.643950246651,
+        "frac_rp": 0.9395523966697802,
+        "height": 7246.7603784741605,
+        "prominence": 7246.76026150484,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/7%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 1.3557634077034952,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.48
+  },
+  {
+    "name": "MoO3-环氧化-0.8V",
+    "cond": "环氧化",
+    "pot": 0.8,
+    "lambda_": 0.00478630092322638,
+    "lambda_method": "cv1se",
+    "rp": 1349.894188963605,
+    "rs": 8.538042069135635,
+    "rmse": 2.2395907813500866,
+    "relative_rmse": 0.00792000378869042,
+    "n_peaks": 1,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.4959093524944682,
+        "f": 0.32093555463580553,
+        "resistance": 1336.8970879798126,
+        "frac_rp": 0.9903717631425829,
+        "height": 566.2269874008462,
+        "prominence": 566.2269873543167,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/2%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.004829565338786789,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.48
+  },
+  {
+    "name": "MoO3-环氧化-0.9V",
+    "cond": "环氧化",
+    "pot": 0.9,
+    "lambda_": 0.3019951720402013,
+    "lambda_method": "cv1se",
+    "rp": 205.35255990106708,
+    "rs": 9.79571385870706,
+    "rmse": 2.0358950128090596,
+    "relative_rmse": 0.031232555779763645,
+    "n_peaks": 2,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.00018139306939110627,
+        "f": 877.4036606036875,
+        "resistance": 3.2045520173278357,
+        "frac_rp": 0.01560512330049207,
+        "height": 1.6248703850618704,
+        "prominence": 1.5965859900890376,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/45%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 1.9638280019297697e-05,
+        "basin_hi": 0.0008419520453805061
+      },
+      {
+        "index": 2,
+        "tau": 0.024920211513780544,
+        "f": 6.386580748076106,
+        "resistance": 158.44080114032852,
+        "frac_rp": 0.7715550330449287,
+        "height": 49.41812516553327,
+        "prominence": 49.41812506773754,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/6%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.002126112333899655,
+        "basin_hi": 0.4460928756319684
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.49
+  },
+  {
+    "name": "MoO3-环氧化-1.1V",
+    "cond": "环氧化",
+    "pot": 1.1,
+    "lambda_": 0.01096478196143185,
+    "lambda_method": "cv1se",
+    "rp": 13.746372339330154,
+    "rs": 9.313332360117828,
+    "rmse": 0.11153238753329488,
+    "relative_rmse": 0.010212581473118477,
+    "n_peaks": 4,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 1.013321194595715e-05,
+        "f": 15706.268056042532,
+        "resistance": 0.8982318829597523,
+        "frac_rp": 0.06534319461068244,
+        "height": 1.3778966754401956,
+        "prominence": 1.3517375325638508,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/20%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 2.697953640072996e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.0009610779662375919,
+        "f": 165.6004493734799,
+        "resistance": 7.583076357549837,
+        "frac_rp": 0.5516420020032247,
+        "height": 2.96107186634386,
+        "prominence": 2.9610718262470863,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/4%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 9.868539268035042e-05,
+        "basin_hi": 0.012195704601594404
+      },
+      {
+        "index": 3,
+        "tau": 0.15890934050810857,
+        "f": 1.001545551589362,
+        "resistance": 0.7397958704176564,
+        "frac_rp": 0.053817534703392574,
+        "height": 0.32116906456413197,
+        "prominence": 0.19387608615189345,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/17%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.013921247700084476,
+        "basin_hi": 0.5092095636773397
+      },
+      {
+        "index": 4,
+        "tau": 4.012807031942776,
+        "f": 0.03966174845313741,
+        "resistance": 3.845165187646127,
+        "frac_rp": 0.2797221763479089,
+        "height": 2.06259480683762,
+        "prominence": 1.9483072649760265,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/12%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.7985439994341753,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.5
+  },
+  {
+    "name": "MoO3-环氧化-1.2V",
+    "cond": "环氧化",
+    "pot": 1.2,
+    "lambda_": 0.1995262314968879,
+    "lambda_method": "cv1se",
+    "rp": 12.06286389339225,
+    "rs": 9.261267911266508,
+    "rmse": 0.14209950528433585,
+    "relative_rmse": 0.014121728871814168,
+    "n_peaks": 2,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 0.0003334175882514186,
+        "f": 477.34417349297763,
+        "resistance": 6.078778712062989,
+        "frac_rp": 0.5039250020380981,
+        "height": 1.567121442923093,
+        "prominence": 1.3020061592622858,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/4%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 2.1261123338996543e-05,
+        "basin_hi": 0.012522791489367776
+      },
+      {
+        "index": 2,
+        "tau": 1.9125341358761212,
+        "f": 0.08321678557595384,
+        "resistance": 4.748243175115361,
+        "frac_rp": 0.39362486529557345,
+        "height": 1.6471976273170787,
+        "prominence": 1.6471976139032578,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/9%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.09610779662375914,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.48
+  },
+  {
+    "name": "MoO3-环氧化-1.3V",
+    "cond": "环氧化",
+    "pot": 1.3,
+    "lambda_": 0.01096478196143185,
+    "lambda_method": "cv1se",
+    "rp": 23.111278930820966,
+    "rs": 9.366966792829079,
+    "rmse": 0.21816468468135125,
+    "relative_rmse": 0.020231194342016524,
+    "n_peaks": 4,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 1.013321194595715e-05,
+        "f": 15706.268056042532,
+        "resistance": 1.340237841038748,
+        "frac_rp": 0.05799063933460734,
+        "height": 1.7836684457672891,
+        "prominence": 1.7614274751865096,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/20%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 2.8446116772661214e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.0001320351779716295,
+        "f": 1205.3980275324284,
+        "resistance": 3.9711664732674343,
+        "frac_rp": 0.17182807083737486,
+        "height": 1.5599452546713453,
+        "prominence": 1.273207514918092,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/5%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 3.6097012876068006e-05,
+        "basin_hi": 0.0012858650796254952
+      },
+      {
+        "index": 3,
+        "tau": 0.11264816923358856,
+        "f": 1.4128497975130851,
+        "resistance": 2.0057475392686905,
+        "frac_rp": 0.08678652294719381,
+        "height": 1.2572553595771112,
+        "prominence": 0.809352772361899,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/13%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.02697953640073,
+        "basin_hi": 0.40128070319427783
+      },
+      {
+        "index": 4,
+        "tau": 3.4235979576075803,
+        "f": 0.046487626486117324,
+        "resistance": 13.41278110599616,
+        "frac_rp": 0.5803565067145208,
+        "height": 6.765162194719926,
+        "prominence": 6.765162130169027,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/8%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 0.6128530077171913,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.46
+  },
+  {
+    "name": "MoO3-环氧化-1V",
+    "cond": "环氧化",
+    "pot": 1.0,
+    "lambda_": 0.0001148153621496883,
+    "lambda_method": "cv1se",
+    "rp": 51.357653562272965,
+    "rs": 9.367119897075668,
+    "rmse": 0.5012198854211856,
+    "relative_rmse": 0.02505036482414793,
+    "n_peaks": 6,
+    "n_supported": 1,
+    "peaks": [
+      {
+        "index": 1,
+        "tau": 9.868539268035047e-06,
+        "f": 16127.507705969247,
+        "resistance": 1.0144526719128324,
+        "frac_rp": 0.019752706783669017,
+        "height": 2.064712558554207,
+        "prominence": 2.0647106567758304,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/0%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 3.162277660168377e-06,
+        "basin_hi": 2.920903717032247e-05
+      },
+      {
+        "index": 2,
+        "tau": 0.00010133211945957142,
+        "f": 1570.626805604254,
+        "resistance": 1.5771144483698807,
+        "frac_rp": 0.030708459966099774,
+        "height": 2.252570668172896,
+        "prominence": 1.8632259707343493,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/28%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 3.16227766016838e-05,
+        "basin_hi": 0.00020705797102875574
+      },
+      {
+        "index": 3,
+        "tau": 0.00470342034169863,
+        "f": 33.83812875087768,
+        "resistance": 25.81248314180959,
+        "frac_rp": 0.5026024623673868,
+        "height": 15.233717239627772,
+        "prominence": 15.233717177953505,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/1%",
+        "window_edge": false,
+        "supported": true,
+        "basin_lo": 0.0006812920690579611,
+        "basin_hi": 0.012195704601594404
+      },
+      {
+        "index": 4,
+        "tau": 0.0316227766016838,
+        "f": 5.032921210448703,
+        "resistance": 0.597714544840833,
+        "frac_rp": 0.011638275960487233,
+        "height": 1.2209085862142863,
+        "prominence": 1.1063768223613413,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/28%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.019638280019297693,
+        "basin_hi": 0.08877197088985866
+      },
+      {
+        "index": 5,
+        "tau": 0.26274849063056466,
+        "f": 0.6057311412520114,
+        "resistance": 0.7284002323773391,
+        "frac_rp": 0.014182895476214234,
+        "height": 1.2994125591294465,
+        "prominence": 1.2994107159739505,
+        "lambda_sensitivity": "较稳定",
+        "sensitivity_detail": "0.00dex/8%",
+        "window_edge": false,
+        "supported": false,
+        "basin_lo": 0.09115282124893313,
+        "basin_hi": 1.3557634077034952
+      },
+      {
+        "index": 6,
+        "tau": 9.359752564183704,
+        "f": 0.017004182749544274,
+        "resistance": 19.293552163584685,
+        "frac_rp": 0.3756704371275563,
+        "height": 27.530631323753664,
+        "prominence": 27.530630641969143,
+        "lambda_sensitivity": "敏感",
+        "sensitivity_detail": "0.00dex/30%",
+        "window_edge": true,
+        "supported": false,
+        "basin_lo": 1.5475873545578875,
+        "basin_hi": 31.62277660168379
+      }
+    ],
+    "window_tau": [
+      1.5915494309189535e-06,
+      1.5915494309189535
+    ],
+    "center_tau": [
+      9.999999999999997e-06,
+      9.999999999999998
+    ],
+    "elapsed_s": 0.53
+  }
+]

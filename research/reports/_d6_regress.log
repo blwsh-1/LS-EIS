@@ -1,0 +1,225 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  10/20  70s
+  20/20  117s
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+wrote research/reports/_d6_regress_gaps20.json n 20 errors 0 wall 117.0
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  10/140  11s
+  20/140  22s
+  30/140  40s
+  40/140  47s
+  50/140  100s
+  60/140  130s
+  70/140  181s
+  80/140  238s
+  90/140  267s
+  100/140  322s
+  110/140  395s
+  120/140  460s
+  130/140  513s
+  140/140  565s
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 接受：V-K3-ZARC → V-K3-RC-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+wrote research/reports/_d6_regress_synth140.json n 140 errors 0 wall 565.4
+real spectra 22
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+MoO3-OER-1.3V            A  N-nested1-Ws     rwp=2.1922 equiv=0 adm=5 esc=True 52.14s 
+MoO3-OER-1.0V            C  P-arcLpar        rwp=2.7335 equiv=0 adm=9 esc=True 56.43s 
+MoO3-OER-1.2V            B  V-K2-ZARC        rwp=1.3316 equiv=3 adm=14 esc=True 61.95s 
+MoO3-OER-1.1V            C  V-K1-ZARC-W      rwp=1.6229 equiv=0 adm=13 esc=True 67.42s 
+MoO3-OER-0.8V            A  P-arcRL-mix      rwp=1.018 equiv=0 adm=10 esc=True 72.88s 
+MoO3-OER-0.9V            C  P-2arc-LR        rwp=1.2007 equiv=0 adm=14 esc=True 77.72s 
+MoO3-环氧化-0.7V            C  P-par2-W         rwp=4.1047 equiv=0 adm=5 esc=True 52.25s 
+MoO3-环氧化-1V              C  P-arcLpar        rwp=3.3475 equiv=0 adm=8 esc=True 64.69s 
+MoO3-环氧化-0.9V            B  V-K2-ZARC        rwp=2.2787 equiv=1 adm=12 esc=True 51.76s 
+MoO3-环氧化-1.2V            B  P-3branch        rwp=1.2267 equiv=1 adm=14 esc=True 45.65s 
+MoO3-环氧化-1.1V            C  V-K1-ZARC-W      rwp=1.9735 equiv=0 adm=9 esc=True 59.5s 
+MoO3-环氧化-0.8V            C  V-K1-ZARC-W      rwp=2.1196 equiv=0 adm=8 esc=True 70.68s 
+2EMC1-1_5mA              C  P-RW             rwp=30.1131 equiv=0 adm=5 esc=True 31.33s 
+MoO3-环氧化-1.3V            B  V-K1-ZARC-W      rwp=1.7799 equiv=2 adm=5 esc=True 47.73s 
+2EMC1-1_200mA            C  V-K1-ZARC-L      rwp=8.5427 equiv=0 adm=10 esc=True 28.84s 
+2EMC1-1_150mA            A  V-K1-ZARC-L      rwp=7.5044 equiv=0 adm=10 esc=True 33.7s 
+2EMC1-1_100mA            A  V-K1-ZARC-L      rwp=6.5815 equiv=0 adm=10 esc=True 42.79s 
+2EMC1-1_50mA             C  V-K1-ZARC-L      rwp=7.5052 equiv=0 adm=7 esc=True 61.84s 
+2EMC1-1_350mA            A  V-K1-ZARC-L      rwp=8.4133 equiv=0 adm=6 esc=True 34.49s 
+2EMC1-1_750mA            A  V-K1-ZARC-L      rwp=17.4907 equiv=0 adm=6 esc=True 18.36s 
+2EMC1-1_670mA            A  V-K1-ZARC-L      rwp=13.1044 equiv=0 adm=8 esc=True 27.22s 
+2EMC1-1_500mA            A  V-K1-ZARC-L      rwp=10.6385 equiv=0 adm=9 esc=True 34.48s 
+wrote research/reports/_d6_regress_real22.json n 22 wall 192.2

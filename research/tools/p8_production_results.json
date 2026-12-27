@@ -1,0 +1,187 @@
+{
+ "repo": "LS-EIS",
+ "production_source_commit": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "verification_commit": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "repository_head": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "seed": 20261214,
+ "test_time": "2026-12-15T00:48:35",
+ "test_scope": "P8：生产策略落地验证（默认池/显式RC/自动降维/逐弧/参数映射/meta/面板/不可辨识）",
+ "adjudication_ref": "reports/P7_RC_POOL_ADJUDICATION_2026-12-14.md",
+ "elapsed_s": 92.2,
+ "p7_boundary": {
+  "n098_chosen": "V-K1-RC",
+  "n098_inline_reduced": true,
+  "n098_has_ambiguity_marker": false,
+  "n098_note": "P8 的 n=0.98 谱（种子 SEED+98，与 P5 同族对齐）被内联路径 A 降维为 V-K1-RC（n098_inline_reduced=True），与 P5 n=0.98 结果互证；是否含显式不可辨识标签取决于该谱 reason 文本；P7 灰区建议未实施。",
+  "p7_gray_zone_implemented": false,
+  "p7_rwp_gate_implemented": false,
+  "p7_multistart_gate_implemented": false,
+  "note": "P7 建议\"n∈(0.97,0.99) 保留 ZARC 或标记不可辨识\"尚未实施；现状仅告警不阻断，内联路径仍降维。"
+ },
+ "n_pass": 27,
+ "n_total": 27,
+ "results": [
+  {
+   "section": "pool",
+   "check": "V 默认池含 V-K1-RC",
+   "pass_": true,
+   "detail": "n=18"
+  },
+  {
+   "section": "pool",
+   "check": "V 默认池含 V-K2-RC",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "V 默认池含 V-K1..K4-ZARC",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "VX 池含 RC（随 V 扫描）",
+   "pass_": true,
+   "detail": "n=54"
+  },
+  {
+   "section": "explicit",
+   "check": "显式 V-K1-RC 可单独拟合",
+   "pass_": true,
+   "detail": "n_fits=1"
+  },
+  {
+   "section": "auto_reduce",
+   "check": "n=1.0 真RC谱 → chosen 为 RC 型",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC"
+  },
+  {
+   "section": "auto_reduce",
+   "check": "n=0.94 → 保留 ZARC（不降维）",
+   "pass_": true,
+   "detail": "chosen=V-K1-ZARC"
+  },
+  {
+   "section": "auto_reduce",
+   "check": "降维钩子拒绝 X 候选",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "multi_arc",
+   "check": "K=2 逐弧资格：合格弧0通过",
+   "pass_": true,
+   "detail": "passed=True"
+  },
+  {
+   "section": "multi_arc",
+   "check": "K=2 逐弧资格：不合格弧1拒绝",
+   "pass_": true,
+   "detail": "passed=False"
+  },
+  {
+   "section": "multi_arc",
+   "check": "K=2 全弧检查：含不合格弧则拒绝",
+   "pass_": true,
+   "detail": "passed=False"
+  },
+  {
+   "section": "param_map",
+   "check": "V-K1-RC 已注册且有参数契约",
+   "pass_": true,
+   "detail": "params=['Rs', 'R1', 'C1']"
+  },
+  {
+   "section": "param_map",
+   "check": "RC 参数数 < ZARC 参数数（降维减参）",
+   "pass_": true,
+   "detail": "rc=3 zarc=4"
+  },
+  {
+   "section": "meta",
+   "check": "chosen result_meta 含 circuit_spec/K",
+   "pass_": true,
+   "detail": "spec=R + (R|C) K=1"
+  },
+  {
+   "section": "meta",
+   "check": "chosen result_meta 含 source_commit",
+   "pass_": true,
+   "detail": "sc=d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938"
+  },
+  {
+   "section": "meta",
+   "check": "_canonical_params 剥离 source_commit",
+   "pass_": true,
+   "detail": "keys=['Rs', 'R1', 'Q1', 'n1']"
+  },
+  {
+   "section": "meta",
+   "check": "_canonical_params 剥离 spec",
+   "pass_": true,
+   "detail": "keys=['Rs', 'R1', 'Q1', 'n1']"
+  },
+  {
+   "section": "panel",
+   "check": "X 候选 result_meta 含 topology/special_arc",
+   "pass_": true,
+   "detail": "topo=PALL sp=2"
+  },
+  {
+   "section": "unidentifiable",
+   "check": "n=0.98 灰区：n>=0.98 告警已存在（现状边界）",
+   "pass_": true,
+   "detail": "reason=ZARC→RC 降维（n=0.9851>0.97，ΔBIC=2.1<6）；BIC 近优集合内简约优先（V-K1-ZARC 与可用最优 X-QSER-K1-ZARC-W ΔBIC=0.1<6）；告警：CPE 指数接近理想电容（n=0.9851"
+  },
+  {
+   "section": "unidentifiable",
+   "check": "n=0.98 灰区：无显式不可辨识标签（现状边界）",
+   "pass_": true,
+   "detail": "has_ambiguity_marker=False reason=ZARC→RC 降维（n=0.9851>0.97，ΔBIC=2.1<6）；BIC 近优集合内简约优先（V-K1-ZARC 与可用最优 X-QSER-K1-ZAR"
+  },
+  {
+   "section": "unidentifiable",
+   "check": "n=0.98 灰区：chosen 与内联降维标记一致（现状边界）",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC inline=True note=该谱实际被内联路径 A 降维为 RC"
+  },
+  {
+   "section": "two_layer",
+   "check": "BIC 不明确且 RSS 超容差 → reject",
+   "pass_": true,
+   "detail": "final=reject reason=BIC 证据不明确 (ΔBIC=0.00)；简约性判决未通过：RSS 损失 20.00% 超过容差 1%"
+  },
+  {
+   "section": "two_layer",
+   "check": "RC 拟合未收敛（unconverged）→ reject",
+   "pass_": true,
+   "detail": "final=reject reason=BIC 证据不明确 (ΔBIC=0.00)；简约性判决未通过：RC 拟合未收敛"
+  },
+  {
+   "section": "two_layer",
+   "check": "BIC 不明确 + RSS 在容差内 + BIC 不劣 → accept（正对照）",
+   "pass_": true,
+   "detail": "final=accept reason=BIC 证据不明确 (ΔBIC=0.00)；简约性判决通过（降维资格检查已通过）"
+  },
+  {
+   "section": "multi_prod",
+   "check": "K=2 生产路径逐弧降维已发生（混合模型 chosen）",
+   "pass_": true,
+   "detail": "chosen=V-K2-RC-ZARC reason=ZARC→RC 降维（parsimony_accepted）；BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=0.9965≥0.98），降维待 ΔBIC/RWP 证据判定；R2 标准误 "
+  },
+  {
+   "section": "multi_prod",
+   "check": "K=2 逐弧降维只针对合格弧（≤1 弧）",
+   "pass_": true,
+   "detail": "arcs_to_reduce=[] hook_accepted=False note=hook 未接受（列表为空）"
+  },
+  {
+   "section": "param_map",
+   "check": "Q→C 数值转换一致（C ≈ Q^(1/n)，相对误差<5%）",
+   "pass_": true,
+   "detail": "Q1=9.993e-02 n1=0.9959 C_from_Q=9.900e-02 C_rc=9.972e-02 rel=7.199e-03"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+secs 32.7
+chosen T15_bmdrt_adr state C
+state_note 拟合最优但不可采纳：T15_bmdrt_adr 未过采纳门槛（加权 Rwp 5.103% vs 池最优 2.144%，2.38×）；参数不要引用，建议扩池或检查数据质量
+reason 指纹路由：首轮 1 候选（V-K1-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 21 模型（批一 17 / 批二 4；批一未停（批一状态 C 不可采纳）→ 补跑批二 4 个；实跑 21 次、缓存/复用命中 17）（仍为 C，不自动跑全族）。⚠ 不可采纳：T15_bmdrt_adr 的加权 Rwp 5.10% 是全池最优 2.14% 的 2.4 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 近优集合内简约优先（T15_bmdrt_adr 与可用最优 N-nested1-Ws ΔBIC=0.1<6）；告警：Rct 标准误 ±48%；R_ad 标准误 ±35%；条件数 5.2e+11（参数尺度病态，CI 可能偏窄）；95% CI 越界：tau_ad（区间不可靠）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±60%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.0315 Hz < f_min/2=0.05 Hz）；更优但被剔除：P-2arc-LR（弧尾外推（最慢过程峰位 0.00521 Hz < f_min/2=0.05 Hz））；P-2arc-Win（CPE 指数贴界/R1 标准误 ±168%（该电阻不可辨识）/R2 标准误 ±119%（该电阻不可辨识））；P-arcRL-mix（R2 标准误 ±126176%（该电阻不可辨识））；中段对照：中段（结构证据）4.23% vs P-2arc-LR 1.08%，差 3.9×，而全谱加权 Rwp 仅差 +2.72 个百分点 → 两端由扩散尾/感抗吸收，中段结构仍缺；P-2arc-LR 是更能描述结构的拓扑（数值上是否可辨识另判）
+-- P-par2-W bic -825.23 rwp 4.1047 hard ['弧尾外推（最慢过程峰位 0.0277 Hz < f_min/2=0.05 Hz）']
+   tau_slow 5.756039179050402
+-- P-4branch bic -454.58 rwp 18.3845 hard ['弧尾外推（最慢过程峰位 0.0116 Hz < f_min/2=0.05 Hz）']
+   tau_slow 13.662637275846643
+-- T15_bmdrt_adr bic -781.74 rwp 5.1027 hard []
+   tau_slow None
+-- N-nested1-Ws bic -781.88 rwp 5.0996 hard []
+   tau_slow 0.0008507029242690453
+diagnostics {"window_insufficient": true, "window_risk_candidate_seen": true, "window_evidence_source": "band", "tail_extrapolation_rejected": true, "parameter_nonidentifiable": true, "fit_quality_insufficient": false, "model_mismatch_suspected": false, "window_note": "独立频段证据（band）提示可能存在窗外弛豫过程；且存在因弧尾外推被剔除、排序优于 chosen 的候选；建议扩展低频测量范围（常需测至约 0.003 Hz 或更低），具体下限须结合特征频率与低频稳定性验证，不能把 0.01 Hz 当作充分条件"}

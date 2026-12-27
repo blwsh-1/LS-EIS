@@ -1,0 +1,966 @@
+{
+ "generated": "2026-12-20 23:25:49",
+ "n_union": 14,
+ "union": [
+  "V-K1-ZARC",
+  "V-K2-ZARC",
+  "V-K3-ZARC",
+  "V-K1-ZARC-W",
+  "V-K1-ZARC-L",
+  "V-K2-ZARC-L",
+  "P-RW",
+  "P-arcRL",
+  "P-3arcRL",
+  "P-3branch",
+  "P-ads",
+  "T16_bmdrt_nested2",
+  "N-nested1-Wo",
+  "N-nested1-Ws"
+ ],
+ "n_eval": 18,
+ "recall": 0.722,
+ "regret_mean": 1.223,
+ "regret_median": 1.0,
+ "regret_max": 3.536,
+ "mean_pool_size": 2.78,
+ "baseline_mean_pool_size": 14,
+ "esc_triggered": 5,
+ "esc_recall": 0.889,
+ "esc_regret_mean": 1.063,
+ "esc_regret_max": 1.629,
+ "esc_mean_pool_size": 5.89,
+ "rows": [
+  {
+   "id": "S001_K1_v0",
+   "circuit": "K1",
+   "truth_spec": "R+(Q|R)",
+   "oracle": 0.3511,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.3324,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 0.3511,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 0.521,
+    "ind_top": 0.0,
+    "ind_bot": 0.33,
+    "ind_amp": 0.0038,
+    "loop_amp": 0.0038,
+    "loop_band": [
+     0.075,
+     0.15
+    ],
+    "loop_pts": 4,
+    "n_peaks": 1,
+    "peak_u": [
+     0.65
+    ],
+    "raw_peak_u": 0.65,
+    "peak_low_frac": 0.0,
+    "tail_slope_logZ": -0.0,
+    "tail_nyq_slope": -0.286,
+    "tail_phase": 0.0,
+    "hf_phase": -7.7,
+    "zmin_over_zmax": 0.2024
+   },
+   "esc_threshold": 0.651,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S011_K2_v0",
+   "circuit": "K2",
+   "truth_spec": "R+(Q|R)+(Q|R)",
+   "oracle": 0.4801,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.4677,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 0.4801,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 0.546,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.3
+    ],
+    "raw_peak_u": 0.275,
+    "peak_low_frac": 0.093,
+    "tail_slope_logZ": -0.04,
+    "tail_nyq_slope": -1.043,
+    "tail_phase": -4.5,
+    "hf_phase": -9.5,
+    "zmin_over_zmax": 0.1518
+   },
+   "esc_threshold": 0.683,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S021_K3_v0",
+   "circuit": "K3",
+   "truth_spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "oracle": 0.8107,
+   "oracle_model": "V-K3-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.8106,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 2.8669,
+   "regret": 3.536,
+   "pool_ok": false,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 1.378,
+    "ind_top": 0.0,
+    "ind_bot": 0.33,
+    "ind_amp": 0.0002,
+    "loop_amp": 0.0002,
+    "loop_band": [
+     0.025,
+     0.025
+    ],
+    "loop_pts": 1,
+    "n_peaks": 1,
+    "peak_u": [
+     0.475
+    ],
+    "raw_peak_u": 0.475,
+    "peak_low_frac": 0.006,
+    "tail_slope_logZ": -0.004,
+    "tail_nyq_slope": -2.344,
+    "tail_phase": -0.9,
+    "hf_phase": -2.7,
+    "zmin_over_zmax": 0.0704
+   },
+   "esc_threshold": 1.722,
+   "esc_triggered": true,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 14
+  },
+  {
+   "id": "S031_K1W_v0",
+   "circuit": "K1W",
+   "truth_spec": "R+(Q|R)+W",
+   "oracle": 0.4407,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.4296,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "rwp_pool": 0.4407,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "低频尾 log|Z| 斜率 -0.068、相位 -6.6°、Nyq 斜率 0.755 → Warburg 候选"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 0.581,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.5
+    ],
+    "raw_peak_u": 0.5,
+    "peak_low_frac": 0.932,
+    "tail_slope_logZ": -0.068,
+    "tail_nyq_slope": 0.755,
+    "tail_phase": -6.6,
+    "hf_phase": -3.3,
+    "zmin_over_zmax": 0.1401
+   },
+   "esc_threshold": 0.726,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 3
+  },
+  {
+   "id": "S041_RW_v0",
+   "circuit": "RW",
+   "truth_spec": "R+W",
+   "oracle": 0.4469,
+   "oracle_model": "P-RW",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.4255,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "rwp_pool": 0.4469,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "低频尾 log|Z| 斜率 -0.449、相位 -40.1°、Nyq 斜率 0.994 → Warburg 候选"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 0.582,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 0,
+    "peak_u": [],
+    "raw_peak_u": 0.0,
+    "peak_low_frac": 1.0,
+    "tail_slope_logZ": -0.449,
+    "tail_nyq_slope": 0.994,
+    "tail_phase": -40.1,
+    "hf_phase": -1.1,
+    "zmin_over_zmax": 0.0589
+   },
+   "esc_threshold": 0.727,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 3
+  },
+  {
+   "id": "S051_K1L_v0",
+   "circuit": "K1L",
+   "truth_spec": "R+L+(Q|R)",
+   "oracle": 0.9849,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.9762,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K1-ZARC-L"
+   ],
+   "n_pool": 3,
+   "rwp_pool": 0.9849,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧",
+    "高频 Im>0（串联感抗）→ 加 V-K*-L"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 0.823,
+    "ind_top": 1.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.9563,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.3
+    ],
+    "raw_peak_u": 0.3,
+    "peak_low_frac": 0.038,
+    "tail_slope_logZ": -0.023,
+    "tail_nyq_slope": -1.471,
+    "tail_phase": -2.2,
+    "hf_phase": 46.3,
+    "zmin_over_zmax": 0.2801
+   },
+   "esc_threshold": 1.029,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 3
+  },
+  {
+   "id": "S061_arcRL_v0",
+   "circuit": "arcRL",
+   "truth_spec": "R+(Q|R)+(Q|(R+L))",
+   "oracle": 0.4875,
+   "oracle_model": "P-arcRL",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.4828,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 5,
+   "rwp_pool": 0.4875,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=2 → 加双弧",
+    "双峰（可能三弧重叠）→ 一并加三弧候选",
+    "有界 Im>0 回环带 [0.425, 0.45]（幅 0.0505，2 点） → 加弧内感性支路",
+    "多弧且 |Z| 跨数量级 → 加嵌套候选 T16"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 1.034,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0505,
+    "loop_amp": 0.0505,
+    "loop_band": [
+     0.425,
+     0.45
+    ],
+    "loop_pts": 2,
+    "n_peaks": 2,
+    "peak_u": [
+     0.275,
+     0.525
+    ],
+    "raw_peak_u": 0.525,
+    "peak_low_frac": 0.051,
+    "tail_slope_logZ": -0.035,
+    "tail_nyq_slope": -1.137,
+    "tail_phase": -3.6,
+    "hf_phase": -1.5,
+    "zmin_over_zmax": 0.1408
+   },
+   "esc_threshold": 1.292,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 5
+  },
+  {
+   "id": "S065_arcRL_v4",
+   "circuit": "arcRL",
+   "truth_spec": "R+(Q|R)+(Q|(R+L))",
+   "oracle": 0.6723,
+   "oracle_model": "P-3branch",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.6683,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL"
+   ],
+   "n_pool": 5,
+   "rwp_pool": 0.6723,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧",
+    "低频 Im>0 → 加 P 文献电路族"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 1.042,
+    "ind_top": 0.0,
+    "ind_bot": 0.67,
+    "ind_amp": 0.0074,
+    "loop_amp": 0.0074,
+    "loop_band": [
+     0.15,
+     0.2
+    ],
+    "loop_pts": 3,
+    "n_peaks": 1,
+    "peak_u": [
+     0.65
+    ],
+    "raw_peak_u": 0.65,
+    "peak_low_frac": 0.0,
+    "tail_slope_logZ": 0.001,
+    "tail_nyq_slope": 0.81,
+    "tail_phase": 0.1,
+    "hf_phase": -19.7,
+    "zmin_over_zmax": 0.0417
+   },
+   "esc_threshold": 1.302,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 5
+  },
+  {
+   "id": "S071_arc3RL_v0",
+   "circuit": "arc3RL",
+   "truth_spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "oracle": 0.3795,
+   "oracle_model": "P-3branch",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.3634,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 0.6182,
+   "regret": 1.629,
+   "pool_ok": false,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 5.0,
+    "max_gap_dec": 0.125,
+    "noise_est": 0.505,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.425
+    ],
+    "raw_peak_u": 0.425,
+    "peak_low_frac": 0.103,
+    "tail_slope_logZ": -0.027,
+    "tail_nyq_slope": -1.17,
+    "tail_phase": -3.3,
+    "hf_phase": -10.3,
+    "zmin_over_zmax": 0.0865
+   },
+   "esc_threshold": 0.631,
+   "esc_triggered": false,
+   "esc_ok": false,
+   "esc_regret": 1.629,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S081_nested1_v0",
+   "circuit": "nested1",
+   "truth_spec": "R+(Q|(R+(Q|R)))",
+   "oracle": 1.5286,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 1.4193,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 1.5286,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 1.888,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0045,
+    "loop_amp": 0.0045,
+    "loop_band": [
+     0.125,
+     0.125
+    ],
+    "loop_pts": 1,
+    "n_peaks": 1,
+    "peak_u": [
+     0.425
+    ],
+    "raw_peak_u": 0.425,
+    "peak_low_frac": 0.024,
+    "tail_slope_logZ": -0.001,
+    "tail_nyq_slope": -0.44,
+    "tail_phase": -0.8,
+    "hf_phase": -1.6,
+    "zmin_over_zmax": 0.0617
+   },
+   "esc_threshold": 2.36,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S091_p03_v0",
+   "circuit": "p03",
+   "truth_spec": "R+(Q|(R+(R|Q)))",
+   "oracle": 0.389,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.3657,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K1-ZARC-L"
+   ],
+   "n_pool": 3,
+   "rwp_pool": 0.3884,
+   "regret": 0.998,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧",
+    "高频 Im>0（串联感抗）→ 加 V-K*-L"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 0.694,
+    "ind_top": 0.67,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0002,
+    "loop_amp": 0.0,
+    "loop_band": [
+     0.8,
+     0.8
+    ],
+    "loop_pts": 1,
+    "n_peaks": 1,
+    "peak_u": [
+     0.225
+    ],
+    "raw_peak_u": 0.225,
+    "peak_low_frac": 0.066,
+    "tail_slope_logZ": -0.087,
+    "tail_nyq_slope": -0.877,
+    "tail_phase": -10.3,
+    "hf_phase": -0.0,
+    "zmin_over_zmax": 0.0373
+   },
+   "esc_threshold": 0.867,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 0.998,
+   "esc_pool_size": 3
+  },
+  {
+   "id": "S095_p03_v4",
+   "circuit": "p03",
+   "truth_spec": "R+(Q|(R+(R|Q)))",
+   "oracle": 0.8533,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.8226,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-L"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 0.8533,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "高频 Im>0（串联感抗）→ 加 V-K*-L"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 0.951,
+    "ind_top": 0.67,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0026,
+    "loop_amp": 0.0026,
+    "loop_band": [
+     0.8,
+     0.875
+    ],
+    "loop_pts": 4,
+    "n_peaks": 1,
+    "peak_u": [
+     0.2
+    ],
+    "raw_peak_u": 0.2,
+    "peak_low_frac": 0.205,
+    "tail_slope_logZ": -0.149,
+    "tail_nyq_slope": -0.441,
+    "tail_phase": -13.2,
+    "hf_phase": 0.0,
+    "zmin_over_zmax": 0.1843
+   },
+   "esc_threshold": 1.189,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S101_p39_v0",
+   "circuit": "p39",
+   "truth_spec": "R+(Q|(R+(L|R)))",
+   "oracle": 8.779,
+   "oracle_model": "V-K1-RC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.8649,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 8.779,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 1.761,
+    "ind_top": 0.0,
+    "ind_bot": 0.33,
+    "ind_amp": 0.0013,
+    "loop_amp": 0.0013,
+    "loop_band": [
+     0.075,
+     0.075
+    ],
+    "loop_pts": 1,
+    "n_peaks": 1,
+    "peak_u": [
+     0.475
+    ],
+    "raw_peak_u": 0.475,
+    "peak_low_frac": 0.0,
+    "tail_slope_logZ": 0.004,
+    "tail_nyq_slope": 0.26,
+    "tail_phase": -0.2,
+    "hf_phase": -4.6,
+    "zmin_over_zmax": 0.028
+   },
+   "esc_threshold": 2.201,
+   "esc_triggered": true,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 14
+  },
+  {
+   "id": "S105_p39_v4",
+   "circuit": "p39",
+   "truth_spec": "R+(Q|(R+(L|R)))",
+   "oracle": 11.2239,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.3665,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL"
+   ],
+   "n_pool": 5,
+   "rwp_pool": 13.3086,
+   "regret": 1.186,
+   "pool_ok": false,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧",
+    "低频 Im>0 → 加 P 文献电路族"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 6.0,
+    "max_gap_dec": 0.15,
+    "noise_est": 2.007,
+    "ind_top": 0.0,
+    "ind_bot": 1.0,
+    "ind_amp": 0.0699,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.25
+    ],
+    "raw_peak_u": 0.225,
+    "peak_low_frac": 0.0,
+    "tail_slope_logZ": 0.105,
+    "tail_nyq_slope": 0.08,
+    "tail_phase": 1.8,
+    "hf_phase": -1.3,
+    "zmin_over_zmax": 0.0169
+   },
+   "esc_threshold": 2.509,
+   "esc_triggered": true,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 14
+  },
+  {
+   "id": "S111_p40_v0",
+   "circuit": "p40",
+   "truth_spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "oracle": 1.4659,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 1.2538,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 1.4659,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 5.0,
+    "max_gap_dec": 0.125,
+    "noise_est": 1.095,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.35
+    ],
+    "raw_peak_u": 0.35,
+    "peak_low_frac": 0.09,
+    "tail_slope_logZ": -0.049,
+    "tail_nyq_slope": -1.181,
+    "tail_phase": -6.4,
+    "hf_phase": -2.9,
+    "zmin_over_zmax": 0.1376
+   },
+   "esc_threshold": 1.369,
+   "esc_triggered": true,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 14
+  },
+  {
+   "id": "S115_p40_v4",
+   "circuit": "p40",
+   "truth_spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "oracle": 1.5171,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 1.3941,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 1.5171,
+   "regret": 1.0,
+   "pool_ok": true,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 5.0,
+    "max_gap_dec": 0.125,
+    "noise_est": 1.477,
+    "ind_top": 0.0,
+    "ind_bot": 0.33,
+    "ind_amp": 0.0055,
+    "loop_amp": 0.0055,
+    "loop_band": [
+     0.025,
+     0.025
+    ],
+    "loop_pts": 1,
+    "n_peaks": 1,
+    "peak_u": [
+     0.575
+    ],
+    "raw_peak_u": 0.575,
+    "peak_low_frac": 0.079,
+    "tail_slope_logZ": -0.01,
+    "tail_nyq_slope": -1.063,
+    "tail_phase": -1.9,
+    "hf_phase": -36.4,
+    "zmin_over_zmax": 0.0581
+   },
+   "esc_threshold": 1.846,
+   "esc_triggered": false,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S121_p3branch_v0",
+   "circuit": "p3branch",
+   "truth_spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "oracle": 0.6104,
+   "oracle_model": "P-arcRL",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.4213,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC"
+   ],
+   "n_pool": 2,
+   "rwp_pool": 0.9164,
+   "regret": 1.501,
+   "pool_ok": false,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "−Im 峰数=1 → 加双弧"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 0.863,
+    "ind_top": 0.0,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0,
+    "loop_amp": 0.0,
+    "loop_band": null,
+    "loop_pts": 0,
+    "n_peaks": 1,
+    "peak_u": [
+     0.3
+    ],
+    "raw_peak_u": 0.3,
+    "peak_low_frac": 0.026,
+    "tail_slope_logZ": -0.018,
+    "tail_nyq_slope": -2.22,
+    "tail_phase": -3.3,
+    "hf_phase": -0.1,
+    "zmin_over_zmax": 0.0581
+   },
+   "esc_threshold": 1.079,
+   "esc_triggered": false,
+   "esc_ok": false,
+   "esc_regret": 1.501,
+   "esc_pool_size": 2
+  },
+  {
+   "id": "S131_pads_v0",
+   "circuit": "pads",
+   "truth_spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "oracle": 0.7919,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_src": "admissible-bic",
+   "min_rwp_all": 0.6802,
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 3,
+   "rwp_pool": 0.9285,
+   "regret": 1.172,
+   "pool_ok": false,
+   "why": [
+    "基线：单容抗弧 V-K1-ZARC",
+    "高频 Im>0（串联感抗）→ 加 V-K*-L"
+   ],
+   "fp": {
+    "n": 41,
+    "decades": 7.0,
+    "max_gap_dec": 0.175,
+    "noise_est": 0.74,
+    "ind_top": 0.67,
+    "ind_bot": 0.0,
+    "ind_amp": 0.0005,
+    "loop_amp": 0.0005,
+    "loop_band": [
+     0.95,
+     0.975
+    ],
+    "loop_pts": 2,
+    "n_peaks": 1,
+    "peak_u": [
+     0.05
+    ],
+    "raw_peak_u": 0.075,
+    "peak_low_frac": 0.96,
+    "tail_slope_logZ": -0.167,
+    "tail_nyq_slope": 0.107,
+    "tail_phase": -14.6,
+    "hf_phase": -0.5,
+    "zmin_over_zmax": 0.2611
+   },
+   "esc_threshold": 0.925,
+   "esc_triggered": true,
+   "esc_ok": true,
+   "esc_regret": 1.0,
+   "esc_pool_size": 14
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\moo3_joint_series_pilot.json wall 264 s
+
+=== OER series ===
+  V1_shareRs      k=71 rwp_tot=1.355% dBIC=-19.76 dAIC=8.74 frac_best=0.545 shared={'Rs': 7.957} rel_sh={'Rs': 0.0214}
+      MoO3-OER-0.7V        rwp=1.264 (indep 1.259) Rs=7.96 hard=['CPE 指数贴界', 'R3 标准误 ±62%（该电阻不可辨识）'] hard_own=['CPE 指数贴界', 'R3 标准误 ±58%（该电阻不可辨识）']
+      MoO3-OER-0.8V        rwp=0.793 (indep 0.726) Rs=7.96 hard=['R1 标准误 ±69%（该电阻不可辨识）'] hard_own=[]
+      MoO3-OER-0.9V        rwp=0.473 (indep 0.356) Rs=7.96 hard=[] hard_own=[]
+      MoO3-OER-1.0V        rwp=2.243 (indep 2.241) Rs=7.96 hard=['CPE 指数贴界', 'R1 标准误 ±77%（该电阻不可辨识）'] hard_own=['CPE 指数贴界', 'R1 标准误 ±127%（该电阻不可辨识）']
+      MoO3-OER-1.1V        rwp=0.358 (indep 0.332) Rs=7.96 hard=['R2 标准误 ±79%（该电阻不可辨识）'] hard_own=[]
+      MoO3-OER-1.2V        rwp=0.843 (indep 0.835) Rs=7.96 hard=['R3 标准误 ±134%（该电阻不可辨识）'] hard_own=['R3 标准误 ±84%（该电阻不可辨识）']
+      MoO3-OER-1.3V        rwp=2.129 (indep 2.116) Rs=7.96 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界', 'R1 标准误 ±68%（该电阻不可辨识）']
+  V2_shareRs_n    k=53 rwp_tot=1.475% dBIC=3.42 dAIC=117.42 frac_best=0.045 shared={'Rs': 8.335, 'n1': 0.3, 'n2': 0.821, 'n3': 0.745} rel_sh={'Rs': 0.014, 'n1': 0.0552, 'n2': 0.0074, 'n3': 0.01}
+      MoO3-OER-0.7V        rwp=1.319 (indep 1.259) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-0.8V        rwp=1.238 (indep 0.726) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-0.9V        rwp=1.157 (indep 0.356) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-1.0V        rwp=1.962 (indep 2.241) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-1.1V        rwp=0.967 (indep 0.332) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-1.2V        rwp=1.112 (indep 0.835) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-OER-1.3V        rwp=2.143 (indep 2.116) Rs=8.33 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+  V3_shareRs_nL   k=47 rwp_tot=1.525% dBIC=20.43 dAIC=162.93 frac_best=0.091 shared={'Rs': 8.711, 'n1': 0.395, 'n2': 0.805, 'n3': 0.793, 'L1': 0.001} rel_sh={'Rs': 0.0072, 'n1': 0.0304, 'n2': 0.0036, 'n3': 0.0156, 'L1': 0.4311}
+      MoO3-OER-0.7V        rwp=1.397 (indep 1.259) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-0.8V        rwp=1.239 (indep 0.726) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-0.9V        rwp=1.120 (indep 0.356) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-1.0V        rwp=1.935 (indep 2.241) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-1.1V        rwp=1.010 (indep 0.332) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-1.2V        rwp=1.264 (indep 0.835) Rs=8.71 hard=[] hard_own=[]
+      MoO3-OER-1.3V        rwp=2.277 (indep 2.116) Rs=8.71 hard=[] hard_own=[]
+
+=== EPO series ===
+  V1_shareRs      k=71 rwp_tot=1.684% dBIC=7.42 dAIC=35.92 frac_best=0.409 shared={'Rs': 7.951} rel_sh={'Rs': 0.0215}
+      MoO3-环氧化-0.7V        rwp=2.058 (indep 2.053) Rs=7.95 hard=['CPE 指数贴界'] hard_own=['CPE 指数贴界']
+      MoO3-环氧化-0.8V        rwp=0.777 (indep 0.539) Rs=7.95 hard=[] hard_own=[]
+      MoO3-环氧化-0.9V        rwp=1.834 (indep 1.734) Rs=7.95 hard=[] hard_own=[]
+      MoO3-环氧化-1V          rwp=2.786 (indep 2.754) Rs=7.95 hard=['CPE 指数贴界', 'R1 标准误 ±74%（该电阻不可辨识）'] hard_own=['CPE 指数贴界', 'R1 标准误 ±122%（该电阻不可辨识）', 'R2 标准误 ±52%（该电阻不可辨识）']
+      MoO3-环氧化-1.1V        rwp=0.863 (indep 0.758) Rs=7.95 hard=['R1 标准误 ±99%（该电阻不可辨识）'] hard_own=['R1 标准误 ±51%（该电阻不可辨识）']
+      MoO3-环氧化-1.2V        rwp=0.851 (indep 0.824) Rs=7.95 hard=[] hard_own=[]
+      MoO3-环氧化-1.3V        rwp=1.558 (indep 1.557) Rs=7.95 hard=['CPE 指数贴界', 'R3 贴下界（该弧退化成短路）'] hard_own=['CPE 指数贴界', 'R3 贴下界（该弧退化成短路）']
+  V2_shareRs_n    k=53 rwp_tot=1.815% dBIC=13.72 dAIC=127.72 frac_best=0.045 shared={'Rs': 8.197, 'n1': 0.819, 'n2': 0.387, 'n3': 0.803} rel_sh={'Rs': 0.007, 'n1': 0.0095, 'n2': 0.0244, 'n3': 0.0041}
+      MoO3-环氧化-0.7V        rwp=2.278 (indep 2.053) Rs=8.20 hard=[] hard_own=[]
+      MoO3-环氧化-0.8V        rwp=1.146 (indep 0.539) Rs=8.20 hard=[] hard_own=[]
+      MoO3-环氧化-0.9V        rwp=2.140 (indep 1.734) Rs=8.20 hard=['R2 标准误 ±74%（该电阻不可辨识）'] hard_own=['R2 标准误 ±89%（该电阻不可辨识）']
+      MoO3-环氧化-1V          rwp=2.492 (indep 2.754) Rs=8.20 hard=['R3 标准误 ±46475%（该电阻不可辨识）'] hard_own=['R3 标准误 ±64774%（该电阻不可辨识）']
+      MoO3-环氧化-1.1V        rwp=1.048 (indep 0.758) Rs=8.20 hard=[] hard_own=[]
+      MoO3-环氧化-1.2V        rwp=1.246 (indep 0.824) Rs=8.20 hard=[] hard_own=[]
+      MoO3-环氧化-1.3V        rwp=1.767 (indep 1.557) Rs=8.20 hard=['R3 标准误 ±28199%（该电阻不可辨识）'] hard_own=['R3 标准误 ±27876%（该电阻不可辨识）']
+  V3_shareRs_nL   k=47 rwp_tot=1.937% dBIC=83.92 dAIC=226.42 frac_best=0.091 shared={'Rs': 7.83, 'n1': 0.776, 'n2': 0.806, 'n3': 0.362, 'L1': 0.0} rel_sh={'Rs': 0.013, 'n1': 0.0192, 'n2': 0.0044, 'n3': 0.0209, 'L1': 0.1643}
+      MoO3-环氧化-0.7V        rwp=2.214 (indep 2.053) Rs=7.83 hard=[] hard_own=[]
+      MoO3-环氧化-0.8V        rwp=1.186 (indep 0.539) Rs=7.83 hard=[] hard_own=[]
+      MoO3-环氧化-0.9V        rwp=2.221 (indep 1.734) Rs=7.83 hard=['R3 标准误 ±976%（该电阻不可辨识）'] hard_own=['R3 标准误 ±1141%（该电阻不可辨识）']
+      MoO3-环氧化-1V          rwp=2.968 (indep 2.754) Rs=7.83 hard=['R1 标准误 ±9001%（该电阻不可辨识）'] hard_own=['R1 标准误 ±14056%（该电阻不可辨识）']
+      MoO3-环氧化-1.1V        rwp=0.761 (indep 0.758) Rs=7.83 hard=[] hard_own=[]
+      MoO3-环氧化-1.2V        rwp=1.527 (indep 0.824) Rs=7.83 hard=[] hard_own=[]
+      MoO3-环氧化-1.3V        rwp=1.815 (indep 1.557) Rs=7.83 hard=['R2 标准误 ±51%（该电阻不可辨识）'] hard_own=[]

@@ -1,0 +1,2238 @@
+{
+ "meta": {
+  "generated": "2026-12-27 16:35:49",
+  "n": 15,
+  "x_models": [
+   "X-QSER-K1-ZARC-W",
+   "X-QSER-K2-ZARC-W"
+  ],
+  "screen": "research\\synth_bank\\p0_x_shadow_screen.json",
+  "baseline": "research\\synth_bank\\track2_eval.json",
+  "script": "p0_x_shadow_confirm.py"
+ },
+ "results": {
+  "MoO3-环氧化-0.7V": {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.7V",
+   "secs": {
+    "base": 44.5,
+    "x": 0.4
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "batch2",
+    "pool_n": 21,
+    "pool_x_n": 23,
+    "b1_n": 20,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "T15_bmdrt_adr",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：T15_bmdrt_adr 未过采纳门槛（加权 Rwp 5.103% vs 池最优 2.144%，2.38×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 5.102718619538433,
+    "bic_chosen": -781.7366308137905,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 4.39228688406842,
+     "bic": -823.1219708758863,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9261195756414355,
+     "q_bound": false,
+     "rel_se_max": 0.1391698642480972,
+     "params": {
+      "Rs": 9.030418874981002,
+      "R1": 13002.23570803155,
+      "Q1": 0.0004983707914972982,
+      "n1": 0.7862702484832257,
+      "sigma1": 126.77711404334599
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 2.913464964192919,
+     "bic": -908.8736009957424,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±57%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "R2 标准误 ±23%",
+      "95% CI 越界：R1/n1/n2（区间不可靠）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.977819650216415,
+     "q_bound": false,
+     "rel_se_max": 0.5749998949189227,
+     "params": {
+      "Rs": 8.776203325316047,
+      "R1": 209.04062565894023,
+      "Q1": 0.0008776073439013071,
+      "n1": 0.8940164785126944,
+      "R2": 9626.682187192937,
+      "Q2": 0.0005718441452077893,
+      "n2": 0.9180475793966083,
+      "sigma1": 239.7748747710027
+     }
+    }
+   },
+   "combined": {
+    "chosen": "X-QSER-K1-ZARC-W",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：X-QSER-K1-ZARC-W 未过采纳门槛（加权 Rwp 4.392% vs 池最优 2.144%，2.05×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K1-ZARC-W",
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 4.39228688406842,
+    "bic_chosen": -823.1219708758863,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": -41.38534006209579
+   },
+   "changed": {
+    "chosen": true,
+    "state": false,
+    "equivalent_added": [],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": true,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 0.1,
+    "tail_open_ratio": 1.0,
+    "criterion": "peak_at_f_min"
+   },
+   "matches_track2": true
+  },
+  "MoO3-OER-0.7V": {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.7V",
+   "secs": {
+    "base": 50.8,
+    "x": 0.5
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "batch1",
+    "pool_n": 21,
+    "pool_x_n": 23,
+    "b1_n": 20,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 2.974% vs 池最优 1.187%，2.5×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 2.9738374309295095,
+    "bic_chosen": -918.281199508393,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 2.9570772041549436,
+     "bic": -919.6602469135837,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9231745618761436,
+     "q_bound": false,
+     "rel_se_max": 0.18740250541605744,
+     "params": {
+      "Rs": 9.631233515688978,
+      "R1": 5867.044106395888,
+      "Q1": 0.00029154474900722053,
+      "n1": 0.7894481643209302,
+      "sigma1": 80.95417217724162
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 2.015996798847086,
+     "bic": -998.72155504195,
+     "frac_best": 0.75,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "R1 标准误 ±44%",
+      "95% CI 越界：R1/n1（区间不可靠）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9671631864201565,
+     "q_bound": false,
+     "rel_se_max": 0.4383055121971529,
+     "params": {
+      "Rs": 9.411280022434076,
+      "R1": 73.37781987140845,
+      "Q1": 0.000733856782996941,
+      "n1": 0.9652207157289372,
+      "R2": 5396.726359649888,
+      "Q2": 0.00030490936321643676,
+      "n2": 0.8465607070554539,
+      "sigma1": 195.7564573378776
+     }
+    }
+   },
+   "combined": {
+    "chosen": "X-QSER-K2-ZARC-W",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：X-QSER-K2-ZARC-W 未过采纳门槛（加权 Rwp 2.016% vs 池最优 1.187%，1.7×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K2-ZARC-W",
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "T17_bmdrt_nested1",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 2.015996798847086,
+    "bic_chosen": -998.72155504195,
+    "frac_best_chosen": 0.75,
+    "dbic_vs_base": -80.44035553355695
+   },
+   "changed": {
+    "chosen": true,
+    "state": false,
+    "equivalent_added": [],
+    "admissible_added": [
+     "X-QSER-K2-ZARC-W",
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": true,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 0.1,
+    "tail_open_ratio": 1.0,
+    "criterion": "peak_at_f_min"
+   },
+   "matches_track2": true
+  },
+  "MoO3-环氧化-1V": {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1V",
+   "secs": {
+    "base": 55.3,
+    "x": 0.6
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "batch1",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "P-arcLpar",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：P-arcLpar 未过采纳门槛（加权 Rwp 3.348% vs 池最优 2.208%，1.52×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "P-arcLpar",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-4branch"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 3.347544753855109,
+    "bic_chosen": -884.5939261903238,
+    "frac_best_chosen": 0.14285714285714285
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 3.2954821886326933,
+     "bic": -893.2225669807226,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：n1（区间不可靠）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.40 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.9714946504672767,
+     "q_bound": false,
+     "rel_se_max": 0.14820697910785197,
+     "params": {
+      "Rs": 9.277308685097754,
+      "R1": 32.06450684617834,
+      "Q1": 0.00016312873046364263,
+      "n1": 0.9999999999999999,
+      "sigma1": 279.8443293517265
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 2.986527397371342,
+     "bic": -902.8301541710929,
+     "frac_best": 0.2,
+     "skipped": false,
+     "hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±2292%（该电阻不可辨识）",
+      "R1 标准误 ±967%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "多起点不一致（最优解占 20%，自定义拓扑初值不适用，建议换起点复核）",
+      "95% CI 越界：Rs/R1/Q1/n1（区间不可靠）",
+      "参数强相关（R1↔Rs ρ=1.0000）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.56 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.9999948250210604,
+     "q_bound": false,
+     "rel_se_max": 22.921561642108102,
+     "params": {
+      "Rs": 2.825133843291257,
+      "R1": 6.7204327714418355,
+      "Q1": 2.2965188582243794e-06,
+      "n1": 0.6625663349971354,
+      "R2": 31.89247732220071,
+      "Q2": 0.00019286168842680648,
+      "n2": 0.9591527021174444,
+      "sigma1": 237.7865562015328
+     }
+    }
+   },
+   "combined": {
+    "chosen": "X-QSER-K1-ZARC-W",
+    "state": "B",
+    "state_note": "X 族特殊连接拟合但证据不足以给 A（X-QSER-K1-ZARC-W）：加权 Rwp 为全池最优的 1.49×（>1.4×，采纳裕量不足）；特殊弧参数告警：CPE 指数接近理想电容、CI 越界；当前仅作等效经验拟合，不得当作唯一可采纳结论或反应机理证据",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K1-ZARC-W",
+     "P-arcLpar",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-4branch"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 3.2954821886326933,
+    "bic_chosen": -893.2225669807226,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": -8.628640790398777
+   },
+   "changed": {
+    "chosen": true,
+    "state": true,
+    "equivalent_added": [],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 50.119,
+    "tail_open_ratio": 0.2508,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "MoO3-环氧化-0.8V": {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.8V",
+   "secs": {
+    "base": 60.4,
+    "x": 0.4
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 23,
+    "b2_n": 2,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 2.12% vs 池最优 0.539%，3.93×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "N-nested2-R",
+     "P-par2-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 2.1196247347287653,
+    "bic_chosen": -1000.9030452785447,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.946754397102636,
+     "bic": -1021.6614640903798,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.8902524361130517,
+     "q_bound": false,
+     "rel_se_max": 0.03102221658044847,
+     "params": {
+      "Rs": 8.477746341652349,
+      "R1": 1330.7801500800683,
+      "Q1": 0.00038974115014559526,
+      "n1": 0.8587286528154107,
+      "sigma1": 193.89789790172188
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.3461330695903768,
+     "bic": -1097.2677072549611,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R2 标准误 ±73%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "R1 标准误 ±22%",
+      "95% CI 越界：R2/n2（区间不可靠）",
+      "参数强相关（R2↔Q1 ρ=0.9993）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.97 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.9992956138882931,
+     "q_bound": false,
+     "rel_se_max": 0.7275191399545186,
+     "params": {
+      "Rs": 8.359785733237265,
+      "R1": 1047.928304857077,
+      "Q1": 0.0005823439410178761,
+      "n1": 0.8920871033775937,
+      "R2": 284.33002977816653,
+      "Q2": 0.000563078414041494,
+      "n2": 0.9765775565491539,
+      "sigma1": 238.42983257012935
+     }
+    }
+   },
+   "combined": {
+    "chosen": "X-QSER-K1-ZARC-W",
+    "state": "C",
+    "state_note": "拟合最优但不可采纳：X-QSER-K1-ZARC-W 未过采纳门槛（加权 Rwp 1.947% vs 池最优 0.539%，3.61×）；参数不要引用，建议扩池或检查数据质量",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W",
+     "N-nested2-R",
+     "P-par2-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "T15_bmdrt_adr",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 1.946754397102636,
+    "bic_chosen": -1021.6614640903798,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": -20.7584188118351
+   },
+   "changed": {
+    "chosen": true,
+    "state": false,
+    "equivalent_added": [],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 0.31623,
+    "tail_open_ratio": 0.7432,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S017_K2_v6": {
+   "kind": "synth140",
+   "rid": "S017_K2_v6",
+   "secs": {
+    "base": 23.7,
+    "x": 0.6
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K2-ZARC 与 P-arcRL、P-arcRL-mix、P-3branch 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-arcRL",
+     "P-arcRL-mix",
+     "P-3branch",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "P-par2-W",
+     "P-4branch"
+    ],
+    "equivalent": [
+     "P-arcRL",
+     "P-arcRL-mix",
+     "P-3branch"
+    ],
+    "rwp_w_chosen": 0.7564145667494171,
+    "bic_chosen": -1242.7137610863674,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 7.5736920576985165,
+     "bic": -690.1832925016005,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "条件数 2.7e+301（参数尺度病态，CI 可能偏窄）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）",
+      "近优多解（4 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 0.09165677676372093,
+     "params": {
+      "Rs": 3.8009699472526792,
+      "R1": 161.4820356026509,
+      "Q1": 2.99135233771969e-05,
+      "n1": 0.5970872548037125,
+      "sigma1": 5.394376438646033e-14
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 0.7564145667563262,
+     "bic": -1237.9097400394055,
+     "frac_best": 0.75,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "条件数 2.5e+301（参数尺度病态，CI 可能偏窄）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 0.03930041198592136,
+     "params": {
+      "Rs": 4.565734240031622,
+      "R1": 78.76929289616771,
+      "Q1": 0.0015188544715145616,
+      "n1": 0.45582286117575355,
+      "R2": 108.10928239353352,
+      "Q2": 1.0160206242734805e-05,
+      "n2": 0.6953733894856332,
+      "sigma1": 3.3150241519205205e-21
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K2-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K2-ZARC 与 P-arcRL、P-arcRL-mix、X-QSER-K2-ZARC-W、P-3branch 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K2-ZARC",
+     "P-arcRL",
+     "P-arcRL-mix",
+     "X-QSER-K2-ZARC-W",
+     "P-3branch",
+     "P-2arc-Win",
+     "N-nested2-R",
+     "T16_bmdrt_nested2",
+     "N-nested1-Ws",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "X-QSER-K1-ZARC-W",
+     "P-par2-W",
+     "P-4branch"
+    ],
+    "equivalent": [
+     "P-arcRL",
+     "P-arcRL-mix",
+     "X-QSER-K2-ZARC-W",
+     "P-3branch"
+    ],
+    "rwp_w_chosen": 0.7564145667494171,
+    "bic_chosen": -1242.7137610863674,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K2-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K2-ZARC-W",
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 1000000.0,
+    "n": 61,
+    "f_peak_hz": 2712.272579,
+    "tail_open_ratio": 0.1341,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S010_K1_v9": {
+   "kind": "synth140",
+   "rid": "S010_K1_v9",
+   "secs": {
+    "base": 72.0,
+    "x": 3.3
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 N-nested1-W、V-K1-ZARC-W、P-arcRL1 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-2arc-LR",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "equivalent": [
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-arcRL1"
+    ],
+    "rwp_w_chosen": 0.7670894122148251,
+    "bic_chosen": -1253.7064633840287,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 0.7670894122148237,
+     "bic": -1248.902442339296,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "条件数 1.2e+301（参数尺度病态，CI 可能偏窄）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 0.006075117600125425,
+     "params": {
+      "Rs": 18.795570865795305,
+      "R1": 232.30392002617472,
+      "Q1": 0.00032569175953995455,
+      "n1": 0.6843603504168014,
+      "sigma1": 1.1586360368467476e-13
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 0.7557780648477632,
+     "bic": -1238.1151457153956,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±140%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：R1/Q1/n1（区间不可靠）",
+      "参数强相关（R1↔R2 ρ=0.9945）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）",
+      "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+     ],
+     "max_corr": 0.9945378143970334,
+     "q_bound": false,
+     "rel_se_max": 1.5029384582033327,
+     "params": {
+      "Rs": 18.760680109641232,
+      "R1": 3.110913483071136,
+      "Q1": 0.09805738930050556,
+      "n1": 0.9999999999999998,
+      "R2": 229.08667932753505,
+      "Q2": 0.00031892357141751165,
+      "n2": 0.6951304994199576,
+      "sigma1": 46.6178587301403
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 N-nested1-W、V-K1-ZARC-W、X-QSER-K1-ZARC-W、P-arcRL1 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "T17_bmdrt_nested1",
+     "P-2arc-LR",
+     "P-par2-W",
+     "P-RW"
+    ],
+    "equivalent": [
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1"
+    ],
+    "rwp_w_chosen": 0.7670894122148251,
+    "bic_chosen": -1253.7064633840287,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.01,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 6.309573,
+    "tail_open_ratio": 0.033,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S081_nested1_v0": {
+   "kind": "synth140",
+   "rid": "S081_nested1_v0",
+   "secs": {
+    "base": 25.8,
+    "x": 0.4
+   },
+   "route": {
+    "early_stop": true,
+    "search_scope": "batch1_only",
+    "search_complete": false,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": true
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 N-nested1-W、P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-arcRL",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "N-nested1-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.5286478044363663,
+    "bic_chosen": -724.8601990228229,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.5184903066111664,
+     "bic": -721.5468570711425,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9382735629470019,
+     "q_bound": false,
+     "rel_se_max": 0.9770706877900323,
+     "params": {
+      "Rs": 27.649768596882872,
+      "R1": 410.5955354439768,
+      "Q1": 0.00010922082852122183,
+      "n1": 0.9736610711754916,
+      "sigma1": 11.806424441424335
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.5058315140632839,
+     "bic": -709.6996048764504,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±834%（该电阻不可辨识）",
+      "R2 标准误 ±1308%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+      "参数强相关（R1↔R2 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9999997382124112,
+     "q_bound": false,
+     "rel_se_max": 16.124805932638395,
+     "params": {
+      "Rs": 27.605593937552122,
+      "R1": 251.1602929087338,
+      "Q1": 0.0001494971197580551,
+      "n1": 0.9999999999999681,
+      "R2": 160.1148498253062,
+      "Q2": 0.0003746830327767024,
+      "n2": 0.9346644304342202,
+      "sigma1": 16.772268263256247
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 X-QSER-K1-ZARC-W、N-nested1-W、P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "X-QSER-K1-ZARC-W",
+     "N-nested1-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-arcRL",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "X-QSER-K1-ZARC-W",
+     "N-nested1-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.5286478044363663,
+    "bic_chosen": -724.8601990228229,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.01,
+    "f_max": 10000.0,
+    "n": 41,
+    "f_peak_hz": 3.548134,
+    "tail_open_ratio": 0.0239,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S082_nested1_v1": {
+   "kind": "synth140",
+   "rid": "S082_nested1_v1",
+   "secs": {
+    "base": 34.9,
+    "x": 2.4
+   },
+   "route": {
+    "early_stop": true,
+    "search_scope": "batch1_only",
+    "search_complete": false,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": true
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.329934116348366,
+    "bic_chosen": -1119.4378225504063,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.3299134581743384,
+     "bic": -1114.6375916435074,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9399024280883238,
+     "q_bound": false,
+     "rel_se_max": 16.516974953874804,
+     "params": {
+      "Rs": 11.506029158545275,
+      "R1": 257.5115154028601,
+      "Q1": 0.0004728616203337181,
+      "n1": 0.804586233993862,
+      "sigma1": 0.4109830742423421
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.326323469732033,
+     "bic": -1100.8850763862854,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±1210%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "R2 标准误 ±32%",
+      "条件数 1.4e+301（参数尺度病态，CI 可能偏窄）",
+      "95% CI 越界：R1/Q1/n1（区间不可靠）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 12.104132189602474,
+     "params": {
+      "Rs": 11.499185293094296,
+      "R1": 6.673472340674841,
+      "Q1": 0.007725894714692746,
+      "n1": 0.9999999999999999,
+      "R2": 251.09092374181756,
+      "Q2": 0.0004966945250944102,
+      "n2": 0.7992536189335473,
+      "sigma1": 4.301435460803811e-41
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、V-K1-ZARC-W、X-QSER-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "X-QSER-K1-ZARC-W",
+     "T17_bmdrt_nested1",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "X-QSER-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.329934116348366,
+    "bic_chosen": -1119.4378225504063,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 2.511886,
+    "tail_open_ratio": 0.2301,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S085_nested1_v4": {
+   "kind": "synth140",
+   "rid": "S085_nested1_v4",
+   "secs": {
+    "base": 39.2,
+    "x": 2.1
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、N-nested1-W、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-2arc-Win",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 0.8364500465704838,
+    "bic_chosen": -823.7476126335791,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 0.8018736030747505,
+     "bic": -826.2642859243634,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9639086104980884,
+     "q_bound": false,
+     "rel_se_max": 0.366511784048213,
+     "params": {
+      "Rs": 9.736802191956047,
+      "R1": 193.88506163230858,
+      "Q1": 0.0023518638981180466,
+      "n1": 0.7110542130390295,
+      "sigma1": 11.671674208425129
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 0.7902267154571753,
+     "bic": -815.4436297984205,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±218%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：R1/Q1/n1（区间不可靠）",
+      "参数强相关（R1↔R2 ρ=0.9965）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）",
+      "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+     ],
+     "max_corr": 0.9964607424362187,
+     "q_bound": false,
+     "rel_se_max": 3.134540198847362,
+     "params": {
+      "Rs": 9.724755317178868,
+      "R1": 4.28200874849766,
+      "Q1": 0.4293991515074678,
+      "n1": 0.9999999999999999,
+      "R2": 189.09036815223809,
+      "Q2": 0.0023416182024180894,
+      "n2": 0.7205284753997613,
+      "sigma1": 18.043092535227665
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 X-QSER-K1-ZARC-W、P-arcRL1、N-nested1-W、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "P-2arc-Win",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 0.8364500465704838,
+    "bic_chosen": -823.7476126335791,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.01,
+    "f_max": 100000.0,
+    "n": 41,
+    "f_peak_hz": 0.562341,
+    "tail_open_ratio": 0.1808,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S088_nested1_v7": {
+   "kind": "synth140",
+   "rid": "S088_nested1_v7",
+   "secs": {
+    "base": 25.6,
+    "x": 1.9
+   },
+   "route": {
+    "early_stop": true,
+    "search_scope": "batch1_only",
+    "search_complete": false,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": true
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 V-K1-ZARC-L、P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "V-K1-ZARC-L",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "P-arcLpar",
+     "N-nested1-Wo",
+     "P-2arc-LR",
+     "P-arcRL",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "V-K1-ZARC-L",
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 0.8290597982808234,
+    "bic_chosen": -1234.7503676248489,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 0.8274574524791671,
+     "bic": -1230.4183881448678,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.961296099728962,
+     "q_bound": false,
+     "rel_se_max": 1.4725802104822163,
+     "params": {
+      "Rs": 4.9620966172016185,
+      "R1": 35.63584631481949,
+      "Q1": 0.0005373972053003843,
+      "n1": 0.9448476816747695,
+      "sigma1": 0.8131884764367964
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 0.8145270983664434,
+     "bic": -1219.8493229504943,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±1055%（该电阻不可辨识）",
+      "R2 标准误 ±564%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "条件数 1.0e+301（参数尺度病态，CI 可能偏窄）",
+      "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 10.549572600672343,
+     "params": {
+      "Rs": 4.962461380935319,
+      "R1": 12.396366021169564,
+      "Q1": 0.0013657618965138344,
+      "n1": 0.9999999999999998,
+      "R2": 23.190510337543163,
+      "Q2": 0.0008548130333859618,
+      "n2": 0.9204480852701101,
+      "sigma1": 2.73133732263054e-38
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 V-K1-ZARC-L、X-QSER-K1-ZARC-W、P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "V-K1-ZARC-L",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "P-arcLpar",
+     "N-nested1-Wo",
+     "P-2arc-LR",
+     "P-arcRL",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "V-K1-ZARC-L",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 0.8290597982808234,
+    "bic_chosen": -1234.7503676248489,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 1000000.0,
+    "n": 61,
+    "f_peak_hz": 9.623506,
+    "tail_open_ratio": 0.0235,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S087_nested1_v6": {
+   "kind": "synth140",
+   "rid": "S087_nested1_v6",
+   "secs": {
+    "base": 42.1,
+    "x": 2.0
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、N-nested1-W、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-3branch",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.3228324172749595,
+    "bic_chosen": -1120.7442463849623,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.3197946662386362,
+     "bic": -1116.5011910428548,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9562252363601983,
+     "q_bound": false,
+     "rel_se_max": 1.3528432039721017,
+     "params": {
+      "Rs": 5.995612953441167,
+      "R1": 483.7225687451226,
+      "Q1": 5.160406918070995e-05,
+      "n1": 0.8662575230441311,
+      "sigma1": 7.661751446818353
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.311741992855884,
+     "bic": -1103.5824443187407,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±860%（该电阻不可辨识）",
+      "R2 标准误 ±56%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "条件数 2.6e+301（参数尺度病态，CI 可能偏窄）",
+      "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）",
+      "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 8.601056203892755,
+     "params": {
+      "Rs": 5.999832024857232,
+      "R1": 29.418157861511705,
+      "Q1": 0.00046723022807425985,
+      "n1": 0.9999999999999999,
+      "R2": 454.17038644176597,
+      "Q2": 5.6806543817467306e-05,
+      "n2": 0.8580781893149302,
+      "sigma1": 1.803262713793458e-36
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 X-QSER-K1-ZARC-W、P-arcRL1、N-nested1-W、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "P-3branch",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 1.3228324172749595,
+    "bic_chosen": -1120.7442463849623,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 12.589254,
+    "tail_open_ratio": -0.0015,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S111_p40_v0": {
+   "kind": "synth140",
+   "rid": "S111_p40_v0",
+   "secs": {
+    "base": 27.8,
+    "x": 0.4
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 N-nested2-R、P-arcLpar、P-arcRL1、N-nested1-W… 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "N-nested2-R",
+     "V-K1-ZARC",
+     "P-arcLpar",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "N-nested2-R",
+     "P-arcLpar",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr"
+    ],
+    "rwp_w_chosen": 1.4658754272038765,
+    "bic_chosen": -731.7368717809022,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.4046084682578337,
+     "bic": -734.3319737096284,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9679777930576943,
+     "q_bound": false,
+     "rel_se_max": 0.3479777579615228,
+     "params": {
+      "Rs": 26.299659426872765,
+      "R1": 170.454282068943,
+      "Q1": 7.321710049394147e-05,
+      "n1": 0.7770383092152825,
+      "sigma1": 235.64612427242943
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.336036781039718,
+     "bic": -729.3201780354183,
+     "frac_best": 0.75,
+     "skipped": false,
+     "hard": [
+      "R2 标准误 ±82%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "R1 标准误 ±36%",
+      "95% CI 越界：R2/n2（区间不可靠）",
+      "参数强相关（R2↔R1 ρ=0.9994）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.01 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.9994208169269658,
+     "q_bound": false,
+     "rel_se_max": 0.8235116748478051,
+     "params": {
+      "Rs": 26.070812086607496,
+      "R1": 117.51449643921057,
+      "Q1": 6.955936504653417e-05,
+      "n1": 0.8086779216801935,
+      "R2": 52.373747512959405,
+      "Q2": 0.0002591742769009519,
+      "n2": 0.9999999999999999,
+      "sigma1": 453.1045717805924
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 X-QSER-K1-ZARC-W、N-nested2-R、P-arcLpar、P-arcRL1… 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "X-QSER-K1-ZARC-W",
+     "N-nested2-R",
+     "V-K1-ZARC",
+     "P-arcLpar",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "N-nested1-Wo",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "X-QSER-K1-ZARC-W",
+     "N-nested2-R",
+     "P-arcLpar",
+     "P-arcRL1",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr"
+    ],
+    "rwp_w_chosen": 1.4658754272038765,
+    "bic_chosen": -731.7368717809022,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 1.0,
+    "f_max": 100000.0,
+    "n": 41,
+    "f_peak_hz": 56.234133,
+    "tail_open_ratio": 0.0905,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S094_p03_v3": {
+   "kind": "synth140",
+   "rid": "S094_p03_v3",
+   "secs": {
+    "base": 49.6,
+    "x": 0.7
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 V-K1-ZARC-W、N-nested1-W、P-arcRL1、N-nested1-Wo 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "P-arcRL1",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-2arc-Win",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "P-arcRL1",
+     "N-nested1-Wo"
+    ],
+    "rwp_w_chosen": 1.4574128725007727,
+    "bic_chosen": -1097.1036597014484,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.4560258431913866,
+     "bic": -1092.531965614709,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.914187776797679,
+     "q_bound": false,
+     "rel_se_max": 2.1121204498621964,
+     "params": {
+      "Rs": 6.861565378643248,
+      "R1": 185.65620404559135,
+      "Q1": 0.0005166399129834203,
+      "n1": 0.9739356559486124,
+      "sigma1": 0.7694454325309176
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 1.4214734762239292,
+     "bic": -1083.9799787767413,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R2 标准误 ±871%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：R2/Q2/n2（区间不可靠）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.81 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.965881537410053,
+     "q_bound": false,
+     "rel_se_max": 8.705299961839888,
+     "params": {
+      "Rs": 6.856940303944342,
+      "R1": 183.7797265257541,
+      "Q1": 0.000513845544157137,
+      "n1": 0.9762439576720425,
+      "R2": 11.806958148434774,
+      "Q2": 0.6258931701546426,
+      "n2": 0.9999999999999999,
+      "sigma1": 1.7032367115440623
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 V-K1-ZARC-W、N-nested1-W、X-QSER-K1-ZARC-W、P-arcRL1… 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC-W",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "T15_bmdrt_adr",
+     "P-par2-W",
+     "P-2arc-Win",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "N-nested1-Wo"
+    ],
+    "rwp_w_chosen": 1.4574128725007727,
+    "bic_chosen": -1097.1036597014484,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 1.584893,
+    "tail_open_ratio": 0.1716,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "S116_p40_v5": {
+   "kind": "synth140",
+   "rid": "S116_p40_v5",
+   "secs": {
+    "base": 29.1,
+    "x": 0.4
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "batch1",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "state_note": "唯一可采纳：P-arcRL 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=11.6）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "P-arcRL",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "P-arcLpar",
+     "T17_bmdrt_nested1",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [],
+    "rwp_w_chosen": 0.788843943032922,
+    "bic_chosen": -1227.66688457341,
+    "frac_best_chosen": 0.5
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 1.4722025946072141,
+     "bic": -1089.8360232834375,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 0.9534670563610723,
+     "q_bound": false,
+     "rel_se_max": 0.26823532790768795,
+     "params": {
+      "Rs": 19.085287062888796,
+      "R1": 447.11108260960077,
+      "Q1": 3.49948402613059e-05,
+      "n1": 0.7687276843029318,
+      "sigma1": 328.60554860245884
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 0.802292034710189,
+     "bic": -1223.5422685107153,
+     "frac_best": 0.5,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：Q2/n2（区间不可靠）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.92 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+      "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+     ],
+     "max_corr": 0.9965563936545575,
+     "q_bound": false,
+     "rel_se_max": 0.6081519201502602,
+     "params": {
+      "Rs": 19.366426058164656,
+      "R1": 425.6454330464176,
+      "Q1": 3.158153415514672e-05,
+      "n1": 0.7984749392093596,
+      "R2": 18.42763088195509,
+      "Q2": 1.698610162013829e-05,
+      "n2": 0.9999999999999999,
+      "sigma1": 361.00540412391433
+     }
+    }
+   },
+   "combined": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "state_note": "多个候选等价：P-arcRL 与 X-QSER-K2-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 P-arcRL）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "P-arcRL",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC",
+     "P-2arc-Win",
+     "P-arcLpar",
+     "T17_bmdrt_nested1",
+     "X-QSER-K1-ZARC-W",
+     "P-arcRL1",
+     "V-K1-ZARC",
+     "N-nested1-W",
+     "V-K1-ZARC-W",
+     "N-nested1-Wo",
+     "N-nested1-Ws",
+     "P-par2-W",
+     "P-4branch",
+     "P-RW"
+    ],
+    "equivalent": [
+     "X-QSER-K2-ZARC-W"
+    ],
+    "rwp_w_chosen": 0.788843943032922,
+    "bic_chosen": -1227.66688457341,
+    "frac_best_chosen": 0.5,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": true,
+    "equivalent_added": [
+     "X-QSER-K2-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K2-ZARC-W",
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": false,
+    "source": "band",
+    "f_min": 0.01,
+    "f_max": 100000.0,
+    "n": 61,
+    "f_peak_hz": 41.368204,
+    "tail_open_ratio": 0.0077,
+    "criterion": "peak_inside_window"
+   },
+   "matches_track2": true
+  },
+  "z3633835:EIS_state_VI_25C42__first": {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_VI_25C42__first",
+   "secs": {
+    "base": 38.8,
+    "x": 0.8
+   },
+   "route": {
+    "early_stop": false,
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "selected_from": "first",
+    "pool_n": 23,
+    "pool_x_n": 25,
+    "b1_n": 22,
+    "b2_n": 3,
+    "x_in_b1": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W"
+    ],
+    "x_in_b2": [],
+    "early_stop_blocks_x": false
+   },
+   "recon_ok": true,
+   "baseline": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 26.25074485445915,
+    "bic_chosen": -385.0218919628809,
+    "frac_best_chosen": 1.0
+   },
+   "x_fits": {
+    "X-QSER-K1-ZARC-W": {
+     "rwp_w": 26.18318818302613,
+     "bic": -380.85283981355616,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [],
+     "warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：Q1/n1（区间不可靠）",
+      "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.74 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警"
+     ],
+     "max_corr": 0.9281049870107827,
+     "q_bound": false,
+     "rel_se_max": 2.682841421159702,
+     "params": {
+      "Rs": 0.24556506050705948,
+      "R1": 1.0523498862425071,
+      "Q1": 0.015409929463882123,
+      "n1": 0.9999999999999999,
+      "sigma1": 19.358974485543232
+     }
+    },
+    "X-QSER-K2-ZARC-W": {
+     "rwp_w": 26.023882531664288,
+     "bic": -367.9550502865803,
+     "frac_best": 1.0,
+     "skipped": false,
+     "hard": [
+      "R1 标准误 ±51%（该电阻不可辨识）",
+      "R2 标准误 ±115%（该电阻不可辨识）"
+     ],
+     "warn": [
+      "条件数 7.4e+300（参数尺度病态，CI 可能偏窄）",
+      "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+      "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+      "X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）"
+     ],
+     "max_corr": 1.0,
+     "q_bound": false,
+     "rel_se_max": 2.8446123023409244,
+     "params": {
+      "Rs": 0.27592879630488715,
+      "R1": 0.7183898729008532,
+      "Q1": 0.02862050918628345,
+      "n1": 0.7655513444985785,
+      "R2": 0.30580070298072143,
+      "Q2": 0.003849721714189015,
+      "n2": 0.7902539715454344,
+      "sigma1": 3.5963620403482934e-32
+     }
+    }
+   },
+   "combined": {
+    "chosen": "V-K1-ZARC",
+    "state": "B",
+    "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、X-QSER-K1-ZARC-W、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+    "surrogate": null,
+    "x_window_risk": false,
+    "admissible": [
+     "V-K1-ZARC",
+     "P-arcRL1",
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W",
+     "T15_bmdrt_adr",
+     "P-par2-W"
+    ],
+    "equivalent": [
+     "P-arcRL1",
+     "X-QSER-K1-ZARC-W",
+     "V-K1-ZARC-W"
+    ],
+    "rwp_w_chosen": 26.25074485445915,
+    "bic_chosen": -385.0218919628809,
+    "frac_best_chosen": 1.0,
+    "dbic_vs_base": 0.0
+   },
+   "changed": {
+    "chosen": false,
+    "state": false,
+    "equivalent_added": [
+     "X-QSER-K1-ZARC-W"
+    ],
+    "admissible_added": [
+     "X-QSER-K1-ZARC-W"
+    ]
+   },
+   "window_evidence": {
+    "insufficient": true,
+    "source": "band",
+    "f_min": 0.01999,
+    "f_max": 20004.453,
+    "n": 60,
+    "f_peak_hz": 0.01999,
+    "tail_open_ratio": 1.0,
+    "criterion": "peak_at_f_min"
+   },
+   "matches_track2": true
+  }
+ }
+}

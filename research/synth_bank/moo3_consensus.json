@@ -1,0 +1,866 @@
+{
+ "rows": [
+  {
+   "tag": "MoO3-OER-0.7V",
+   "series": "OER",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "rwp": 2.9738,
+   "n_adm": 8,
+   "top": [
+    [
+     "V-K1-ZARC-W",
+     0.0,
+     2.9738
+    ],
+    [
+     "P-arcRL1",
+     15.01,
+     3.1626
+    ],
+    [
+     "V-K1-ZARC",
+     18.68,
+     3.2743
+    ],
+    [
+     "P-arcLpar",
+     19.82,
+     3.1626
+    ],
+    [
+     "T17_bmdrt_nested1",
+     27.92,
+     3.2694
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "P-4branch",
+    "P-RW",
+    "P-arcLpar",
+    "P-arcRL1",
+    "P-par2-W",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.8V",
+   "series": "OER",
+   "state": "A",
+   "chosen": "P-arcRL-mix",
+   "rwp": 1.018,
+   "n_adm": 10,
+   "top": [
+    [
+     "P-arcRL-mix",
+     0.0,
+     1.018
+    ],
+    [
+     "N-nested2-R",
+     106.76,
+     1.6402
+    ],
+    [
+     "V-K1-ZARC-W",
+     215.11,
+     2.6597
+    ],
+    [
+     "P-arcRL1",
+     250.9,
+     3.0799
+    ],
+    [
+     "V-K1-ZARC",
+     258.62,
+     3.2422
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested2-R",
+    "P-4branch",
+    "P-RW",
+    "P-arcRL-mix",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-0.9V",
+   "series": "OER",
+   "state": "C",
+   "chosen": "P-2arc-LR",
+   "rwp": 1.2007,
+   "n_adm": 14,
+   "top": [
+    [
+     "P-2arc-LR",
+     0.0,
+     1.2007
+    ],
+    [
+     "P-3branch",
+     48.13,
+     1.4625
+    ],
+    [
+     "N-nested2-R",
+     112.51,
+     1.9806
+    ],
+    [
+     "T16_bmdrt_nested2",
+     122.12,
+     1.9806
+    ],
+    [
+     "P-arcLpar",
+     185.47,
+     2.724
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "N-nested2-R",
+    "P-2arc-LR",
+    "P-3branch",
+    "P-4branch",
+    "P-RW",
+    "P-arcLpar",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T16_bmdrt_nested2",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.0V",
+   "series": "OER",
+   "state": "C",
+   "chosen": "P-arcLpar",
+   "rwp": 2.7335,
+   "n_adm": 9,
+   "top": [
+    [
+     "P-arcLpar",
+     0.0,
+     2.7335
+    ],
+    [
+     "P-arcRL",
+     29.43,
+     2.9649
+    ],
+    [
+     "V-K1-ZARC-W",
+     33.99,
+     3.2045
+    ],
+    [
+     "N-nested1-W",
+     34.88,
+     3.2162
+    ],
+    [
+     "V-K1-ZARC",
+     43.88,
+     3.4035
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "P-4branch",
+    "P-arcLpar",
+    "P-arcRL",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.1V",
+   "series": "OER",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "rwp": 1.6229,
+   "n_adm": 13,
+   "top": [
+    [
+     "V-K1-ZARC-W",
+     0.0,
+     1.6229
+    ],
+    [
+     "N-nested1-W",
+     0.75,
+     1.6279
+    ],
+    [
+     "N-nested2-R",
+     4.17,
+     1.5871
+    ],
+    [
+     "V-K2-ZARC",
+     4.34,
+     1.5882
+    ],
+    [
+     "N-nested1-Ws",
+     4.38,
+     1.62
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-4branch",
+    "P-arcLpar",
+    "P-arcRL",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "V-K2-ZARC"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.2V",
+   "series": "OER",
+   "state": "B",
+   "chosen": "V-K2-ZARC",
+   "rwp": 1.3316,
+   "n_adm": 14,
+   "top": [
+    [
+     "P-2arc-LR",
+     0.0,
+     1.2746
+    ],
+    [
+     "V-K2-ZARC",
+     1.06,
+     1.3316
+    ],
+    [
+     "N-nested2-R",
+     1.08,
+     1.3317
+    ],
+    [
+     "P-arcRL",
+     1.46,
+     1.3078
+    ],
+    [
+     "N-nested1-Ws",
+     9.83,
+     1.4078
+    ]
+   ],
+   "equiv": [
+    "P-2arc-LR",
+    "N-nested2-R",
+    "P-arcRL"
+   ],
+   "adms": [
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-2arc-LR",
+    "P-4branch",
+    "P-ads",
+    "P-arcRL",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "V-K2-ZARC"
+   ]
+  },
+  {
+   "tag": "MoO3-OER-1.3V",
+   "series": "OER",
+   "state": "A",
+   "chosen": "N-nested1-Ws",
+   "rwp": 2.1922,
+   "n_adm": 5,
+   "top": [
+    [
+     "N-nested1-Ws",
+     0.0,
+     2.1922
+    ],
+    [
+     "N-nested1-W",
+     8.06,
+     2.3108
+    ],
+    [
+     "V-K1-ZARC-W",
+     8.11,
+     2.3113
+    ],
+    [
+     "P-par2-W",
+     151.24,
+     3.917
+    ],
+    [
+     "P-4branch",
+     364.38,
+     9.1996
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "N-nested1-Ws",
+    "P-4branch",
+    "P-par2-W",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.7V",
+   "series": "环氧化",
+   "state": "C",
+   "chosen": "P-par2-W",
+   "rwp": 4.1047,
+   "n_adm": 4,
+   "top": [
+    [
+     "P-par2-W",
+     0.0,
+     4.1047
+    ],
+    [
+     "T15_bmdrt_adr",
+     43.49,
+     5.1027
+    ],
+    [
+     "P-4branch",
+     370.65,
+     18.3845
+    ],
+    [
+     "P-RW",
+     523.98,
+     39.5562
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "P-4branch",
+    "P-RW",
+    "P-par2-W",
+    "T15_bmdrt_adr"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.8V",
+   "series": "环氧化",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "rwp": 2.1196,
+   "n_adm": 8,
+   "top": [
+    [
+     "V-K1-ZARC-W",
+     0.0,
+     2.1196
+    ],
+    [
+     "N-nested2-R",
+     10.3,
+     2.1257
+    ],
+    [
+     "P-par2-W",
+     48.53,
+     2.4378
+    ],
+    [
+     "P-arcRL1",
+     143.08,
+     3.8101
+    ],
+    [
+     "V-K1-ZARC",
+     203.35,
+     4.9745
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested2-R",
+    "P-4branch",
+    "P-RW",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-0.9V",
+   "series": "环氧化",
+   "state": "B",
+   "chosen": "V-K2-ZARC",
+   "rwp": 2.2787,
+   "n_adm": 12,
+   "top": [
+    [
+     "V-K2-ZARC",
+     0.0,
+     2.2787
+    ],
+    [
+     "P-arcRL",
+     4.4,
+     2.2749
+    ],
+    [
+     "P-2arc-Win",
+     8.98,
+     2.2728
+    ],
+    [
+     "P-arcRL1",
+     50.91,
+     2.9201
+    ],
+    [
+     "V-K1-ZARC-W",
+     60.54,
+     3.0377
+    ]
+   ],
+   "equiv": [
+    "P-arcRL"
+   ],
+   "adms": [
+    "N-nested1-W",
+    "P-2arc-Win",
+    "P-4branch",
+    "P-RW",
+    "P-arcRL",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "V-K2-ZARC"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1V",
+   "series": "环氧化",
+   "state": "C",
+   "chosen": "P-arcLpar",
+   "rwp": 3.3475,
+   "n_adm": 8,
+   "top": [
+    [
+     "P-arcLpar",
+     0.0,
+     3.3475
+    ],
+    [
+     "V-K1-ZARC-W",
+     53.95,
+     4.259
+    ],
+    [
+     "V-K1-ZARC",
+     54.54,
+     4.3543
+    ],
+    [
+     "N-nested1-W",
+     54.89,
+     4.2755
+    ],
+    [
+     "P-arcRL1",
+     58.75,
+     4.3436
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "P-4branch",
+    "P-arcLpar",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.1V",
+   "series": "环氧化",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "rwp": 1.9735,
+   "n_adm": 9,
+   "top": [
+    [
+     "V-K1-ZARC-W",
+     0.0,
+     1.9735
+    ],
+    [
+     "N-nested1-W",
+     1.18,
+     1.9831
+    ],
+    [
+     "P-arcLpar",
+     23.92,
+     2.1344
+    ],
+    [
+     "V-K1-ZARC",
+     73.54,
+     2.7207
+    ],
+    [
+     "P-arcRL1",
+     77.48,
+     2.7111
+    ]
+   ],
+   "equiv": [],
+   "adms": [
+    "N-nested1-W",
+    "P-4branch",
+    "P-arcLpar",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.2V",
+   "series": "环氧化",
+   "state": "B",
+   "chosen": "P-3branch",
+   "rwp": 1.2267,
+   "n_adm": 14,
+   "top": [
+    [
+     "P-3branch",
+     0.0,
+     1.2267
+    ],
+    [
+     "P-2arc-LR",
+     4.27,
+     1.2483
+    ],
+    [
+     "N-nested1-Ws",
+     7.25,
+     1.3405
+    ],
+    [
+     "N-nested2-R",
+     10.64,
+     1.3328
+    ],
+    [
+     "V-K2-ZARC",
+     10.77,
+     1.3335
+    ]
+   ],
+   "equiv": [
+    "P-2arc-LR"
+   ],
+   "adms": [
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-2arc-LR",
+    "P-3branch",
+    "P-4branch",
+    "P-arcRL",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "V-K2-ZARC"
+   ]
+  },
+  {
+   "tag": "MoO3-环氧化-1.3V",
+   "series": "环氧化",
+   "state": "B",
+   "chosen": "V-K1-ZARC-W",
+   "rwp": 1.7799,
+   "n_adm": 5,
+   "top": [
+    [
+     "N-nested1-Ws",
+     0.0,
+     1.7143
+    ],
+    [
+     "V-K1-ZARC-W",
+     4.36,
+     1.7799
+    ],
+    [
+     "N-nested1-W",
+     4.47,
+     1.7807
+    ],
+    [
+     "P-par2-W",
+     190.95,
+     3.6045
+    ],
+    [
+     "P-4branch",
+     395.72,
+     8.1802
+    ]
+   ],
+   "equiv": [
+    "N-nested1-Ws",
+    "N-nested1-W"
+   ],
+   "adms": [
+    "N-nested1-W",
+    "N-nested1-Ws",
+    "P-4branch",
+    "P-par2-W",
+    "V-K1-ZARC-W"
+   ]
+  }
+ ],
+ "consensus": [
+  {
+   "model": "V-K1-ZARC-W",
+   "support": 3.23,
+   "coverage": 13,
+   "top3": 9,
+   "med_dBIC": 16.81,
+   "mean_dBIC": 50.14,
+   "med_rwp_ratio": 1.159
+  },
+  {
+   "model": "P-arcLpar",
+   "support": 2.0,
+   "coverage": 6,
+   "top3": 3,
+   "med_dBIC": 21.87,
+   "mean_dBIC": 46.95,
+   "med_rwp_ratio": 1.073
+  },
+  {
+   "model": "N-nested1-Ws",
+   "support": 1.866,
+   "coverage": 5,
+   "top3": 3,
+   "med_dBIC": 4.38,
+   "mean_dBIC": 4.29,
+   "med_rwp_ratio": 1.029
+  },
+  {
+   "model": "P-2arc-LR",
+   "support": 1.477,
+   "coverage": 3,
+   "top3": 3,
+   "med_dBIC": 0.0,
+   "mean_dBIC": 1.42,
+   "med_rwp_ratio": 1.0
+  },
+  {
+   "model": "V-K2-ZARC",
+   "support": 1.171,
+   "coverage": 4,
+   "top3": 2,
+   "med_dBIC": 2.7,
+   "mean_dBIC": 4.04,
+   "med_rwp_ratio": 1.027
+  },
+  {
+   "model": "P-par2-W",
+   "support": 1.0,
+   "coverage": 14,
+   "top3": 2,
+   "med_dBIC": 144.16,
+   "mean_dBIC": 166.26,
+   "med_rwp_ratio": 1.745
+  },
+  {
+   "model": "P-arcRL-mix",
+   "support": 1.0,
+   "coverage": 1,
+   "top3": 1,
+   "med_dBIC": 0.0,
+   "mean_dBIC": 0.0,
+   "med_rwp_ratio": 1.0
+  },
+  {
+   "model": "P-3branch",
+   "support": 0.863,
+   "coverage": 2,
+   "top3": 2,
+   "med_dBIC": 24.07,
+   "mean_dBIC": 24.07,
+   "med_rwp_ratio": 1.109
+  },
+  {
+   "model": "N-nested1-W",
+   "support": 0.794,
+   "coverage": 10,
+   "top3": 4,
+   "med_dBIC": 19.84,
+   "mean_dBIC": 46.97,
+   "med_rwp_ratio": 1.167
+  },
+  {
+   "model": "P-arcRL",
+   "support": 0.297,
+   "coverage": 5,
+   "top3": 2,
+   "med_dBIC": 7.07,
+   "mean_dBIC": 10.67,
+   "med_rwp_ratio": 1.026
+  },
+  {
+   "model": "N-nested2-R",
+   "support": 0.289,
+   "coverage": 6,
+   "top3": 5,
+   "med_dBIC": 10.47,
+   "mean_dBIC": 40.91,
+   "med_rwp_ratio": 1.066
+  },
+  {
+   "model": "P-2arc-Win",
+   "support": 0.01,
+   "coverage": 1,
+   "top3": 1,
+   "med_dBIC": 8.98,
+   "mean_dBIC": 8.98,
+   "med_rwp_ratio": 1.0
+  },
+  {
+   "model": "P-ads",
+   "support": 0.003,
+   "coverage": 1,
+   "top3": 0,
+   "med_dBIC": 9.85,
+   "mean_dBIC": 9.85,
+   "med_rwp_ratio": 1.041
+  },
+  {
+   "model": "P-arcRL1",
+   "support": 0.001,
+   "coverage": 9,
+   "top3": 1,
+   "med_dBIC": 77.48,
+   "mean_dBIC": 107.08,
+   "med_rwp_ratio": 1.374
+  },
+  {
+   "model": "P-4branch",
+   "support": 0.0,
+   "coverage": 14,
+   "top3": 1,
+   "med_dBIC": 371.55,
+   "mean_dBIC": 359.04,
+   "med_rwp_ratio": 4.46
+  },
+  {
+   "model": "V-K1-ZARC",
+   "support": 0.0,
+   "coverage": 11,
+   "top3": 2,
+   "med_dBIC": 129.87,
+   "mean_dBIC": 146.15,
+   "med_rwp_ratio": 1.811
+  },
+  {
+   "model": "T15_bmdrt_adr",
+   "support": 0.0,
+   "coverage": 11,
+   "top3": 1,
+   "med_dBIC": 139.48,
+   "mean_dBIC": 156.32,
+   "med_rwp_ratio": 1.811
+  },
+  {
+   "model": "T17_bmdrt_nested1",
+   "support": 0.0,
+   "coverage": 8,
+   "top3": 0,
+   "med_dBIC": 184.54,
+   "mean_dBIC": 172.8,
+   "med_rwp_ratio": 2.265
+  },
+  {
+   "model": "P-RW",
+   "support": 0.0,
+   "coverage": 6,
+   "top3": 0,
+   "med_dBIC": 677.44,
+   "mean_dBIC": 699.81,
+   "med_rwp_ratio": 17.423
+  },
+  {
+   "model": "N-nested1-Wo",
+   "support": 0.0,
+   "coverage": 2,
+   "top3": 0,
+   "med_dBIC": 21.02,
+   "mean_dBIC": 21.02,
+   "med_rwp_ratio": 1.156
+  },
+  {
+   "model": "T16_bmdrt_nested2",
+   "support": 0.0,
+   "coverage": 1,
+   "top3": 0,
+   "med_dBIC": 122.12,
+   "mean_dBIC": 122.12,
+   "med_rwp_ratio": 1.65
+  }
+ ]
+}

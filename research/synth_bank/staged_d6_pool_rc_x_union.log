@@ -1,0 +1,32 @@
+todo 14 done 0
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  1/14 123s MoO3-OER-1.1V 121.3s chosen=V-K1-ZARC-W state=C
+  2/14 135s MoO3-OER-0.7V 134.1s chosen=X-QSER-K2-ZARC-W state=C
+  3/14 147s MoO3-OER-1.3V 145.9s chosen=N-nested1-Ws state=A
+  4/14 149s MoO3-OER-1.2V 147.2s chosen=X-QSER-K2-ZARC-Ws state=A
+  5/14 160s MoO3-OER-1.0V 158.9s chosen=P-arcLpar state=C
+  6/14 180s MoO3-环氧化-0.7V 178.9s chosen=X-PALL-K1-ZARC-Wo state=C
+  7/14 184s MoO3-OER-0.8V 182.3s chosen=P-arcRL-mix state=A
+  8/14 197s MoO3-OER-0.9V 195.2s chosen=P-2arc-LR state=C
+  9/14 251s MoO3-环氧化-0.8V 128.5s chosen=X-QSER-K1-ZARC-Wo state=C
+  10/14 259s MoO3-环氧化-1.1V 110.6s chosen=V-K1-ZARC-W state=C
+  11/14 262s MoO3-环氧化-1.2V 101.9s chosen=X-QSER-K2-ZARC-Ws state=A
+  12/14 277s MoO3-环氧化-0.9V 141.6s chosen=V-K2-ZARC state=B
+  13/14 289s MoO3-环氧化-1V 141.7s chosen=X-RSER-K1-ZARC-Ws state=A
+  14/14 302s MoO3-环氧化-1.3V 121.2s chosen=V-K1-ZARC-W state=B
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d6_pool_rc_x_union.json n 14 wall 301.8

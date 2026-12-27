@@ -1,0 +1,872 @@
+[
+  {
+    "name": "MoO3-OER-0.7V",
+    "cond": "OER",
+    "pot": 0.7,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-0.7V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 4.547473508864641e-13,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 9.515176562340491,
+    "Rs_hf_avg3": 9.553520400128669,
+    "zim_max": 2150.9663380689767,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 0.8452725344532659,
+    "tail_frac": 1.0,
+    "tail_still_rising": true,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=9，中段相对残差 0.5% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 9,
+      "rms_clean": {
+        "low": 0.021667765324985797,
+        "mid": 0.004527830952384891,
+        "high": 0.0011161592872690903,
+        "all": 0.01299071196039216
+      },
+      "rms_cap": {
+        "low": 0.02674187921848008,
+        "mid": 0.007354347346247171,
+        "high": 0.002408483903352191,
+        "all": 0.016304195667841272
+      },
+      "phase_resid": {
+        "rms_deg": 0.6277446190711722,
+        "max_abs_deg": 3.3829428017955934,
+        "bands": {
+          "low": 1.0504797660003804,
+          "mid": 0.20257046484656327,
+          "high": 0.046638682591773145
+        },
+        "trend_deg_per_decade": -0.0009580675391303768,
+        "ac1": 0.7752060787026124,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -9.143071921893124e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.6702233705597773,
+      "tail_is_candidate": true,
+      "attribution": [
+        "相位残差 0.63°（高/中/低=0.05/0.20/1.05°，趋势 -0.00°/decade，ac1=0.78）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-0.8V",
+    "cond": "OER",
+    "pot": 0.8,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-0.8V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 4.547473508864641e-13,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 9.529793398083577,
+    "Rs_hf_avg3": 9.569972961849638,
+    "zim_max": 1431.5877818541042,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 0.6342963146838426,
+    "tail_frac": 1.0,
+    "tail_still_rising": true,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=11，中段相对残差 0.1% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 11,
+      "rms_clean": {
+        "low": 0.011369511048340808,
+        "mid": 0.0011962154263462084,
+        "high": 0.0004617621840328746,
+        "all": 0.00671121464692342
+      },
+      "rms_cap": {
+        "low": 0.01563905774338739,
+        "mid": 0.00239276118363126,
+        "high": 0.0005956021109591842,
+        "all": 0.009284027909997652
+      },
+      "phase_resid": {
+        "rms_deg": 0.2575288466260101,
+        "max_abs_deg": 1.7490240686771585,
+        "bands": {
+          "low": 0.4363972806813609,
+          "mid": 0.04516016363434942,
+          "high": 0.01658974324464664
+        },
+        "trend_deg_per_decade": -0.04946782051243598,
+        "ac1": 0.5539420717490632,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -9.241228671690839e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.603455532330675,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.26°（高/中/低=0.02/0.05/0.44°，趋势 -0.05°/decade，ac1=0.55）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-0.9V",
+    "cond": "OER",
+    "pot": 0.9,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-0.9V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 5.684341886080802e-14,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 9.537880066459126,
+    "Rs_hf_avg3": 9.574712095621878,
+    "zim_max": 129.60829833982365,
+    "f_peak": 2.5119,
+    "peak_at_edge": false,
+    "tail_absratio": 0.11115219097123949,
+    "tail_frac": 0.3268706303577306,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=16，中段相对残差 0.1% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 16,
+      "rms_clean": {
+        "low": 0.003967290355788215,
+        "mid": 0.001018639495477634,
+        "high": 0.0004605381288156323,
+        "all": 0.0024141715610818963
+      },
+      "rms_cap": null,
+      "phase_resid": {
+        "rms_deg": 0.10867085586960211,
+        "max_abs_deg": 0.2757505300437515,
+        "bands": {
+          "low": 0.1792628610696379,
+          "mid": 0.04356373480216188,
+          "high": 0.019462822902603386
+        },
+        "trend_deg_per_decade": 0.02912799484020234,
+        "ac1": 0.7903046779054577,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -9.378283532390949e-07,
+      "L_est": null,
+      "f_cut": null,
+      "tail_slope": -0.13345306708440072,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.11°（高/中/低=0.02/0.04/0.18°，趋势 +0.03°/decade，ac1=0.79）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-1.0V",
+    "cond": "OER",
+    "pot": 1.0,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-1.0V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 4,
+    "Rs_hf": 9.541172168115256,
+    "Rs_hf_avg3": 9.577131066285249,
+    "zim_max": 6.179197274668028,
+    "f_peak": 79.433,
+    "peak_at_edge": false,
+    "tail_absratio": 0.053418256145615864,
+    "tail_frac": 0.22822236618072234,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=9，中段相对残差 1.9% ≤ 5.0% → 数据自洽",
+      "mu": 0.9999179720740085,
+      "M": 9,
+      "rms_clean": {
+        "low": 0.022696882413063058,
+        "mid": 0.019018544129884244,
+        "high": 0.005196115233342583,
+        "all": 0.01745824554284543
+      },
+      "rms_cap": null,
+      "phase_resid": {
+        "rms_deg": 0.8816009529074222,
+        "max_abs_deg": 1.676743019872731,
+        "bands": {
+          "low": 1.0857917761277978,
+          "mid": 1.0382582809084235,
+          "high": 0.23377447352775244
+        },
+        "trend_deg_per_decade": -0.1956701280388453,
+        "ac1": 0.9139722890688111,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -1.0490390173049912e-06,
+      "L_est": null,
+      "f_cut": null,
+      "tail_slope": -0.006860458254942191,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.88°（高/中/低=0.23/1.04/1.09°，趋势 -0.20°/decade，ac1=0.91）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-1.1V",
+    "cond": "OER",
+    "pot": 1.1,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-1.1V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 2,
+    "Rs_hf": 9.571495487207763,
+    "Rs_hf_avg3": 9.607717279213288,
+    "zim_max": 2.6374861960571807,
+    "f_peak": 251.19,
+    "peak_at_edge": false,
+    "tail_absratio": 0.06618907311605857,
+    "tail_frac": 0.49633801310619713,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.71、M=20，中段相对残差 0.1% ≤ 5.0% → 数据自洽",
+      "mu": 0.7093246260473058,
+      "M": 20,
+      "rms_clean": {
+        "low": 0.003571980545343166,
+        "mid": 0.0010225528861978895,
+        "high": 0.0003543092277362267,
+        "all": 0.0021855071588374893
+      },
+      "rms_cap": {
+        "low": 0.0710692752252802,
+        "mid": 0.11078238527209958,
+        "high": 0.08802224964203918,
+        "all": 0.09112059617408909
+      },
+      "phase_resid": {
+        "rms_deg": 0.09188533247368653,
+        "max_abs_deg": 0.5050923943687735,
+        "bands": {
+          "low": 0.14724915729181506,
+          "mid": 0.053139797199918355,
+          "high": 0.01267361834024124
+        },
+        "trend_deg_per_decade": -0.0020358851040504027,
+        "ac1": 0.7446910874887874,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -9.047158960977434e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.023938355004382322,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.09°（高/中/低=0.01/0.05/0.15°，趋势 -0.00°/decade，ac1=0.74）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-1.2V",
+    "cond": "OER",
+    "pot": 1.2,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-1.2V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 1,
+    "Rs_hf": 9.583578928915756,
+    "Rs_hf_avg3": 9.623446289396993,
+    "zim_max": 2.132235212249367,
+    "f_peak": 0.15849,
+    "peak_at_edge": false,
+    "tail_absratio": 0.08421272842320703,
+    "tail_frac": 0.7843830516279203,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=9，中段相对残差 0.8% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 9,
+      "rms_clean": {
+        "low": 0.011608399360878593,
+        "mid": 0.007612366091880649,
+        "high": 0.004876270749327668,
+        "all": 0.008554910706440927
+      },
+      "rms_cap": {
+        "low": 0.06291848745553116,
+        "mid": 0.052382584005371345,
+        "high": 0.029021035209332174,
+        "all": 0.05038484178302858
+      },
+      "phase_resid": {
+        "rms_deg": 0.4068044384154034,
+        "max_abs_deg": 1.344027647534034,
+        "bands": {
+          "low": 0.5085448964334677,
+          "mid": 0.42266346674980027,
+          "high": 0.23356119648012313
+        },
+        "trend_deg_per_decade": -0.0021136052637118143,
+        "ac1": 0.7292500819759764,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -6.604199803143506e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.041093767508579786,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.41°（高/中/低=0.23/0.42/0.51°，趋势 -0.00°/decade，ac1=0.73）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-OER-1.3V",
+    "cond": "OER",
+    "pot": 1.3,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-OER-1.3V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 9.673285674696304,
+    "Rs_hf_avg3": 9.734249213246637,
+    "zim_max": 7.783968271664078,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 0.29613841259495155,
+    "tail_frac": 1.0,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.81、M=14，中段相对残差 1.9% ≤ 5.0% → 数据自洽",
+      "mu": 0.8081157796945213,
+      "M": 14,
+      "rms_clean": {
+        "low": 0.028086053036680898,
+        "mid": 0.019212034613053628,
+        "high": 0.010544059338719493,
+        "all": 0.020713084130092024
+      },
+      "rms_cap": {
+        "low": 0.028284877977176295,
+        "mid": 0.019652967760194203,
+        "high": 0.010604261361101961,
+        "all": 0.02095057054734445
+      },
+      "phase_resid": {
+        "rms_deg": 1.0216386461754596,
+        "max_abs_deg": 1.9311746245199402,
+        "bands": {
+          "low": 1.2874999852549829,
+          "mid": 1.0834902753503695,
+          "high": 0.5185881283192465
+        },
+        "trend_deg_per_decade": 0.06059760573487458,
+        "ac1": 0.952573400949652,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -2.4107841243604933e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.09951208801247956,
+      "tail_is_candidate": true,
+      "attribution": [
+        "相位残差 1.02°（高/中/低=0.52/1.08/1.29°，趋势 +0.06°/decade，ac1=0.95）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-0.7V",
+    "cond": "环氧化",
+    "pot": 0.7,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-0.7V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 2.2737367544323206e-13,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 5,
+    "Rs_hf": 8.734803774057237,
+    "Rs_hf_avg3": 8.788760838893614,
+    "zim_max": 2502.361748893502,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 1.8992430418703448,
+    "tail_frac": 1.0,
+    "tail_still_rising": true,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.09、M=29，中段相对残差 0.9% ≤ 5.0% → 数据自洽",
+      "mu": 0.09084471458164611,
+      "M": 29,
+      "rms_clean": {
+        "low": 0.024256935713976465,
+        "mid": 0.008516971436546821,
+        "high": 0.02646690297312966,
+        "all": 0.02135457590755069
+      },
+      "rms_cap": {
+        "low": 0.2181464103349182,
+        "mid": 0.07388306420197636,
+        "high": 0.03045465824995431,
+        "all": 0.1359284316802453
+      },
+      "phase_resid": {
+        "rms_deg": 0.8711009760317991,
+        "max_abs_deg": 3.5066528722906867,
+        "bands": {
+          "low": 1.0114976041173254,
+          "mid": 0.4168144749904046,
+          "high": 1.032653619080215
+        },
+        "trend_deg_per_decade": -0.10541440860775772,
+        "ac1": 0.8528541665133282,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": 3.720310692923237e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.7193676633873447,
+      "tail_is_candidate": false,
+      "attribution": [
+        "μ=0.09 <0.1：RC 系数出现大量负值，接近过拟合，残差判据可能偏松，引用结论前需人工复核",
+        "相位残差 0.87°（高/中/低=1.03/0.42/1.01°，趋势 -0.11°/decade，ac1=0.85）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-0.8V",
+    "cond": "环氧化",
+    "pot": 0.8,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-0.8V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 1.1368683772161603e-13,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 8.576005319637257,
+    "Rs_hf_avg3": 8.609458538302603,
+    "zim_max": 498.8078606394218,
+    "f_peak": 0.31623,
+    "peak_at_edge": false,
+    "tail_absratio": 0.3204751367079144,
+    "tail_frac": 0.7432296428963135,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=16，中段相对残差 0.3% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 16,
+      "rms_clean": {
+        "low": 0.006726255115630381,
+        "mid": 0.003315860228844989,
+        "high": 0.0016065408745461057,
+        "all": 0.0044750871742912845
+      },
+      "rms_cap": null,
+      "phase_resid": {
+        "rms_deg": 0.22155645161065632,
+        "max_abs_deg": 0.604419331987657,
+        "bands": {
+          "low": 0.3252694035189788,
+          "mid": 0.18125487887797131,
+          "high": 0.07597777035087686
+        },
+        "trend_deg_per_decade": 0.04367192093192539,
+        "ac1": 0.893793082120517,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -7.211005055976412e-07,
+      "L_est": null,
+      "f_cut": null,
+      "tail_slope": -0.4746379603035329,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.22°（高/中/低=0.08/0.18/0.33°，趋势 +0.04°/decade，ac1=0.89）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-0.9V",
+    "cond": "环氧化",
+    "pot": 0.9,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-0.9V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 2.842170943040401e-14,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 3,
+    "Rs_hf": 9.79234297902895,
+    "Rs_hf_avg3": 9.887458216114057,
+    "zim_max": 57.02399237347933,
+    "f_peak": 6.3096,
+    "peak_at_edge": false,
+    "tail_absratio": 0.1323345256590175,
+    "tail_frac": 0.44116309885729965,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=13，中段相对残差 0.4% ≤ 5.0% → 数据自洽",
+      "mu": 0.9977424485139137,
+      "M": 13,
+      "rms_clean": {
+        "low": 0.02098153492845406,
+        "mid": 0.004057448940352753,
+        "high": 0.015460239141140418,
+        "all": 0.015340057222588193
+      },
+      "rms_cap": null,
+      "phase_resid": {
+        "rms_deg": 0.427034410488467,
+        "max_abs_deg": 1.199609550237568,
+        "bands": {
+          "low": 0.28188915896268313,
+          "mid": 0.16014859386640587,
+          "high": 0.668663545929976
+        },
+        "trend_deg_per_decade": 0.04250155103437139,
+        "ac1": 0.3354687285150653,
+        "systematic": false,
+        "n": 61
+      },
+      "L_fit": -1.442891820987109e-06,
+      "L_est": null,
+      "f_cut": null,
+      "tail_slope": -0.10595859787134303,
+      "tail_is_candidate": false,
+      "attribution": []
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "A"
+  },
+  {
+    "name": "MoO3-环氧化-1.1V",
+    "cond": "环氧化",
+    "pot": 1.1,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-1.1V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 0,
+    "Rs_hf": 9.405131091835203,
+    "Rs_hf_avg3": 9.446004439839173,
+    "zim_max": 2.9584564981628123,
+    "f_peak": 199.53,
+    "peak_at_edge": false,
+    "tail_absratio": 0.07145212339975315,
+    "tail_frac": 0.4786959368713121,
+    "tail_still_rising": true,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.92、M=14，中段相对残差 0.6% ≤ 5.0% → 数据自洽",
+      "mu": 0.9165829753893957,
+      "M": 14,
+      "rms_clean": {
+        "low": 0.006519605415589783,
+        "mid": 0.005682546388191717,
+        "high": 0.0037907137768541633,
+        "all": 0.00547097743254796
+      },
+      "rms_cap": {
+        "low": 0.008338676474271448,
+        "mid": 0.005429640291549741,
+        "high": 0.0037054558817740664,
+        "all": 0.006172960567100734
+      },
+      "phase_resid": {
+        "rms_deg": 0.2616914846647474,
+        "max_abs_deg": 0.4762799987536823,
+        "bands": {
+          "low": 0.2662238351695586,
+          "mid": 0.32251218947725435,
+          "high": 0.17446610502043386
+        },
+        "trend_deg_per_decade": -0.029361549384554268,
+        "ac1": 0.8571543634910445,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -1.0510832458062586e-06,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.019304184475813384,
+      "tail_is_candidate": true,
+      "attribution": [
+        "相位残差 0.26°（高/中/低=0.17/0.32/0.27°，趋势 -0.03°/decade，ac1=0.86）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-1.2V",
+    "cond": "环氧化",
+    "pot": 1.2,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-1.2V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 2,
+    "Rs_hf": 9.206327484891398,
+    "Rs_hf_avg3": 9.242933984959775,
+    "zim_max": 2.0828836828202815,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 0.10664967281877395,
+    "tail_frac": 1.0,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=1.00、M=9，中段相对残差 0.6% ≤ 5.0% → 数据自洽",
+      "mu": 1.0,
+      "M": 9,
+      "rms_clean": {
+        "low": 0.012149010795529682,
+        "mid": 0.005537925035663337,
+        "high": 0.0029783486016285183,
+        "all": 0.007986003341273598
+      },
+      "rms_cap": {
+        "low": 0.059990735959329765,
+        "mid": 0.05355391611553503,
+        "high": 0.029371920564577724,
+        "all": 0.049620079456100766
+      },
+      "phase_resid": {
+        "rms_deg": 0.30116587365112035,
+        "max_abs_deg": 0.8625657946589627,
+        "bands": {
+          "low": 0.40499647769211133,
+          "mid": 0.29226405925775495,
+          "high": 0.1378265573274677
+        },
+        "trend_deg_per_decade": 0.018006217523215438,
+        "ac1": 0.7699385456318966,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -6.897789346893948e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.0434189044247952,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 0.30°（高/中/低=0.14/0.29/0.40°，趋势 +0.02°/decade，ac1=0.77）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-1.3V",
+    "cond": "环氧化",
+    "pot": 1.3,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-1.3V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 3.552713678800501e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 1,
+    "Rs_hf": 9.327665895398315,
+    "Rs_hf_avg3": 9.386201592218177,
+    "zim_max": 5.37807191057954,
+    "f_peak": 0.1,
+    "peak_at_edge": true,
+    "tail_absratio": 0.2421878300940308,
+    "tail_frac": 1.0,
+    "tail_still_rising": true,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.88、M=13，中段相对残差 1.2% ≤ 5.0% → 数据自洽",
+      "mu": 0.8833938032881237,
+      "M": 13,
+      "rms_clean": {
+        "low": 0.023253505037083802,
+        "mid": 0.012265711071680572,
+        "high": 0.006454120462730874,
+        "all": 0.015784045798299142
+      },
+      "rms_cap": {
+        "low": 0.023469837957749467,
+        "mid": 0.012484308409517489,
+        "high": 0.007940295326944328,
+        "all": 0.016167982981900378
+      },
+      "phase_resid": {
+        "rms_deg": 0.730969928337658,
+        "max_abs_deg": 1.9393408930168334,
+        "bands": {
+          "low": 1.0034157924495857,
+          "mid": 0.6867834303958292,
+          "high": 0.3175060074679315
+        },
+        "trend_deg_per_decade": 0.050064261842724535,
+        "ac1": 0.9674429771757799,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -4.4594641542977664e-07,
+      "L_est": null,
+      "f_cut": 2.5119,
+      "tail_slope": -0.07947435214641817,
+      "tail_is_candidate": true,
+      "attribution": [
+        "相位残差 0.73°（高/中/低=0.32/0.69/1.00°，趋势 +0.05°/decade，ac1=0.97）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "开尾/超窗",
+    "qgrade": "B"
+  },
+  {
+    "name": "MoO3-环氧化-1V",
+    "cond": "环氧化",
+    "pot": 1.0,
+    "file": "C:\\Users\\chiyu\\Desktop\\MoO3\\MoO3\\MoO3-环氧化-1V.xlsx",
+    "N": 61,
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "finite": true,
+    "freq_desc": true,
+    "zmod_err": 7.105427357601002e-15,
+    "phase_err": 0.0,
+    "n_nonmono_zmod": 8,
+    "Rs_hf": 9.417112810970826,
+    "Rs_hf_avg3": 9.484304424053185,
+    "zim_max": 12.25938494328863,
+    "f_peak": 50.119,
+    "peak_at_edge": false,
+    "tail_absratio": 0.07434815153712888,
+    "tail_frac": 0.25084004601478826,
+    "tail_still_rising": false,
+    "n_induct": 0,
+    "kk": {
+      "status": "ok",
+      "reason": "Lin-KK μ=0.98、M=10，中段相对残差 2.7% ≤ 5.0% → 数据自洽",
+      "mu": 0.9778901595015947,
+      "M": 10,
+      "rms_clean": {
+        "low": 0.02884306365123409,
+        "mid": 0.026743674895162137,
+        "high": 0.008094531579140047,
+        "all": 0.02328908859553394
+      },
+      "rms_cap": null,
+      "phase_resid": {
+        "rms_deg": 1.1725700916101023,
+        "max_abs_deg": 2.2813943198732716,
+        "bands": {
+          "low": 1.3901534548742682,
+          "mid": 1.4364535766528042,
+          "high": 0.31773582237458914
+        },
+        "trend_deg_per_decade": -0.2520330723453285,
+        "ac1": 0.9584153866630417,
+        "systematic": true,
+        "n": 61
+      },
+      "L_fit": -6.232229721476329e-07,
+      "L_est": null,
+      "f_cut": null,
+      "tail_slope": -0.0045332261964013566,
+      "tail_is_candidate": false,
+      "attribution": [
+        "相位残差 1.17°（高/中/低=0.32/1.44/1.39°，趋势 -0.25°/decade，ac1=0.96）：幅值中段残差已达标，但相位系统性偏离 → RC 链在幅值上互相补偿；引用相位相关结论（CPE 指数、扩散角、虚部形状）前须复核"
+      ]
+    },
+    "tail_cls": "半闭合",
+    "qgrade": "B"
+  }
+]

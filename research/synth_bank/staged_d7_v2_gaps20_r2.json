@@ -1,0 +1,5282 @@
+{
+ "meta": {
+  "script": "staged_d7_v2_shadow.py",
+  "generated": "2026-12-24 09:56:25",
+  "corpus": "gaps20",
+  "n": 20,
+  "wall_secs": 229.8,
+  "model": "AUTO_REAL",
+  "env": "BMDRT_D7_V2=1"
+ },
+ "results": {
+  "G03_p33": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G03_p33",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "rwp_w_chosen": 0.4105,
+   "bic_chosen": -1387.07,
+   "v2_chosen": "P-2arc-Win",
+   "v2_rwp_w": 0.4099,
+   "v2_bic": -1382.6,
+   "admissible": [
+    "P-arcRL",
+    "P-2arc-Win",
+    "P-2arc-LR",
+    "P-ads",
+    "P-3branch",
+    "P-arcRL-mix",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-4branch",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "rollback_nonL",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "ratio=1.00<1.8",
+     "L_identifiability_weak"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L",
+     "l_rollback",
+     "l_rollback_unverified",
+     "l_identifiability_weak"
+    ],
+    "chosen": "P-arcRL",
+    "v2_chosen": "P-2arc-Win",
+    "structure_unverified_L": true,
+    "l_rollback": true,
+    "l_rollback_unverified": true,
+    "model": "P-arcRL",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-2arc-LR",
+     "best_L_rwp_w": 0.4102,
+     "best_nonL_model": "P-2arc-Win",
+     "best_nonL_rwp_w": 0.4099,
+     "best_L_vs_best_nonL_ratio": 0.9994,
+     "best_L_vs_best_nonL_ratio_raw": 0.9993699012829499,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcRL",
+     "rel_se_L_max": 49.219,
+     "rel_se_R_max": 0.0088,
+     "rel_se_Qn_max": 0.216,
+     "rel_se_all_max": 49.219,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": true,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": {
+      "a": "L1",
+      "b": "Q2",
+      "rho": 0.9944
+     },
+     "l_sensitivity": 0.000124,
+     "l_sensitivity_detail": {
+      "all": 0.000124,
+      "high": 0.000323,
+      "weighted": 0.000625,
+      "fisher_high_frac": 0.1051
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "n2 贴上界 1（该支路近乎开路/失效）",
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：n2（区间不可靠）",
+      "参数强相关（L1↔Q2 ρ=0.9944）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcRL",
+     "best_admissible_model": "P-arcRL",
+     "admissible_model_count": 16,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 7,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3994,
+       "bic": -1379.31,
+       "hard": [
+        "R1 标准误 ±137%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 0.4105,
+       "bic": -1377.46,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.8605,
+       "bic": -1211.26,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 8.9843,
+       "bic": -643.7,
+       "hard": [
+        "R2 标准误 ±353260%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T15_bmdrt_adr",
+       "rwp_w": 12.504,
+       "bic": -563.05,
+       "hard": [
+        "Rs 偏差 -27.2% >25%"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 12.504,
+       "bic": -563.05,
+       "hard": [
+        "Rs 偏差 -27.2% >25%"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-RW",
+       "rwp_w": 51.7083,
+       "bic": -235.89,
+       "hard": [
+        "Rs 偏差 +37.3% >25%"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-2arc-Win",
+     "best_admissible": "P-2arc-Win",
+     "best_admissible_rwp_w": 0.4099,
+     "best_admissible_by_bic": "P-arcRL",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.3994,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "R1 标准误 ±137%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.026,
+      "delta": 0.0105,
+      "chosen_rwp_w": 0.4099,
+      "excluded_rwp_w": 0.3994
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -6.04,
+     "lf_phase_deg": -6.44,
+     "max_phase_deg": -2.5,
+     "min_phase_deg": -31.49,
+     "ft_hf_phase": -6.0,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-arcRL": {
+      "all": 0.151,
+      "low": 0.142,
+      "mid": 0.139,
+      "high": 0.172,
+      "gt_1k": 0.171
+     },
+     "P-2arc-LR": {
+      "all": 0.152,
+      "low": 0.141,
+      "mid": 0.141,
+      "high": 0.172,
+      "gt_1k": 0.172
+     },
+     "P-2arc-Win": {
+      "all": 0.15,
+      "low": 0.139,
+      "mid": 0.139,
+      "high": 0.169,
+      "gt_1k": 0.169
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 40.69,
+   "error": null
+  },
+  "G01_p18b": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G01_p18b",
+   "chosen": "N-nested1-W",
+   "state": "A",
+   "rwp_w_chosen": 0.3406,
+   "bic_chosen": -1447.03,
+   "v2_chosen": "N-nested1-W",
+   "v2_rwp_w": 0.3406,
+   "v2_bic": -1447.03,
+   "admissible": [
+    "N-nested1-W",
+    "N-nested2-R",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL-mix",
+    "T16_bmdrt_nested2",
+    "P-arcRL",
+    "V-K2-ZARC",
+    "P-par2-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "A",
+    "reported_state": "A",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "N-nested1-W",
+    "v2_chosen": "N-nested1-W",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "N-nested1-W",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.3405,
+     "best_nonL_model": "T16_bmdrt_nested2",
+     "best_nonL_rwp_w": 0.3405,
+     "best_L_vs_best_nonL_ratio": 1.0,
+     "best_L_vs_best_nonL_ratio_raw": 0.9999995186347614,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "N-nested1-W",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0009,
+     "rel_se_Qn_max": 0.0025,
+     "rel_se_all_max": 0.0043,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 11,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "N-nested1-W",
+     "best_admissible_model": "N-nested1-W",
+     "admissible_model_count": 16,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 7,
+     "excluded_candidates": [
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.3375,
+       "bic": -1430.03,
+       "hard": [
+        "R2 标准误 ±247%（该电阻不可辨识）",
+        "多弧 τ 间距 0.40 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Wo",
+       "rwp_w": 0.3406,
+       "bic": -1442.23,
+       "hard": [
+        "Rwo 标准误 ±90%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 0.3406,
+       "bic": -1442.23,
+       "hard": [
+        "Rws 标准误 ±429%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3618,
+       "bic": -1403.44,
+       "hard": [
+        "R1 标准误 ±70%（该电阻不可辨识）",
+        "R2 标准误 ±122%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 0.3905,
+       "bic": -1389.65,
+       "hard": [
+        "R2 标准误 ±75%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 6.7265,
+       "bic": -714.32,
+       "hard": [
+        "多起点不稳（最优起点占比 0.10）",
+        "R_ad 标准误 ±93753%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 7.2989,
+       "bic": -679.99,
+       "hard": [
+        "CPE 指数贴界"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "N-nested1-W",
+     "best_admissible": "T16_bmdrt_nested2",
+     "best_admissible_rwp_w": 0.3405,
+     "best_admissible_by_bic": "N-nested1-W",
+     "best_overall": "P-2arc-Win",
+     "best_overall_rwp_w": 0.3375,
+     "best_overall_excluded": "P-2arc-Win",
+     "excluded_reason": [
+      "R2 标准误 ±247%（该电阻不可辨识）",
+      "多弧 τ 间距 0.40 dec 重合退化"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.009,
+      "delta": 0.0031,
+      "chosen_rwp_w": 0.3406,
+      "excluded_rwp_w": 0.3375
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -1.45,
+     "lf_phase_deg": -10.7,
+     "max_phase_deg": -0.48,
+     "min_phase_deg": -62.46,
+     "ft_hf_phase": -1.5,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "N-nested1-W": {
+      "all": 0.13,
+      "low": 0.122,
+      "mid": 0.122,
+      "high": 0.145,
+      "gt_1k": 0.143
+     },
+     "P-arcRL-mix": {
+      "all": 0.13,
+      "low": 0.12,
+      "mid": 0.123,
+      "high": 0.146,
+      "gt_1k": 0.143
+     },
+     "T16_bmdrt_nested2": {
+      "all": 0.13,
+      "low": 0.12,
+      "mid": 0.123,
+      "high": 0.146,
+      "gt_1k": 0.143
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 45.89,
+   "error": null
+  },
+  "G04_p44a": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G04_p44a",
+   "chosen": "P-par2-W",
+   "state": "A",
+   "rwp_w_chosen": 0.4319,
+   "bic_chosen": -1374.63,
+   "v2_chosen": "P-par2-W",
+   "v2_rwp_w": 0.4319,
+   "v2_bic": -1374.63,
+   "admissible": [
+    "P-par2-W",
+    "P-2arc-Win",
+    "P-arcRL-mix",
+    "P-arcRL",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "P-4branch",
+    "P-arcRL1",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "A",
+    "reported_state": "A",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "P-par2-W",
+    "v2_chosen": "P-par2-W",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-par2-W",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 3.2523,
+     "best_nonL_model": "P-par2-W",
+     "best_nonL_rwp_w": 0.4319,
+     "best_L_vs_best_nonL_ratio": 0.1328,
+     "best_L_vs_best_nonL_ratio_raw": 0.1328076948742061,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-par2-W",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0039,
+     "rel_se_Qn_max": null,
+     "rel_se_all_max": 0.009,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": true,
+     "ill_conditioned": true,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "条件数 2.2e+11（参数尺度病态，CI 可能偏窄）",
+      "参数强相关（R2↔R1 ρ=1.0000）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-par2-W",
+     "best_admissible_model": "P-par2-W",
+     "admissible_model_count": 11,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 12,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4314,
+       "bic": -1360.53,
+       "hard": [
+        "弧尾外推（最慢过程峰位 1.58e-11 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 2.9227,
+       "bic": -903.3,
+       "hard": [
+        "弧尾外推（最慢过程峰位 1.81e-12 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 4.4254,
+       "bic": -802.07,
+       "hard": [
+        "CPE 指数贴界",
+        "弧尾外推（最慢过程峰位 6.82e-17 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 5.1926,
+       "bic": -772.67,
+       "hard": [
+        "CPE 指数贴界",
+        "弧尾外推（最慢过程峰位 0.027 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 5.1926,
+       "bic": -763.07,
+       "hard": [
+        "CPE 指数贴界",
+        "弧尾外推（最慢过程峰位 0.032 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 5.2388,
+       "bic": -760.9,
+       "hard": [
+        "CPE 指数贴界",
+        "Rs 标准误 ±164%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 9.2686,
+       "bic": -616.89,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "R1 标准误 ±22515%（该电阻不可辨识）",
+        "R2 标准误 ±71%（该电阻不可辨识）",
+        "R3 标准误 ±22504%（该电阻不可辨识）",
+        "弧尾外推（最慢过程峰位 0.0426 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 9.7104,
+       "bic": -624.74,
+       "hard": [
+        "多起点不稳（最优起点占比 0.10）",
+        "Rws 标准误 ±246%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 11.7675,
+       "bic": -573.05,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "R2 标准误 ±107%（该电阻不可辨识）",
+        "弧尾外推（最慢过程峰位 0.022 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K1-ZARC-W",
+       "rwp_w": 12.4423,
+       "bic": -569.06,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-par2-W",
+     "best_admissible": "P-par2-W",
+     "best_admissible_rwp_w": 0.4319,
+     "best_admissible_by_bic": "P-par2-W",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.4314,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "弧尾外推（最慢过程峰位 1.58e-11 Hz < f_min/2=0.05 Hz）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.001,
+      "delta": 0.0006,
+      "chosen_rwp_w": 0.4319,
+      "excluded_rwp_w": 0.4314
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -53.22,
+     "lf_phase_deg": -8.65,
+     "max_phase_deg": -4.97,
+     "min_phase_deg": -61.95,
+     "ft_hf_phase": -53.2,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-par2-W": {
+      "all": 0.163,
+      "low": 0.18,
+      "mid": 0.153,
+      "high": 0.152,
+      "gt_1k": 0.149
+     },
+     "P-arcRL-mix": {
+      "all": 1.313,
+      "low": 1.484,
+      "mid": 1.575,
+      "high": 0.681,
+      "gt_1k": 0.71
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 46.24,
+   "error": null
+  },
+  "G02_p32": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G02_p32",
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "rwp_w_chosen": 0.4448,
+   "bic_chosen": -1391.48,
+   "v2_chosen": "V-K1-RC",
+   "v2_rwp_w": 0.4448,
+   "v2_bic": -1391.48,
+   "admissible": [
+    "V-K1-RC",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 24,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "V-K1-RC",
+    "v2_chosen": "V-K1-RC",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "V-K1-RC",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL1",
+     "best_L_rwp_w": 0.4435,
+     "best_nonL_model": "T15_bmdrt_adr",
+     "best_nonL_rwp_w": 0.4409,
+     "best_L_vs_best_nonL_ratio": 0.9941,
+     "best_L_vs_best_nonL_ratio_raw": 0.9941084116022229,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 15,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped",
+      "T17_bmdrt_nested1: unconverged"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "V-K1-RC",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0009,
+     "rel_se_Qn_max": null,
+     "rel_se_all_max": 0.002,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": null,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "V-K1-RC",
+     "best_admissible_model": "V-K1-RC",
+     "admissible_model_count": 9,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 15,
+     "excluded_candidates": [
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.4332,
+       "bic": -1369.13,
+       "hard": [
+        "R2 标准误 ±99%（该电阻不可辨识）",
+        "R3 标准误 ±53%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-4branch",
+       "rwp_w": 0.4341,
+       "bic": -1368.6,
+       "hard": [
+        "R3 标准误 ±169%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4349,
+       "bic": -1368.15,
+       "hard": [
+        "R3 标准误 ±169%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4372,
+       "bic": -1357.28,
+       "hard": [
+        "R1 标准误 ±127%（该电阻不可辨识）",
+        "R2 标准误 ±1074%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.4376,
+       "bic": -1371.45,
+       "hard": [
+        "R1 标准误 ±125%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.438,
+       "bic": -1366.4,
+       "hard": [
+        "R2 标准误 ±56%（该电阻不可辨识）",
+        "多弧 τ 间距 0.36 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.4384,
+       "bic": -1366.21,
+       "hard": [
+        "R1 标准误 ±789%（该电阻不可辨识）",
+        "R2 标准误 ±2285%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.439,
+       "bic": -1380.28,
+       "hard": [
+        "R2 标准误 ±78%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 0.4393,
+       "bic": -1375.28,
+       "hard": [
+        "多起点不稳（最优起点占比 0.25）",
+        "R2 标准误 ±106%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-par2-W",
+       "rwp_w": 0.4393,
+       "bic": -1370.47,
+       "hard": [
+        "R3 标准误 ±60%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K1-RC",
+     "best_admissible": "T15_bmdrt_adr",
+     "best_admissible_rwp_w": 0.4409,
+     "best_admissible_by_bic": "V-K1-RC",
+     "best_overall": "P-3branch",
+     "best_overall_rwp_w": 0.4332,
+     "best_overall_excluded": "P-3branch",
+     "excluded_reason": [
+      "R2 标准误 ±99%（该电阻不可辨识）",
+      "R3 标准误 ±53%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.027,
+      "delta": 0.0116,
+      "chosen_rwp_w": 0.4448,
+      "excluded_rwp_w": 0.4332
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 3,
+     "pos_im_frac": 0.0492,
+     "hf_phase_deg": -0.36,
+     "lf_phase_deg": -0.33,
+     "max_phase_deg": 0.23,
+     "min_phase_deg": -32.47,
+     "ft_hf_phase": -0.4,
+     "loop_amp": 0.004,
+     "loop_pts": 2,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.2
+    },
+    "phase_resid": {
+     "V-K1-RC": {
+      "all": 0.168,
+      "low": 0.198,
+      "mid": 0.136,
+      "high": 0.162,
+      "gt_1k": 0.158
+     },
+     "P-arcRL1": {
+      "all": 0.169,
+      "low": 0.198,
+      "mid": 0.138,
+      "high": 0.163,
+      "gt_1k": 0.16
+     },
+     "T15_bmdrt_adr": {
+      "all": 0.164,
+      "low": 0.19,
+      "mid": 0.136,
+      "high": 0.162,
+      "gt_1k": 0.158
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 60.0,
+   "error": null
+  },
+  "G06_p39": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G06_p39",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "rwp_w_chosen": 0.4486,
+   "bic_chosen": -1374.98,
+   "v2_chosen": "P-arcLpar",
+   "v2_rwp_w": 0.4486,
+   "v2_bic": -1374.98,
+   "admissible": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-arcRL-mix",
+    "P-4branch",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L",
+    "inductive_evidence": true,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "inductive_evidence_present"
+    ],
+    "evidence_flags": [],
+    "chosen": "P-arcLpar",
+    "v2_chosen": "P-arcLpar",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-arcLpar",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.4485,
+     "best_nonL_model": "T17_bmdrt_nested1",
+     "best_nonL_rwp_w": 0.4486,
+     "best_L_vs_best_nonL_ratio": 1.0003,
+     "best_L_vs_best_nonL_ratio_raw": 1.0003254805701027,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcLpar",
+     "rel_se_L_max": 0.0056,
+     "rel_se_R_max": 0.0095,
+     "rel_se_Qn_max": 0.0066,
+     "rel_se_all_max": 0.0095,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 10,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.006625,
+     "l_sensitivity_detail": {
+      "all": 0.006625,
+      "high": 0.0,
+      "weighted": 0.001372,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcLpar",
+     "best_admissible_model": "P-arcLpar",
+     "admissible_model_count": 12,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 11,
+     "excluded_candidates": [
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.4409,
+       "bic": -1364.82,
+       "hard": [
+        "R1 标准误 ±181%（该电阻不可辨识）",
+        "R2 标准误 ±57%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4409,
+       "bic": -1364.82,
+       "hard": [
+        "R1 标准误 ±186%（该电阻不可辨识）",
+        "R2 标准误 ±59%（该电阻不可辨识）",
+        "R3 标准误 ±196%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.4447,
+       "bic": -1362.7,
+       "hard": [
+        "Rs 偏差 -100.0% >25%",
+        "CPE 指数贴界",
+        "多起点不稳（最优起点占比 0.25）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 2.3794,
+       "bic": -943.87,
+       "hard": [
+        "多弧 τ 间距 0.04 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 6.4133,
+       "bic": -716.35,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 6.7389,
+       "bic": -699.46,
+       "hard": [
+        "R2 标准误 ±91%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 8.916,
+       "bic": -631.16,
+       "hard": [
+        "R1 标准误 ±122%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 8.916,
+       "bic": -640.76,
+       "hard": [
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R2 标准误 ±121%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 8.916,
+       "bic": -626.35,
+       "hard": [
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R2 标准误 ±123%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 8.9161,
+       "bic": -640.76,
+       "hard": [
+        "R1 标准误 ±357%（该电阻不可辨识）",
+        "R2 标准误 ±67%（该电阻不可辨识）",
+        "多弧 τ 间距 0.41 dec 重合退化"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-arcLpar",
+     "best_admissible": "P-arcRL-mix",
+     "best_admissible_rwp_w": 0.4485,
+     "best_admissible_by_bic": "P-arcLpar",
+     "best_overall": "P-ads",
+     "best_overall_rwp_w": 0.4409,
+     "best_overall_excluded": "P-ads",
+     "excluded_reason": [
+      "R1 标准误 ±186%（该电阻不可辨识）",
+      "R2 标准误 ±59%（该电阻不可辨识）",
+      "R3 标准误 ±196%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.018,
+      "delta": 0.0077,
+      "chosen_rwp_w": 0.4486,
+      "excluded_rwp_w": 0.4409
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 16,
+     "pos_im_frac": 0.2623,
+     "hf_phase_deg": -1.06,
+     "lf_phase_deg": 0.68,
+     "max_phase_deg": 2.89,
+     "min_phase_deg": -53.41,
+     "ft_hf_phase": -1.1,
+     "loop_amp": 0.0422,
+     "loop_pts": 14,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.87
+    },
+    "phase_resid": {
+     "P-arcLpar": {
+      "all": 0.179,
+      "low": 0.148,
+      "mid": 0.203,
+      "high": 0.183,
+      "gt_1k": 0.198
+     },
+     "P-arcRL-mix": {
+      "all": 0.179,
+      "low": 0.147,
+      "mid": 0.203,
+      "high": 0.183,
+      "gt_1k": 0.198
+     },
+     "T17_bmdrt_nested1": {
+      "all": 0.179,
+      "low": 0.148,
+      "mid": 0.203,
+      "high": 0.183,
+      "gt_1k": 0.198
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 80.96,
+   "error": null
+  },
+  "G07_p40": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G07_p40",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "rwp_w_chosen": 0.3861,
+   "bic_chosen": -1411.63,
+   "v2_chosen": "T17_bmdrt_nested1",
+   "v2_rwp_w": 0.3861,
+   "v2_bic": -1411.63,
+   "admissible": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "V-K2-ZARC",
+    "P-arcRL",
+    "P-2arc-Win",
+    "P-3arcRL",
+    "P-par2-W",
+    "P-4branch",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "T17_bmdrt_nested1",
+    "v2_chosen": "T17_bmdrt_nested1",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "T17_bmdrt_nested1",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcLpar",
+     "best_L_rwp_w": 0.3861,
+     "best_nonL_model": "T17_bmdrt_nested1",
+     "best_nonL_rwp_w": 0.3861,
+     "best_L_vs_best_nonL_ratio": 1.0,
+     "best_L_vs_best_nonL_ratio_raw": 0.9999999999999979,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "T17_bmdrt_nested1",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0159,
+     "rel_se_Qn_max": 0.0036,
+     "rel_se_all_max": 0.0183,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 10,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "T17_bmdrt_nested1",
+     "best_admissible_model": "P-arcLpar",
+     "admissible_model_count": 15,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 8,
+     "excluded_candidates": [
+      {
+       "model": "P-ads",
+       "rwp_w": 0.3831,
+       "bic": -1399.11,
+       "hard": [
+        "R1 标准误 ±89%（该电阻不可辨识）",
+        "多弧 τ 间距 0.20 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.3831,
+       "bic": -1399.11,
+       "hard": [
+        "R1 标准误 ±89%（该电阻不可辨识）",
+        "多弧 τ 间距 0.04 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.3848,
+       "bic": -1398.02,
+       "hard": [
+        "CPE 指数贴界"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 1.4452,
+       "bic": -1075.13,
+       "hard": [
+        "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 1.841,
+       "bic": -1011.27,
+       "hard": [
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R2 标准误 ±345%（该电阻不可辨识）",
+        "R3 标准误 ±185%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 2.0537,
+       "bic": -1003.81,
+       "hard": [
+        "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 2.4113,
+       "bic": -959.83,
+       "hard": [
+        "多弧 τ 间距 0.22 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 2.4113,
+       "bic": -950.23,
+       "hard": [
+        "多弧 τ 间距 0.27 dec 重合退化"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "T17_bmdrt_nested1",
+     "best_admissible": "T17_bmdrt_nested1",
+     "best_admissible_rwp_w": 0.3861,
+     "best_admissible_by_bic": "P-arcLpar",
+     "best_overall": "T16_bmdrt_nested2",
+     "best_overall_rwp_w": 0.3831,
+     "best_overall_excluded": "T16_bmdrt_nested2",
+     "excluded_reason": [
+      "R1 标准误 ±89%（该电阻不可辨识）",
+      "多弧 τ 间距 0.04 dec 重合退化"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.008,
+      "delta": 0.003,
+      "chosen_rwp_w": 0.3861,
+      "excluded_rwp_w": 0.3831
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -0.82,
+     "lf_phase_deg": -3.09,
+     "max_phase_deg": -0.29,
+     "min_phase_deg": -63.47,
+     "ft_hf_phase": -0.8,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "T17_bmdrt_nested1": {
+      "all": 0.152,
+      "low": 0.158,
+      "mid": 0.146,
+      "high": 0.153,
+      "gt_1k": 0.151
+     },
+     "P-arcLpar": {
+      "all": 0.152,
+      "low": 0.158,
+      "mid": 0.146,
+      "high": 0.153,
+      "gt_1k": 0.151
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 42.86,
+   "error": null
+  },
+  "G09_p41": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G09_p41",
+   "chosen": "P-arcRL-mix",
+   "state": "B",
+   "rwp_w_chosen": 0.3698,
+   "bic_chosen": -1407.69,
+   "v2_chosen": "P-arcRL-mix",
+   "v2_rwp_w": 0.3698,
+   "v2_bic": -1407.69,
+   "admissible": [
+    "P-arcRL-mix",
+    "P-2arc-LR",
+    "P-arcRL",
+    "P-4branch",
+    "P-ads",
+    "N-nested2-R",
+    "P-par2-W",
+    "P-2arc-Win",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-arcRL1",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L_downgraded",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "ratio=9.50>=1.8",
+     "L_identifiability_weak"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L",
+     "l_identifiability_weak"
+    ],
+    "chosen": "P-arcRL-mix",
+    "v2_chosen": "P-arcRL-mix",
+    "structure_unverified_L": true,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-arcRL-mix",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.3698,
+     "best_nonL_model": "P-2arc-Win",
+     "best_nonL_rwp_w": 3.5127,
+     "best_L_vs_best_nonL_ratio": 9.4978,
+     "best_L_vs_best_nonL_ratio_raw": 9.497798875590796,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcRL-mix",
+     "rel_se_L_max": 0.0119,
+     "rel_se_R_max": 0.0736,
+     "rel_se_Qn_max": 0.0355,
+     "rel_se_all_max": 0.0736,
+     "frac_best_observed": 0.25,
+     "frac_best_class": "unstable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": true,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.002691,
+     "l_sensitivity_detail": {
+      "all": 0.002691,
+      "high": 3e-06,
+      "weighted": 0.023284,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcRL-mix",
+     "best_admissible_model": "P-arcRL-mix",
+     "admissible_model_count": 18,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 5,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 2.2184,
+       "bic": -960.97,
+       "hard": [
+        "R1 标准误 ±245%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 2.76,
+       "bic": -917.28,
+       "hard": [
+        "R2 标准误 ±143906%（该电阻不可辨识）",
+        "R3 标准误 ±52%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 3.5068,
+       "bic": -854.03,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "R3 标准误 ±347%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 3.5206,
+       "bic": -867.49,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-RW",
+       "rwp_w": 37.5309,
+       "bic": -314.08,
+       "hard": [
+        "Rs 偏差 +25.1% >25%"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-arcRL-mix",
+     "best_admissible": "P-arcRL-mix",
+     "best_admissible_rwp_w": 0.3698,
+     "best_admissible_by_bic": "P-arcRL-mix",
+     "best_overall": "P-arcRL-mix",
+     "best_overall_rwp_w": 0.3698,
+     "best_overall_excluded": null,
+     "excluded_reason": [],
+     "gap_to_best_excluded": null,
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -1.69,
+     "lf_phase_deg": -2.7,
+     "max_phase_deg": -0.49,
+     "min_phase_deg": -26.09,
+     "ft_hf_phase": -1.7,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-arcRL-mix": {
+      "all": 0.152,
+      "low": 0.182,
+      "mid": 0.122,
+      "high": 0.146,
+      "gt_1k": 0.142
+     },
+     "P-2arc-Win": {
+      "all": 1.407,
+      "low": 0.414,
+      "mid": 2.383,
+      "high": 0.423,
+      "gt_1k": 0.436
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 39.76,
+   "error": null
+  },
+  "G08_p25": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G08_p25",
+   "chosen": "P-arcRL1",
+   "state": "A",
+   "rwp_w_chosen": 0.3999,
+   "bic_chosen": -1407.85,
+   "v2_chosen": "P-arcRL1",
+   "v2_rwp_w": 0.3999,
+   "v2_bic": -1407.85,
+   "admissible": [
+    "P-arcRL1",
+    "P-4branch",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L",
+    "inductive_evidence": true,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "A",
+    "reported_state": "A",
+    "state_subreason": [
+     "inductive_evidence_present",
+     "L_identifiability_weak"
+    ],
+    "evidence_flags": [
+     "l_identifiability_weak"
+    ],
+    "chosen": "P-arcRL1",
+    "v2_chosen": "P-arcRL1",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-arcRL1",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcRL1",
+     "best_L_rwp_w": 0.3999,
+     "best_nonL_model": "T15_bmdrt_adr",
+     "best_nonL_rwp_w": 27.0352,
+     "best_L_vs_best_nonL_ratio": 67.6061,
+     "best_L_vs_best_nonL_ratio_raw": 67.60607777847274,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcRL1",
+     "rel_se_L_max": 0.0011,
+     "rel_se_R_max": 0.0007,
+     "rel_se_Qn_max": 0.0017,
+     "rel_se_all_max": 0.0017,
+     "frac_best_observed": 0.25,
+     "frac_best_class": "unstable",
+     "n_starts_run": 4,
+     "n_starts_planned": 11,
+     "early_stopped": true,
+     "multi_start_unstable": true,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.011243,
+     "l_sensitivity_detail": {
+      "all": 0.011243,
+      "high": 0.0,
+      "weighted": 0.000671,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcRL1",
+     "best_admissible_model": "P-arcRL1",
+     "admissible_model_count": 9,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 14,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3945,
+       "bic": -1382.33,
+       "hard": [
+        "R1 标准误 ±377%（该电阻不可辨识）",
+        "R2 标准误 ±162%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.3968,
+       "bic": -1395.33,
+       "hard": [
+        "R1 标准误 ±159%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.3968,
+       "bic": -1390.53,
+       "hard": [
+        "R1 标准误 ±8085%（该电阻不可辨识）",
+        "R3 标准误 ±166%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.3976,
+       "bic": -1390.02,
+       "hard": [
+        "R2 标准误 ±7590%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.3976,
+       "bic": -1390.02,
+       "hard": [
+        "Rs 偏差 -68.5% >25%",
+        "Rs 标准误 ±577%（该电阻不可辨识）",
+        "R1 标准误 ±266%（该电阻不可辨识）",
+        "R_ad 标准误 ±4805%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.3999,
+       "bic": -1388.62,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.3999,
+       "bic": -1403.03,
+       "hard": [
+        "R2 标准误 ±7282%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 0.3999,
+       "bic": -1403.02,
+       "hard": [
+        "R_ad 标准误 ±4635%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 26.3984,
+       "bic": -366.3,
+       "hard": [
+        "R1 标准误 ±319%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 26.9983,
+       "bic": -370.43,
+       "hard": [
+        "R1 标准误 ±1027%（该电阻不可辨识）",
+        "R2 标准误 ±91%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-arcRL1",
+     "best_admissible": "P-arcRL1",
+     "best_admissible_rwp_w": 0.3999,
+     "best_admissible_by_bic": "P-arcRL1",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.3945,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "R1 标准误 ±377%（该电阻不可辨识）",
+      "R2 标准误 ±162%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.014,
+      "delta": 0.0054,
+      "chosen_rwp_w": 0.3999,
+      "excluded_rwp_w": 0.3945
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 20,
+     "pos_im_frac": 0.3279,
+     "hf_phase_deg": -1.76,
+     "lf_phase_deg": 3.64,
+     "max_phase_deg": 21.04,
+     "min_phase_deg": -75.1,
+     "ft_hf_phase": -1.8,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 1.0
+    },
+    "phase_resid": {
+     "P-arcRL1": {
+      "all": 0.167,
+      "low": 0.15,
+      "mid": 0.144,
+      "high": 0.202,
+      "gt_1k": 0.197
+     },
+     "T15_bmdrt_adr": {
+      "all": 12.993,
+      "low": 16.314,
+      "mid": 15.239,
+      "high": 1.784,
+      "gt_1k": 1.826
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 61.03,
+   "error": null
+  },
+  "G10_p45a": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G10_p45a",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "rwp_w_chosen": 0.3831,
+   "bic_chosen": -1413.49,
+   "v2_chosen": "P-arcLpar",
+   "v2_rwp_w": 0.3831,
+   "v2_bic": -1413.49,
+   "admissible": [
+    "P-arcLpar",
+    "P-2arc-Win",
+    "P-arcRL",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-4branch",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "T15_bmdrt_adr",
+    "P-3arcRL",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L_downgraded",
+    "inductive_evidence": false,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "l_advantage_invalid"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L"
+    ],
+    "chosen": "P-arcLpar",
+    "v2_chosen": "P-arcLpar",
+    "structure_unverified_L": true,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-arcLpar",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcLpar",
+     "best_L_rwp_w": 0.3831,
+     "best_nonL_model": "P-2arc-Win",
+     "best_nonL_rwp_w": 0.8994,
+     "best_L_vs_best_nonL_ratio": 2.3474,
+     "best_L_vs_best_nonL_ratio_raw": 2.347407508226418,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcLpar",
+     "rel_se_L_max": 0.0196,
+     "rel_se_R_max": 0.043,
+     "rel_se_Qn_max": 0.0066,
+     "rel_se_all_max": 0.043,
+     "frac_best_observed": 0.5,
+     "frac_best_class": "weak",
+     "n_starts_run": 4,
+     "n_starts_planned": 10,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.001627,
+     "l_sensitivity_detail": {
+      "all": 0.001627,
+      "high": 0.0,
+      "weighted": 0.00059,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcLpar",
+     "best_admissible_model": "P-arcLpar",
+     "admissible_model_count": 14,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 9,
+     "excluded_candidates": [
+      {
+       "model": "P-ads",
+       "rwp_w": 0.3816,
+       "bic": -1400.08,
+       "hard": [
+        "R1 标准误 ±554%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 0.3831,
+       "bic": -1413.49,
+       "hard": [
+        "多起点不稳（最优起点占比 0.25）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.8863,
+       "bic": -1194.43,
+       "hard": [
+        "R2 标准误 ±124%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.9598,
+       "bic": -1184.6,
+       "hard": [
+        "多弧 τ 间距 0.25 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 1.1572,
+       "bic": -1138.97,
+       "hard": [
+        "多弧 τ 间距 0.12 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 1.1572,
+       "bic": -1129.37,
+       "hard": [
+        "多弧 τ 间距 0.50 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 1.1572,
+       "bic": -1129.36,
+       "hard": [
+        "多弧 τ 间距 0.12 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 1.9116,
+       "bic": -1006.89,
+       "hard": [
+        "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": null,
+       "bic": null,
+       "hard": [
+        "C4 剪枝：V-K2-ZARC 的 max_corr=0.9961≥0.995 已共线，K3 不再单独拟合"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-arcLpar",
+     "best_admissible": "P-arcLpar",
+     "best_admissible_rwp_w": 0.3831,
+     "best_admissible_by_bic": "P-arcLpar",
+     "best_overall": "P-ads",
+     "best_overall_rwp_w": 0.3816,
+     "best_overall_excluded": "P-ads",
+     "excluded_reason": [
+      "R1 标准误 ±554%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.004,
+      "delta": 0.0016,
+      "chosen_rwp_w": 0.3831,
+      "excluded_rwp_w": 0.3816
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 1,
+     "pos_im_frac": 0.0164,
+     "hf_phase_deg": -0.48,
+     "lf_phase_deg": -5.68,
+     "max_phase_deg": 0.08,
+     "min_phase_deg": -60.88,
+     "ft_hf_phase": -0.5,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 1,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-arcLpar": {
+      "all": 0.155,
+      "low": 0.163,
+      "mid": 0.141,
+      "high": 0.158,
+      "gt_1k": 0.16
+     },
+     "P-2arc-Win": {
+      "all": 0.365,
+      "low": 0.534,
+      "mid": 0.283,
+      "high": 0.162,
+      "gt_1k": 0.163
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 52.55,
+   "error": null
+  },
+  "G05_p44b": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G05_p44b",
+   "chosen": "P-3branch",
+   "state": "A",
+   "rwp_w_chosen": 0.4001,
+   "bic_chosen": -1388.49,
+   "v2_chosen": "P-3branch",
+   "v2_rwp_w": 0.4001,
+   "v2_bic": -1388.49,
+   "admissible": [
+    "P-3branch",
+    "T15_bmdrt_adr"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L",
+    "inductive_evidence": true,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "A",
+    "reported_state": "A",
+    "state_subreason": [
+     "inductive_evidence_present"
+    ],
+    "evidence_flags": [],
+    "chosen": "P-3branch",
+    "v2_chosen": "P-3branch",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-3branch",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-3branch",
+     "best_L_rwp_w": 0.4001,
+     "best_nonL_model": "T15_bmdrt_adr",
+     "best_nonL_rwp_w": 3.3907,
+     "best_L_vs_best_nonL_ratio": 8.4742,
+     "best_L_vs_best_nonL_ratio_raw": 8.474208463595149,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": false,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "L_incomplete",
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "P-2arc-LR: unconverged",
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-3branch",
+     "rel_se_L_max": 0.0013,
+     "rel_se_R_max": 0.4863,
+     "rel_se_Qn_max": 0.0879,
+     "rel_se_all_max": 0.4863,
+     "frac_best_observed": 0.75,
+     "frac_best_class": "weak",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.015843,
+     "l_sensitivity_detail": {
+      "all": 0.015843,
+      "high": 1.6e-05,
+      "weighted": 0.275743,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "n1 贴上界 1（该支路近乎开路/失效）",
+      "CPE 指数接近理想电容（n=0.9993≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "R3 标准误 ±49%",
+      "95% CI 越界：n1/n2（区间不可靠）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-3branch",
+     "best_admissible_model": "P-3branch",
+     "admissible_model_count": 2,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 21,
+     "excluded_candidates": [
+      {
+       "model": "P-4branch",
+       "rwp_w": 0.4018,
+       "bic": -1387.45,
+       "hard": [
+        "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R3 标准误 ±150%（该电阻不可辨识）",
+        "R4 标准误 ±2699%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 2.4577,
+       "bic": -945.57,
+       "hard": [
+        "CPE 指数贴界",
+        "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+        "Rs 标准误 ±127%（该电阻不可辨识）",
+        "R1 标准误 ±79%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 2.4577,
+       "bic": -945.57,
+       "hard": [
+        "Rs 偏差 -63.7% >25%",
+        "CPE 指数贴界",
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "多起点不稳（最优起点占比 0.25）",
+        "Rs 标准误 ±127%（该电阻不可辨识）",
+        "R1 标准误 ±79%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 3.1767,
+       "bic": -882.97,
+       "hard": [
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 3.3803,
+       "bic": -882.22,
+       "hard": [
+        "R1 标准误 ±118%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 3.3803,
+       "bic": -882.22,
+       "hard": [
+        "R1 标准误 ±118%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 40.8851,
+       "bic": -264.37,
+       "hard": [
+        "Rs 偏差 -26.5% >25%",
+        "CPE 指数贴界",
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "Rs 标准误 ±152%（该电阻不可辨识）",
+        "R1 标准误 ±65%（该电阻不可辨识）",
+        "R2 标准误 ±784309%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL1",
+       "rwp_w": 46.6101,
+       "bic": -246.8,
+       "hard": [
+        "Rs 偏差 +34.6% >25%",
+        "CPE 指数贴界",
+        "R1 标准误 ±115%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 46.6164,
+       "bic": -217.94,
+       "hard": [
+        "Rs 偏差 +34.6% >25%",
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）",
+        "R3 标准误 ±140%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 54.0504,
+       "bic": -191.45,
+       "hard": [
+        "优化未收敛（status=0 nfev=1440：The maximum number of function evaluations is exceeded.）｜起点未收敛 8/8",
+        "Rs 偏差 +81.3% >25%",
+        "Rs 标准误 ±396225%（该电阻不可辨识）",
+        "R1 标准误 ±25773%（该电阻不可辨识）",
+        "R2 标准误 ±326%（该电阻不可辨识）",
+        "多弧 τ 间距 0.00 dec 重合退化"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-3branch",
+     "best_admissible": "P-3branch",
+     "best_admissible_rwp_w": 0.4001,
+     "best_admissible_by_bic": "P-3branch",
+     "best_overall": "P-3branch",
+     "best_overall_rwp_w": 0.4001,
+     "best_overall_excluded": null,
+     "excluded_reason": [],
+     "gap_to_best_excluded": null,
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 26,
+     "pos_im_frac": 0.4262,
+     "hf_phase_deg": -42.32,
+     "lf_phase_deg": 41.67,
+     "max_phase_deg": 50.26,
+     "min_phase_deg": -48.54,
+     "ft_hf_phase": -42.3,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 1.0
+    },
+    "phase_resid": {
+     "P-3branch": {
+      "all": 0.139,
+      "low": 0.118,
+      "mid": 0.116,
+      "high": 0.177,
+      "gt_1k": 0.173
+     },
+     "T15_bmdrt_adr": {
+      "all": 1.178,
+      "low": 0.985,
+      "mid": 1.611,
+      "high": 0.785,
+      "gt_1k": 0.774
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 126.51,
+   "error": null
+  },
+  "G11_p45d": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G11_p45d",
+   "chosen": "P-2arc-Win",
+   "state": "A",
+   "rwp_w_chosen": 0.4101,
+   "bic_chosen": -1382.49,
+   "v2_chosen": "P-2arc-Win",
+   "v2_rwp_w": 0.4101,
+   "v2_bic": -1382.49,
+   "admissible": [
+    "P-2arc-Win",
+    "P-par2-W",
+    "N-nested1-Wo",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "P-arcLpar",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 21,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "A",
+    "v2_fit_state": "A",
+    "evidence_ceiling": "A",
+    "reported_state": "A",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "P-2arc-Win",
+    "v2_chosen": "P-2arc-Win",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-2arc-Win",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL1",
+     "best_L_rwp_w": 19.6575,
+     "best_nonL_model": "P-2arc-Win",
+     "best_nonL_rwp_w": 0.4101,
+     "best_L_vs_best_nonL_ratio": 0.0209,
+     "best_L_vs_best_nonL_ratio_raw": 0.020861518464049773,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 12,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-2arc-Win",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0094,
+     "rel_se_Qn_max": 0.0331,
+     "rel_se_all_max": 0.1369,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": true,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "参数强相关（sigma1↔sigma2 ρ=0.9985）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-2arc-Win",
+     "best_admissible_model": "P-2arc-Win",
+     "admissible_model_count": 8,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 13,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.5012,
+       "bic": -1323.91,
+       "hard": [
+        "弧尾外推（最慢过程峰位 0.000373 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 5.3935,
+       "bic": -753.8,
+       "hard": [
+        "CPE 指数贴界",
+        "R2 标准误 ±211%（该电阻不可辨识）",
+        "R3 标准误 ±150338%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 6.1658,
+       "bic": -721.15,
+       "hard": [
+        "R3 标准误 ±55%（该电阻不可辨识）",
+        "弧尾外推（最慢过程峰位 1.39e-12 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 6.2766,
+       "bic": -716.8,
+       "hard": [
+        "R3 标准误 ±85%（该电阻不可辨识）",
+        "弧尾外推（最慢过程峰位 3.18e-13 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 6.3822,
+       "bic": -722.34,
+       "hard": [
+        "R2 标准误 ±120025%（该电阻不可辨识）",
+        "弧尾外推（最慢过程峰位 2.87e-14 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 6.3822,
+       "bic": -712.73,
+       "hard": [
+        "弧尾外推（最慢过程峰位 2.86e-14 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 8.3924,
+       "bic": -650.72,
+       "hard": [
+        "弧尾外推（最慢过程峰位 0.0473 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 9.2719,
+       "bic": -621.6,
+       "hard": [
+        "弧尾外推（最慢过程峰位 0.0436 Hz < f_min/2=0.05 Hz）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 13.2725,
+       "bic": -548.49,
+       "hard": [
+        "Rws 标准误 ±158%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T15_bmdrt_adr",
+       "rwp_w": 20.3899,
+       "bic": -443.73,
+       "hard": [
+        "Rs 偏差 -80.2% >25%",
+        "Rs 标准误 ±52%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-2arc-Win",
+     "best_admissible": "P-2arc-Win",
+     "best_admissible_rwp_w": 0.4101,
+     "best_admissible_by_bic": "P-2arc-Win",
+     "best_overall": "P-2arc-Win",
+     "best_overall_rwp_w": 0.4101,
+     "best_overall_excluded": null,
+     "excluded_reason": [],
+     "gap_to_best_excluded": null,
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -20.94,
+     "lf_phase_deg": -27.29,
+     "max_phase_deg": -7.96,
+     "min_phase_deg": -46.48,
+     "ft_hf_phase": -20.9,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-2arc-Win": {
+      "all": 0.169,
+      "low": 0.192,
+      "mid": 0.173,
+      "high": 0.136,
+      "gt_1k": 0.135
+     },
+     "P-arcRL1": {
+      "all": 8.96,
+      "low": 9.034,
+      "mid": 5.162,
+      "high": 11.511,
+      "gt_1k": 11.26
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 47.12,
+   "error": null
+  },
+  "G12_p28_1": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G12_p28_1",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "rwp_w_chosen": 0.4514,
+   "bic_chosen": -1383.07,
+   "v2_chosen": "V-K1-ZARC",
+   "v2_rwp_w": 0.4514,
+   "v2_bic": -1383.07,
+   "admissible": [
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "T17_bmdrt_nested1",
+    "V-K2-ZARC",
+    "P-arcRL",
+    "P-3branch",
+    "P-3arcRL",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "V-K1-ZARC",
+    "v2_chosen": "V-K1-ZARC",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "V-K1-ZARC",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-3branch",
+     "best_L_rwp_w": 0.4466,
+     "best_nonL_model": "V-K2-ZARC",
+     "best_nonL_rwp_w": 0.4492,
+     "best_L_vs_best_nonL_ratio": 1.0058,
+     "best_L_vs_best_nonL_ratio_raw": 1.005830033264944,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "T15_bmdrt_adr: unconverged"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "V-K1-ZARC",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0009,
+     "rel_se_Qn_max": 0.0025,
+     "rel_se_all_max": 0.0025,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": null,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "V-K1-ZARC",
+     "best_admissible_model": "V-K1-ZARC",
+     "admissible_model_count": 12,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 11,
+     "excluded_candidates": [
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4441,
+       "bic": -1363.06,
+       "hard": [
+        "R1 标准误 ±123%（该电阻不可辨识）",
+        "R3 标准误 ±193%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 0.446,
+       "bic": -1357.19,
+       "hard": [
+        "R1 标准误 ±174%（该电阻不可辨识）",
+        "R2 标准误 ±435%（该电阻不可辨识）",
+        "R3 标准误 ±371%（该电阻不可辨识）",
+        "多弧 τ 间距 0.43 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.4465,
+       "bic": -1361.72,
+       "hard": [
+        "R1 标准误 ±181%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 0.4483,
+       "bic": -1370.33,
+       "hard": [
+        "R1 标准误 ±128%（该电阻不可辨识）",
+        "多弧 τ 间距 0.36 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.4483,
+       "bic": -1360.73,
+       "hard": [
+        "R1 标准误 ±129%（该电阻不可辨识）",
+        "多弧 τ 间距 0.37 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.4491,
+       "bic": -1374.7,
+       "hard": [
+        "R2 标准误 ±127%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.4493,
+       "bic": -1360.2,
+       "hard": [
+        "R1 标准误 ±1136%（该电阻不可辨识）",
+        "多弧 τ 间距 0.45 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.4497,
+       "bic": -1359.99,
+       "hard": [
+        "R1 标准误 ±665%（该电阻不可辨识）",
+        "多弧 τ 间距 0.37 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Wo",
+       "rwp_w": 0.4499,
+       "bic": -1374.32,
+       "hard": [
+        "Rwo 标准误 ±89%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 0.4505,
+       "bic": -1373.96,
+       "hard": [
+        "R1 标准误 ±345%（该电阻不可辨识）",
+        "Rws 标准误 ±221%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K1-ZARC",
+     "best_admissible": "P-3branch",
+     "best_admissible_rwp_w": 0.4466,
+     "best_admissible_by_bic": "V-K1-ZARC",
+     "best_overall": "P-ads",
+     "best_overall_rwp_w": 0.4441,
+     "best_overall_excluded": "P-ads",
+     "excluded_reason": [
+      "R1 标准误 ±123%（该电阻不可辨识）",
+      "R3 标准误 ±193%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.017,
+      "delta": 0.0074,
+      "chosen_rwp_w": 0.4514,
+      "excluded_rwp_w": 0.4441
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -0.8,
+     "lf_phase_deg": -5.85,
+     "max_phase_deg": -0.11,
+     "min_phase_deg": -64.68,
+     "ft_hf_phase": -0.8,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "V-K1-ZARC": {
+      "all": 0.2,
+      "low": 0.153,
+      "mid": 0.225,
+      "high": 0.215,
+      "gt_1k": 0.211
+     },
+     "P-3branch": {
+      "all": 0.199,
+      "low": 0.152,
+      "mid": 0.225,
+      "high": 0.215,
+      "gt_1k": 0.212
+     },
+     "V-K2-ZARC": {
+      "all": 0.198,
+      "low": 0.146,
+      "mid": 0.226,
+      "high": 0.215,
+      "gt_1k": 0.211
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 67.32,
+   "error": null
+  },
+  "G14_p28_3": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G14_p28_3",
+   "chosen": "P-arcRL-mix",
+   "state": "B",
+   "rwp_w_chosen": 0.3998,
+   "bic_chosen": -1388.66,
+   "v2_chosen": "V-K2-ZARC",
+   "v2_rwp_w": 0.5963,
+   "v2_bic": -1300.77,
+   "admissible": [
+    "P-arcRL-mix",
+    "P-3branch",
+    "N-nested2-R",
+    "P-ads",
+    "V-K2-ZARC",
+    "P-2arc-LR",
+    "T16_bmdrt_nested2",
+    "P-arcRL",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-4branch",
+    "P-arcRL1",
+    "P-arcLpar",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "rollback_nonL",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "ratio=1.46<1.8",
+     "L_identifiability_weak"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L",
+     "l_rollback",
+     "l_rollback_unverified",
+     "l_identifiability_weak"
+    ],
+    "chosen": "P-arcRL-mix",
+    "v2_chosen": "V-K2-ZARC",
+    "structure_unverified_L": true,
+    "l_rollback": true,
+    "l_rollback_unverified": true,
+    "model": "P-arcRL-mix",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.3998,
+     "best_nonL_model": "N-nested2-R",
+     "best_nonL_rwp_w": 0.5834,
+     "best_L_vs_best_nonL_ratio": 1.459,
+     "best_L_vs_best_nonL_ratio_raw": 1.458955478009304,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcRL-mix",
+     "rel_se_L_max": 0.1674,
+     "rel_se_R_max": 0.1203,
+     "rel_se_Qn_max": 0.0216,
+     "rel_se_all_max": 0.1674,
+     "frac_best_observed": 0.25,
+     "frac_best_class": "unstable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": true,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.001105,
+     "l_sensitivity_detail": {
+      "all": 0.001105,
+      "high": 2.1e-05,
+      "weighted": 0.000999,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcRL-mix",
+     "best_admissible_model": "P-arcRL-mix",
+     "admissible_model_count": 19,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 4,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4131,
+       "bic": -1371.09,
+       "hard": [
+        "R3 标准误 ±93%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 0.4133,
+       "bic": -1375.77,
+       "hard": [
+        "R1 标准误 ±74%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 9.2046,
+       "bic": -637.79,
+       "hard": [
+        "多起点不稳（最优起点占比 0.10）",
+        "R_ad 标准误 ±16983%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Wo",
+       "rwp_w": 10.8769,
+       "bic": -597.06,
+       "hard": [
+        "Rwo 标准误 ±93%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K2-ZARC",
+     "best_admissible": "P-arcRL-mix",
+     "best_admissible_rwp_w": 0.3998,
+     "best_admissible_by_bic": "P-arcRL-mix",
+     "best_overall": "P-arcRL-mix",
+     "best_overall_rwp_w": 0.3998,
+     "best_overall_excluded": null,
+     "excluded_reason": [],
+     "gap_to_best_excluded": null,
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -12.32,
+     "lf_phase_deg": -2.09,
+     "max_phase_deg": -0.43,
+     "min_phase_deg": -57.47,
+     "ft_hf_phase": -12.3,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-arcRL-mix": {
+      "all": 0.169,
+      "low": 0.183,
+      "mid": 0.16,
+      "high": 0.163,
+      "gt_1k": 0.16
+     },
+     "N-nested2-R": {
+      "all": 0.239,
+      "low": 0.184,
+      "mid": 0.244,
+      "high": 0.282,
+      "gt_1k": 0.295
+     },
+     "V-K2-ZARC": {
+      "all": 0.246,
+      "low": 0.188,
+      "mid": 0.244,
+      "high": 0.297,
+      "gt_1k": 0.309
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 50.74,
+   "error": null
+  },
+  "G17_p48c": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G17_p48c",
+   "chosen": "P-3branch",
+   "state": "A",
+   "rwp_w_chosen": 0.45,
+   "bic_chosen": -1359.84,
+   "v2_chosen": "N-nested2-R",
+   "v2_rwp_w": 0.5916,
+   "v2_bic": -1302.69,
+   "admissible": [
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "N-nested2-R",
+    "P-2arc-Win",
+    "P-2arc-LR",
+    "T16_bmdrt_nested2",
+    "N-nested1-Ws",
+    "P-par2-W",
+    "P-4branch",
+    "P-arcRL1",
+    "P-arcLpar",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "rollback_nonL",
+    "inductive_evidence": false,
+    "fit_state": "A",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "ratio=1.27<1.8",
+     "winner_excluded_by_hard_gate",
+     "L_identifiability_weak"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L",
+     "l_rollback",
+     "l_rollback_unverified",
+     "selection_by_exclusion",
+     "l_identifiability_weak"
+    ],
+    "chosen": "P-3branch",
+    "v2_chosen": "N-nested2-R",
+    "structure_unverified_L": true,
+    "l_rollback": true,
+    "l_rollback_unverified": true,
+    "model": "P-3branch",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-3branch",
+     "best_L_rwp_w": 0.45,
+     "best_nonL_model": "P-2arc-Win",
+     "best_nonL_rwp_w": 0.5719,
+     "best_L_vs_best_nonL_ratio": 1.2709,
+     "best_L_vs_best_nonL_ratio_raw": 1.270929643290356,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": true,
+     "pool_declared": true,
+     "l_advantage_valid": true,
+     "invalid_reasons": [],
+     "incomplete_detail": [],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-3branch",
+     "rel_se_L_max": 0.0525,
+     "rel_se_R_max": 0.0023,
+     "rel_se_Qn_max": 0.0132,
+     "rel_se_all_max": 0.0525,
+     "frac_best_observed": 0.75,
+     "frac_best_class": "weak",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": true,
+     "ill_conditioned": true,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": {
+      "a": "R2",
+      "b": "L1",
+      "rho": 0.9919
+     },
+     "l_sensitivity": 0.018947,
+     "l_sensitivity_detail": {
+      "all": 0.018947,
+      "high": 1.2e-05,
+      "weighted": 0.001839,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "R2 贴上界 1e+07（该支路近乎开路/失效）",
+      "条件数 1.0e+08（参数尺度病态，CI 可能偏窄）",
+      "95% CI 越界：R2（区间不可靠）",
+      "参数强相关（R2↔L1 ρ=0.9919）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": true,
+     "selection_by_exclusion": true,
+     "best_fit_model": "P-arcRL-mix",
+     "best_admissible_model": "P-3branch",
+     "admissible_model_count": 18,
+     "excluded_best_model_reason": [
+      "R2 标准误 ±109%（该电阻不可辨识）"
+     ],
+     "excluded_candidate_count": 5,
+     "excluded_candidates": [
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.4041,
+       "bic": -1386.06,
+       "hard": [
+        "R2 标准误 ±109%（该电阻不可辨识）"
+       ],
+       "is_winner": true
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4412,
+       "bic": -1355.02,
+       "hard": [
+        "R3 标准误 ±92%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": 0.4585,
+       "bic": -1350.43,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "R2 标准误 ±50%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.5755,
+       "bic": -1309.42,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-RW",
+       "rwp_w": 75.2379,
+       "bic": -144.38,
+       "hard": [
+        "Rs 偏差 +34.0% >25%"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "N-nested2-R",
+     "best_admissible": "P-3branch",
+     "best_admissible_rwp_w": 0.45,
+     "best_admissible_by_bic": "P-3branch",
+     "best_overall": "P-arcRL-mix",
+     "best_overall_rwp_w": 0.4041,
+     "best_overall_excluded": "P-arcRL-mix",
+     "excluded_reason": [
+      "R2 标准误 ±109%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.464,
+      "delta": 0.1875,
+      "chosen_rwp_w": 0.5916,
+      "excluded_rwp_w": 0.4041
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -28.46,
+     "lf_phase_deg": -2.01,
+     "max_phase_deg": -0.63,
+     "min_phase_deg": -53.29,
+     "ft_hf_phase": -28.5,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-3branch": {
+      "all": 0.194,
+      "low": 0.179,
+      "mid": 0.222,
+      "high": 0.176,
+      "gt_1k": 0.178
+     },
+     "P-2arc-Win": {
+      "all": 0.248,
+      "low": 0.16,
+      "mid": 0.347,
+      "high": 0.203,
+      "gt_1k": 0.198
+     },
+     "N-nested2-R": {
+      "all": 0.257,
+      "low": 0.179,
+      "mid": 0.354,
+      "high": 0.205,
+      "gt_1k": 0.2
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 33.71,
+   "error": null
+  },
+  "G15_p06": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G15_p06",
+   "chosen": "N-nested2-R",
+   "state": "B",
+   "rwp_w_chosen": 0.4712,
+   "bic_chosen": -1358.18,
+   "v2_chosen": "N-nested2-R",
+   "v2_rwp_w": 0.4712,
+   "v2_bic": -1358.18,
+   "admissible": [
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-3branch",
+    "P-arcRL-mix",
+    "T16_bmdrt_nested2",
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-arcRL",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "N-nested2-R",
+    "v2_chosen": "N-nested2-R",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "N-nested2-R",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.4712,
+     "best_nonL_model": "N-nested2-R",
+     "best_nonL_rwp_w": 0.4712,
+     "best_L_vs_best_nonL_ratio": 1.0,
+     "best_L_vs_best_nonL_ratio_raw": 1.0000000000045457,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "N-nested2-R",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.2434,
+     "rel_se_Qn_max": 0.3166,
+     "rel_se_all_max": 0.3166,
+     "frac_best_observed": 0.75,
+     "frac_best_class": "weak",
+     "n_starts_run": 4,
+     "n_starts_planned": 5,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": true,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "R1 标准误 ±24%",
+      "95% CI 越界：n2（区间不可靠）",
+      "参数强相关（R2↔R1 ρ=0.9999）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": true,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-2arc-LR",
+     "best_admissible_model": "N-nested1-Ws",
+     "admissible_model_count": 17,
+     "excluded_best_model_reason": [
+      "R1 标准误 ±126%（该电阻不可辨识）"
+     ],
+     "excluded_candidate_count": 6,
+     "excluded_candidates": [
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.4223,
+       "bic": -1375.35,
+       "hard": [
+        "R1 标准误 ±126%（该电阻不可辨识）"
+       ],
+       "is_winner": true
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4228,
+       "bic": -1375.04,
+       "hard": [
+        "R2 标准误 ±78%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4279,
+       "bic": -1362.52,
+       "hard": [
+        "R2 标准误 ±83%（该电阻不可辨识）",
+        "R3 标准误 ±334%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.53,
+       "bic": -1319.91,
+       "hard": [
+        "R1 标准误 ±71%（该电阻不可辨识）",
+        "R2 标准误 ±79%（该电阻不可辨识）",
+        "多弧 τ 间距 0.11 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.53,
+       "bic": -1329.52,
+       "hard": [
+        "R1 标准误 ±70%（该电阻不可辨识）",
+        "R2 标准误 ±78%（该电阻不可辨识）",
+        "多弧 τ 间距 0.11 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": null,
+       "bic": null,
+       "hard": [
+        "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "N-nested2-R",
+     "best_admissible": "P-arcRL-mix",
+     "best_admissible_rwp_w": 0.4712,
+     "best_admissible_by_bic": "N-nested1-Ws",
+     "best_overall": "P-2arc-LR",
+     "best_overall_rwp_w": 0.4223,
+     "best_overall_excluded": "P-2arc-LR",
+     "excluded_reason": [
+      "R1 标准误 ±126%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.116,
+      "delta": 0.049,
+      "chosen_rwp_w": 0.4712,
+      "excluded_rwp_w": 0.4223
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 1,
+     "pos_im_frac": 0.0164,
+     "hf_phase_deg": -0.64,
+     "lf_phase_deg": -12.78,
+     "max_phase_deg": 0.08,
+     "min_phase_deg": -63.82,
+     "ft_hf_phase": -0.6,
+     "loop_amp": 0.0,
+     "loop_pts": 1,
+     "top3_im_pos": 1,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "N-nested2-R": {
+      "all": 0.21,
+      "low": 0.216,
+      "mid": 0.216,
+      "high": 0.198,
+      "gt_1k": 0.193
+     },
+     "P-arcRL-mix": {
+      "all": 0.21,
+      "low": 0.216,
+      "mid": 0.216,
+      "high": 0.198,
+      "gt_1k": 0.193
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 52.41,
+   "error": null
+  },
+  "G16_p19": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G16_p19",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "rwp_w_chosen": 0.4615,
+   "bic_chosen": -1377.67,
+   "v2_chosen": "V-K1-ZARC",
+   "v2_rwp_w": 0.4615,
+   "v2_bic": -1377.67,
+   "admissible": [
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-3branch",
+    "P-arcRL-mix",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "V-K1-ZARC",
+    "v2_chosen": "V-K1-ZARC",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "V-K1-ZARC",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-3branch",
+     "best_L_rwp_w": 0.4305,
+     "best_nonL_model": "N-nested1-W",
+     "best_nonL_rwp_w": 0.4582,
+     "best_L_vs_best_nonL_ratio": 1.0645,
+     "best_L_vs_best_nonL_ratio_raw": 1.064528231056431,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "V-K1-ZARC",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0009,
+     "rel_se_Qn_max": 0.0053,
+     "rel_se_all_max": 0.0053,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": null,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "V-K1-ZARC",
+     "best_admissible_model": "V-K1-ZARC",
+     "admissible_model_count": 11,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 12,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.4264,
+       "bic": -1363.38,
+       "hard": [
+        "R1 标准误 ±806%（该电阻不可辨识）",
+        "R2 标准误 ±127%（该电阻不可辨识）",
+        "R3 标准误 ±603%（该电阻不可辨识）",
+        "多弧 τ 间距 0.42 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4434,
+       "bic": -1363.44,
+       "hard": [
+        "CPE 指数贴界",
+        "Rs 标准误 ±548%（该电阻不可辨识）",
+        "R1 标准误 ±367%（该电阻不可辨识）",
+        "R2 标准误 ±74%（该电阻不可辨识）",
+        "R3 标准误 ±152%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.4442,
+       "bic": -1367.79,
+       "hard": [
+        "R1 标准误 ±85%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested2-R",
+       "rwp_w": 0.4471,
+       "bic": -1371.0,
+       "hard": [
+        "多起点不稳（最优起点占比 0.25）",
+        "R1 标准误 ±159%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.4476,
+       "bic": -1361.11,
+       "hard": [
+        "R2 标准误 ±588%（该电阻不可辨识）",
+        "多弧 τ 间距 0.32 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.448,
+       "bic": -1360.93,
+       "hard": [
+        "R1 标准误 ±179%（该电阻不可辨识）",
+        "R2 标准误 ±422%（该电阻不可辨识）",
+        "R_ad 标准误 ±294%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.4483,
+       "bic": -1375.17,
+       "hard": [
+        "R2 标准误 ±86%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.4492,
+       "bic": -1360.28,
+       "hard": [
+        "R2 标准误 ±168%（该电阻不可辨识）",
+        "多弧 τ 间距 0.23 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.4493,
+       "bic": -1369.84,
+       "hard": [
+        "R1 标准误 ±563%（该电阻不可辨识）",
+        "多弧 τ 间距 0.30 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "N-nested1-Ws",
+       "rwp_w": 0.451,
+       "bic": -1373.69,
+       "hard": [
+        "多起点不稳（最优起点占比 0.25）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K1-ZARC",
+     "best_admissible": "P-3branch",
+     "best_admissible_rwp_w": 0.4305,
+     "best_admissible_by_bic": "V-K1-ZARC",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.4264,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "R1 标准误 ±806%（该电阻不可辨识）",
+      "R2 标准误 ±127%（该电阻不可辨识）",
+      "R3 标准误 ±603%（该电阻不可辨识）",
+      "多弧 τ 间距 0.42 dec 重合退化"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.082,
+      "delta": 0.0352,
+      "chosen_rwp_w": 0.4615,
+      "excluded_rwp_w": 0.4264
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 1,
+     "pos_im_frac": 0.0164,
+     "hf_phase_deg": -0.78,
+     "lf_phase_deg": -1.32,
+     "max_phase_deg": 0.01,
+     "min_phase_deg": -42.79,
+     "ft_hf_phase": -0.8,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 1,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "V-K1-ZARC": {
+      "all": 0.188,
+      "low": 0.196,
+      "mid": 0.177,
+      "high": 0.189,
+      "gt_1k": 0.185
+     },
+     "P-3branch": {
+      "all": 0.179,
+      "low": 0.172,
+      "mid": 0.181,
+      "high": 0.183,
+      "gt_1k": 0.18
+     },
+     "N-nested1-W": {
+      "all": 0.185,
+      "low": 0.191,
+      "mid": 0.176,
+      "high": 0.189,
+      "gt_1k": 0.184
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 52.99,
+   "error": null
+  },
+  "G13_p28_2": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G13_p28_2",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "rwp_w_chosen": 0.4036,
+   "bic_chosen": -1410.4,
+   "v2_chosen": "V-K1-ZARC",
+   "v2_rwp_w": 0.4036,
+   "v2_bic": -1410.4,
+   "admissible": [
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Ws",
+    "N-nested1-Wo",
+    "P-ads",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "V-K1-ZARC",
+    "v2_chosen": "V-K1-ZARC",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "V-K1-ZARC",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-ads",
+     "best_L_rwp_w": 0.397,
+     "best_nonL_model": "T15_bmdrt_adr",
+     "best_nonL_rwp_w": 0.3988,
+     "best_L_vs_best_nonL_ratio": 1.0048,
+     "best_L_vs_best_nonL_ratio_raw": 1.004751128261947,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped",
+      "T17_bmdrt_nested1: unconverged"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "V-K1-ZARC",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0008,
+     "rel_se_Qn_max": 0.002,
+     "rel_se_all_max": 0.002,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": null,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "V-K1-ZARC",
+     "best_admissible_model": "V-K1-ZARC",
+     "admissible_model_count": 11,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 12,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3846,
+       "bic": -1388.53,
+       "hard": [
+        "R1 标准误 ±165%（该电阻不可辨识）",
+        "R2 标准误 ±69%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.3879,
+       "bic": -1396.08,
+       "hard": [
+        "R1 标准误 ±245%（该电阻不可辨识）",
+        "R2 标准误 ±956%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.3944,
+       "bic": -1392.01,
+       "hard": [
+        "R2 标准误 ±3414%（该电阻不可辨识）",
+        "R3 标准误 ±545%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.397,
+       "bic": -1395.21,
+       "hard": [
+        "R2 标准误 ±75%（该电阻不可辨识）",
+        "多弧 τ 间距 0.37 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.3973,
+       "bic": -1390.21,
+       "hard": [
+        "R1 标准误 ±99%（该电阻不可辨识）",
+        "R_ad 标准误 ±82%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.398,
+       "bic": -1389.8,
+       "hard": [
+        "R1 标准误 ±245%（该电阻不可辨识）",
+        "多弧 τ 间距 0.19 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.3986,
+       "bic": -1389.43,
+       "hard": [
+        "R2 标准误 ±261%（该电阻不可辨识）",
+        "多弧 τ 间距 0.48 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.3986,
+       "bic": -1399.03,
+       "hard": [
+        "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R1 标准误 ±259%（该电阻不可辨识）",
+        "多弧 τ 间距 0.48 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T17_bmdrt_nested1",
+       "rwp_w": 0.3988,
+       "bic": -1403.68,
+       "hard": [
+        "优化未收敛（status=0 nfev=960：The maximum number of function evaluations is exceeded.）｜起点未收敛 4/4"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.3989,
+       "bic": -1403.64,
+       "hard": [
+        "R1 标准误 ±129%（该电阻不可辨识）",
+        "R2 标准误 ±1910%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K1-ZARC",
+     "best_admissible": "P-ads",
+     "best_admissible_rwp_w": 0.397,
+     "best_admissible_by_bic": "V-K1-ZARC",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.3846,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "R1 标准误 ±165%（该电阻不可辨识）",
+      "R2 标准误 ±69%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.049,
+      "delta": 0.019,
+      "chosen_rwp_w": 0.4036,
+      "excluded_rwp_w": 0.3846
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -0.62,
+     "lf_phase_deg": -10.3,
+     "max_phase_deg": -0.25,
+     "min_phase_deg": -66.89,
+     "ft_hf_phase": -0.6,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "V-K1-ZARC": {
+      "all": 0.157,
+      "low": 0.126,
+      "mid": 0.183,
+      "high": 0.157,
+      "gt_1k": 0.153
+     },
+     "P-ads": {
+      "all": 0.152,
+      "low": 0.127,
+      "mid": 0.182,
+      "high": 0.144,
+      "gt_1k": 0.14
+     },
+     "T15_bmdrt_adr": {
+      "all": 0.153,
+      "low": 0.113,
+      "mid": 0.182,
+      "high": 0.156,
+      "gt_1k": 0.153
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 98.43,
+   "error": null
+  },
+  "G20_p51g": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G20_p51g",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "rwp_w_chosen": 0.3566,
+   "bic_chosen": -1431.0,
+   "v2_chosen": "P-arcLpar",
+   "v2_rwp_w": 0.3566,
+   "v2_bic": -1431.0,
+   "admissible": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-arcRL-mix",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "keep_L_downgraded",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [
+     "chosen_has_L_without_inductive_evidence",
+     "l_advantage_invalid"
+    ],
+    "evidence_flags": [
+     "structure_unverified_L"
+    ],
+    "chosen": "P-arcLpar",
+    "v2_chosen": "P-arcLpar",
+    "structure_unverified_L": true,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "P-arcLpar",
+    "has_inductor": true,
+    "inductor_parameter_names": [
+     "L1"
+    ],
+    "inductor_count": 1,
+    "inductor_location": "branch",
+    "l_advantage": {
+     "best_L_model": "P-arcRL-mix",
+     "best_L_rwp_w": 0.3562,
+     "best_nonL_model": "T17_bmdrt_nested1",
+     "best_nonL_rwp_w": 0.3566,
+     "best_L_vs_best_nonL_ratio": 1.0011,
+     "best_L_vs_best_nonL_ratio_raw": 1.0010876198745708,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "P-arcLpar",
+     "rel_se_L_max": 0.0294,
+     "rel_se_R_max": 0.0694,
+     "rel_se_Qn_max": 0.0062,
+     "rel_se_all_max": 0.0694,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 10,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": 0.001687,
+     "l_sensitivity_detail": {
+      "all": 0.001687,
+      "high": 0.0,
+      "weighted": 0.0004,
+      "fisher_high_frac": 0.0
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": [
+      "n1 贴上界 1（该支路近乎开路/失效）",
+      "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+      "95% CI 越界：n1（区间不可靠）"
+     ]
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "P-arcLpar",
+     "best_admissible_model": "P-arcLpar",
+     "admissible_model_count": 14,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 9,
+     "excluded_candidates": [
+      {
+       "model": "P-4branch",
+       "rwp_w": 0.3483,
+       "bic": -1422.32,
+       "hard": [
+        "R2 标准误 ±157%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3564,
+       "bic": -1407.11,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+        "R2 标准误 ±106%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.3564,
+       "bic": -1421.52,
+       "hard": [
+        "R1 标准误 ±105%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.3566,
+       "bic": -1416.59,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 2.8091,
+       "bic": -912.97,
+       "hard": [
+        "Q 贴界（对数空间）",
+        "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 3.0028,
+       "bic": -896.7,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）",
+        "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-par2-W",
+       "rwp_w": 3.0028,
+       "bic": -901.51,
+       "hard": [
+        "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 3.0028,
+       "bic": -906.31,
+       "hard": [
+        "多弧 τ 间距 0.00 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K3-ZARC",
+       "rwp_w": null,
+       "bic": null,
+       "hard": [
+        "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "P-arcLpar",
+     "best_admissible": "P-arcRL-mix",
+     "best_admissible_rwp_w": 0.3562,
+     "best_admissible_by_bic": "P-arcLpar",
+     "best_overall": "P-4branch",
+     "best_overall_rwp_w": 0.3483,
+     "best_overall_excluded": "P-4branch",
+     "excluded_reason": [
+      "R2 标准误 ±157%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.024,
+      "delta": 0.0083,
+      "chosen_rwp_w": 0.3566,
+      "excluded_rwp_w": 0.3483
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 3,
+     "pos_im_frac": 0.0492,
+     "hf_phase_deg": -0.23,
+     "lf_phase_deg": -5.91,
+     "max_phase_deg": 0.03,
+     "min_phase_deg": -72.84,
+     "ft_hf_phase": -0.2,
+     "loop_amp": 0.0,
+     "loop_pts": 2,
+     "top3_im_pos": 1,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "P-arcLpar": {
+      "all": 0.14,
+      "low": 0.158,
+      "mid": 0.136,
+      "high": 0.124,
+      "gt_1k": 0.123
+     },
+     "P-arcRL-mix": {
+      "all": 0.14,
+      "low": 0.158,
+      "mid": 0.137,
+      "high": 0.123,
+      "gt_1k": 0.123
+     },
+     "T17_bmdrt_nested1": {
+      "all": 0.14,
+      "low": 0.158,
+      "mid": 0.136,
+      "high": 0.124,
+      "gt_1k": 0.123
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 34.97,
+   "error": null
+  },
+  "G18_p48d": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G18_p48d",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "rwp_w_chosen": 0.4244,
+   "bic_chosen": -1388.54,
+   "v2_chosen": "T17_bmdrt_nested1",
+   "v2_rwp_w": 0.4244,
+   "v2_bic": -1388.54,
+   "admissible": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1",
+    "P-4branch",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "N-nested1-Ws"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 23,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": true,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "T17_bmdrt_nested1",
+    "v2_chosen": "T17_bmdrt_nested1",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "T17_bmdrt_nested1",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcLpar",
+     "best_L_rwp_w": 0.4244,
+     "best_nonL_model": "T17_bmdrt_nested1",
+     "best_nonL_rwp_w": 0.4244,
+     "best_L_vs_best_nonL_ratio": 1.0,
+     "best_L_vs_best_nonL_ratio_raw": 0.9999999999999956,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 14,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "T17_bmdrt_nested1",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0015,
+     "rel_se_Qn_max": 0.0063,
+     "rel_se_all_max": 0.0063,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 10,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": false,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "T17_bmdrt_nested1",
+     "best_admissible_model": "P-arcLpar",
+     "admissible_model_count": 7,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 16,
+     "excluded_candidates": [
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.4238,
+       "bic": -1374.48,
+       "hard": [
+        "R2 标准误 ±741%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-ads",
+       "rwp_w": 0.4244,
+       "bic": -1374.13,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.4244,
+       "bic": -1374.13,
+       "hard": [
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "T16_bmdrt_nested2",
+       "rwp_w": 0.4244,
+       "bic": -1374.13,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 14.2826,
+       "bic": -520.99,
+       "hard": [
+        "CPE 指数贴界",
+        "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+        "Rs 标准误 ±79%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 14.2828,
+       "bic": -506.57,
+       "hard": [
+        "CPE 指数贴界",
+        "Q 贴界（对数空间）",
+        "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+        "Rs 标准误 ±81%（该电阻不可辨识）",
+        "R3 标准误 ±71%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL1",
+       "rwp_w": 26.2914,
+       "bic": -386.51,
+       "hard": [
+        "Rs 标准误 ±123%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 29.2041,
+       "bic": -341.66,
+       "hard": [
+        "Rs 标准误 ±326063%（该电阻不可辨识）",
+        "R1 标准误 ±57%（该电阻不可辨识）",
+        "R2 标准误 ±3727%（该电阻不可辨识）",
+        "R3 标准误 ±70%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 33.5993,
+       "bic": -307.45,
+       "hard": [
+        "Rs 标准误 ±74%（该电阻不可辨识）",
+        "R1 标准误 ±728%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-par2-W",
+       "rwp_w": 33.5999,
+       "bic": -312.25,
+       "hard": [
+        "R3 标准误 ±120%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "T17_bmdrt_nested1",
+     "best_admissible": "T17_bmdrt_nested1",
+     "best_admissible_rwp_w": 0.4244,
+     "best_admissible_by_bic": "P-arcLpar",
+     "best_overall": "P-3branch",
+     "best_overall_rwp_w": 0.4238,
+     "best_overall_excluded": "P-3branch",
+     "excluded_reason": [
+      "R2 标准误 ±741%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.001,
+      "delta": 0.0006,
+      "chosen_rwp_w": 0.4244,
+      "excluded_rwp_w": 0.4238
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 29,
+     "pos_im_frac": 0.4754,
+     "hf_phase_deg": -28.36,
+     "lf_phase_deg": 2.89,
+     "max_phase_deg": 25.34,
+     "min_phase_deg": -52.74,
+     "ft_hf_phase": -28.4,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 1.0
+    },
+    "phase_resid": {
+     "T17_bmdrt_nested1": {
+      "all": 0.162,
+      "low": 0.174,
+      "mid": 0.158,
+      "high": 0.153,
+      "gt_1k": 0.16
+     },
+     "P-arcLpar": {
+      "all": 0.162,
+      "low": 0.174,
+      "mid": 0.158,
+      "high": 0.153,
+      "gt_1k": 0.16
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 48.23,
+   "error": null
+  },
+  "G19_p50e": {
+   "corpus": "gaps20",
+   "sub": "gaps20",
+   "tag": "G19_p50e",
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "rwp_w_chosen": 0.3787,
+   "bic_chosen": -1430.73,
+   "v2_chosen": "V-K1-RC",
+   "v2_rwp_w": 0.3787,
+   "v2_bic": -1430.73,
+   "admissible": [
+    "V-K1-RC",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "N-nested2-R",
+    "P-RW"
+   ],
+   "search_complete": true,
+   "early_stop": false,
+   "pool_n": 24,
+   "d7_v2": {
+    "policy": "d7_v2_shadow_20261224",
+    "threshold": 1.8,
+    "action": "none",
+    "inductive_evidence": false,
+    "fit_state": "B",
+    "v2_fit_state": "B",
+    "evidence_ceiling": "B",
+    "reported_state": "B",
+    "state_subreason": [],
+    "evidence_flags": [],
+    "chosen": "V-K1-RC",
+    "v2_chosen": "V-K1-RC",
+    "structure_unverified_L": false,
+    "l_rollback": false,
+    "l_rollback_unverified": false,
+    "model": "V-K1-RC",
+    "has_inductor": false,
+    "inductor_parameter_names": [],
+    "inductor_count": 0,
+    "inductor_location": null,
+    "l_advantage": {
+     "best_L_model": "P-arcRL1",
+     "best_L_rwp_w": 0.3769,
+     "best_nonL_model": "N-nested2-R",
+     "best_nonL_rwp_w": 0.3777,
+     "best_L_vs_best_nonL_ratio": 1.0022,
+     "best_L_vs_best_nonL_ratio_raw": 1.002246669116575,
+     "paired_L_ablation_ratio": null,
+     "l_candidate_count": 9,
+     "nonl_candidate_count": 15,
+     "l_candidates_complete": true,
+     "nonl_candidates_complete": false,
+     "pool_declared": true,
+     "l_advantage_valid": false,
+     "invalid_reasons": [
+      "nonL_incomplete"
+     ],
+     "incomplete_detail": [
+      "V-K3-ZARC: skipped"
+     ],
+     "search_complete": true,
+     "early_stop": false
+    },
+    "identifiability": {
+     "model": "V-K1-RC",
+     "rel_se_L_max": null,
+     "rel_se_R_max": 0.0006,
+     "rel_se_Qn_max": null,
+     "rel_se_all_max": 0.0007,
+     "frac_best_observed": 1.0,
+     "frac_best_class": "stable",
+     "n_starts_run": 4,
+     "n_starts_planned": 8,
+     "early_stopped": true,
+     "multi_start_unstable": false,
+     "near_opt_multi": false,
+     "strong_corr": false,
+     "ill_conditioned": false,
+     "q_bound": false,
+     "L_at_bound": null,
+     "L_corr_top": null,
+     "l_sensitivity": null,
+     "l_sensitivity_detail": {
+      "all": null,
+      "high": null,
+      "weighted": null,
+      "fisher_high_frac": null
+     },
+     "basin_repeatability": null,
+     "near_opt_cluster_count": null,
+     "_gates_warn": []
+    },
+    "selection_by_exclusion": {
+     "winner_excluded": false,
+     "selection_by_exclusion": false,
+     "best_fit_model": "V-K1-RC",
+     "best_admissible_model": "V-K1-RC",
+     "admissible_model_count": 9,
+     "excluded_best_model_reason": [],
+     "excluded_candidate_count": 15,
+     "excluded_candidates": [
+      {
+       "model": "P-3arcRL",
+       "rwp_w": 0.3756,
+       "bic": -1394.34,
+       "hard": [
+        "R1 标准误 ±6698%（该电阻不可辨识）",
+        "R3 标准误 ±256%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-3branch",
+       "rwp_w": 0.376,
+       "bic": -1403.69,
+       "hard": [
+        "R1 标准误 ±404%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL",
+       "rwp_w": 0.3768,
+       "bic": -1407.93,
+       "hard": [
+        "R1 标准误 ±7699%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-LR",
+       "rwp_w": 0.3769,
+       "bic": -1403.09,
+       "hard": [
+        "Rs 标准误 ±453%（该电阻不可辨识）",
+        "R1 标准误 ±6216%（该电阻不可辨识）",
+        "R2 标准误 ±2885%（该电阻不可辨识）",
+        "多弧 τ 间距 0.07 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-2arc-Win",
+       "rwp_w": 0.3769,
+       "bic": -1403.08,
+       "hard": [
+        "R1 标准误 ±4243%（该电阻不可辨识）",
+        "R2 标准误 ±119%（该电阻不可辨识）",
+        "多弧 τ 间距 0.14 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-par2-W",
+       "rwp_w": 0.3769,
+       "bic": -1407.88,
+       "hard": [
+        "R3 标准误 ±1075%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "V-K2-ZARC",
+       "rwp_w": 0.3769,
+       "bic": -1412.69,
+       "hard": [
+        "R1 标准误 ±118%（该电阻不可辨识）",
+        "R2 标准误 ±4206%（该电阻不可辨识）",
+        "多弧 τ 间距 0.14 dec 重合退化"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-4branch",
+       "rwp_w": 0.3774,
+       "bic": -1402.77,
+       "hard": [
+        "R1 标准误 ±718%（该电阻不可辨识）",
+        "R2 标准误 ±9785%（该电阻不可辨识）",
+        "R4 标准误 ±484%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcRL-mix",
+       "rwp_w": 0.3774,
+       "bic": -1402.74,
+       "hard": [
+        "R1 标准误 ±559%（该电阻不可辨识）",
+        "R2 标准误 ±85%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      },
+      {
+       "model": "P-arcLpar",
+       "rwp_w": 0.3775,
+       "bic": -1417.13,
+       "hard": [
+        "R2 标准误 ±150%（该电阻不可辨识）"
+       ],
+       "is_winner": false
+      }
+     ]
+    },
+    "adoption_diagnostics": {
+     "basis": "v2_chosen",
+     "model": "V-K1-RC",
+     "best_admissible": "P-arcRL1",
+     "best_admissible_rwp_w": 0.3769,
+     "best_admissible_by_bic": "V-K1-RC",
+     "best_overall": "P-3arcRL",
+     "best_overall_rwp_w": 0.3756,
+     "best_overall_excluded": "P-3arcRL",
+     "excluded_reason": [
+      "R1 标准误 ±6698%（该电阻不可辨识）",
+      "R3 标准误 ±256%（该电阻不可辨识）"
+     ],
+     "gap_to_best_excluded": {
+      "ratio": 1.008,
+      "delta": 0.0032,
+      "chosen_rwp_w": 0.3787,
+      "excluded_rwp_w": 0.3756
+     },
+     "adopt_gate_result": {
+      "ok": true,
+      "gate": null
+     },
+     "c_subreason": null,
+     "c_subreason_all": []
+    },
+    "bode": {
+     "n": 61,
+     "n_pos_im": 0,
+     "pos_im_frac": 0.0,
+     "hf_phase_deg": -0.62,
+     "lf_phase_deg": -3.55,
+     "max_phase_deg": -0.17,
+     "min_phase_deg": -72.22,
+     "ft_hf_phase": -0.6,
+     "loop_amp": 0.0,
+     "loop_pts": 0,
+     "top3_im_pos": 0,
+     "lf_im_frac": 0.0
+    },
+    "phase_resid": {
+     "V-K1-RC": {
+      "all": 0.162,
+      "low": 0.181,
+      "mid": 0.137,
+      "high": 0.163,
+      "gt_1k": 0.161
+     },
+     "P-arcRL1": {
+      "all": 0.161,
+      "low": 0.179,
+      "mid": 0.137,
+      "high": 0.162,
+      "gt_1k": 0.159
+     },
+     "N-nested2-R": {
+      "all": 0.161,
+      "low": 0.179,
+      "mid": 0.136,
+      "high": 0.164,
+      "gt_1k": 0.161
+     }
+    },
+    "note": "只读 Shadow：不改写生产 chosen/state/ranking；1.8 为本轮暂定操作点"
+   },
+   "secs": 70.94,
+   "error": null
+  }
+ }
+}

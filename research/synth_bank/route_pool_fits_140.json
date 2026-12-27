@@ -1,0 +1,5579 @@
+{
+ "S002_K1_v1": {
+  "id": "S002_K1_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.4396,
+  "bic_chosen": -1100.1,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.4396,
+    "bic": -1100.1,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.4358,
+    "bic": -1095.95,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3986,
+    "bic": -1092.74,
+    "hard": [
+     "R2 标准误 ±142%（该电阻不可辨识）",
+     "多弧 τ 间距 0.45 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 3.8
+ },
+ "S001_K1_v0": {
+  "id": "S001_K1_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.3511,
+  "bic_chosen": -966.12,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.3511,
+    "bic": -966.12,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.3499,
+    "bic": -962.27,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3452,
+    "bic": -955.66,
+    "hard": [
+     "R1 标准误 ±348%（该电阻不可辨识）",
+     "多弧 τ 间距 0.42 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 4.6
+ },
+ "S008_K1_v7": {
+  "id": "S008_K1_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.434,
+  "bic_chosen": -1392.65,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.434,
+    "bic": -1392.65,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4246,
+    "bic": -1383.61,
+    "hard": [
+     "R2 标准误 ±230%（该电阻不可辨识）",
+     "多弧 τ 间距 0.33 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.8
+ },
+ "S005_K1_v4": {
+  "id": "S005_K1_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4022,
+  "bic_chosen": -943.84,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4022,
+    "bic": -943.84,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3984,
+    "bic": -932.15,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±414%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 5.9
+ },
+ "S009_K1_v8": {
+  "id": "S009_K1_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4834,
+  "bic_chosen": -913.68,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4834,
+    "bic": -913.68,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4649,
+    "bic": -906.84,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±262%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.4
+ },
+ "S004_K1_v3": {
+  "id": "S004_K1_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.3598,
+  "bic_chosen": -1114.02,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.3598,
+    "bic": -1114.02,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3531,
+    "bic": -1100.81,
+    "hard": [
+     "R1 标准误 ±921%（该电阻不可辨识）",
+     "R2 标准误 ±64%（该电阻不可辨识）",
+     "多弧 τ 间距 0.36 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 6.3
+ },
+ "S003_K1_v2": {
+  "id": "S003_K1_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.3963,
+  "bic_chosen": -1414.85,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.3963,
+    "bic": -1414.85,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3928,
+    "bic": -1402.59,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±519%（该电阻不可辨识）",
+     "多弧 τ 间距 0.03 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 7.7
+ },
+ "S007_K1_v6": {
+  "id": "S007_K1_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": null,
+  "state": "C",
+  "rwp_w_chosen": null,
+  "bic_chosen": null,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4114,
+    "bic": -1405.7,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4079,
+    "bic": -1393.42,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±506%（该电阻不可辨识）",
+     "多弧 τ 间距 0.19 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 7.8
+ },
+ "S014_K2_v3": {
+  "id": "S014_K2_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.433,
+  "bic_chosen": -1378.82,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.5527,
+    "bic": -960.35,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.433,
+    "bic": -1378.82,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.3
+ },
+ "S011_K2_v0": {
+  "id": "S011_K2_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4801,
+  "bic_chosen": -901.57,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.4875,
+    "bic": -487.8,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4801,
+    "bic": -901.57,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4673,
+    "bic": -892.79,
+    "hard": [
+     "R3 标准误 ±166%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.4
+ },
+ "S015_K2_v4": {
+  "id": "S015_K2_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.405,
+  "bic_chosen": -929.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.9826,
+    "bic": -615.24,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.405,
+    "bic": -929.45,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.3892,
+    "bic": -922.8,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±245%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.2
+ },
+ "S010_K1_v9": {
+  "id": "S010_K1_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.7671,
+  "bic_chosen": -1253.71,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.7671,
+    "bic": -1253.71,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.7621,
+    "bic": -1240.89,
+    "hard": [
+     "R1 标准误 ±874%（该电阻不可辨识）",
+     "R2 标准误 ±54%（该电阻不可辨识）",
+     "多弧 τ 间距 0.22 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 4.5
+ },
+ "S013_K2_v2": {
+  "id": "S013_K2_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4157,
+  "bic_chosen": -1388.77,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.5413,
+    "bic": -961.44,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4157,
+    "bic": -1388.77,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4069,
+    "bic": -1379.6,
+    "hard": [
+     "R3 标准误 ±293%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.8
+ },
+ "S016_K2_v5": {
+  "id": "S016_K2_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4387,
+  "bic_chosen": -1375.62,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.5061,
+    "bic": -964.84,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4387,
+    "bic": -1375.62,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4301,
+    "bic": -1366.04,
+    "hard": [
+     "R3 标准误 ±341%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.1
+ },
+ "S012_K2_v1": {
+  "id": "S012_K2_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.3766,
+  "bic_chosen": -1412.86,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 4.9454,
+    "bic": -798.99,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3766,
+    "bic": -1412.86,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.37,
+    "bic": -1402.79,
+    "hard": [
+     "R2 标准误 ±68%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 5.2
+ },
+ "S006_K1_v5": {
+  "id": "S006_K1_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4126,
+  "bic_chosen": -1405.0,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4126,
+    "bic": -1405.0,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4126,
+    "bic": -1390.59,
+    "hard": [
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 11.2
+ },
+ "S021_K3_v0": {
+  "id": "S021_K3_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.8107,
+  "bic_chosen": -802.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 5.8793,
+    "bic": -503.94,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 2.8669,
+    "bic": -608.51,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.8107,
+    "bic": -802.45,
+    "hard": []
+   }
+  },
+  "secs": 1.2
+ },
+ "S023_K3_v2": {
+  "id": "S023_K3_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4235,
+  "bic_chosen": -1369.8,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 16.7992,
+    "bic": -500.61,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3544,
+    "bic": -1100.57,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4235,
+    "bic": -1369.8,
+    "hard": []
+   }
+  },
+  "secs": 1.3
+ },
+ "S017_K2_v6": {
+  "id": "S017_K2_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.7564,
+  "bic_chosen": -1242.71,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 7.5737,
+    "bic": -694.99,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.7564,
+    "bic": -1242.71,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.7266,
+    "bic": -1238.13,
+    "hard": [
+     "R2 标准误 ±86%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.3
+ },
+ "S026_K3_v5": {
+  "id": "S026_K3_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4419,
+  "bic_chosen": -1359.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.4431,
+    "bic": -616.6,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5341,
+    "bic": -1327.64,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4419,
+    "bic": -1359.45,
+    "hard": []
+   }
+  },
+  "secs": 1.4
+ },
+ "S027_K3_v6": {
+  "id": "S027_K3_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.3819,
+  "bic_chosen": -1395.06,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 11.3482,
+    "bic": -596.32,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.3398,
+    "bic": -880.36,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.3819,
+    "bic": -1395.06,
+    "hard": []
+   }
+  },
+  "secs": 1.0
+ },
+ "S022_K3_v1": {
+  "id": "S022_K3_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "T16_bmdrt_nested2",
+  "state": "A",
+  "rwp_w_chosen": 1.3223,
+  "bic_chosen": -1096.83,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 15.4842,
+    "bic": -520.49,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.4768,
+    "bic": -1079.47,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.3062,
+    "bic": -1095.0,
+    "hard": [
+     "R3 标准误 ±113%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 1.3223,
+    "bic": -1096.83,
+    "hard": []
+   }
+  },
+  "secs": 3.9
+ },
+ "S024_K3_v3": {
+  "id": "S024_K3_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.4909,
+  "bic_chosen": -1077.14,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 9.3774,
+    "bic": -642.86,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.4909,
+    "bic": -1077.14,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.3934,
+    "bic": -1079.25,
+    "hard": [
+     "R1 标准误 ±136%（该电阻不可辨识）",
+     "R2 标准误 ±74%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.8
+ },
+ "S025_K3_v4": {
+  "id": "S025_K3_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.8442,
+  "bic_chosen": -809.02,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.6052,
+    "bic": -584.15,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8442,
+    "bic": -809.02,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.7918,
+    "bic": -806.3,
+    "hard": [
+     "R1 标准误 ±57%（该电阻不可辨识）",
+     "R2 标准误 ±83%（该电阻不可辨识）",
+     "R3 标准误 ±298%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.8
+ },
+ "S019_K2_v8": {
+  "id": "S019_K2_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4247,
+  "bic_chosen": -921.7,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.9387,
+    "bic": -569.64,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4247,
+    "bic": -921.7,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.422,
+    "bic": -909.52,
+    "hard": [
+     "R3 标准误 ±857%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 5.9
+ },
+ "S028_K3_v7": {
+  "id": "S028_K3_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4052,
+  "bic_chosen": -1380.59,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 5.4976,
+    "bic": -773.16,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.6625,
+    "bic": -1275.08,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4052,
+    "bic": -1380.59,
+    "hard": []
+   }
+  },
+  "secs": 1.2
+ },
+ "S033_K1W_v2": {
+  "id": "S033_K1W_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.3722,
+  "bic_chosen": -1425.33,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 24.686,
+    "bic": -406.69,
+    "hard": []
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.3722,
+    "bic": -1425.33,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 49.2379,
+    "bic": -247.83,
+    "hard": []
+   }
+  },
+  "secs": 0.7
+ },
+ "S030_K3_v9": {
+  "id": "S030_K3_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.5661,
+  "bic_chosen": -1065.14,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.9789,
+    "bic": -1022.47,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.5661,
+    "bic": -1065.14,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.4068,
+    "bic": -1076.9,
+    "hard": [
+     "R1 标准误 ±109%（该电阻不可辨识）",
+     "R3 标准误 ±117%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.0
+ },
+ "S018_K2_v7": {
+  "id": "S018_K2_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.2565,
+  "bic_chosen": -1118.88,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.3095,
+    "bic": -739.55,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.2565,
+    "bic": -1118.88,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.2494,
+    "bic": -1105.85,
+    "hard": [
+     "R3 标准误 ±902%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 7.1
+ },
+ "S034_K1W_v3": {
+  "id": "S034_K1W_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.4036,
+  "bic_chosen": -1405.59,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 12.5902,
+    "bic": -570.98,
+    "hard": [
+     "CPE 指数贴界"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4036,
+    "bic": -1405.59,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 35.7174,
+    "bic": -326.16,
+    "hard": [
+     "Rs 偏差 +51.2% >25%"
+    ]
+   }
+  },
+  "secs": 0.4
+ },
+ "S031_K1W_v0": {
+  "id": "S031_K1W_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.4407,
+  "bic_chosen": -924.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.7242,
+    "bic": -481.92,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4368,
+    "bic": -917.06,
+    "hard": [
+     "R2 标准误 ±117%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4305,
+    "bic": -906.23,
+    "hard": [
+     "R2 标准误 ±202%（该电阻不可辨识）",
+     "R3 标准误 ±87%（该电阻不可辨识）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4407,
+    "bic": -924.45,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 48.9738,
+    "bic": -165.1,
+    "hard": [
+     "Rs 偏差 +25.7% >25%"
+    ]
+   }
+  },
+  "secs": 2.2
+ },
+ "S036_K1W_v5": {
+  "id": "S036_K1W_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.8544,
+  "bic_chosen": -1222.59,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.5779,
+    "bic": -729.38,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.0076 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.8544,
+    "bic": -1222.59,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 8.3562,
+    "bic": -680.6,
+    "hard": []
+   }
+  },
+  "secs": 0.4
+ },
+ "S029_K3_v8": {
+  "id": "S029_K3_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "C",
+  "rwp_w_chosen": 8.5066,
+  "bic_chosen": -438.95,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 9.3187,
+    "bic": -428.41,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 8.5066,
+    "bic": -438.95,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3044,
+    "bic": -737.65,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 1.2554,
+    "bic": -739.53,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4479,
+    "bic": -899.76,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC-L": {
+    "rwp_w": 0.4467,
+    "bic": -895.76,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   }
+  },
+  "secs": 2.6
+ },
+ "S037_K1W_v6": {
+  "id": "S037_K1W_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.8737,
+  "bic_chosen": -1217.14,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 4.3631,
+    "bic": -829.55,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.000536 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.8737,
+    "bic": -1217.14,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 18.6053,
+    "bic": -485.3,
+    "hard": []
+   }
+  },
+  "secs": 0.5
+ },
+ "S020_K2_v9": {
+  "id": "S020_K2_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.3779,
+  "bic_chosen": -1412.04,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 8.449,
+    "bic": -668.3,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3779,
+    "bic": -1412.04,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.3725,
+    "bic": -1401.16,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R3 标准误 ±129%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 0.3747,
+    "bic": -1404.53,
+    "hard": [
+     "R_ad 标准误 ±172%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 7.9
+ },
+ "S041_RW_v0": {
+  "id": "S041_RW_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4469,
+  "bic_chosen": -935.36,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.2575,
+    "bic": -756.88,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.000116 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4369,
+    "bic": -925.86,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±308%（该电阻不可辨识）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.4469,
+    "bic": -935.36,
+    "hard": []
+   }
+  },
+  "secs": 0.3
+ },
+ "S042_RW_v1": {
+  "id": "S042_RW_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.8381,
+  "bic_chosen": -1241.71,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.2457,
+    "bic": -1135.4,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.000112 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.8193,
+    "bic": -1232.83,
+    "hard": [
+     "R1 标准误 ±505%（该电阻不可辨识）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.8381,
+    "bic": -1241.71,
+    "hard": []
+   }
+  },
+  "secs": 0.4
+ },
+ "S044_RW_v3": {
+  "id": "S044_RW_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4031,
+  "bic_chosen": -1420.32,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.1861,
+    "bic": -1147.37,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.000113 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4007,
+    "bic": -1407.32,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±833%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.00218 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.4031,
+    "bic": -1420.32,
+    "hard": []
+   }
+  },
+  "secs": 0.4
+ },
+ "S032_K1W_v1": {
+  "id": "S032_K1W_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 4.1027,
+  "bic_chosen": -844.57,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 4.1027,
+    "bic": -844.57,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4217,
+    "bic": -1385.26,
+    "hard": [
+     "R2 标准误 ±122%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4177,
+    "bic": -1373.2,
+    "hard": [
+     "CPE 指数贴界",
+     "R3 标准误 ±94%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.1
+ },
+ "S043_RW_v2": {
+  "id": "S043_RW_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 1.6024,
+  "bic_chosen": -1083.57,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.8726,
+    "bic": -1035.95,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.00112 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 1.599,
+    "bic": -1069.67,
+    "hard": [
+     "R1 标准误 ±41340%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 8.66e-05 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 1.6024,
+    "bic": -1083.57,
+    "hard": []
+   }
+  },
+  "secs": 1.2
+ },
+ "S046_RW_v5": {
+  "id": "S046_RW_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 1.326,
+  "bic_chosen": -1129.78,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.5154,
+    "bic": -1087.58,
+    "hard": [
+     "弧尾外推（最慢过程峰位 8.84e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 1.3209,
+    "bic": -1116.29,
+    "hard": [
+     "R1 标准误 ±787%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 1.326,
+    "bic": -1129.78,
+    "hard": []
+   }
+  },
+  "secs": 0.5
+ },
+ "S035_K1W_v4": {
+  "id": "S035_K1W_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.4516,
+  "bic_chosen": -920.43,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 17.9908,
+    "bic": -320.52,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4973,
+    "bic": -895.8,
+    "hard": [
+     "弧尾外推（最慢过程峰位 5.64e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4308,
+    "bic": -906.12,
+    "hard": [
+     "R2 标准误 ±885%（该电阻不可辨识）",
+     "R3 标准误 ±2354%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 5.49e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4516,
+    "bic": -920.43,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 61.612,
+    "bic": -127.45,
+    "hard": [
+     "Rs 偏差 +25.8% >25%"
+    ]
+   }
+  },
+  "secs": 2.8
+ },
+ "S047_RW_v6": {
+  "id": "S047_RW_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4135,
+  "bic_chosen": -1414.06,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.4528,
+    "bic": -1097.87,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.00118 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4128,
+    "bic": -1400.11,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±2965%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.0114 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.4135,
+    "bic": -1414.06,
+    "hard": []
+   }
+  },
+  "secs": 0.7
+ },
+ "S045_RW_v4": {
+  "id": "S045_RW_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4081,
+  "bic_chosen": -950.27,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.0967,
+    "bic": -779.32,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.00112 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4023,
+    "bic": -939.4,
+    "hard": [
+     "R1 标准误 ±24179%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 5.11e-05 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.4081,
+    "bic": -950.27,
+    "hard": []
+   }
+  },
+  "secs": 1.3
+ },
+ "S048_RW_v7": {
+  "id": "S048_RW_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.8537,
+  "bic_chosen": -1237.21,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9818,
+    "bic": -1193.5,
+    "hard": []
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.8458,
+    "bic": -1225.06,
+    "hard": [
+     "R1 标准误 ±261%（该电阻不可辨识）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.8537,
+    "bic": -1237.21,
+    "hard": []
+   }
+  },
+  "secs": 0.5
+ },
+ "S050_RW_v9": {
+  "id": "S050_RW_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.8461,
+  "bic_chosen": -1239.39,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.7489,
+    "bic": -1052.61,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.00012 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.832,
+    "bic": -1229.07,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±301%（该电阻不可辨识）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.8461,
+    "bic": -1239.39,
+    "hard": []
+   }
+  },
+  "secs": 0.4
+ },
+ "S039_K1W_v8": {
+  "id": "S039_K1W_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.3755,
+  "bic_chosen": -950.68,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 18.9202,
+    "bic": -312.26,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5693,
+    "bic": -873.64,
+    "hard": [
+     "弧尾外推（最慢过程峰位 0.000828 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.3586,
+    "bic": -936.22,
+    "hard": [
+     "R2 标准误 ±513%（该电阻不可辨识）",
+     "R3 标准误 ±340%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.00566 Hz < f_min/2=0.05 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.3755,
+    "bic": -950.68,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 48.613,
+    "bic": -166.31,
+    "hard": []
+   }
+  },
+  "secs": 2.9
+ },
+ "S049_RW_v8": {
+  "id": "S049_RW_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "P-RW",
+  "state": "A",
+  "rwp_w_chosen": 0.4649,
+  "bic_chosen": -928.89,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.0057,
+    "bic": -793.53,
+    "hard": [
+     "弧尾外推（最慢过程峰位 9.88e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4254,
+    "bic": -930.21,
+    "hard": [
+     "CPE 指数贴界",
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±861%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.00262 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "P-RW": {
+    "rwp_w": 0.4649,
+    "bic": -928.89,
+    "hard": []
+   }
+  },
+  "secs": 0.7
+ },
+ "S052_K1L_v1": {
+  "id": "S052_K1L_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.8373,
+  "bic_chosen": -1227.53,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 49.9019,
+    "bic": -234.95,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.8373,
+    "bic": -1227.53,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 49.8345,
+    "bic": -220.87,
+    "hard": [
+     "R1 标准误 ±188%（该电阻不可辨识）",
+     "R2 标准误 ±830%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.7
+ },
+ "S051_K1L_v0": {
+  "id": "S051_K1L_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.9849,
+  "bic_chosen": -792.55,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 31.9504,
+    "bic": -226.33,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.9849,
+    "bic": -792.55,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 31.9411,
+    "bic": -213.16,
+    "hard": [
+     "R1 标准误 ±2045%（该电阻不可辨识）",
+     "R2 标准误 ±945%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.8
+ },
+ "S040_K1W_v9": {
+  "id": "S040_K1W_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.8718,
+  "bic_chosen": -1217.67,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.4287,
+    "bic": -616.94,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8839,
+    "bic": -1204.71,
+    "hard": [
+     "R2 标准误 ±91%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 2.11e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.8539,
+    "bic": -1198.71,
+    "hard": [
+     "R2 标准误 ±1874%（该电阻不可辨识）",
+     "R3 标准误 ±6527%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.000201 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.8718,
+    "bic": -1217.67,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 61.6823,
+    "bic": -192.85,
+    "hard": [
+     "Rs 偏差 +38.5% >25%"
+    ]
+   }
+  },
+  "secs": 3.2
+ },
+ "S053_K1L_v2": {
+  "id": "S053_K1L_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.4201,
+  "bic_chosen": -1395.85,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 54.8769,
+    "bic": -211.77,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.4201,
+    "bic": -1395.85,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 54.7564,
+    "bic": -197.89,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±400%（该电阻不可辨识）",
+     "R2 标准误 ±233%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 0.4093,
+    "bic": -1387.75,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±310%（该电阻不可辨识）",
+     "R2 标准误 ±157%（该电阻不可辨识）",
+     "多弧 τ 间距 0.26 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.2
+ },
+ "S056_K1L_v5": {
+  "id": "S056_K1L_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.4177,
+  "bic_chosen": -1397.2,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 64.2238,
+    "bic": -173.39,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.4177,
+    "bic": -1397.2,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 64.2238,
+    "bic": -158.98,
+    "hard": [
+     "R1 标准误 ±736294%（该电阻不可辨识）",
+     "R2 标准误 ±736258%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.9
+ },
+ "S060_K1L_v9": {
+  "id": "S060_K1L_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.7662,
+  "bic_chosen": -1249.2,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 45.338,
+    "bic": -258.36,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.7662,
+    "bic": -1249.2,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 45.3365,
+    "bic": -243.95,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±4809%（该电阻不可辨识）",
+     "R2 标准误 ±163%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.6
+ },
+ "S059_K1L_v8": {
+  "id": "S059_K1L_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 1.4698,
+  "bic_chosen": -726.89,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 58.7697,
+    "bic": -126.38,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.4698,
+    "bic": -726.89,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 58.707,
+    "bic": -113.34,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±1756%（该电阻不可辨识）",
+     "R2 标准误 ±299%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 1.4575,
+    "bic": -715.05,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±146%（该电阻不可辨识）",
+     "R2 标准误 ±414%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 2.2
+ },
+ "S038_K1W_v7": {
+  "id": "S038_K1W_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.386,
+  "bic_chosen": -1416.49,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 17.6105,
+    "bic": -489.1,
+    "hard": [
+     "CPE 指数贴界"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5076,
+    "bic": -1340.06,
+    "hard": [
+     "弧尾外推（最慢过程峰位 7.55e-05 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.382,
+    "bic": -1395.02,
+    "hard": [
+     "R2 标准误 ±284%（该电阻不可辨识）",
+     "R3 标准误 ±232%（该电阻不可辨识）",
+     "弧尾外推（最慢过程峰位 0.000258 Hz < f_min/2=0.005 Hz）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.386,
+    "bic": -1416.49,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 42.7972,
+    "bic": -282.04,
+    "hard": [
+     "Rs 偏差 +40.0% >25%"
+    ]
+   }
+  },
+  "secs": 6.3
+ },
+ "S058_K1L_v7": {
+  "id": "S058_K1L_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.9019,
+  "bic_chosen": -1209.39,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 51.0197,
+    "bic": -229.55,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.9019,
+    "bic": -1209.39,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 50.757,
+    "bic": -216.4,
+    "hard": [
+     "R1 标准误 ±295%（该电阻不可辨识）",
+     "R2 标准误 ±427%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 50.7518,
+    "bic": -206.81,
+    "hard": [
+     "R1 标准误 ±119%（该电阻不可辨识）",
+     "R2 标准误 ±393%（该电阻不可辨识）",
+     "R_ad 标准误 ±290%（该电阻不可辨识）",
+     "多弧 τ 间距 0.22 dec 重合退化"
+    ]
+   }
+  },
+  "secs": 2.9
+ },
+ "S057_K1L_v6": {
+  "id": "S057_K1L_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 1.3372,
+  "bic_chosen": -1113.3,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 48.6491,
+    "bic": -241.16,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.3372,
+    "bic": -1113.3,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 48.5978,
+    "bic": -227.0,
+    "hard": [
+     "R1 标准误 ±859%（该电阻不可辨识）",
+     "R2 标准误 ±175%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 1.3095,
+    "bic": -1103.99,
+    "hard": [
+     "R1 标准误 ±127%（该电阻不可辨识）",
+     "R2 标准误 ±91%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 48.5977,
+    "bic": -217.4,
+    "hard": [
+     "R1 标准误 ±105%（该电阻不可辨识）",
+     "R2 标准误 ±98%（该电阻不可辨识）",
+     "R_ad 标准误 ±712%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.2
+ },
+ "S065_arcRL_v4": {
+  "id": "S065_arcRL_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": null,
+  "state": "C",
+  "rwp_w_chosen": null,
+  "bic_chosen": null,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.4167,
+    "bic": -592.96,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.9836,
+    "bic": -783.94,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.5
+ },
+ "S055_K1L_v4": {
+  "id": "S055_K1L_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.4148,
+  "bic_chosen": -934.37,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 51.6853,
+    "bic": -147.45,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.4148,
+    "bic": -934.37,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 51.1457,
+    "bic": -135.95,
+    "hard": [
+     "R1 标准误 ±123%（该电阻不可辨识）",
+     "R2 标准误 ±250%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 0.4127,
+    "bic": -921.99,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±1872%（该电阻不可辨识）",
+     "R2 标准误 ±64%（该电阻不可辨识）",
+     "多弧 τ 间距 0.17 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 5.6
+ },
+ "S066_arcRL_v5": {
+  "id": "S066_arcRL_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.5637,
+  "bic_chosen": -1065.52,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 4.2812,
+    "bic": -834.18,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.5637,
+    "bic": -1065.52,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.4195,
+    "bic": -1074.71,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±120%（该电阻不可辨识）",
+     "R2 标准误 ±124%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.3
+ },
+ "S061_arcRL_v0": {
+  "id": "S061_arcRL_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.4875,
+  "bic_chosen": -894.67,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 19.9469,
+    "bic": -303.59,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 10.8879,
+    "bic": -389.66,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 10.4314,
+    "bic": -383.47,
+    "hard": [
+     "R1 标准误 ±125%（该电阻不可辨识）"
+    ]
+   },
+   "P-3arcRL": {
+    "rwp_w": 0.4828,
+    "bic": -883.02,
+    "hard": [
+     "R2 标准误 ±656%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 0.4875,
+    "bic": -894.67,
+    "hard": []
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 10.8879,
+    "bic": -380.85,
+    "hard": []
+   }
+  },
+  "secs": 4.7
+ },
+ "S067_arcRL_v6": {
+  "id": "S067_arcRL_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 17.3236,
+  "bic_chosen": -493.1,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 17.3236,
+    "bic": -493.1,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.9379,
+    "bic": -840.16,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 3.8407,
+    "bic": -831.84,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±99%（该电阻不可辨识）",
+     "R3 标准误 ±439%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 0.9
+ },
+ "S068_arcRL_v7": {
+  "id": "S068_arcRL_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.9949,
+  "bic_chosen": -1175.85,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 4.4157,
+    "bic": -826.63,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.9949,
+    "bic": -1175.85,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.5
+ },
+ "S069_arcRL_v8": {
+  "id": "S069_arcRL_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 9.1627,
+  "bic_chosen": -431.18,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 9.1627,
+    "bic": -431.18,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.3867,
+    "bic": -581.18,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 2.1388,
+    "bic": -643.34,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R2 标准误 ±292%（该电阻不可辨识）",
+     "R3 标准误 ±277%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.4
+ },
+ "S071_arc3RL_v0": {
+  "id": "S071_arc3RL_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.6182,
+  "bic_chosen": -864.52,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.299,
+    "bic": -657.94,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.6182,
+    "bic": -860.12,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4167,
+    "bic": -911.56,
+    "hard": [
+     "R3 标准误 ±83%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 0.6182,
+    "bic": -864.52,
+    "hard": []
+   }
+  },
+  "secs": 2.1
+ },
+ "S054_K1L_v3": {
+  "id": "S054_K1L_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-L",
+   "V-K2-ZARC-L"
+  ],
+  "chosen": "V-K1-ZARC-L",
+  "state": "A",
+  "rwp_w_chosen": 0.396,
+  "bic_chosen": -1410.26,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 55.2505,
+    "bic": -210.11,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.396,
+    "bic": -1410.26,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 54.7338,
+    "bic": -197.99,
+    "hard": [
+     "R1 标准误 ±191%（该电阻不可辨识）",
+     "R2 标准误 ±141%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 0.395,
+    "bic": -1396.46,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±449%（该电阻不可辨识）",
+     "R2 标准误 ±4050%（该电阻不可辨识）",
+     "多弧 τ 间距 0.18 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 10.0
+ },
+ "S072_arc3RL_v1": {
+  "id": "S072_arc3RL_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": null,
+  "state": "C",
+  "rwp_w_chosen": null,
+  "bic_chosen": null,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.5653,
+    "bic": -613.76,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 5.618,
+    "bic": -753.46,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 3.6537,
+    "bic": -844.03,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   }
+  },
+  "secs": 1.7
+ },
+ "S073_arc3RL_v2": {
+  "id": "S073_arc3RL_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.6488,
+  "bic_chosen": -1265.75,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 8.8933,
+    "bic": -655.8,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.7738,
+    "bic": -1034.75,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.6488,
+    "bic": -1265.75,
+    "hard": []
+   }
+  },
+  "secs": 2.1
+ },
+ "S074_arc3RL_v3": {
+  "id": "S074_arc3RL_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 2.0383,
+  "bic_chosen": -1005.65,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.721,
+    "bic": -610.19,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 2.0383,
+    "bic": -1000.84,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.3269,
+    "bic": -1091.16,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 2.0383,
+    "bic": -1005.65,
+    "hard": []
+   }
+  },
+  "secs": 2.0
+ },
+ "S076_arc3RL_v5": {
+  "id": "S076_arc3RL_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.6263,
+  "bic_chosen": -1274.34,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.142,
+    "bic": -746.11,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.586,
+    "bic": -1062.06,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.6263,
+    "bic": -1274.34,
+    "hard": []
+   }
+  },
+  "secs": 1.7
+ },
+ "S078_arc3RL_v7": {
+  "id": "S078_arc3RL_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.0775,
+  "bic_chosen": -1156.39,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 7.1338,
+    "bic": -709.59,
+    "hard": [
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.0775,
+    "bic": -1156.39,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.6
+ },
+ "S063_arcRL_v2": {
+  "id": "S063_arcRL_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 10.3152,
+  "bic_chosen": -619.61,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.3152,
+    "bic": -619.61,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 8.7592,
+    "bic": -645.09,
+    "hard": [
+     "CPE 指数贴界",
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 8.2633,
+    "bic": -644.9,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R3 标准误 ±64%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 10.2
+ },
+ "S064_arcRL_v3": {
+  "id": "S064_arcRL_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 1.2705,
+  "bic_chosen": -1111.37,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 24.2496,
+    "bic": -411.04,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 23.9091,
+    "bic": -400.08,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±27354%（该电阻不可辨识）",
+     "R2 标准误 ±15399%（该电阻不可辨识）",
+     "多弧 τ 间距 0.11 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 1.267,
+    "bic": -1097.64,
+    "hard": [
+     "R1 标准误 ±54%（该电阻不可辨识）",
+     "R2 标准误 ±401%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 1.2705,
+    "bic": -1111.37,
+    "hard": []
+   }
+  },
+  "secs": 10.3
+ },
+ "S081_nested1_v0": {
+  "id": "S081_nested1_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.5286,
+  "bic_chosen": -724.86,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.5286,
+    "bic": -724.86,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.5109,
+    "bic": -713.56,
+    "hard": [
+     "R1 标准误 ±377%（该电阻不可辨识）",
+     "R2 标准误 ±986%（该电阻不可辨识）",
+     "多弧 τ 间距 0.08 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.5
+ },
+ "S079_arc3RL_v8": {
+  "id": "S079_arc3RL_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 2.1237,
+  "bic_chosen": -662.13,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 9.371,
+    "bic": -427.49,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 9.1446,
+    "bic": -427.09,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 2.1237,
+    "bic": -657.72,
+    "hard": []
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 2.1237,
+    "bic": -653.32,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 2.1237,
+    "bic": -662.13,
+    "hard": []
+   }
+  },
+  "secs": 1.1
+ },
+ "S077_arc3RL_v6": {
+  "id": "S077_arc3RL_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "T16_bmdrt_nested2",
+  "state": "A",
+  "rwp_w_chosen": 3.7223,
+  "bic_chosen": -844.29,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 8.0078,
+    "bic": -681.39,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.1654,
+    "bic": -893.44,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 2.7073,
+    "bic": -917.17,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R2 标准误 ±56%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 3.7223,
+    "bic": -844.29,
+    "hard": []
+   }
+  },
+  "secs": 2.9
+ },
+ "S083_nested1_v2": {
+  "id": "S083_nested1_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.4359,
+  "bic_chosen": -1391.64,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4359,
+    "bic": -1391.64,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.4349,
+    "bic": -1387.39,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4314,
+    "bic": -1379.76,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±185%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 0.7
+ },
+ "S082_nested1_v1": {
+  "id": "S082_nested1_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.3299,
+  "bic_chosen": -1119.44,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.3299,
+    "bic": -1119.44,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3263,
+    "bic": -1105.69,
+    "hard": [
+     "R1 标准误 ±1205%（该电阻不可辨识）",
+     "多弧 τ 间距 0.16 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.6
+ },
+ "S080_arc3RL_v9": {
+  "id": "S080_arc3RL_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "T16_bmdrt_nested2",
+  "state": "C",
+  "rwp_w_chosen": 6.6677,
+  "bic_chosen": -702.05,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.1914,
+    "bic": -622.55,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 5.309,
+    "bic": -767.26,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 3.3974,
+    "bic": -861.77,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 6.6677,
+    "bic": -702.05,
+    "hard": []
+   }
+  },
+  "secs": 2.5
+ },
+ "S062_arcRL_v1": {
+  "id": "S062_arcRL_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.41,
+  "bic_chosen": -1387.37,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 23.9072,
+    "bic": -414.51,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 22.9282,
+    "bic": -410.3,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±11620%（该电阻不可辨识）",
+     "R2 标准误 ±11561%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 0.3995,
+    "bic": -1379.25,
+    "hard": [
+     "R1 标准误 ±112%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 0.41,
+    "bic": -1387.37,
+    "hard": []
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 22.9282,
+    "bic": -400.69,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±274469%（该电阻不可辨识）",
+     "R_ad 标准误 ±4705%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 12.8
+ },
+ "S075_arc3RL_v4": {
+  "id": "S075_arc3RL_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K2-ZARC-RC",
+  "state": "B",
+  "rwp_w_chosen": 13.1712,
+  "bic_chosen": -362.85,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 18.0669,
+    "bic": -319.83,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 13.1712,
+    "bic": -358.44,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 13.165,
+    "bic": -345.3,
+    "hard": [
+     "R2 标准误 ±104%（该电阻不可辨识）",
+     "R3 标准误 ±1613%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 9.4446,
+    "bic": -404.17,
+    "hard": [
+     "Rs 偏差 -100.0% >25%",
+     "CPE 指数贴界",
+     "多起点不稳（最优起点占比 0.12）",
+     "R_ad 标准误 ±55538%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-RC": {
+    "rwp_w": 13.1712,
+    "bic": -362.85,
+    "hard": []
+   }
+  },
+  "secs": 5.6
+ },
+ "S084_nested1_v3": {
+  "id": "S084_nested1_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.9703,
+  "bic_chosen": -1196.36,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9703,
+    "bic": -1196.36,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8151,
+    "bic": -1224.47,
+    "hard": [
+     "R2 标准误 ±175%（该电阻不可辨识）",
+     "多弧 τ 间距 0.47 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 2.1
+ },
+ "S085_nested1_v4": {
+  "id": "S085_nested1_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.8365,
+  "bic_chosen": -823.75,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.8365,
+    "bic": -823.75,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.7923,
+    "bic": -819.41,
+    "hard": [
+     "CPE 指数贴界",
+     "R2 标准误 ±230%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.7888,
+    "bic": -806.93,
+    "hard": [
+     "CPE 指数贴界",
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±280%（该电阻不可辨识）",
+     "R3 标准误 ±1114%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.5
+ },
+ "S087_nested1_v6": {
+  "id": "S087_nested1_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.3228,
+  "bic_chosen": -1120.74,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.3228,
+    "bic": -1120.74,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3117,
+    "bic": -1108.39,
+    "hard": [
+     "R1 标准误 ±856%（该电阻不可辨识）",
+     "R2 标准误 ±56%（该电阻不可辨识）",
+     "多弧 τ 间距 0.01 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.7
+ },
+ "S088_nested1_v7": {
+  "id": "S088_nested1_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.8291,
+  "bic_chosen": -1234.75,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.8291,
+    "bic": -1234.75,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.8265,
+    "bic": -1230.71,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8145,
+    "bic": -1224.65,
+    "hard": [
+     "R1 标准误 ±562%（该电阻不可辨识）",
+     "R2 标准误 ±1050%（该电阻不可辨识）",
+     "多弧 τ 间距 0.08 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 1.8
+ },
+ "S089_nested1_v8": {
+  "id": "S089_nested1_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4748,
+  "bic_chosen": -916.62,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4748,
+    "bic": -916.62,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4688,
+    "bic": -905.49,
+    "hard": [
+     "R2 标准误 ±567%（该电阻不可辨识）",
+     "多弧 τ 间距 0.09 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 2.1
+ },
+ "S070_arcRL_v9": {
+  "id": "S070_arcRL_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "P-arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.7661,
+  "bic_chosen": -1234.81,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 21.5551,
+    "bic": -439.78,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 19.5288,
+    "bic": -449.46,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 18.8988,
+    "bic": -443.04,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±3566%（该电阻不可辨识）",
+     "R2 标准误 ±53%（该电阻不可辨识）",
+     "R3 标准误 ±3555%（该电阻不可辨识）"
+    ]
+   },
+   "P-3arcRL": {
+    "rwp_w": 0.7594,
+    "bic": -1222.55,
+    "hard": [
+     "R2 标准误 ±236%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 0.7661,
+    "bic": -1234.81,
+    "hard": []
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 18.2556,
+    "bic": -456.3,
+    "hard": [
+     "R_ad 标准误 ±170%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 11.7
+ },
+ "S093_p03_v2": {
+  "id": "S093_p03_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.5195,
+  "bic_chosen": -1348.78,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.5195,
+    "bic": -1348.78,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4442,
+    "bic": -1372.59,
+    "hard": [
+     "R1 标准误 ±115%（该电阻不可辨识）",
+     "R2 标准误 ±394%（该电阻不可辨识）",
+     "多弧 τ 间距 0.26 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.4
+ },
+ "S090_nested1_v9": {
+  "id": "S090_nested1_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.9198,
+  "bic_chosen": -1209.42,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9198,
+    "bic": -1209.42,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.9187,
+    "bic": -1204.9,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.9046,
+    "bic": -1199.05,
+    "hard": [
+     "R1 标准误 ±418%（该电阻不可辨识）",
+     "多弧 τ 间距 0.15 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 2.5
+ },
+ "S086_nested1_v5": {
+  "id": "S086_nested1_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4285,
+  "bic_chosen": -1395.78,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4285,
+    "bic": -1395.78,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4152,
+    "bic": -1389.09,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±218%（该电阻不可辨识）",
+     "多弧 τ 间距 0.28 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 3.8
+ },
+ "S094_p03_v3": {
+  "id": "S094_p03_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.4574,
+  "bic_chosen": -1097.1,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.4574,
+    "bic": -1097.1,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.4222,
+    "bic": -1088.66,
+    "hard": [
+     "R2 标准误 ±2185%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.4206,
+    "bic": -1074.53,
+    "hard": [
+     "CPE 指数贴界",
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±435%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 1.4
+ },
+ "S095_p03_v4": {
+  "id": "S095_p03_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.8533,
+  "bic_chosen": -820.47,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.8533,
+    "bic": -820.47,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.8533,
+    "bic": -816.06,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8418,
+    "bic": -809.48,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±359%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 1.5
+ },
+ "S092_p03_v1": {
+  "id": "S092_p03_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.3812,
+  "bic_chosen": -1110.21,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.3812,
+    "bic": -1110.21,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.3783,
+    "bic": -1105.91,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3437,
+    "bic": -1102.51,
+    "hard": [
+     "R1 标准误 ±203%（该电阻不可辨识）",
+     "R2 标准误 ±558%（该电阻不可辨识）",
+     "多弧 τ 间距 0.06 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 2.1
+ },
+ "S091_p03_v0": {
+  "id": "S091_p03_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.389,
+  "bic_chosen": -949.28,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.389,
+    "bic": -949.28,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.3884,
+    "bic": -945.16,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3851,
+    "bic": -937.74,
+    "hard": [
+     "R1 标准误 ±426%（该电阻不可辨识）",
+     "多弧 τ 间距 0.35 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 2.3
+ },
+ "S098_p03_v7": {
+  "id": "S098_p03_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.4351,
+  "bic_chosen": -1392.05,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4351,
+    "bic": -1392.05,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 0.4303,
+    "bic": -1389.97,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4324,
+    "bic": -1379.18,
+    "hard": [
+     "R1 标准误 ±605%（该电阻不可辨识）",
+     "R2 标准误 ±2117%（该电阻不可辨识）",
+     "多弧 τ 间距 0.05 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 3.3
+ },
+ "S101_p39_v0": {
+  "id": "S101_p39_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "B",
+  "rwp_w_chosen": 8.779,
+  "bic_chosen": -442.6,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 8.779,
+    "bic": -438.19,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 8.779,
+    "bic": -433.79,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 8.779,
+    "bic": -424.97,
+    "hard": [
+     "R1 标准误 ±37525%（该电阻不可辨识）",
+     "R2 标准误 ±37801%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   },
+   "V-K1-RC": {
+    "rwp_w": 8.779,
+    "bic": -442.6,
+    "hard": []
+   }
+  },
+  "secs": 3.6
+ },
+ "S097_p03_v6": {
+  "id": "S097_p03_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 0.946,
+  "bic_chosen": -1202.56,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.946,
+    "bic": -1202.56,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5157,
+    "bic": -1336.18,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4328,
+    "bic": -1364.52,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±55%（该电阻不可辨识）",
+     "R2 标准误 ±363%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 5.1
+ },
+ "S103_p39_v2": {
+  "id": "S103_p39_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "P-3arcRL",
+  "state": "A",
+  "rwp_w_chosen": 0.6774,
+  "bic_chosen": -1250.43,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 10.5865,
+    "bic": -613.27,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 7.1637,
+    "bic": -694.15,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 7.0033,
+    "bic": -685.27,
+    "hard": [
+     "Rs 标准误 ±108%（该电阻不可辨识）",
+     "R2 标准误 ±397%（该电阻不可辨识）",
+     "R3 标准误 ±238%（该电阻不可辨识）"
+    ]
+   },
+   "P-3arcRL": {
+    "rwp_w": 0.6774,
+    "bic": -1250.43,
+    "hard": []
+   },
+   "P-arcRL": {
+    "rwp_w": 1.428,
+    "bic": -1082.86,
+    "hard": [
+     "多弧 τ 间距 0.10 dec 重合退化"
+    ]
+   }
+  },
+  "secs": 3.2
+ },
+ "S100_p03_v9": {
+  "id": "S100_p03_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.3602,
+  "bic_chosen": -1438.16,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.3602,
+    "bic": -1438.16,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.3548,
+    "bic": -1427.42,
+    "hard": [
+     "R2 标准误 ±151%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.3541,
+    "bic": -1413.51,
+    "hard": [
+     "R1 标准误 ±972%（该电阻不可辨识）",
+     "R2 标准误 ±412%（该电阻不可辨识）",
+     "R3 标准误 ±109%（该电阻不可辨识）",
+     "多弧 τ 间距 0.43 dec 重合退化"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.3554,
+    "bic": -1436.6,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 26.574,
+    "bic": -398.31,
+    "hard": []
+   }
+  },
+  "secs": 7.0
+ },
+ "S099_p03_v8": {
+  "id": "S099_p03_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4773,
+  "bic_chosen": -915.75,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4773,
+    "bic": -915.75,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4773,
+    "bic": -902.53,
+    "hard": [
+     "R1 标准误 ±4262%（该电阻不可辨识）",
+     "R2 标准误 ±4262%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 8.4
+ },
+ "S105_p39_v4": {
+  "id": "S105_p39_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 13.3086,
+  "bic_chosen": -369.96,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 13.3086,
+    "bic": -369.96,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 10.6957,
+    "bic": -392.58,
+    "hard": [
+     "R1 标准误 ±91%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 10.647,
+    "bic": -380.11,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±627%（该电阻不可辨识）",
+     "R3 标准误 ±1103%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 4.1
+ },
+ "S106_p39_v5": {
+  "id": "S106_p39_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 9.0325,
+  "bic_chosen": -652.01,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 9.0325,
+    "bic": -652.01,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 7.3261,
+    "bic": -688.68,
+    "hard": [
+     "R2 标准误 ±57%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 7.2921,
+    "bic": -675.41,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±236%（该电阻不可辨识）",
+     "R3 标准误 ±667%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.0
+ },
+ "S096_p03_v5": {
+  "id": "S096_p03_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.4259,
+  "bic_chosen": -1397.25,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4259,
+    "bic": -1397.25,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4194,
+    "bic": -1386.64,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±303%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4197,
+    "bic": -1372.04,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±586%（该电阻不可辨识）",
+     "R3 标准误 ±119%（该电阻不可辨识）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4259,
+    "bic": -1392.45,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 39.9463,
+    "bic": -298.86,
+    "hard": []
+   }
+  },
+  "secs": 10.9
+ },
+ "S111_p40_v0": {
+  "id": "S111_p40_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.4659,
+  "bic_chosen": -731.74,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.4659,
+    "bic": -731.74,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.3755,
+    "bic": -728.96,
+    "hard": [
+     "R1 标准误 ±202%（该电阻不可辨识）",
+     "多弧 τ 间距 0.18 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 1.0
+ },
+ "S104_p39_v3": {
+  "id": "S104_p39_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 3.1642,
+  "bic_chosen": -898.34,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.1704,
+    "bic": -744.99,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.1642,
+    "bic": -893.54,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 3.0824,
+    "bic": -885.51,
+    "hard": [
+     "R2 标准误 ±138%（该电阻不可辨识）",
+     "R3 标准误 ±255%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 0.7962,
+    "bic": -1220.6,
+    "hard": [
+     "R1 标准误 ±86%（该电阻不可辨识）",
+     "R2 标准误 ±1118%（该电阻不可辨识）",
+     "R_ad 标准误 ±61%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 3.1642,
+    "bic": -898.34,
+    "hard": []
+   }
+  },
+  "secs": 8.6
+ },
+ "S112_p40_v1": {
+  "id": "S112_p40_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K3-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 2.8569,
+  "bic_chosen": -904.05,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.8224,
+    "bic": -720.48,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.9581,
+    "bic": -838.91,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 2.8569,
+    "bic": -904.05,
+    "hard": []
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 6.8224,
+    "bic": -715.67,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 25.4777,
+    "bic": -408.59,
+    "hard": []
+   }
+  },
+  "secs": 2.7
+ },
+ "S113_p40_v2": {
+  "id": "S113_p40_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 1.3792,
+  "bic_chosen": -1110.56,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.3792,
+    "bic": -1110.56,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.3792,
+    "bic": -1105.76,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5592,
+    "bic": -1316.42,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 0.5592,
+    "bic": -1311.62,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 2.9
+ },
+ "S114_p40_v3": {
+  "id": "S114_p40_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": null,
+  "state": "C",
+  "rwp_w_chosen": null,
+  "bic_chosen": null,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 6.5337,
+    "bic": -731.03,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 6.5337,
+    "bic": -726.22,
+    "hard": [
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 6.4768,
+    "bic": -718.75,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "Rs 标准误 ±1249%（该电阻不可辨识）",
+     "R1 标准误 ±3976%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 2.2
+ },
+ "S102_p39_v1": {
+  "id": "S102_p39_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K2-ZARC-RC",
+  "state": "C",
+  "rwp_w_chosen": 10.5047,
+  "bic_chosen": -605.56,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 13.7017,
+    "bic": -550.33,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 10.5047,
+    "bic": -600.75,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 10.2919,
+    "bic": -591.33,
+    "hard": [
+     "R1 标准误 ±240%（该电阻不可辨识）",
+     "R3 标准误 ±212%（该电阻不可辨识）"
+    ]
+   },
+   "P-3arcRL": {
+    "rwp_w": 10.2898,
+    "bic": -586.58,
+    "hard": [
+     "R1 标准误 ±228%（该电阻不可辨识）",
+     "R3 标准误 ±245%（该电阻不可辨识）"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 11.1794,
+    "bic": -575.96,
+    "hard": [
+     "R2 标准误 ±79%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.8651,
+    "bic": -1200.36,
+    "hard": [
+     "R1 标准误 ±339%（该电阻不可辨识）",
+     "R2 标准误 ±72%（该电阻不可辨识）",
+     "R3 标准误 ±302%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 0.9452,
+    "bic": -1183.53,
+    "hard": [
+     "R1 标准误 ±51%（该电阻不可辨识）",
+     "多弧 τ 间距 0.18 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-RC": {
+    "rwp_w": 10.5047,
+    "bic": -605.56,
+    "hard": []
+   }
+  },
+  "secs": 18.2
+ },
+ "S115_p40_v4": {
+  "id": "S115_p40_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.5171,
+  "bic_chosen": -712.88,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.439,
+    "bic": -648.24,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.5171,
+    "bic": -712.88,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.4484,
+    "bic": -707.26,
+    "hard": [
+     "R1 标准误 ±197%（该电阻不可辨识）",
+     "R3 标准误 ±54%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.6
+ },
+ "S117_p40_v6": {
+  "id": "S117_p40_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.1741,
+  "bic_chosen": -1135.43,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.7616,
+    "bic": -865.75,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.1741,
+    "bic": -1135.43,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.9518,
+    "bic": -1172.24,
+    "hard": [
+     "R3 标准误 ±56%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 0.9
+ },
+ "S116_p40_v5": {
+  "id": "S116_p40_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.8438,
+  "bic_chosen": -1216.04,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.5413,
+    "bic": -1083.44,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8438,
+    "bic": -1216.04,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.7924,
+    "bic": -1216.95,
+    "hard": [
+     "R1 标准误 ±104%（该电阻不可辨识）",
+     "R2 标准误 ±52%（该电阻不可辨识）",
+     "R3 标准误 ±258%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.5
+ },
+ "S119_p40_v8": {
+  "id": "S119_p40_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.7159,
+  "bic_chosen": -836.06,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.48,
+    "bic": -730.17,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.7159,
+    "bic": -836.06,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.6232,
+    "bic": -845.58,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R2 标准误 ±238%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 2.1
+ },
+ "S118_p40_v7": {
+  "id": "S118_p40_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.5792,
+  "bic_chosen": -1307.84,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 5.8053,
+    "bic": -759.87,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5792,
+    "bic": -1307.84,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4229,
+    "bic": -1370.18,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±404%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 3.1
+ },
+ "S121_p3branch_v0": {
+  "id": "S121_p3branch_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.9164,
+  "bic_chosen": -808.78,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9164,
+    "bic": -808.78,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.6221,
+    "bic": -859.09,
+    "hard": [
+     "R2 标准误 ±81%（该电阻不可辨识）",
+     "多弧 τ 间距 0.26 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.4
+ },
+ "S109_p39_v8": {
+  "id": "S109_p39_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "B",
+  "rwp_w_chosen": 13.8588,
+  "bic_chosen": -367.72,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 13.8588,
+    "bic": -363.32,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 13.5639,
+    "bic": -353.62,
+    "hard": [
+     "R1 标准误 ±199%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 13.8588,
+    "bic": -336.88,
+    "hard": [
+     "R1 标准误 ±36203%（该电阻不可辨识）",
+     "R2 标准误 ±274173%（该电阻不可辨识）",
+     "R3 标准误 ±237847%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 13.8588,
+    "bic": -367.72,
+    "hard": []
+   }
+  },
+  "secs": 17.5
+ },
+ "S122_p3branch_v1": {
+  "id": "S122_p3branch_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 2.776,
+  "bic_chosen": -939.89,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.776,
+    "bic": -939.89,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.8306,
+    "bic": -1027.06,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±50%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 1.7983,
+    "bic": -1016.99,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±55%（该电阻不可辨识）",
+     "R3 标准误 ±130%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 11.5
+ },
+ "S120_p40_v9": {
+  "id": "S120_p40_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "T16_bmdrt_nested2"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 8.7606,
+  "bic_chosen": -649.86,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 13.2515,
+    "bic": -558.49,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 8.7606,
+    "bic": -645.05,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 8.5282,
+    "bic": -637.2,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R3 标准误 ±135%（该电阻不可辨识）"
+    ]
+   },
+   "T16_bmdrt_nested2": {
+    "rwp_w": 8.2517,
+    "bic": -650.05,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "多起点不稳（最优起点占比 0.12）",
+     "R1 标准误 ±7150%（该电阻不可辨识）",
+     "R_ad 标准误 ±99623%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 8.7606,
+    "bic": -649.86,
+    "hard": []
+   }
+  },
+  "secs": 15.6
+ },
+ "S108_p39_v7": {
+  "id": "S108_p39_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "C",
+  "rwp_w_chosen": 16.5321,
+  "bic_chosen": -509.32,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 16.5321,
+    "bic": -504.51,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 16.5321,
+    "bic": -490.1,
+    "hard": [
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 2.0833,
+    "bic": -976.3,
+    "hard": [
+     "多弧 τ 间距 0.20 dec 重合退化"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 2.0833,
+    "bic": -990.71,
+    "hard": [
+     "多弧 τ 间距 0.20 dec 重合退化"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 16.5321,
+    "bic": -509.32,
+    "hard": []
+   }
+  },
+  "secs": 28.4
+ },
+ "S124_p3branch_v3": {
+  "id": "S124_p3branch_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "C",
+  "rwp_w_chosen": 23.7289,
+  "bic_chosen": -421.14,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 23.7289,
+    "bic": -416.34,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 23.7289,
+    "bic": -401.92,
+    "hard": [
+     "R1 标准误 ±575538%（该电阻不可辨识）",
+     "R2 标准误 ±780158%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 2.845,
+    "bic": -900.27,
+    "hard": [
+     "CPE 指数贴界",
+     "Q 贴界（对数空间）",
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.4042,
+    "bic": -1386.04,
+    "hard": [
+     "R1 标准误 ±84%（该电阻不可辨识）",
+     "R2 标准误 ±265%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.4043,
+    "bic": -1385.98,
+    "hard": [
+     "R1 标准误 ±571%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 2.845,
+    "bic": -914.68,
+    "hard": [
+     "CPE 指数贴界",
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 23.7289,
+    "bic": -421.14,
+    "hard": []
+   }
+  },
+  "secs": 13.5
+ },
+ "S126_p3branch_v5": {
+  "id": "S126_p3branch_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "B",
+  "rwp_w_chosen": 1.1147,
+  "bic_chosen": -1167.33,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.1147,
+    "bic": -1162.52,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.1141,
+    "bic": -1148.24,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K1-RC": {
+    "rwp_w": 1.1147,
+    "bic": -1167.33,
+    "hard": []
+   }
+  },
+  "secs": 5.2
+ },
+ "S128_p3branch_v7": {
+  "id": "S128_p3branch_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "B",
+  "rwp_w_chosen": 3.0489,
+  "bic_chosen": -921.81,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.0489,
+    "bic": -917.0,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 3.0388,
+    "bic": -913.01,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 3.0489,
+    "bic": -902.59,
+    "hard": [
+     "R1 标准误 ±21699%（该电阻不可辨识）",
+     "R2 标准误 ±21690%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   },
+   "V-K1-RC": {
+    "rwp_w": 3.0489,
+    "bic": -921.81,
+    "hard": []
+   }
+  },
+  "secs": 2.0
+ },
+ "S129_p3branch_v8": {
+  "id": "S129_p3branch_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 5.0769,
+  "bic_chosen": -519.19,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 8.3197,
+    "bic": -447.0,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 5.0769,
+    "bic": -514.79,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 4.9994,
+    "bic": -504.09,
+    "hard": [
+     "R2 标准误 ±315%（该电阻不可辨识）",
+     "R3 标准误 ±170%（该电阻不可辨识）"
+    ]
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 5.0769,
+    "bic": -519.19,
+    "hard": []
+   }
+  },
+  "secs": 2.5
+ },
+ "S130_p3branch_v9": {
+  "id": "S130_p3branch_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 2.4773,
+  "bic_chosen": -958.06,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 3.6433,
+    "bic": -873.55,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 3.6433,
+    "bic": -868.74,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 2.4559,
+    "bic": -955.37,
+    "hard": []
+   },
+   "V-K2-ZARC-L": {
+    "rwp_w": 2.4559,
+    "bic": -950.57,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 2.4773,
+    "bic": -958.06,
+    "hard": []
+   }
+  },
+  "secs": 3.8
+ },
+ "S127_p3branch_v6": {
+  "id": "S127_p3branch_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "P-3branch",
+  "state": "A",
+  "rwp_w_chosen": 0.3855,
+  "bic_chosen": -1397.54,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 32.836,
+    "bic": -337.08,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 30.8303,
+    "bic": -338.04,
+    "hard": [
+     "Q 贴界（对数空间）",
+     "R1 标准误 ±130%（该电阻不可辨识）",
+     "R2 标准误 ±57%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 1.4008,
+    "bic": -1073.14,
+    "hard": [
+     "R2 标准误 ±65%（该电阻不可辨识）"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.3855,
+    "bic": -1397.54,
+    "hard": []
+   },
+   "P-ads": {
+    "rwp_w": 0.6088,
+    "bic": -1286.06,
+    "hard": []
+   },
+   "P-arcRL": {
+    "rwp_w": 1.6868,
+    "bic": -1042.22,
+    "hard": [
+     "多弧 τ 间距 0.49 dec 重合退化"
+    ]
+   }
+  },
+  "secs": 9.5
+ },
+ "S131_pads_v0": {
+  "id": "S131_pads_v0",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC-W",
+  "state": "A",
+  "rwp_w_chosen": 0.7919,
+  "bic_chosen": -828.31,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9285,
+    "bic": -806.62,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.704,
+    "bic": -838.79,
+    "hard": [
+     "R1 标准误 ±58%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.6936,
+    "bic": -828.03,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±178%（该电阻不可辨识）",
+     "R2 标准误 ±67%（该电阻不可辨识）",
+     "R3 标准误 ±79%（该电阻不可辨识）"
+    ]
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.7919,
+    "bic": -828.31,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 18.1095,
+    "bic": -328.26,
+    "hard": []
+   }
+  },
+  "secs": 3.5
+ },
+ "S134_pads_v3": {
+  "id": "S134_pads_v3",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "C",
+  "rwp_w_chosen": 2.0895,
+  "bic_chosen": -1009.2,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 2.0895,
+    "bic": -1009.2,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.7779,
+    "bic": -1235.88,
+    "hard": [
+     "多弧 τ 间距 0.39 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.5
+ },
+ "S133_pads_v2": {
+  "id": "S133_pads_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-RC-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.5157,
+  "bic_chosen": -1340.97,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.2381,
+    "bic": -1136.9,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.5157,
+    "bic": -1336.17,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K2-RC-ZARC": {
+    "rwp_w": 0.5157,
+    "bic": -1340.97,
+    "hard": []
+   }
+  },
+  "secs": 1.2
+ },
+ "S132_pads_v1": {
+  "id": "S132_pads_v1",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "V-K1-ZARC-W",
+   "P-RW"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 0.4825,
+  "bic_chosen": -1366.82,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4825,
+    "bic": -1366.82,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4465,
+    "bic": -1371.34,
+    "hard": [
+     "R1 标准误 ±183%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K1-ZARC-W": {
+    "rwp_w": 0.4808,
+    "bic": -1362.9,
+    "hard": []
+   },
+   "P-RW": {
+    "rwp_w": 25.3113,
+    "bic": -410.19,
+    "hard": []
+   }
+  },
+  "secs": 3.2
+ },
+ "S107_p39_v6": {
+  "id": "S107_p39_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "C",
+  "rwp_w_chosen": 30.808,
+  "bic_chosen": -357.44,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 30.808,
+    "bic": -352.63,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 30.7965,
+    "bic": -338.31,
+    "hard": [
+     "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±2171%（该电阻不可辨识）",
+     "R2 标准误 ±76%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 3.6166,
+    "bic": -841.71,
+    "hard": [
+     "R1 标准误 ±243%（该电阻不可辨识）",
+     "R2 标准误 ±243%（该电阻不可辨识）",
+     "多弧 τ 间距 0.02 dec 重合退化"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.4058,
+    "bic": -1385.06,
+    "hard": [
+     "R1 标准误 ±540%（该电阻不可辨识）",
+     "R2 标准误 ±163%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.4077,
+    "bic": -1383.93,
+    "hard": [
+     "R1 标准误 ±249%（该电阻不可辨识）",
+     "R3 标准误 ±338%（该电阻不可辨识）",
+     "多弧 τ 间距 0.18 dec 重合退化"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 3.6166,
+    "bic": -856.12,
+    "hard": [
+     "R1 标准误 ±240%（该电阻不可辨识）",
+     "多弧 τ 间距 0.02 dec 重合退化"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 30.808,
+    "bic": -357.44,
+    "hard": []
+   }
+  },
+  "secs": 42.8
+ },
+ "S138_pads_v7": {
+  "id": "S138_pads_v7",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.4653,
+  "bic_chosen": -1095.79,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.4653,
+    "bic": -1095.79,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.4395,
+    "bic": -1085.72,
+    "hard": [
+     "R2 标准误 ±226%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 0.9
+ },
+ "S136_pads_v5": {
+  "id": "S136_pads_v5",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K2-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4284,
+  "bic_chosen": -1381.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9176,
+    "bic": -1210.0,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4284,
+    "bic": -1381.45,
+    "hard": []
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.4068,
+    "bic": -1379.62,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R3 标准误 ±133%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 4.5
+ },
+ "S140_pads_v9": {
+  "id": "S140_pads_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "B",
+  "rwp_w_chosen": 1.8173,
+  "bic_chosen": -1043.25,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.8173,
+    "bic": -1043.25,
+    "hard": []
+   },
+   "V-K1-ZARC-L": {
+    "rwp_w": 1.8173,
+    "bic": -1038.45,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.6484,
+    "bic": -1052.64,
+    "hard": [
+     "R2 标准误 ±107%（该电阻不可辨识）",
+     "多弧 τ 间距 0.31 dec 重合退化"
+    ]
+   },
+   "V-K2-ZARC-L": {
+    "skipped": true
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "V-K3-ZARC-L": {
+    "skipped": true
+   }
+  },
+  "secs": 0.6
+ },
+ "S137_pads_v6": {
+  "id": "S137_pads_v6",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.9272,
+  "bic_chosen": -1207.46,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.9272,
+    "bic": -1207.46,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.8526,
+    "bic": -1213.51,
+    "hard": [
+     "R2 标准误 ±138%（该电阻不可辨识）"
+    ]
+   },
+   "V-K3-ZARC": {
+    "rwp_w": 0.8255,
+    "bic": -1206.98,
+    "hard": [
+     "R1 标准误 ±201%（该电阻不可辨识）",
+     "R2 标准误 ±167%（该电阻不可辨识）",
+     "R3 标准误 ±116%（该电阻不可辨识）"
+    ]
+   }
+  },
+  "secs": 4.2
+ },
+ "S135_pads_v4": {
+  "id": "S135_pads_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 1.5852,
+  "bic_chosen": -718.91,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 1.5852,
+    "bic": -718.91,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 1.505,
+    "bic": -714.2,
+    "hard": [
+     "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R2 标准误 ±1779%（该电阻不可辨识）",
+     "多弧 τ 间距 0.38 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 6.2
+ },
+ "S139_pads_v8": {
+  "id": "S139_pads_v8",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC"
+  ],
+  "chosen": "V-K1-ZARC",
+  "state": "A",
+  "rwp_w_chosen": 0.4714,
+  "bic_chosen": -917.78,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 0.4714,
+    "bic": -917.78,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 0.4644,
+    "bic": -907.02,
+    "hard": [
+     "R1 标准误 ±143%（该电阻不可辨识）",
+     "R2 标准误 ±1031%（该电阻不可辨识）",
+     "多弧 τ 间距 0.13 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   }
+  },
+  "secs": 3.3
+ },
+ "S125_p3branch_v4": {
+  "id": "S125_p3branch_v4",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "C",
+  "rwp_w_chosen": 34.9115,
+  "bic_chosen": -216.2,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 34.9115,
+    "bic": -211.8,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 34.9115,
+    "bic": -198.58,
+    "hard": [
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 3.2727,
+    "bic": -569.17,
+    "hard": [
+     "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+     "R1 标准误 ±1746%（该电阻不可辨识）"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.9024,
+    "bic": -789.27,
+    "hard": [
+     "R1 标准误 ±575%（该电阻不可辨识）",
+     "R2 标准误 ±302%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.9038,
+    "bic": -789.02,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "多弧 τ 间距 0.12 dec 重合退化"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 3.2726,
+    "bic": -582.4,
+    "hard": [
+     "CPE 指数贴界",
+     "Q 贴界（对数空间）"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 34.9115,
+    "bic": -216.2,
+    "hard": []
+   }
+  },
+  "secs": 21.1
+ },
+ "S123_p3branch_v2": {
+  "id": "S123_p3branch_v2",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "V-K1-RC",
+  "state": "C",
+  "rwp_w_chosen": 11.8974,
+  "bic_chosen": -589.59,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 11.8974,
+    "bic": -584.79,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 11.8974,
+    "bic": -570.37,
+    "hard": [
+     "R1 标准误 ±18811%（该电阻不可辨识）",
+     "R2 标准误 ±18781%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 3.2592,
+    "bic": -867.1,
+    "hard": [
+     "R1 标准误 ±54%（该电阻不可辨识）",
+     "R2 标准误 ±53%（该电阻不可辨识）",
+     "多弧 τ 间距 0.07 dec 重合退化"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.4254,
+    "bic": -1373.53,
+    "hard": [
+     "R1 标准误 ±602%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.4237,
+    "bic": -1374.53,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "多弧 τ 间距 0.25 dec 重合退化"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 3.2592,
+    "bic": -881.51,
+    "hard": [
+     "R1 标准误 ±53%（该电阻不可辨识）",
+     "多弧 τ 间距 0.07 dec 重合退化"
+    ]
+   },
+   "V-K1-RC": {
+    "rwp_w": 11.8974,
+    "bic": -589.59,
+    "hard": []
+   }
+  },
+  "secs": 36.9
+ },
+ "S110_p39_v9": {
+  "id": "S110_p39_v9",
+  "pool": [
+   "V-K1-ZARC",
+   "V-K2-ZARC",
+   "V-K3-ZARC",
+   "P-3branch",
+   "P-ads",
+   "P-arcRL",
+   "P-3arcRL"
+  ],
+  "chosen": "P-arcRL",
+  "state": "C",
+  "rwp_w_chosen": 7.9986,
+  "bic_chosen": -662.45,
+  "fits": {
+   "V-K1-ZARC": {
+    "rwp_w": 39.1709,
+    "bic": -294.03,
+    "hard": []
+   },
+   "V-K2-ZARC": {
+    "rwp_w": 39.1709,
+    "bic": -279.62,
+    "hard": [
+     "R1 标准误 ±182350%（该电阻不可辨识）",
+     "R2 标准误 ±111148%（该电阻不可辨识）",
+     "多弧 τ 间距 0.00 dec 重合退化"
+    ]
+   },
+   "V-K3-ZARC": {
+    "skipped": true
+   },
+   "P-3arcRL": {
+    "rwp_w": 39.0753,
+    "bic": -261.0,
+    "hard": [
+     "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+     "Rs 标准误 ±77602%（该电阻不可辨识）",
+     "R2 标准误 ±51455%（该电阻不可辨识）",
+     "R3 标准误 ±345456%（该电阻不可辨识）"
+    ]
+   },
+   "P-3branch": {
+    "rwp_w": 0.4365,
+    "bic": -1367.27,
+    "hard": [
+     "R1 标准误 ±165%（该电阻不可辨识）",
+     "R2 标准误 ±222%（该电阻不可辨识）"
+    ]
+   },
+   "P-ads": {
+    "rwp_w": 0.4378,
+    "bic": -1366.56,
+    "hard": [
+     "R1 标准误 ±624%（该电阻不可辨识）"
+    ]
+   },
+   "P-arcRL": {
+    "rwp_w": 7.9986,
+    "bic": -662.45,
+    "hard": []
+   }
+  },
+  "secs": 53.3
+ }
+}

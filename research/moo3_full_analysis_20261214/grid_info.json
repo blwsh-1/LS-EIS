@@ -1,0 +1,24 @@
+{
+  "same_grid": true,
+  "grids": [
+    {
+      "grid_size": 61,
+      "members": [
+        "MoO3-OER-0.7V",
+        "MoO3-OER-0.8V",
+        "MoO3-OER-0.9V",
+        "MoO3-OER-1.0V",
+        "MoO3-OER-1.1V",
+        "MoO3-OER-1.2V",
+        "MoO3-OER-1.3V",
+        "MoO3-环氧化-0.7V",
+        "MoO3-环氧化-0.8V",
+        "MoO3-环氧化-0.9V",
+        "MoO3-环氧化-1.1V",
+        "MoO3-环氧化-1.2V",
+        "MoO3-环氧化-1.3V",
+        "MoO3-环氧化-1V"
+      ]
+    }
+  ]
+}

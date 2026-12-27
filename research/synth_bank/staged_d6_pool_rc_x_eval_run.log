@@ -1,0 +1,64 @@
+specs 23 exps ['auto', 'v18', 'v16', 'x'] done 0 todo 92
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  2/92  45s  auto|2EMC1-1_5mA  43.8s  chosen=P-RW
+  4/92  52s  auto|2EMC1-1_150mA  50.7s  chosen=V-K1-ZARC-L
+  6/92  63s  auto|2EMC1-1_500mA  61.2s  chosen=V-K1-ZARC-L
+  8/92  68s  auto|2EMC1-1_750mA  30.0s  chosen=V-K1-ZARC-L
+  10/92  119s  auto|MoO3-OER-0.7V  73.6s  chosen=V-K1-ZARC-W
+  12/92  132s  auto|MoO3-OER-1.3V  64.6s  chosen=N-nested1-Ws
+  14/92  145s  auto|MoO3-OER-0.8V  97.5s  chosen=P-arcRL-mix
+  16/92  156s  auto|MoO3-OER-1.1V  93.2s  chosen=V-K1-ZARC-W
+  18/92  179s  v18|2EMC1-1_100mA  22.7s  chosen=V-K1-ZARC-L
+  20/92  189s  auto|MoO3-环氧化-0.9V  64.6s  chosen=V-K2-ZARC
+  22/92  196s  v18|2EMC1-1_500mA  7.2s  chosen=V-K1-ZARC-L
+  24/92  200s  auto|MoO3-环氧化-1.2V  55.6s  chosen=P-3branch
+  26/92  206s  auto|MoO3-环氧化-1.1V  73.2s  chosen=V-K1-ZARC-W
+  28/92  209s  v18|2EMC1-1_670mA  10.9s  chosen=V-K1-ZARC-L
+  30/92  217s  v18|MoO3-OER-1.1V  7.2s  chosen=V-K1-ZARC-W
+  32/92  220s  auto|MoO3-环氧化-0.8V  101.5s  chosen=V-K1-ZARC-W
+  34/92  222s  v18|2EMC1-1_5mA  25.6s  chosen=None
+  36/92  232s  v18|MoO3-环氧化-0.9V  10.6s  chosen=V-K2-ZARC
+  38/92  235s  v18|2EMC1-1_750mA  34.3s  chosen=V-K1-ZARC-L
+  40/92  236s  v18|MoO3-环氧化-0.8V  14.5s  chosen=V-K1-ZARC-Ws
+  42/92  241s  v18|MoO3-环氧化-1.2V  8.6s  chosen=V-K2-ZARC
+  44/92  243s  v18|MoO3-OER-1.2V  26.4s  chosen=V-K2-ZARC
+  46/92  248s  v16|2EMC1-1_500mA  5.3s  chosen=V-K1-ZARC-L
+  48/92  250s  v16|2EMC1-1_200mA  10.5s  chosen=V-K1-ZARC-L
+  50/92  251s  v16|2EMC1-1_100mA  16.2s  chosen=V-K1-ZARC-L
+  52/92  255s  v16|MoO3-OER-0.7V  5.6s  chosen=V-K2-ZARC-W
+  54/92  257s  v16|2EMC1-1_50mA  13.3s  chosen=V-K1-ZARC-L
+  56/92  262s  v16|MoO3-OER-0.8V  11.8s  chosen=V-K1-ZARC-W
+  58/92  265s  v16|2EMC1-1_5mA  20.2s  chosen=None
+  60/92  273s  v16|MoO3-环氧化-0.9V  9.3s  chosen=V-K2-ZARC
+  62/92  275s  v16|MoO3-环氧化-0.7V  13.9s  chosen=None
+  64/92  278s  v16|2EMC1-1_750mA  28.9s  chosen=V-K1-ZARC-L
+  66/92  282s  v16|MoO3-OER-1.2V  25.3s  chosen=V-K2-ZARC
+  68/92  286s  v16|MoO3-OER-1.3V  29.8s  chosen=V-K1-ZARC-W
+  70/92  301s  x|2EMC1-1_200mA  23.1s  chosen=X-PALL-K1-ZARC-W
+  72/92  303s  x|2EMC1-1_500mA  21.2s  chosen=X-RSER-K1-ZARC-W
+  74/92  317s  x|2EMC1-1_670mA  21.6s  chosen=X-RSER-K1-ZARC-W
+  76/92  328s  x|2EMC1-1_50mA  44.3s  chosen=X-PALL-K1-ZARC-W
+  78/92  346s  x|2EMC1-1_5mA  59.1s  chosen=None
+  80/92  377s  x|MoO3-OER-0.8V  74.2s  chosen=X-PALL-K1-ZARC-Wo
+  82/92  379s  x|MoO3-OER-0.7V  77.7s  chosen=X-QSER-K2-ZARC-W
+  84/92  420s  x|MoO3-OER-1.0V  102.8s  chosen=X-QSER-K1-ZARC-W
+  86/92  431s  x|MoO3-OER-1.3V  94.3s  chosen=X-RSER-K1-ZARC-W
+  88/92  434s  x|MoO3-环氧化-0.9V  56.6s  chosen=X-RSER-K2-ZARC-W
+  90/92  449s  x|MoO3-环氧化-0.8V  73.0s  chosen=X-QSER-K1-ZARC-Wo
+  92/92  493s  x|MoO3-环氧化-1V  73.8s  chosen=X-RSER-K1-ZARC-Ws
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d6_pool_rc_x_eval.json n 92 errors 0 wall 493.7

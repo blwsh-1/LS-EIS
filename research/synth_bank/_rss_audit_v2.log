@@ -1,0 +1,25 @@
+audit chunk jobs: 72 todo: 72
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+audit chunks 12/72 198s
+audit chunks 24/72 443s
+audit chunks 36/72 809s
+audit chunks 48/72 989s
+audit chunks 60/72 1141s
+audit chunks 72/72 1381s
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d7_3_b_rss_audit.json wall 1384.3
+verify max abs CI diff vs original run: {'S069_arcRL_v8_b2': 8.673617379884035e-19, 'S069_arcRL_v8_b4': 0.0, 'S069_arcRL_v8_b8': 0.0, 'S073_arc3RL_v2_b2': 0.0, 'S073_arc3RL_v2_b4': 0.0, 'S073_arc3RL_v2_b8': 0.0, 'S076_arc3RL_v5_b2': 1.0307652875317375e-05, 'S076_arc3RL_v5_b4': 0.0, 'S076_arc3RL_v5_b8': 0.0, 'MoO3-OER-0.8V_b2': 0.0008174826316001971, 'MoO3-OER-0.8V_b4': 0.0019160748052645116, 'MoO3-OER-0.8V_b8': 0.2274486557154447, 'MoO3-OER-0.9V_b2': 0.0, 'MoO3-OER-0.9V_b4': 0.0, 'MoO3-OER-0.9V_b8': 0.0, 'MoO3-环氧化-0.7V_b2': 0.08733164438275098, 'MoO3-环氧化-0.7V_b4': 33.94074086991762, 'MoO3-环氧化-0.7V_b8': 195.2988384545938}

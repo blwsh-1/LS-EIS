@@ -11,6 +11,8 @@
     不改变 chosen 判决；
   · 影子通道：额外拟合 `X-QSER-K1/K2-ZARC-W`（弧内 W，真实谱池评估里
     唯一最小集有效的两条），只记录「若启用会不会改判」，不接管 chosen/state；
+    2026-12-27 起这两条已正式并入二档 batch2 池（fit_route.X_POOL_MODELS），
+    影子通道检测到池内已有 X 即停用（不重复拟合），主判决直接包含它们；
   · 不触碰 `models=['AUTO']` 路径；回滚 `BMDRT_ROUTE_P9=0` 的旧行为不变。
 """
 from __future__ import annotations
@@ -387,6 +389,14 @@ def run_qser_w_shadow(f, zre, zim, pool, base_res, kw):
     )
     sm = out['models']
     if not sm:
+        return out
+    _poolset = set(pool or [])
+    if all(m in MODELS and m in _poolset for m in sm):
+        # X-QSER-K1/K2-W 已并入正式二档池（2026-12-27）：影子通道停用，
+        # 主判决已直接包含它们；避免重复拟合与把主判决误报成"影子改判"。
+        out.update(models=[], shadow_merged_into_pool=True,
+                   note=('X-QSER 已并入正式二档池，影子通道停用；'
+                         'chosen/state 直接由含 X 的主池产生'))
         return out
     kw2 = {k: v for k, v in kw.items() if k not in ('engine', 'progress')}
     allm = list(dict.fromkeys(list(pool or []) + list(sm)))

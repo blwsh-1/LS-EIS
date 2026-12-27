@@ -1,0 +1,485 @@
+{
+ "generated": "2026-12-20 23:09:00",
+ "noise": 0.003,
+ "seed": 20261212,
+ "n_cases": 9,
+ "rows": [
+  {
+   "name": "1 单容抗弧（p2）",
+   "spec": "R+(Q|R)",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 25.9,
+   "base": {
+    "chosen": "V-K1-ZARC",
+    "rwp_w": 0.3806,
+    "state": "B",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K1-ZARC",
+    "rwp_w": 0.3806,
+    "state": null,
+    "adopt": null
+   },
+   "changed": false,
+   "rs_blocked": []
+  },
+  {
+   "name": "2 弧+高频感抗弧（p5）",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 22.7,
+   "base": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 0.3896,
+    "state": "B",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 0.3896,
+    "state": null,
+    "adopt": null
+   },
+   "changed": false,
+   "rs_blocked": [
+    {
+     "model": "V-K1-ZARC",
+     "rs_hard": [
+      "Rs 偏差 +36.3% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 20.1255,
+     "bic": -456.52
+    },
+    {
+     "model": "V-K1-ZARC-W",
+     "rs_hard": [
+      "Rs 偏差 +36.3% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 20.1255,
+     "bic": -451.72
+    },
+    {
+     "model": "V-K1-ZARC-Wo",
+     "rs_hard": [
+      "Rs 偏差 +36.3% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 20.1255,
+     "bic": -446.92
+    },
+    {
+     "model": "V-K1-RC",
+     "rs_hard": [
+      "Rs 偏差 +47.4% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 24.757,
+     "bic": -410.79
+    }
+   ]
+  },
+  {
+   "name": "3 三弧+高频感抗（p10）",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 4.7,
+   "base": {
+    "chosen": "V-K1-ZARC-Ws",
+    "rwp_w": 14.8909,
+    "state": "C",
+    "adopt": {
+     "ok": false,
+     "model": "V-K1-ZARC-Ws",
+     "rwp_w": 14.891,
+     "best": 2.425,
+     "ratio": 6.14,
+     "mid_flank": {
+      "model": "V-K4-ZARC",
+      "mid": 0.752,
+      "mid_own": 18.583,
+      "mid_ratio": 24.71,
+      "rwp_w": 2.425,
+      "gap": 12.466
+     },
+     "gate": "rwp"
+    }
+   },
+   "relaxed": {
+    "chosen": "V-K1-ZARC-Ws",
+    "rwp_w": 14.8909,
+    "state": null,
+    "adopt": {
+     "ok": false,
+     "model": "V-K1-ZARC-Ws",
+     "rwp_w": 14.891,
+     "best": 2.425,
+     "ratio": 6.14,
+     "mid_flank": {
+      "model": "V-K4-ZARC",
+      "mid": 0.752,
+      "mid_own": 18.583,
+      "mid_ratio": 24.71,
+      "rwp_w": 2.425,
+      "gap": 12.466
+     },
+     "gate": "rwp"
+    }
+   },
+   "changed": false,
+   "rs_blocked": [
+    {
+     "model": "V-K1-ZARC",
+     "rs_hard": [
+      "Rs 偏差 +26.7% >25%"
+     ],
+     "other_hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±68%（该电阻不可辨识）"
+     ],
+     "rwp_w": 23.7316,
+     "bic": -416.31
+    },
+    {
+     "model": "V-K1-ZARC-W",
+     "rs_hard": [
+      "Rs 偏差 +25.1% >25%"
+     ],
+     "other_hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±70%（该电阻不可辨识）"
+     ],
+     "rwp_w": 23.653,
+     "bic": -412.31
+    }
+   ]
+  },
+  {
+   "name": "4 圆弧不全（p13）",
+   "spec": "R+(Q|R)",
+   "fwin": [
+    1.0,
+    100000.0
+   ],
+   "secs": 22.5,
+   "base": {
+    "chosen": "V-K1-ZARC-W",
+    "rwp_w": 0.5026,
+    "state": "A",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K1-ZARC-W",
+    "rwp_w": 0.5026,
+    "state": null,
+    "adopt": null
+   },
+   "changed": false,
+   "rs_blocked": []
+  },
+  {
+   "name": "5 对勾型（p15）",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 4.2,
+   "base": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 0.6084,
+    "state": "B",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 0.6084,
+    "state": null,
+    "adopt": null
+   },
+   "changed": false,
+   "rs_blocked": []
+  },
+  {
+   "name": "6 类直线（p20）",
+   "spec": "R+W",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 10.3,
+   "base": {
+    "chosen": "V-K1-RC",
+    "rwp_w": 24.0075,
+    "state": "C",
+    "adopt": {
+     "ok": false,
+     "model": "V-K1-RC",
+     "rwp_w": 24.007,
+     "best": 0.375,
+     "ratio": 64.0,
+     "mid_flank": {
+      "model": "V-K1-ZARC-W",
+      "mid": 0.366,
+      "mid_own": 16.917,
+      "mid_ratio": 46.22,
+      "rwp_w": 0.377,
+      "gap": 23.63
+     },
+     "gate": "rwp"
+    }
+   },
+   "relaxed": {
+    "chosen": "V-K1-RC",
+    "rwp_w": 24.0075,
+    "state": null,
+    "adopt": {
+     "ok": false,
+     "model": "V-K1-RC",
+     "rwp_w": 24.007,
+     "best": 0.375,
+     "ratio": 64.0,
+     "mid_flank": {
+      "model": "V-K1-ZARC-W",
+      "mid": 0.366,
+      "mid_own": 16.917,
+      "mid_ratio": 46.22,
+      "rwp_w": 0.377,
+      "gap": 23.63
+     },
+     "gate": "rwp"
+    }
+   },
+   "changed": false,
+   "rs_blocked": []
+  },
+  {
+   "name": "7 奇异容抗弧（p24）",
+   "spec": "R+(Q|R)+(Q|R)",
+   "fwin": [
+    0.01,
+    100000.0
+   ],
+   "secs": 3.0,
+   "base": {
+    "chosen": "V-K1-ZARC-Ws",
+    "rwp_w": 0.6815,
+    "state": "A",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K1-ZARC-Ws",
+    "rwp_w": 0.6815,
+    "state": null,
+    "adopt": null
+   },
+   "changed": false,
+   "rs_blocked": [
+    {
+     "model": "V-K1-RC",
+     "rs_hard": [
+      "Rs 偏差 +44.8% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 39.6441,
+     "bic": -295.91
+    }
+   ]
+  },
+  {
+   "name": "8 奇异感抗弧（p35）",
+   "spec": "R+L+(Q|R)",
+   "fwin": [
+    0.01,
+    1000000.0
+   ],
+   "secs": 1.9,
+   "base": {
+    "chosen": null,
+    "rwp_w": null,
+    "state": "C",
+    "adopt": null
+   },
+   "relaxed": {
+    "chosen": "V-K1-ZARC-L",
+    "rwp_w": 0.3793,
+    "state": null,
+    "adopt": null
+   },
+   "changed": true,
+   "rs_blocked": [
+    {
+     "model": "V-K1-ZARC-L",
+     "rs_hard": [
+      "Rs 偏差 +38.8% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 0.3793,
+     "bic": -1420.77
+    },
+    {
+     "model": "V-K1-RC",
+     "rs_hard": [
+      "Rs 偏差 +53.4% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 51.7333,
+     "bic": -230.96
+    },
+    {
+     "model": "V-K1-ZARC",
+     "rs_hard": [
+      "Rs 偏差 +49.7% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 51.6586,
+     "bic": -226.51
+    },
+    {
+     "model": "V-K1-ZARC-W",
+     "rs_hard": [
+      "Rs 偏差 +49.7% >25%"
+     ],
+     "other_hard": [],
+     "rwp_w": 51.6576,
+     "bic": -221.71
+    },
+    {
+     "model": "V-K1-ZARC-Ws",
+     "rs_hard": [
+      "Rs 偏差 +49.6% >25%"
+     ],
+     "other_hard": [
+      "Rws1 标准误 ±962%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.6561,
+     "bic": -216.92
+    },
+    {
+     "model": "V-K1-ZARC-Wo",
+     "rs_hard": [
+      "Rs 偏差 +49.7% >25%"
+     ],
+     "other_hard": [
+      "Rw1 标准误 ±1163%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.6576,
+     "bic": -216.91
+    },
+    {
+     "model": "V-K2-ZARC",
+     "rs_hard": [
+      "Rs 偏差 +51.6% >25%"
+     ],
+     "other_hard": [
+      "R1 标准误 ±775%（该电阻不可辨识）",
+      "R2 标准误 ±326%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.4874,
+     "bic": -212.91
+    },
+    {
+     "model": "V-K2-ZARC-W",
+     "rs_hard": [
+      "Rs 偏差 +51.6% >25%"
+     ],
+     "other_hard": [
+      "R1 标准误 ±327%（该电阻不可辨识）",
+      "R2 标准误 ±778%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.4874,
+     "bic": -208.11
+    },
+    {
+     "model": "V-K2-ZARC-Wo",
+     "rs_hard": [
+      "Rs 偏差 +51.6% >25%"
+     ],
+     "other_hard": [
+      "R1 标准误 ±329%（该电阻不可辨识）",
+      "R2 标准误 ±782%（该电阻不可辨识）",
+      "Rw1 标准误 ±2714%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.4873,
+     "bic": -203.3
+    },
+    {
+     "model": "V-K2-ZARC-Ws",
+     "rs_hard": [
+      "Rs 偏差 +51.6% >25%"
+     ],
+     "other_hard": [
+      "R1 标准误 ±329%（该电阻不可辨识）",
+      "R2 标准误 ±782%（该电阻不可辨识）"
+     ],
+     "rwp_w": 51.4874,
+     "bic": -203.3
+    }
+   ]
+  },
+  {
+   "name": "9 复杂螺旋（p42）",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "fwin": [
+    0.01,
+    1000000.0
+   ],
+   "secs": 6.4,
+   "base": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 5.6674,
+    "state": "C",
+    "adopt": {
+     "ok": false,
+     "model": "V-K2-ZARC",
+     "rwp_w": 5.667,
+     "best": 3.304,
+     "ratio": 1.72,
+     "mid_flank": {
+      "model": "V-K4-ZARC",
+      "mid": 0.647,
+      "mid_own": 4.356,
+      "mid_ratio": 6.73,
+      "rwp_w": 3.304,
+      "gap": 2.364
+     },
+     "gate": "rwp"
+    }
+   },
+   "relaxed": {
+    "chosen": "V-K2-ZARC",
+    "rwp_w": 5.6674,
+    "state": null,
+    "adopt": {
+     "ok": false,
+     "model": "V-K2-ZARC",
+     "rwp_w": 5.667,
+     "best": 3.304,
+     "ratio": 1.72,
+     "mid_flank": {
+      "model": "V-K4-ZARC",
+      "mid": 0.647,
+      "mid_own": 4.356,
+      "mid_ratio": 6.73,
+      "rwp_w": 3.304,
+      "gap": 2.364
+     },
+     "gate": "rwp"
+    }
+   },
+   "changed": false,
+   "rs_blocked": []
+  }
+ ]
+}

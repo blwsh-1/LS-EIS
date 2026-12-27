@@ -1,0 +1,2695 @@
+{
+ "summary": {
+  "n_rows": 140,
+  "n_mapped": 130,
+  "unmapped_circuits": [
+   "p40"
+  ],
+  "flagged_old_n": 2,
+  "flagged_old_ids": [
+   "S007_K1_v6",
+   "S029_K3_v8"
+  ],
+  "flagged_new_n": 0,
+  "flagged_new_ids": [],
+  "flagged_detail": [
+   {
+    "id": "S007_K1_v6",
+    "circuit": "K1",
+    "spec": "R+(Q|R)",
+    "mapped_model": "V-K1-ZARC",
+    "chosen": "P-arcRL1",
+    "state": "B",
+    "status": "ok",
+    "old": {
+     "out": [],
+     "q_near": [
+      "Q1 log位置 0.008（距边界 0.044 dec）"
+     ]
+    },
+    "new": {
+     "out": [],
+     "q_near": []
+    },
+    "flagged_old": true,
+    "flagged_new": false
+   },
+   {
+    "id": "S029_K3_v8",
+    "circuit": "K3",
+    "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+    "mapped_model": "V-K3-ZARC",
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "status": "ok",
+    "old": {
+     "out": [
+      "Q3=1.718e-06 < lo=2.152e-06（0.799×）"
+     ],
+     "q_near": [
+      "Q3 log位置 -0.019（距边界 -0.098 dec）"
+     ]
+    },
+    "new": {
+     "out": [],
+     "q_near": []
+    },
+    "flagged_old": true,
+    "flagged_new": false
+   }
+  ],
+  "v_truth": {
+   "n_full": 50,
+   "p_full": 3,
+   "p_full_ids": [
+    "S007_K1_v6",
+    "S029_K3_v8",
+    "S030_K3_v9"
+   ],
+   "n_clean": 48,
+   "p_clean": 1,
+   "p_clean_ids": [
+    "S030_K3_v9"
+   ]
+  },
+  "v_equiv": {
+   "n_full": 60,
+   "p_full": 4,
+   "p_full_ids": [
+    "S007_K1_v6",
+    "S029_K3_v8",
+    "S030_K3_v9",
+    "S084_nested1_v3"
+   ],
+   "n_clean": 58,
+   "p_clean": 2,
+   "p_clean_ids": [
+    "S030_K3_v9",
+    "S084_nested1_v3"
+   ]
+  },
+  "mapping": {
+   "K1": "V-K1-ZARC",
+   "K2": "V-K2-ZARC",
+   "K3": "V-K3-ZARC",
+   "K1W": "V-K1-ZARC-W",
+   "K1L": "V-K1-ZARC-L",
+   "RW": "P-RW",
+   "arcRL": "P-arcRL",
+   "arc3RL": "P-3arcRL",
+   "nested1": "N-nested2-R",
+   "p03": "N-nested2-R",
+   "p39": "P-arcLpar",
+   "p3branch": "P-3branch",
+   "pads": "P-ads",
+   "p40": null
+  },
+  "circuits": {
+   "K1": "R+(Q|R)",
+   "K2": "R+(Q|R)+(Q|R)",
+   "K3": "R+(Q|R)+(Q|R)+(Q|R)",
+   "K1W": "R+(Q|R)+W",
+   "K1L": "R+L+(Q|R)",
+   "RW": "R+W",
+   "arcRL": "R+(Q|R)+(Q|(R+L))",
+   "arc3RL": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "nested1": "R+(Q|(R+(Q|R)))",
+   "p03": "R+(Q|(R+(R|Q)))",
+   "p39": "R+(Q|(R+(L|R)))",
+   "p3branch": "R+(Q|(R+(Q|R))|(R+L))",
+   "pads": "R+(Q|(R+(Q|R|(R+L))))",
+   "p40": "R+(Q|(R+(R|L)+(C|R)))"
+  },
+  "q_bound_frac": 0.02,
+  "old_formula": "Q_lo = tau_lo**0.3 / r_max",
+  "new_formula": "Q_lo = tau_lo / r_max"
+ },
+ "rows": [
+  {
+   "id": "S001_K1_v0",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S002_K1_v1",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S003_K1_v2",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S004_K1_v3",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S005_K1_v4",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S006_K1_v5",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S007_K1_v6",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "P-arcRL1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": [
+     "Q1 log位置 0.008（距边界 0.044 dec）"
+    ]
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": true,
+   "flagged_new": false
+  },
+  {
+   "id": "S008_K1_v7",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S009_K1_v8",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S010_K1_v9",
+   "circuit": "K1",
+   "spec": "R+(Q|R)",
+   "mapped_model": "V-K1-ZARC",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S011_K2_v0",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S012_K2_v1",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S013_K2_v2",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S014_K2_v3",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S015_K2_v4",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S016_K2_v5",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S017_K2_v6",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S018_K2_v7",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S019_K2_v8",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S020_K2_v9",
+   "circuit": "K2",
+   "spec": "R+(Q|R)+(Q|R)",
+   "mapped_model": "V-K2-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S021_K3_v0",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S022_K3_v1",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "T16_bmdrt_nested2",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S023_K3_v2",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S024_K3_v3",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S025_K3_v4",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S026_K3_v5",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S027_K3_v6",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S028_K3_v7",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S029_K3_v8",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [
+     "Q3=1.718e-06 < lo=2.152e-06（0.799×）"
+    ],
+    "q_near": [
+     "Q3 log位置 -0.019（距边界 -0.098 dec）"
+    ]
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": true,
+   "flagged_new": false
+  },
+  {
+   "id": "S030_K3_v9",
+   "circuit": "K3",
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "mapped_model": "V-K3-ZARC",
+   "chosen": "P-2arc-LR",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S031_K1W_v0",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S032_K1W_v1",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S033_K1W_v2",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S034_K1W_v3",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S035_K1W_v4",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S036_K1W_v5",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S037_K1W_v6",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S038_K1W_v7",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S039_K1W_v8",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S040_K1W_v9",
+   "circuit": "K1W",
+   "spec": "R+(Q|R)+W",
+   "mapped_model": "V-K1-ZARC-W",
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S041_RW_v0",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S042_RW_v1",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S043_RW_v2",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S044_RW_v3",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S045_RW_v4",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S046_RW_v5",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S047_RW_v6",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S048_RW_v7",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S049_RW_v8",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S050_RW_v9",
+   "circuit": "RW",
+   "spec": "R+W",
+   "mapped_model": "P-RW",
+   "chosen": "P-RW",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S051_K1L_v0",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S052_K1L_v1",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S053_K1L_v2",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S054_K1L_v3",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S055_K1L_v4",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S056_K1L_v5",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S057_K1L_v6",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S058_K1L_v7",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S059_K1L_v8",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S060_K1L_v9",
+   "circuit": "K1L",
+   "spec": "R+L+(Q|R)",
+   "mapped_model": "V-K1-ZARC-L",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S061_arcRL_v0",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S062_arcRL_v1",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S063_arcRL_v2",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S064_arcRL_v3",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S065_arcRL_v4",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S066_arcRL_v5",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "N-nested2-R",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S067_arcRL_v6",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S068_arcRL_v7",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S069_arcRL_v8",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S070_arcRL_v9",
+   "circuit": "arcRL",
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S071_arc3RL_v0",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3branch",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S072_arc3RL_v1",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S073_arc3RL_v2",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S074_arc3RL_v3",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S075_arc3RL_v4",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S076_arc3RL_v5",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S077_arc3RL_v6",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S078_arc3RL_v7",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S079_arc3RL_v8",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S080_arc3RL_v9",
+   "circuit": "arc3RL",
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "mapped_model": "P-3arcRL",
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S081_nested1_v0",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S082_nested1_v1",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S083_nested1_v2",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S084_nested1_v3",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "P-arcRL1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S085_nested1_v4",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S086_nested1_v5",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S087_nested1_v6",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S088_nested1_v7",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S089_nested1_v8",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S090_nested1_v9",
+   "circuit": "nested1",
+   "spec": "R+(Q|(R+(Q|R)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S091_p03_v0",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S092_p03_v1",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S093_p03_v2",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "N-nested1-Ws",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S094_p03_v3",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S095_p03_v4",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S096_p03_v5",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S097_p03_v6",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "N-nested2-R",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S098_p03_v7",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S099_p03_v8",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S100_p03_v9",
+   "circuit": "p03",
+   "spec": "R+(Q|(R+(R|Q)))",
+   "mapped_model": "N-nested2-R",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S101_p39_v0",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S102_p39_v1",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S103_p39_v2",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S104_p39_v3",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S105_p39_v4",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S106_p39_v5",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S107_p39_v6",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S108_p39_v7",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S109_p39_v8",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S110_p39_v9",
+   "circuit": "p39",
+   "spec": "R+(Q|(R+(L|R)))",
+   "mapped_model": "P-arcLpar",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S111_p40_v0",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S112_p40_v1",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-arcRL-mix",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S113_p40_v2",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-arcRL",
+   "state": "B",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S114_p40_v3",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S115_p40_v4",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S116_p40_v5",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S117_p40_v6",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-ads",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S118_p40_v7",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S119_p40_v8",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S120_p40_v9",
+   "circuit": "p40",
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "mapped_model": null,
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "status": "no_library_model"
+  },
+  {
+   "id": "S121_p3branch_v0",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S122_p3branch_v1",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S123_p3branch_v2",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S124_p3branch_v3",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S125_p3branch_v4",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S126_p3branch_v5",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S127_p3branch_v6",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-3branch",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S128_p3branch_v7",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S129_p3branch_v8",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S130_p3branch_v9",
+   "circuit": "p3branch",
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "mapped_model": "P-3branch",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S131_pads_v0",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S132_pads_v1",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S133_pads_v2",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "P-3branch",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S134_pads_v3",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S135_pads_v4",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "P-arcLpar",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S136_pads_v5",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S137_pads_v6",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S138_pads_v7",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S139_pads_v8",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  },
+  {
+   "id": "S140_pads_v9",
+   "circuit": "pads",
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "mapped_model": "P-ads",
+   "chosen": "T17_bmdrt_nested1",
+   "state": "B",
+   "status": "ok",
+   "old": {
+    "out": [],
+    "q_near": []
+   },
+   "new": {
+    "out": [],
+    "q_near": []
+   },
+   "flagged_old": false,
+   "flagged_new": false
+  }
+ ]
+}

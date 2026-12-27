@@ -1,0 +1,1840 @@
+{
+ "meta": {
+  "script": "auto_real_gate_recheck.py",
+  "generated": "2026-12-25 15:55:21",
+  "n": 45,
+  "wall_secs": 632.1,
+  "gate_commit": "6ba966b",
+  "baseline": "research\\synth_bank\\staged_d6_auto_real_shadow.json",
+  "baseline_generated": "2026-12-23 22:28:46"
+ },
+ "comparison": {
+  "changed_chosen": [
+   {
+    "tag": "MoO3-OER-0.9V",
+    "base_chosen": "P-2arc-LR",
+    "base_state": "C",
+    "base_rwp": 1.2007,
+    "new_chosen": "P-3branch",
+    "new_state": "C",
+    "new_rwp": 1.4625,
+    "state_note": "拟合最优但不可采纳：P-3branch 未过采纳门槛（加权 Rwp 1.463% vs 池最优 0.356%，4.1×）；参数不要引用，建议扩池或检查数据质量"
+   },
+   {
+    "tag": "MoO3-环氧化-0.7V",
+    "base_chosen": "P-par2-W",
+    "base_state": "C",
+    "base_rwp": 4.1047,
+    "new_chosen": "T15_bmdrt_adr",
+    "new_state": "C",
+    "new_rwp": 5.1027,
+    "state_note": "拟合最优但不可采纳：T15_bmdrt_adr 未过采纳门槛（加权 Rwp 5.103% vs 池最优 2.144%，2.38×）；参数不要引用，建议扩池或检查数据质量"
+   }
+  ],
+  "changed_state": [],
+  "changed_admissible": [
+   {
+    "tag": "2EMC1-1_200mA",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "2EMC1-1_500mA",
+    "removed": [
+     "P-4branch"
+    ],
+    "added": []
+   },
+   {
+    "tag": "2EMC1-1_5mA",
+    "removed": [
+     "P-arcLpar",
+     "P-arcRL1"
+    ],
+    "added": []
+   },
+   {
+    "tag": "2EMC1-1_750mA",
+    "removed": [
+     "N-nested1-W"
+    ],
+    "added": []
+   },
+   {
+    "tag": "MoO3-OER-0.7V",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "MoO3-OER-0.9V",
+    "removed": [
+     "P-2arc-LR"
+    ],
+    "added": []
+   },
+   {
+    "tag": "MoO3-OER-1.3V",
+    "removed": [
+     "P-4branch"
+    ],
+    "added": []
+   },
+   {
+    "tag": "MoO3-环氧化-0.7V",
+    "removed": [
+     "P-4branch",
+     "P-par2-W"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z15422339:ID01",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z15422339:ID10",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z15422339:ID20",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z15422339:ID30",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z15422339:ID54",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z3633835:EIS_state_III_25C01__last",
+    "removed": [
+     "P-arcLpar"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z3633835:EIS_state_IV_35C02__first",
+    "removed": [
+     "P-4branch"
+    ],
+    "added": []
+   },
+   {
+    "tag": "z3633835:EIS_state_I_25C08__first",
+    "removed": [
+     "P-2arc-Win",
+     "P-3branch",
+     "P-arcRL-mix"
+    ],
+    "added": []
+   }
+  ],
+  "rwp_changed": [
+   {
+    "tag": "MoO3-OER-0.9V",
+    "base": 1.2007,
+    "new": 1.4625,
+    "diff": 0.2618
+   },
+   {
+    "tag": "MoO3-环氧化-0.7V",
+    "base": 4.1047,
+    "new": 5.1027,
+    "diff": 0.998
+   }
+  ],
+  "residual_rhi": [],
+  "errors": [],
+  "unchanged_count": 29
+ },
+ "results": {
+  "MoO3-OER-1.0V": {
+   "tag": "MoO3-OER-1.0V",
+   "chosen": "P-arcLpar",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-arcLpar 未过采纳门槛（加权 Rwp 2.734% vs 池最优 1.611%，1.7×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 2.7335,
+   "bic_chosen": -934.04,
+   "admissible": [
+    "P-arcLpar",
+    "P-arcRL",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-3arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 36.22,
+   "wall": 36.56
+  },
+  "MoO3-OER-0.8V": {
+   "tag": "MoO3-OER-0.8V",
+   "chosen": "P-arcRL-mix",
+   "state": "A",
+   "state_note": "唯一可采纳：P-arcRL-mix 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=106.8）",
+   "rwp_w_chosen": 1.018,
+   "bic_chosen": -1160.63,
+   "admissible": [
+    "P-arcRL-mix",
+    "N-nested2-R",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 21,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 47.21,
+   "wall": 47.55
+  },
+  "MoO3-OER-0.9V": {
+   "tag": "MoO3-OER-0.9V",
+   "chosen": "P-3branch",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-3branch 未过采纳门槛（加权 Rwp 1.463% vs 池最优 0.356%，4.1×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 1.4625,
+   "bic_chosen": -1072.23,
+   "admissible": [
+    "P-3branch",
+    "N-nested2-R",
+    "T16_bmdrt_nested2",
+    "P-arcLpar",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-2arc-LR",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 50.29,
+   "wall": 50.62
+  },
+  "MoO3-OER-1.1V": {
+   "tag": "MoO3-OER-1.1V",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 1.623% vs 池最优 0.523%，3.11×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 1.6229,
+   "bic_chosen": -1066.06,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "N-nested1-Ws",
+    "P-arcRL",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 42.06,
+   "wall": 42.06
+  },
+  "MoO3-OER-1.3V": {
+   "tag": "MoO3-OER-1.3V",
+   "chosen": "N-nested1-Ws",
+   "state": "A",
+   "state_note": "唯一可采纳：N-nested1-Ws 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=8.1）",
+   "rwp_w_chosen": 2.1922,
+   "bic_chosen": -987.89,
+   "admissible": [
+    "N-nested1-Ws",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 33.92,
+   "wall": 33.92
+  },
+  "MoO3-OER-1.2V": {
+   "tag": "MoO3-OER-1.2V",
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "state_note": "多个候选等价：V-K2-ZARC 与 P-2arc-LR、N-nested2-R、P-arcRL 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）",
+   "rwp_w_chosen": 1.3316,
+   "bic_chosen": -1104.72,
+   "admissible": [
+    "P-2arc-LR",
+    "V-K2-ZARC",
+    "N-nested2-R",
+    "P-arcRL",
+    "N-nested1-Ws",
+    "P-ads",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch"
+   ],
+   "equivalent": [
+    "P-2arc-LR",
+    "N-nested2-R",
+    "P-arcRL"
+   ],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 39.91,
+   "wall": 39.91
+  },
+  "MoO3-环氧化-0.7V": {
+   "tag": "MoO3-环氧化-0.7V",
+   "chosen": "T15_bmdrt_adr",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：T15_bmdrt_adr 未过采纳门槛（加权 Rwp 5.103% vs 池最优 2.144%，2.38×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 5.1027,
+   "bic_chosen": -781.74,
+   "admissible": [
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 21,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 40.57,
+   "wall": 40.57
+  },
+  "MoO3-环氧化-1V": {
+   "tag": "MoO3-环氧化-1V",
+   "chosen": "P-arcLpar",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-arcLpar 未过采纳门槛（加权 Rwp 3.348% vs 池最优 2.208%，1.52×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 3.3475,
+   "bic_chosen": -884.59,
+   "admissible": [
+    "P-arcLpar",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-3arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 49.54,
+   "wall": 49.54
+  },
+  "MoO3-环氧化-0.8V": {
+   "tag": "MoO3-环氧化-0.8V",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 2.12% vs 池最优 0.539%，3.93×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 2.1196,
+   "bic_chosen": -1000.9,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "N-nested2-R",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 57.34,
+   "wall": 57.34
+  },
+  "MoO3-环氧化-0.9V": {
+   "tag": "MoO3-环氧化-0.9V",
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "state_note": "多个候选等价：V-K2-ZARC 与 P-arcRL 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）",
+   "rwp_w_chosen": 2.2787,
+   "bic_chosen": -973.64,
+   "admissible": [
+    "V-K2-ZARC",
+    "P-arcRL",
+    "P-2arc-Win",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [
+    "P-arcRL"
+   ],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 42.87,
+   "wall": 42.87
+  },
+  "MoO3-环氧化-1.1V": {
+   "tag": "MoO3-环氧化-1.1V",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 1.974% vs 池最优 0.578%，3.42×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 1.9735,
+   "bic_chosen": -1018.33,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "P-arcLpar",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 47.2,
+   "wall": 47.2
+  },
+  "MoO3-环氧化-1.2V": {
+   "tag": "MoO3-环氧化-1.2V",
+   "chosen": "P-3branch",
+   "state": "B",
+   "state_note": "多个候选等价：P-3branch 与 P-2arc-LR 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 P-3branch）",
+   "rwp_w_chosen": 1.2267,
+   "bic_chosen": -1115.14,
+   "admissible": [
+    "P-3branch",
+    "P-2arc-LR",
+    "N-nested1-Ws",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "P-arcRL",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "N-nested1-Wo",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch"
+   ],
+   "equivalent": [
+    "P-2arc-LR"
+   ],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 34.59,
+   "wall": 34.59
+  },
+  "2EMC1-1_5mA": {
+   "tag": "2EMC1-1_5mA",
+   "chosen": "P-RW",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-RW 未过采纳门槛（加权 Rwp 30.113% vs 池最优 8.5%，3.54×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 30.1131,
+   "bic_chosen": -337.04,
+   "admissible": [
+    "P-RW",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 24,
+   "rhi_hard": [
+    [
+     "N-nested2-R",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-LR",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL1",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC-L",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC-L",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC-L",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 24.83,
+   "wall": 24.83
+  },
+  "MoO3-环氧化-1.3V": {
+   "tag": "MoO3-环氧化-1.3V",
+   "chosen": "V-K1-ZARC-W",
+   "state": "B",
+   "state_note": "多个候选等价：V-K1-ZARC-W 与 N-nested1-Ws、N-nested1-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC-W）",
+   "rwp_w_chosen": 1.7799,
+   "bic_chosen": -1043.53,
+   "admissible": [
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [
+    "N-nested1-Ws",
+    "N-nested1-W"
+   ],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 35.5,
+   "wall": 35.5
+  },
+  "2EMC1-1_50mA": {
+   "tag": "2EMC1-1_50mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-L 未过采纳门槛（加权 Rwp 7.505% vs 池最优 6.888%，1.09×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 7.5052,
+   "bic_chosen": -634.1,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "P-arcLpar",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 46.56,
+   "wall": 46.56
+  },
+  "2EMC1-1_150mA": {
+   "tag": "2EMC1-1_150mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=287.8）",
+   "rwp_w_chosen": 7.5044,
+   "bic_chosen": -634.13,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 24.98,
+   "wall": 24.98
+  },
+  "2EMC1-1_100mA": {
+   "tag": "2EMC1-1_100mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=320.4）",
+   "rwp_w_chosen": 6.5815,
+   "bic_chosen": -663.52,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 32.03,
+   "wall": 32.03
+  },
+  "2EMC1-1_200mA": {
+   "tag": "2EMC1-1_200mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-L 未过采纳门槛（加权 Rwp 8.543% vs 池最优 8.156%，1.05×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 8.5427,
+   "bic_chosen": -605.1,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-4branch",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 21.19,
+   "wall": 21.19
+  },
+  "2EMC1-1_350mA": {
+   "tag": "2EMC1-1_350mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=262.4）",
+   "rwp_w_chosen": 8.4133,
+   "bic_chosen": -608.52,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 26.59,
+   "wall": 26.59
+  },
+  "2EMC1-1_500mA": {
+   "tag": "2EMC1-1_500mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=221.8）",
+   "rwp_w_chosen": 10.6385,
+   "bic_chosen": -555.95,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "N-nested1-Wo",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-4branch",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 29.52,
+   "wall": 29.52
+  },
+  "2EMC1-1_670mA": {
+   "tag": "2EMC1-1_670mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 P-4branch 的 ΔBIC=98.5）",
+   "rwp_w_chosen": 13.1044,
+   "bic_chosen": -509.26,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-4branch",
+    "V-K1-ZARC",
+    "P-RW",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "P-arcLpar",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 23.28,
+   "wall": 23.28
+  },
+  "2EMC1-1_750mA": {
+   "tag": "2EMC1-1_750mA",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 P-arcRL1 的 ΔBIC=26.9）",
+   "rwp_w_chosen": 17.4907,
+   "bic_chosen": -444.58,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "P-arcRL1",
+    "P-4branch",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "N-nested1-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 16.39,
+   "wall": 16.39
+  },
+  "MoO3-OER-0.7V": {
+   "tag": "MoO3-OER-0.7V",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 2.974% vs 池最优 1.187%，2.5×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 2.9738,
+   "bic_chosen": -918.28,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 21,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 45.16,
+   "wall": 45.16
+  },
+  "z3633835:EIS_state_II_25C01__first": {
+   "tag": "z3633835:EIS_state_II_25C01__first",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 11.529% vs 池最优 9.001%，1.28×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 11.5292,
+   "bic_chosen": -577.71,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "V-K2-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 40.06,
+   "wall": 40.06
+  },
+  "z3633835:EIS_state_I_25C08__first": {
+   "tag": "z3633835:EIS_state_I_25C08__first",
+   "chosen": "P-arcRL",
+   "state": "A",
+   "state_note": "唯一可采纳：P-arcRL 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=44.1）",
+   "rwp_w_chosen": 3.7811,
+   "bic_chosen": -830.92,
+   "admissible": [
+    "P-arcRL",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-2arc-Win",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 51.65,
+   "wall": 51.65
+  },
+  "z3633835:EIS_state_III_25C01__first": {
+   "tag": "z3633835:EIS_state_III_25C01__first",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 9.954% vs 池最优 7.229%，1.38×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 9.9544,
+   "bic_chosen": -612.96,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC-L",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3arcRL",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC-L",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC-L",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 34.68,
+   "wall": 34.68
+  },
+  "z3633835:EIS_state_III_45C02__first": {
+   "tag": "z3633835:EIS_state_III_45C02__first",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 19.661% vs 池最优 12.397%，1.59×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 19.6614,
+   "bic_chosen": -449.6,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "P-arcRL1",
+    "P-par2-W",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "N-nested1-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "N-nested2-R",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-LR",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-Win",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 23.85,
+   "wall": 23.85
+  },
+  "z3633835:EIS_state_III_25C01__last": {
+   "tag": "z3633835:EIS_state_III_25C01__last",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 11.122% vs 池最优 9.259%，1.2×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 11.1218,
+   "bic_chosen": -586.34,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 47.46,
+   "wall": 47.46
+  },
+  "z3633835:EIS_state_IV_35C02__first": {
+   "tag": "z3633835:EIS_state_IV_35C02__first",
+   "chosen": "P-par2-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-par2-W 未过采纳门槛（加权 Rwp 2.802% vs 池最优 1.346%，2.08×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 2.8021,
+   "bic_chosen": -902.83,
+   "admissible": [
+    "P-par2-W",
+    "N-nested1-Wo",
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC-L",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 27.19,
+   "wall": 27.19
+  },
+  "z3633835:EIS_state_V_25C02__first": {
+   "tag": "z3633835:EIS_state_V_25C02__first",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 5.005% vs 池最优 0.403%，12.41×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 5.0054,
+   "bic_chosen": -777.96,
+   "admissible": [
+    "N-nested1-Wo",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC-L",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 47.36,
+   "wall": 47.36
+  },
+  "z3633835:EIS_state_VII_25C07__first": {
+   "tag": "z3633835:EIS_state_VII_25C07__first",
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 11.799% vs 池最优 8.992%，1.31×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 11.7989,
+   "bic_chosen": -572.16,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 39.15,
+   "wall": 39.15
+  },
+  "z3633835:EIS_state_IX_35C01__first": {
+   "tag": "z3633835:EIS_state_IX_35C01__first",
+   "chosen": "N-nested2-R",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：N-nested2-R 未过采纳门槛（加权 Rwp 4.183% vs 池最优 0.564%，7.42×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 4.1833,
+   "bic_chosen": -811.44,
+   "admissible": [
+    "N-nested2-R",
+    "P-par2-W",
+    "N-nested1-Ws",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 59.58,
+   "wall": 59.58
+  },
+  "z15422339:ID01": {
+   "tag": "z15422339:ID01",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-L 未过采纳门槛（加权 Rwp 3.479% vs 池最优 2.314%，1.5×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 3.4792,
+   "bic_chosen": -629.68,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 31.11,
+   "wall": 31.11
+  },
+  "z3633835:EIS_state_VI_25C42__first": {
+   "tag": "z3633835:EIS_state_VI_25C42__first",
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "state_note": "多个候选等价：V-K1-ZARC 与 P-arcRL1、V-K1-ZARC-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）",
+   "rwp_w_chosen": 26.2507,
+   "bic_chosen": -385.02,
+   "admissible": [
+    "V-K1-ZARC",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-par2-W"
+   ],
+   "equivalent": [
+    "P-arcRL1",
+    "V-K1-ZARC-W"
+   ],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 41.82,
+   "wall": 41.82
+  },
+  "z15422339:ID20": {
+   "tag": "z15422339:ID20",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=189.2）",
+   "rwp_w_chosen": 3.456,
+   "bic_chosen": -630.86,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 35.04,
+   "wall": 35.05
+  },
+  "z15422339:ID10": {
+   "tag": "z15422339:ID10",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=188.3）",
+   "rwp_w_chosen": 3.3866,
+   "bic_chosen": -634.43,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 37.27,
+   "wall": 37.27
+  },
+  "z15422339:ID30": {
+   "tag": "z15422339:ID30",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=182.9）",
+   "rwp_w_chosen": 3.4502,
+   "bic_chosen": -631.15,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 34.2,
+   "wall": 34.2
+  },
+  "z15422339:ID54": {
+   "tag": "z15422339:ID54",
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：V-K1-ZARC-L 未过采纳门槛（加权 Rwp 3.565% vs 池最优 2.354%，1.51×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 3.5649,
+   "bic_chosen": -625.4,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 27.72,
+   "wall": 27.72
+  },
+  "z15422339:ID40": {
+   "tag": "z15422339:ID40",
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "state_note": "唯一可采纳：V-K1-ZARC-L 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=179.2）",
+   "rwp_w_chosen": 3.51,
+   "bic_chosen": -628.13,
+   "admissible": [
+    "V-K1-ZARC-L",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "P-arcLpar",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-4branch",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 42.58,
+   "wall": 42.58
+  },
+  "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965": {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：N-nested1-Wo 未过采纳门槛（加权 Rwp 9.849% vs 池最优 4.821%，2.04×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 9.8495,
+   "bic_chosen": -505.23,
+   "admissible": [
+    "N-nested1-Wo",
+    "P-2arc-Win",
+    "N-nested1-Ws",
+    "P-RW",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "N-nested1-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "N-nested2-R",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-LR",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-LR",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL1",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "T17_bmdrt_nested1",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC-L",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K1-ZARC-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC-L",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 17.45,
+   "wall": 17.45
+  },
+  "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：N-nested1-Wo 未过采纳门槛（加权 Rwp 16.169% vs 池最优 1.803%，8.97×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 16.1687,
+   "bic_chosen": -414.66,
+   "admissible": [
+    "N-nested1-Wo",
+    "T15_bmdrt_adr",
+    "T17_bmdrt_nested1",
+    "P-RW",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "N-nested1-W",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "N-nested2-R",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-2arc-LR",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-4branch",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-4branch",
+     "R4 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "T16_bmdrt_nested2",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K2-ZARC-L",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "V-K3-ZARC-L",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 42.79,
+   "wall": 42.79
+  },
+  "z15795175:ID0001": {
+   "tag": "z15795175:ID0001",
+   "chosen": "P-arcRL1",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-arcRL1 未过采纳门槛（加权 Rwp 1.465% vs 池最优 0.114%，12.85×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 1.4649,
+   "bic_chosen": -4648.42,
+   "admissible": [
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "N-nested1-Wo",
+    "P-4branch",
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 23,
+   "rhi_hard": [
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 70.97,
+   "wall": 70.98
+  },
+  "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+   "tag": "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles",
+   "chosen": "P-RW",
+   "state": "A",
+   "state_note": "唯一可采纳：P-RW 通过全部门禁",
+   "rwp_w_chosen": 90.984,
+   "bic_chosen": -37.97,
+   "admissible": [
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 117.45,
+   "wall": 117.45
+  },
+  "z15795175:ID1275": {
+   "tag": "z15795175:ID1275",
+   "chosen": "P-RW",
+   "state": "C",
+   "state_note": "拟合最优但不可采纳：P-RW 未过采纳门槛（加权 Rwp 16.536% vs 池最优 7.931%，2.08×）；参数不要引用，建议扩池或检查数据质量",
+   "rwp_w_chosen": 16.5359,
+   "bic_chosen": -420.03,
+   "admissible": [
+    "P-RW",
+    "N-nested2-R",
+    "P-par2-W"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [
+    [
+     "P-2arc-LR",
+     "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-3branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-4branch",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-4branch",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-ads",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcLpar",
+     "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ],
+    [
+     "P-arcRL-mix",
+     "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+    ]
+   ],
+   "residual_rhi_admissible": [],
+   "secs": 43.56,
+   "wall": 43.56
+  },
+  "z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+   "tag": "z15528138:RECIRCULATE_cell_01_970_CYCLES",
+   "chosen": "P-RW",
+   "state": "A",
+   "state_note": "唯一可采纳：P-RW 通过全部门禁",
+   "rwp_w_chosen": 90.975,
+   "bic_chosen": -37.98,
+   "admissible": [
+    "P-RW"
+   ],
+   "equivalent": [],
+   "chosen_hard": [],
+   "n_fits": 26,
+   "rhi_hard": [],
+   "residual_rhi_admissible": [],
+   "secs": 120.55,
+   "wall": 120.55
+  }
+ }
+}

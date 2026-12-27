@@ -1,0 +1,181 @@
+== suite: core ==
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+PASS: test_nan_bic_excluded_from_ok
+  PASS  test_close_empty.test_nan_bic_excluded_from_ok  (0.00s)
+PASS: test_all_nan_bic_gives_none
+  PASS  test_close_empty.test_all_nan_bic_gives_none  (0.00s)
+PASS: test_normal_bic_unaffected
+  PASS  test_close_empty.test_normal_bic_unaffected  (0.00s)
+PASS: test_bic_zero_is_finite
+  PASS  test_close_empty.test_bic_zero_is_finite  (0.00s)
+PASS: test_missing_bic_key_treated_as_nan
+  PASS  test_close_empty.test_missing_bic_key_treated_as_nan  (0.00s)
+PASS: test_denominator_is_wsum2
+  PASS  test_rwp_of_cost.test_denominator_is_wsum2  (0.00s)
+PASS: test_old_vs_new_direction (new=1.8107 >= old=0.014532)
+  PASS  test_rwp_of_cost.test_old_vs_new_direction  (0.00s)
+PASS: test_gate_blocks_bad_fit (rwp=0.2000 > 0.03)
+  PASS  test_rwp_of_cost.test_gate_blocks_bad_fit  (0.00s)
+PASS: test_gate_allows_good_fit (rwp=0.005000 < 0.03)
+  PASS  test_rwp_of_cost.test_gate_allows_good_fit  (0.00s)
+PASS: test_real_spectrum_fit_one (rwp_cost=0.2278, rwp_w=0.2278, ratio=1.00)
+  PASS  test_rwp_of_cost.test_real_spectrum_fit_one  (2.05s)
+PASS: test_converged_kept
+  PASS  test_adopt_filter.test_converged_kept  (0.00s)
+PASS: test_unconverged_excluded
+  PASS  test_adopt_filter.test_unconverged_excluded  (0.00s)
+PASS: test_all_unconverged_fallback
+  PASS  test_adopt_filter.test_all_unconverged_fallback  (0.00s)
+PASS: test_mixed_converged_unconverged
+  PASS  test_adopt_filter.test_mixed_converged_unconverged  (0.00s)
+PASS: test_params_none_treated_as_converged
+  PASS  test_adopt_filter.test_params_none_treated_as_converged  (0.00s)
+PASS: test_converged_preferred
+  PASS  test_best_convergence.test_converged_preferred  (0.00s)
+PASS: test_all_unconverged_fallback
+  PASS  test_best_convergence.test_all_unconverged_fallback  (0.00s)
+PASS: test_converged_among_converged
+  PASS  test_best_convergence.test_converged_among_converged  (0.00s)
+PASS: test_mixed_unconverged_lower_cost
+  PASS  test_best_convergence.test_mixed_unconverged_lower_cost  (0.00s)
+PASS: test_real_fit_one_convergence (converged=True)
+  PASS  test_best_convergence.test_real_fit_one_convergence  (0.02s)
+  PASS  test_state_safety.test_slim_sig_list  (0.66s)
+  PASS  test_state_safety.test_plot_curves_strip_and_rebuild  (1.67s)
+  PASS  test_state_safety.test_corrupt_state_fallback_and_backup  (1.34s)
+  PASS  test_state_safety.test_corrupt_state_without_backup  (0.65s)
+  PASS  test_state_safety.test_adopt_memo_cache  (0.71s)
+  PASS  test_state_safety.test_launcher_detects_panel_and_drift  (3.44s)
+  PASS  test_state_safety.test_fit_engine_split_reexports  (0.00s)
+  PASS  test_result_state.test_state_a_unique  (0.00s)
+  PASS  test_result_state.test_state_b_equivalent  (0.00s)
+  PASS  test_result_state.test_state_c_adopt_and_gate  (0.00s)
+  PASS  test_result_state.test_state_d_empty  (0.00s)
+  PASS  test_result_state.test_state_never_changes_decision  (0.00s)
+  PASS  test_result_state.test_unsampled_families  (0.00s)
+  PASS  test_result_state.test_fit_spectrum_attaches_state  (0.24s)
+  PASS  test_result_state.test_export_state_and_notes  (0.02s)
+  PASS  test_result_state.test_diagnostics_window_requires_independent_evidence  (0.00s)
+  PASS  test_result_state.test_window_evidence_from_data  (0.00s)
+  PASS  test_result_state.test_diagnostics_mismatch_and_a_state  (0.00s)
+  PASS  test_result_state.test_rc_arc_slow_tau  (0.00s)
+  PASS  test_rs_gate.test_detect_L_fallback  (0.00s)
+  PASS  test_rs_gate.test_rs_gate_downgraded_on_inductive_tail  (0.00s)
+  PASS  test_rs_gate.test_rs_gate_still_hard_on_capacitive_tail  (0.00s)
+  PASS  test_r_bound_gate.test_custom_r_at_hi_is_hard_gate  (0.00s)
+  PASS  test_r_bound_gate.test_custom_r_inside_bound_not_gated  (0.00s)
+  PASS  test_r_bound_gate.test_noncustom_r_at_hi_is_hard_gate  (0.00s)
+  PASS  test_r_bound_gate.test_effective_bounds_callable_uses_spectrum  (0.00s)
+  PASS  test_cache.test_lru_cache_unit  (0.00s)
+  PASS  test_cache.test_plot_cache_and_invalidation  (0.61s)
+  PASS  test_cache.test_drt_and_kk_cache  (1.84s)
+  PASS  test_route.test_series_l_feature_and_rule  (0.01s)
+  PASS  test_route.test_warburg_rule  (0.01s)
+  PASS  test_route.test_loop_rule  (0.01s)
+  PASS  test_route.test_need_escalate_policy  (0.00s)
+  PASS  test_route.test_auto_token_smoke  (3.31s)
+  PASS  test_route.test_auto_escalation_branch  (0.36s)
+  PASS  test_route.test_mixed_pool_auto_l_adds_l  (0.13s)
+  PASS  test_route.test_parallel_l_init_is_topology_aware  (0.00s)
+  PASS  test_route.test_p_arc_l_drt_structured_starts  (0.55s)
+  PASS  test_route.test_p39_parallel_l_model  (0.06s)
+  PASS  test_route.test_need_escalate_threshold_policy  (0.00s)
+  PASS  test_route.test_noise_est_local_beats_d2  (0.27s)
+  PASS  test_route.test_need_escalate_residual_veto  (0.00s)
+  PASS  test_route.test_p9_rollback_switch  (0.00s)
+  PASS  test_route.test_escalation_pool_screened_core_not_full  (0.00s)
+  PASS  test_route.test_detect_L_phase_rule_no_kk_fallback  (0.00s)
+  PASS  test_route.test_detect_L_missing_hf_or_short_window  (0.00s)
+  PASS  test_route.test_auto_l_records_diag_and_reason  (0.10s)
+  PASS  test_route.test_fit_cache_key_and_hits  (0.04s)
+  PASS  test_route.test_fit_cache_key_absolute_scale_and_constraints  (0.06s)
+  PASS  test_route.test_p9_rollback_full_behavior  (3.42s)
+  PASS  test_route.test_escalation_batches_split  (0.00s)
+  PASS  test_route.test_early_stop_check_rules  (0.00s)
+  PASS  test_route.test_early_stop_sentinel_blocks_search_claim  (0.00s)
+  PASS  test_route.test_s066_early_stop_regression  (9.85s)
+  PASS  test_route.test_s097_batch1_sentinel_keeps_competitive_topology  (21.54s)
+  PASS  test_route.test_artificial_batch1_gap_under_10pct_stops_and_declares_scope  (0.01s)
+  PASS  test_route.test_artificial_batch2_improves_10_20pct_blocks_stop  (0.01s)
+  PASS  test_route.test_artificial_batch2_changes_topology_and_state  (3.32s)
+  PASS  test_route.test_g04_par2w_sentinel_keeps_known_competitive_topology  (21.13s)
+  PASS  test_route.test_p3_series_l_soft_evidence_grading  (0.03s)
+  PASS  test_route.test_p3_rollback_no_soft_flag_and_detect_l_single_source  (0.00s)
+  PASS  test_complexity.test_complexity_metadata_complete  (0.00s)
+  PASS  test_complexity.test_reduction_table_valid_and_meaningful  (0.00s)
+  PASS  test_complexity.test_parsimony_key_ordering  (0.00s)
+  PASS  test_complexity.test_shadow_picks_simplest_in_tie  (0.00s)
+  PASS  test_complexity.test_shadow_same_nparam_alternative_marked_alt  (0.00s)
+  PASS  test_complexity.test_admission_identifiability_flags  (0.00s)
+  PASS  test_complexity.test_shadow_no_admissible_returns_none  (0.00s)
+  PASS  test_auto_real.test_token_and_classes  (0.00s)
+  PASS  test_auto_real.test_candidate_evidence_flags_no_bmr  (0.00s)
+  PASS  test_auto_real.test_build_evidence_conflict_and_rivals  (0.00s)
+  PASS  test_auto_real.test_build_evidence_c_state_no_chosen  (0.00s)
+  PASS  test_auto_real.test_search_boundary_sets  (0.00s)
+  PASS  test_auto_real.test_dispatch_tokens  (0.00s)
+  PASS  test_auto_real.test_auto_real_integration_small_pool  (0.43s)
+  PASS  test_d7_v2.test_inductor_metadata_unified  (0.00s)
+  PASS  test_d7_v2.test_bode_and_phase_resid  (0.00s)
+  PASS  test_d7_v2.test_rel_se_groups  (0.00s)
+  PASS  test_d7_v2.test_keep_original_chosen_no_rollback  (0.00s)
+  PASS  test_d7_v2.test_early_stop_invalid_no_rollback  (0.00s)
+  PASS  test_d7_v2.test_strong_advantage_keeps_L_downgraded  (0.00s)
+  PASS  test_d7_v2.test_inductive_evidence_keeps_normal  (0.00s)
+  PASS  test_d7_v2.test_selection_by_exclusion_flag  (0.00s)
+  PASS  test_d7_v2.test_flag_default_off  (0.00s)
+  PASS  test_d7_v2.test_selection_by_exclusion_not_for_v_chosen  (0.00s)
+  PASS  test_d7_v2.test_ratio_raw_boundary  (0.00s)
+  PASS  test_d7_v2.test_search_complete_unknown_and_pool_unknown_invalid  (0.00s)
+  PASS  test_d7_v2.test_invalid_fit_entries_make_advantage_invalid  (0.00s)
+  PASS  test_d7_v2.test_inductor_model_coverage  (0.00s)
+  PASS  test_d7_v2.test_l_sensitivity_detail  (0.00s)
+  PASS  test_d7_v2.test_adoption_diagnostics_excluded_competitor  (0.00s)
+  PASS  test_d7_v2.test_c_subreason_fit_insufficient  (0.00s)
+  PASS  test_d7_v2.test_adoption_among_admissible_and_reason_class  (0.00s)
+  PASS  test_d7_v2.test_competition_set_and_paired_counterpart  (0.00s)
+  PASS  test_d7_v2.test_production_dec_fields_untouched  (0.00s)
+== suite: api ==
+  FAIL  test_server_api.test_server_api  (26.72s)
+       Traceback (most recent call last):
+         File "D:\bmdrt_fit\LS拟合绿色版\tests\run_all.py", line 69, in _run_module
+           fn()
+           ~~^^
+         File "D:\bmdrt_fit\LS拟合绿色版\tests\test_server_api.py", line 197, in test_server_api
+           ck, jj, _ = reqj('POST', '/api/set_points', body)
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         File "D:\bmdrt_fit\LS拟合绿色版\tests\_common.py", line 122, in reqj
+           code, data, hdr = self.req(method, path, body, raw, timeout)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         File "D:\bmdrt_fit\LS拟合绿色版\tests\_common.py", line 116, in req
+           with urllib.request.urlopen(r, timeout=timeout) as resp:
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 189, in urlopen
+           return opener.open(url, data, timeout)
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 489, in open
+           response = self._open(req, data)
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 506, in _open
+           result = self._call_chain(self.handle_open, protocol, protocol +
+                                     '_open', req)
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 466, in _call_chain
+           result = func(*args)
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 1348, in http_open
+           return self.do_open(http.client.HTTPConnection, req)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\urllib\request.py", line 1323, in do_open
+           r = h.getresponse()
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py", line 1459, in getresponse
+           response.begin()
+           ~~~~~~~~~~~~~~^^
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py", line 336, in begin
+           version, status, reason = self._read_status()
+                                     ~~~~~~~~~~~~~~~~~^^
+         File "C:\Users\chiyu\.workbuddy\binaries\python\versions\3.13.12\Lib\http\client.py", line 305, in _read_status
+           raise RemoteDisconnected("Remote end closed connection without"
+                                    " response")
+       http.client.RemoteDisconnected: Remote end closed connection without response
+       
+
+== 合计：115 通过，1 失败（105.2s）==

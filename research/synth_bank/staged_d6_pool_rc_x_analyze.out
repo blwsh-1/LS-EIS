@@ -1,0 +1,389 @@
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d6_pool_rc_x_summary.json D:\bmdrt_fit\LS拟合绿色版\research\reports\staged_d6_pool_rc_x_tables.md
+{
+ "rc": {
+  "n": 23,
+  "rc_chosen_v18": [
+   "MoO3-环氧化-0.7V"
+  ],
+  "rc_admissible_any": [
+   "MoO3-OER-0.7V",
+   "MoO3-OER-0.8V",
+   "MoO3-OER-0.9V",
+   "MoO3-OER-1.0V",
+   "MoO3-OER-1.1V",
+   "MoO3-OER-1.2V",
+   "MoO3-OER-1.3V",
+   "MoO3-环氧化-0.7V",
+   "MoO3-环氧化-0.8V",
+   "MoO3-环氧化-0.9V",
+   "MoO3-环氧化-1.1V",
+   "MoO3-环氧化-1.2V",
+   "MoO3-环氧化-1.3V",
+   "MoO3-环氧化-1V"
+  ],
+  "rc_best_rank1": [],
+  "rc_delta_lt6": [],
+  "delta_bic_rc_min": 135.765,
+  "delta_bic_rc_median": 453.508,
+  "state_diff": [],
+  "rwp_diff": [],
+  "rc_inserted_v16": [],
+  "n_max_global": 0.9999999999999999,
+  "spectra_nmax_ge_097": [
+   [
+    "2EMC1-1_100mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_150mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_200mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_350mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_500mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_50mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_5mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_670mA",
+    1.0
+   ],
+   [
+    "2EMC1-1_750mA",
+    1.0
+   ],
+   [
+    "MoO3-OER-1.3V",
+    1.0
+   ],
+   [
+    "MoO3-环氧化-0.7V",
+    1.0
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    1.0
+   ],
+   [
+    "MoO3-环氧化-0.9V",
+    1.0
+   ],
+   [
+    "MoO3-环氧化-1.3V",
+    1.0
+   ],
+   [
+    "MoO3-环氧化-1V",
+    1.0
+   ]
+  ],
+  "fits_with_all_n_gt_097": 43,
+  "secs_v18": 352.3,
+  "secs_v16": 318.3,
+  "secs_saved_total": 34.0,
+  "secs_saved_pct": 9.65,
+  "v16_reduction_reason": [
+   "2EMC1-1_670mA",
+   "2EMC1-1_750mA"
+  ],
+  "auto_rc_in_pool": [],
+  "auto_reduction_reason": [
+   "2EMC1-1_670mA",
+   "2EMC1-1_750mA"
+  ]
+ },
+ "x": {
+  "n": 23,
+  "spectra_with_gate_x": [
+   "2EMC1-1_100mA",
+   "2EMC1-1_150mA",
+   "2EMC1-1_200mA",
+   "2EMC1-1_350mA",
+   "2EMC1-1_500mA",
+   "2EMC1-1_50mA",
+   "2EMC1-1_670mA",
+   "2EMC1-1_750mA",
+   "MoO3-OER-0.7V",
+   "MoO3-OER-0.8V",
+   "MoO3-OER-0.9V",
+   "MoO3-OER-1.0V",
+   "MoO3-OER-1.1V",
+   "MoO3-OER-1.2V",
+   "MoO3-OER-1.3V",
+   "MoO3-环氧化-0.7V",
+   "MoO3-环氧化-0.8V",
+   "MoO3-环氧化-0.9V",
+   "MoO3-环氧化-1.1V",
+   "MoO3-环氧化-1.2V",
+   "MoO3-环氧化-1.3V",
+   "MoO3-环氧化-1V"
+  ],
+  "spectra_with_gate_not_severe": [
+   "MoO3-OER-0.7V",
+   "MoO3-OER-0.8V",
+   "MoO3-OER-0.9V",
+   "MoO3-OER-1.0V",
+   "MoO3-OER-1.1V",
+   "MoO3-OER-1.2V",
+   "MoO3-OER-1.3V",
+   "MoO3-环氧化-0.7V",
+   "MoO3-环氧化-0.8V",
+   "MoO3-环氧化-0.9V",
+   "MoO3-环氧化-1.1V",
+   "MoO3-环氧化-1.2V",
+   "MoO3-环氧化-1.3V",
+   "MoO3-环氧化-1V"
+  ],
+  "n_with_gate_x": 22,
+  "n_with_gate_not_severe": 14,
+  "n_supported_gate_total": 8,
+  "n_supported_not_severe_total": 5,
+  "credible_spectra": [
+   [
+    "MoO3-OER-0.7V",
+    [
+     {
+      "model": "X-QSER-K2-ZARC-W",
+      "bic": -998.7215550415614,
+      "rwp": 2.015996798850295,
+      "delta": -80.44,
+      "rel_se_max": 0.43830563944095924,
+      "frac_best": 1.0,
+      "rwp_delta_pct": -32.21
+     }
+    ]
+   ],
+   [
+    "MoO3-OER-1.2V",
+    [
+     {
+      "model": "X-QSER-K2-ZARC-Ws",
+      "bic": -1118.9660132046106,
+      "rwp": 1.2075819782024166,
+      "delta": -14.241,
+      "rel_se_max": 0.44121371158935646,
+      "frac_best": 0.5,
+      "rwp_delta_pct": -9.31
+     }
+    ]
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    [
+     {
+      "model": "X-QSER-K1-ZARC-W",
+      "bic": -1021.6614640903814,
+      "rwp": 1.9467543971026218,
+      "delta": -20.758,
+      "rel_se_max": 0.031022219269885194,
+      "frac_best": 1.0,
+      "rwp_delta_pct": -8.16
+     }
+    ]
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    [
+     {
+      "model": "X-QSER-K2-ZARC-Ws",
+      "bic": -1121.795622245268,
+      "rwp": 1.1936588295299841,
+      "delta": -6.658,
+      "rel_se_max": 0.4287388322321313,
+      "frac_best": 0.5,
+      "rwp_delta_pct": -2.69
+     }
+    ]
+   ],
+   [
+    "MoO3-环氧化-1V",
+    [
+     {
+      "model": "X-QSER-K1-ZARC-W",
+      "bic": -893.2225669807226,
+      "rwp": 3.2954821886326924,
+      "delta": -8.629,
+      "rel_se_max": 0.14820697898278837,
+      "frac_best": 1.0,
+      "rwp_delta_pct": -1.56
+     }
+    ]
+   ]
+  ],
+  "best_gate_model_counts": [
+   [
+    "X-RSER-K1-ZARC-W",
+    6
+   ],
+   [
+    "X-PALL-K1-ZARC-W",
+    5
+   ],
+   [
+    "X-QSER-K2-ZARC-Ws",
+    3
+   ],
+   [
+    "X-QSER-K2-ZARC-W",
+    2
+   ],
+   [
+    "X-QSER-K1-ZARC-W",
+    2
+   ],
+   [
+    "X-PALL-K1-ZARC-Wo",
+    1
+   ],
+   [
+    "X-QSER-K1-ZARC-Wo",
+    1
+   ],
+   [
+    "X-RSER-K2-ZARC-W",
+    1
+   ],
+   [
+    "X-RSER-K1-ZARC-Ws",
+    1
+   ]
+  ],
+  "merged_shadow_changed": [
+   [
+    "MoO3-OER-0.7V",
+    "V-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ],
+   [
+    "MoO3-OER-1.2V",
+    "V-K2-ZARC",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-0.7V",
+    "P-par2-W",
+    "X-QSER-K1-ZARC-W"
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    "V-K1-ZARC-W",
+    "X-QSER-K1-ZARC-W"
+   ],
+   [
+    "MoO3-环氧化-1.1V",
+    "V-K1-ZARC-W",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "P-2arc-LR",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "P-arcLpar",
+    "X-RSER-K1-ZARC-Ws"
+   ]
+  ],
+  "base_shadow_chosen_counts": [
+   [
+    "V-K1-ZARC-L",
+    8
+   ],
+   [
+    "V-K1-ZARC-W",
+    5
+   ],
+   [
+    "P-2arc-LR",
+    2
+   ],
+   [
+    "P-arcLpar",
+    2
+   ],
+   [
+    "V-K2-ZARC",
+    2
+   ],
+   [
+    "P-RW",
+    1
+   ],
+   [
+    "P-arcRL-mix",
+    1
+   ],
+   [
+    "N-nested1-Ws",
+    1
+   ],
+   [
+    "P-par2-W",
+    1
+   ]
+  ],
+  "merged_best_adm_is_x": [
+   [
+    "MoO3-OER-0.7V",
+    "X-QSER-K2-ZARC-W"
+   ],
+   [
+    "MoO3-OER-1.2V",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-0.8V",
+    "X-QSER-K1-ZARC-Wo"
+   ],
+   [
+    "MoO3-环氧化-1.1V",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-1.2V",
+    "X-QSER-K2-ZARC-Ws"
+   ],
+   [
+    "MoO3-环氧化-1V",
+    "X-RSER-K1-ZARC-Ws"
+   ]
+  ],
+  "x_secs_total": 1324.1,
+  "base_secs_total": 1571.9,
+  "x_n_fits_total": 828,
+  "base_n_fits_total": 548,
+  "model_stats": {
+   "X-PALL-K1-ZARC-W": {
+    "fits": 23,
+    "gate_pass": 17,
+    "gate_not_severe": 1
+   },
+   "X-PALL-K1-ZARC-Wo": {
+    "fits": 23,
+    "gate_pass": 6,
+    "gate_not_severe": 1
+   },
+   "X-PALL-K2-ZARC-W": {
+    "fits": 23,
+    "gate_pass": 2,
+    "gate_not_severe": 1
+   },
+   "X-PALL-K2-ZARC-Wo": {
+    "fits": 23,
+    "gate_pass": 3,
+    "gate_not_sever

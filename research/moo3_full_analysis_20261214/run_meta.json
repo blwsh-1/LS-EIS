@@ -1,0 +1,39 @@
+{
+  "generated": "2026-12-14",
+  "seed": 20261214,
+  "n_starts": 12,
+  "model_pool": [
+    "V"
+  ],
+  "engine": "LS green fit_spectrum",
+  "fit_engine_rel": "LS拟合绿色版/app/panel/fit_engine.py",
+  "zim_sign": -1,
+  "drt": {
+    "method": "pyDRTtools Gaussian-RBF",
+    "lambda_method": "cv1se",
+    "cv_k": 3,
+    "shape_coeff": 0.5,
+    "rel_prom": 0.03,
+    "edge_dex": 0.35
+  },
+  "python": "3.10.7",
+  "numpy": "2.2.6",
+  "input_sha256": {
+    "MoO3-OER-0.7V": "5b17521d4921f0fd47a0a826cf6da30c7bf4e055521839b689eb45ff078f1827",
+    "MoO3-OER-0.8V": "833112141d737b33f5766c7c21db353bcb0930b0e0717512f8d39fbe7206bc77",
+    "MoO3-OER-0.9V": "69fd6cd1e1e853a36c10796f15ffe67a49dcdf9eee299ce706998cafe1d66f3b",
+    "MoO3-OER-1.0V": "063a378ec80654893816a21d1ffdddbc1df454e3328224795b81d25ec923a917",
+    "MoO3-OER-1.1V": "e77f7dc7519340098aab1de21f895d899ebb57f3af9a82223eb63da85acb7645",
+    "MoO3-OER-1.2V": "3933bcd95edca2a1b286d1bd3d35b8465cf3f2ae460c866052f81f29f9a3d063",
+    "MoO3-OER-1.3V": "e6020daf8485749502aa074a3173541aac4da2db3618df7a0eaf4d6ba5758782",
+    "MoO3-环氧化-0.7V": "060c45d6eb83a6ed5404cc076e6fa88b65e44943a5750db8e96e81af93457e5f",
+    "MoO3-环氧化-0.8V": "dd62314595cc6d02f87783f1bfcbd37228f5d53321aaedd805e27e2cbda1f8cb",
+    "MoO3-环氧化-0.9V": "b21bb2192e1da381568ec61449c0e4b17adbb8e0ba06523ca5203f06eef15214",
+    "MoO3-环氧化-1.1V": "3763a8a335f54dff26c4d7106ba94736eabc8d4ef386464ae82860b5a110bf58",
+    "MoO3-环氧化-1.2V": "6154b14968332ce9c3edb2f1954cc1e6d2de3fcab6bfc0ba99fafed1c47f1840",
+    "MoO3-环氧化-1.3V": "b826cd8999d809cb2b397de2aacda2c985b179ffda4cafc4ec5fe088698a4347",
+    "MoO3-环氧化-1V": "46de2b68a4be2c82ef64f594b37fe7a2ca9b827eadb638fe88b7640ef5030bc4"
+  },
+  "scipy": "1.15.3",
+  "matplotlib": "3.10.9"
+}

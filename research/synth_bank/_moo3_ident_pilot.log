@@ -1,0 +1,46 @@
+=== PART A attribution ===
+tally {"state": {"C": 8, "A": 2, "B": 4}, "primary": {"clean_rescue:rs_at_lo": 5, "not_C": 6, "clean_rescue:cpe_bound": 2, "blocked_rel_se": 1}, "flags": {"window": 10, "rs_lo": 5, "cpe_bound": 5, "rel_se": 6, "arc_tail": 2, "multistart": 2}}
+MoO3-OER-0.7V      C chosen=V-K1-ZARC-W    rwp=2.97 best=P-2arc-LR        1.19 primary=clean_rescue:rs_at_lo win=True drt_out=1.0 nsup=0
+MoO3-OER-0.8V      A chosen=P-arcRL-mix    rwp=1.02 best=P-arcRL-mix      1.02 primary=not_C win=True drt_out=0.488 nsup=1
+MoO3-OER-0.9V      C chosen=P-2arc-LR      rwp=1.20 best=P-3arcRL         0.36 primary=clean_rescue:rs_at_lo win=False drt_out=0.0 nsup=2
+MoO3-OER-1.0V      C chosen=P-arcLpar      rwp=2.73 best=P-3arcRL         1.61 primary=clean_rescue:cpe_bound win=False drt_out=0.296 nsup=1
+MoO3-OER-1.1V      C chosen=V-K1-ZARC-W    rwp=1.62 best=P-2arc-Win       0.52 primary=clean_rescue:rs_at_lo win=True drt_out=0.321 nsup=1
+MoO3-OER-1.2V      B chosen=V-K2-ZARC      rwp=1.33 best=P-3arcRL         0.83 primary=not_C win=True drt_out=0.375 nsup=1
+MoO3-OER-1.3V      A chosen=N-nested1-Ws   rwp=2.19 best=P-3arcRL         2.12 primary=not_C win=True drt_out=0.676 nsup=1
+MoO3-环氧化-0.7V      C chosen=P-par2-W       rwp=4.10 best=P-3arcRL         2.14 primary=blocked_rel_se win=True drt_out=0.94 nsup=0
+MoO3-环氧化-0.8V      C chosen=V-K1-ZARC-W    rwp=2.12 best=P-3arcRL         0.54 primary=clean_rescue:rs_at_lo win=False drt_out=0.0 nsup=1
+MoO3-环氧化-0.9V      B chosen=V-K2-ZARC      rwp=2.28 best=P-ads            2.21 primary=not_C win=False drt_out=0.0 nsup=1
+MoO3-环氧化-1V        C chosen=P-arcLpar      rwp=3.35 best=P-3arcRL         2.21 primary=clean_rescue:cpe_bound win=True drt_out=0.395 nsup=1
+MoO3-环氧化-1.1V      C chosen=V-K1-ZARC-W    rwp=1.97 best=P-3arcRL         0.58 primary=clean_rescue:rs_at_lo win=True drt_out=0.345 nsup=1
+MoO3-环氧化-1.2V      B chosen=P-3branch      rwp=1.23 best=P-3arcRL         0.83 primary=not_C win=True drt_out=0.394 nsup=1
+MoO3-环氧化-1.3V      B chosen=V-K1-ZARC-W    rwp=1.78 best=P-3arcRL         1.62 primary=not_C win=True drt_out=0.638 nsup=1
+
+=== PART B targets === [('MoO3-OER-0.7V', 'P-2arc-LR'), ('MoO3-OER-0.9V', 'P-3arcRL'), ('MoO3-OER-1.1V', 'P-2arc-Win'), ('MoO3-环氧化-0.8V', 'P-3arcRL'), ('MoO3-环氧化-1.1V', 'P-2arc-Win')]
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+ baseline {'tag': 'MoO3-OER-0.7V', 'model': 'P-2arc-LR', 'chosen': 'V-K1-ZARC-W', 'state': 'C', 'rwp_w': 1.1874062869241822, 'bic': -1123.0770856474794, 'rs_hf': 9.556826454429967, 'secs': 54.2, 'error': None}
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+   fix {'tag': 'MoO3-OER-0.7V', 'model': 'P-2arc-LR', 'rwp_w': 72.7861, 'bic': -118.83, 'rs_fit': 9.556825498747324, 'max_corr': 0.991424300686805, 'hard_after_constraint': ['Q 贴界（对数空间）', 'R1 标准误 ±463002%', 'R2 标准误 ±22106747%', 'R3 标准误 ±123%'], 'frac_best': 1.0, 'secs': 2.2}
+   floor {'tag': 'MoO3-OER-0.7V', 'model': 'P-2arc-LR', 'rwp_w': 72.7387, 'bic': -118.99, 'rs_fit': 9.36568992534137, 'max_corr': 1.0000009316719585, 'hard_after_constraint': ['Rs 标准误 ±308%', 'R1 标准误 ±2380317%', 'R2 标准误 ±1189%', 'R3 标准误 ±560%'], 'frac_best': 1.0, 'secs': 1.0}
+ baseline {'tag': 'MoO3-OER-0.9V', 'model': 'P-3arcRL', 'chosen': 'P-2arc-LR', 'state': 'C', 'rwp_w': 0.3564316398276042, 'bic': -1407.0947758389482, 'rs_hf': 9.573369571338475, 'secs': 63.9, 'error': None}
+   fix {'tag': 'MoO3-OER-0.9V', 'model': 'P-3arcRL', 'rwp_w': 67.925, 'bic': -126.09, 'rs_fit': 9.573368933449574, 'max_corr': 1.0009257669354383, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R1 标准误 ±1754%', 'R2 标准误 ±52%', 'R3 标准误 ±547335%'], 'frac_best': 0.8, 'secs': 6.0}
+   floor {'tag': 'MoO3-OER-0.9V', 'model': 'P-3arcRL', 'rwp_w': 67.925, 'bic': -126.09, 'rs_fit': 9.780332176709804, 'max_corr': 7.206080212887403e+281, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R2 标准误 ±52%', 'R3 标准误 ±547381%'], 'frac_best': 1.0, 'secs': 8.4}
+ baseline {'tag': 'MoO3-OER-1.1V', 'model': 'P-2arc-Win', 'chosen': 'V-K1-ZARC-W', 'state': 'C', 'rwp_w': 0.5225138179071729, 'bic': -1323.3706313427579, 'rs_hf': 9.607816242481176, 'secs': 57.5, 'error': None}
+   fix {'tag': 'MoO3-OER-1.1V', 'model': 'P-2arc-Win', 'rwp_w': 17.9184, 'bic': -460.85, 'rs_fit': 9.607816833901229, 'max_corr': 1.0, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R2 标准误 ±67%'], 'frac_best': 0.8, 'secs': 2.8}
+   floor {'tag': 'MoO3-OER-1.1V', 'model': 'P-2arc-Win', 'rwp_w': 17.8878, 'bic': -461.26, 'rs_fit': 10.455957201309756, 'max_corr': 1.609478934696372, 'hard_after_constraint': ['R1 标准误 ±429%', 'R2 标准误 ±80%'], 'frac_best': 1.0, 'secs': 0.9}
+ baseline {'tag': 'MoO3-环氧化-0.8V', 'model': 'P-3arcRL', 'chosen': 'V-K1-ZARC-W', 'state': 'C', 'rwp_w': 0.5393127498937644, 'bic': -1306.041400944588, 'rs_hf': 8.614330815201264, 'secs': 62.8, 'error': None}
+   fix {'tag': 'MoO3-环氧化-0.8V', 'model': 'P-3arcRL', 'rwp_w': 70.5496, 'bic': -116.84, 'rs_fit': 8.614329953768232, 'max_corr': 8.615026592154114e+293, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R1 标准误 ±160706%', 'R2 标准误 ±160703%', 'R3 标准误 ±485113%'], 'frac_best': 0.6, 'secs': 0.5}
+   floor {'tag': 'MoO3-环氧化-0.8V', 'model': 'P-3arcRL', 'rwp_w': 70.5496, 'bic': -116.84, 'rs_fit': 8.607991679031832, 'max_corr': 3.381709624710141e+291, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R3 标准误 ±485016%'], 'frac_best': 0.8, 'secs': 0.6}
+ baseline {'tag': 'MoO3-环氧化-1.1V', 'model': 'P-2arc-Win', 'chosen': 'V-K1-ZARC-W', 'state': 'C', 'rwp_w': 0.8627754301292522, 'bic': -1201.003897399729, 'rs_hf': 9.447338043681512, 'secs': 53.9, 'error': None}
+   fix {'tag': 'MoO3-环氧化-1.1V', 'model': 'P-2arc-Win', 'rwp_w': 19.3709, 'bic': -441.83, 'rs_fit': 9.447337958314368, 'max_corr': 1.9558907734375677, 'hard_after_constraint': ['CPE 指数贴界', 'Q 贴界（对数空间）', 'R1 标准误 ±63%'], 'frac_best': 0.6, 'secs': 0.5}
+   floor {'tag': 'MoO3-环氧化-1.1V', 'model': 'P-2arc-Win', 'rwp_w': 19.3314, 'bic': -442.33, 'rs_fit': 10.34752377315783, 'max_corr': 1.2660306212295966, 'hard_after_constraint': ['R1 标准误 ±58%', 'R2 标准误 ±328%'], 'frac_best': 1.0, 'secs': 0.9}
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\moo3_identifiability_pilot.json wall 89.2

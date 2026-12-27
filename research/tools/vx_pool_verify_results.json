@@ -1,0 +1,690 @@
+{
+ "repo": "LS-EIS",
+ "commit": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "seed": 20261214,
+ "n_starts": 2,
+ "input_hash": "abf7f9fa354512a1",
+ "elapsed_s": 61.1,
+ "n_pass": 113,
+ "n_total": 113,
+ "results": [
+  {
+   "section": "pool",
+   "check": "V 默认池仍为 VK_SCAN 18 条",
+   "pass_": true,
+   "detail": "n=18"
+  },
+  {
+   "section": "pool",
+   "check": "X 池 36 条",
+   "pass_": true,
+   "detail": "n=36"
+  },
+  {
+   "section": "pool",
+   "check": "VX = V 扫描 + X 全部，无漏项",
+   "pass_": true,
+   "detail": "n=54 expect=54"
+  },
+  {
+   "section": "pool",
+   "check": "VX 无重复项",
+   "pass_": true,
+   "detail": "n=54"
+  },
+  {
+   "section": "pool",
+   "check": "X K=1 有 9 条（3 拓扑×3 扩散）",
+   "pass_": true,
+   "detail": "n=9"
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K1-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K1-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K1-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K1-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K1-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K1-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K1-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K1-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K1-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "V K=1 有 4 条 ZARC 档（无/W/Ws/Wo）",
+   "pass_": true,
+   "detail": "n=['V-K1-RC', 'V-K1-ZARC', 'V-K1-ZARC-W', 'V-K1-ZARC-Wo', 'V-K1-ZARC-Ws']"
+  },
+  {
+   "section": "pool",
+   "check": "X K=2 有 9 条（3 拓扑×3 扩散）",
+   "pass_": true,
+   "detail": "n=9"
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K2-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K2-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K2-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K2-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K2-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K2-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K2-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K2-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K2-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "V K=2 有 4 条 ZARC 档（无/W/Ws/Wo）",
+   "pass_": true,
+   "detail": "n=['V-K2-RC', 'V-K2-ZARC', 'V-K2-ZARC-W', 'V-K2-ZARC-Wo', 'V-K2-ZARC-Ws']"
+  },
+  {
+   "section": "pool",
+   "check": "X K=3 有 9 条（3 拓扑×3 扩散）",
+   "pass_": true,
+   "detail": "n=9"
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K3-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K3-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K3-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K3-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K3-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K3-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K3-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K3-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K3-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "V K=3 有 4 条 ZARC 档（无/W/Ws/Wo）",
+   "pass_": true,
+   "detail": "n=['V-K3-ZARC', 'V-K3-ZARC-W', 'V-K3-ZARC-Wo', 'V-K3-ZARC-Ws']"
+  },
+  {
+   "section": "pool",
+   "check": "X K=4 有 9 条（3 拓扑×3 扩散）",
+   "pass_": true,
+   "detail": "n=9"
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K4-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K4-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-PALL-K4-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K4-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K4-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-QSER-K4-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K4-ZARC-W 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K4-ZARC-Ws 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "X-RSER-K4-ZARC-Wo 已注册且 family=X",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "pool",
+   "check": "V K=4 有 4 条 ZARC 档（无/W/Ws/Wo）",
+   "pass_": true,
+   "detail": "n=['V-K4-ZARC', 'V-K4-ZARC-W', 'V-K4-ZARC-Wo', 'V-K4-ZARC-Ws']"
+  },
+  {
+   "section": "equiv",
+   "check": "X 族无扩散注册数 = 0（当前注册状态）",
+   "pass_": true,
+   "detail": "[]"
+  },
+  {
+   "section": "equiv",
+   "check": "VX 含 V 无扩散基准 K=1..4",
+   "pass_": true,
+   "detail": "['V-K1-ZARC', 'V-K2-ZARC', 'V-K3-ZARC', 'V-K4-ZARC', 'V-K1-RC', 'V-K2-RC']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K1-ZARC vs X-PALL-K1-ZARC-W (σ→∞) 等价",
+   "pass_": true,
+   "detail": "rel=5.055e-09 limits=['5.05e-05', '5.06e-07', '5.06e-09']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K1-ZARC vs X-QSER-K1-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=2.164e-13 limits=['2.17e-09', '2.17e-11', '2.16e-13']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K1-ZARC vs X-RSER-K1-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=6.987e-12 limits=['6.99e-08', '6.99e-10', '6.99e-12']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K2-ZARC vs X-PALL-K2-ZARC-W (σ→∞) 等价",
+   "pass_": true,
+   "detail": "rel=2.773e-09 limits=['2.77e-05', '2.77e-07', '2.77e-09']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K2-ZARC vs X-QSER-K2-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=1.642e-13 limits=['1.64e-09', '1.64e-11', '1.64e-13']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K2-ZARC vs X-RSER-K2-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=4.901e-12 limits=['4.90e-08', '4.90e-10', '4.90e-12']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K3-ZARC vs X-PALL-K3-ZARC-W (σ→∞) 等价",
+   "pass_": true,
+   "detail": "rel=1.827e-09 limits=['1.83e-05', '1.83e-07', '1.83e-09']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K3-ZARC vs X-QSER-K3-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=1.352e-13 limits=['1.35e-09', '1.35e-11', '1.35e-13']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K3-ZARC vs X-RSER-K3-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=3.944e-12 limits=['3.94e-08', '3.94e-10', '3.94e-12']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K4-ZARC vs X-PALL-K4-ZARC-W (σ→∞) 等价",
+   "pass_": true,
+   "detail": "rel=1.328e-09 limits=['1.33e-05', '1.33e-07', '1.33e-09']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K4-ZARC vs X-QSER-K4-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=1.168e-13 limits=['1.17e-09', '1.17e-11', '1.17e-13']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K4-ZARC vs X-RSER-K4-ZARC-W (σ→0) 等价",
+   "pass_": true,
+   "detail": "rel=3.387e-12 limits=['3.39e-08', '3.39e-10', '3.39e-12']"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K1-ZARC 参数敏感（非死模型）",
+   "pass_": true,
+   "detail": "rel=3.975e-01"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K2-ZARC 参数敏感（非死模型）",
+   "pass_": true,
+   "detail": "rel=5.135e-01"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K3-ZARC 参数敏感（非死模型）",
+   "pass_": true,
+   "detail": "rel=5.707e-01"
+  },
+  {
+   "section": "equiv",
+   "check": "V-K4-ZARC 参数敏感（非死模型）",
+   "pass_": true,
+   "detail": "rel=6.052e-01"
+  },
+  {
+   "section": "equiv",
+   "check": "X K1 PALL != QSER（拓扑不可互替）",
+   "pass_": true,
+   "detail": "rel=8.393e-01"
+  },
+  {
+   "section": "equiv",
+   "check": "X K1 PALL != RSER（拓扑不可互替）",
+   "pass_": true,
+   "detail": "rel=1.296e+00"
+  },
+  {
+   "section": "equiv",
+   "check": "X K1 QSER != RSER（拓扑不可互替）",
+   "pass_": true,
+   "detail": "rel=9.211e-01"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-PALL-K1-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=1.602e-08 limits=['1.60e-05', '1.60e-08']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-PALL-K1-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=1.595e-08 limits=['1.59e-05', '1.59e-08']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-QSER-K1-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=6.847e-11 limits=['6.85e-09', '6.85e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-QSER-K1-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=6.847e-11 limits=['6.85e-09', '6.85e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-RSER-K1-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=5.537e-10 limits=['5.54e-08', '5.54e-10']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K1-ZARC vs X-RSER-K1-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=8.817e-09 limits=['8.82e-07', '8.82e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-PALL-K2-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=8.767e-09 limits=['8.77e-06', '8.77e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-PALL-K2-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=8.770e-09 limits=['8.77e-06', '8.77e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-QSER-K2-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=5.189e-11 limits=['5.19e-09', '5.19e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-QSER-K2-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=5.189e-11 limits=['5.19e-09', '5.19e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-RSER-K2-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=3.883e-10 limits=['3.88e-08', '3.88e-10']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K2-ZARC vs X-RSER-K2-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=6.184e-09 limits=['6.18e-07', '6.18e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-PALL-K3-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=5.777e-09 limits=['5.78e-06', '5.78e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-PALL-K3-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=5.777e-09 limits=['5.78e-06', '5.78e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-QSER-K3-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.275e-11 limits=['4.27e-09', '4.27e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-QSER-K3-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.275e-11 limits=['4.27e-09', '4.27e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-RSER-K3-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=3.125e-10 limits=['3.13e-08', '3.13e-10']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K3-ZARC vs X-RSER-K3-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.977e-09 limits=['4.98e-07', '4.98e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-PALL-K4-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.199e-09 limits=['4.20e-06', '4.20e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-PALL-K4-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.199e-09 limits=['4.20e-06', '4.20e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-QSER-K4-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=3.695e-11 limits=['3.69e-09', '3.69e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-QSER-K4-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=3.695e-11 limits=['3.69e-09', '3.69e-11']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-RSER-K4-ZARC-Ws 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=2.684e-10 limits=['2.68e-08', '2.68e-10']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "V-K4-ZARC vs X-RSER-K4-ZARC-Wo 无扩散极限等价（公式级）",
+   "pass_": true,
+   "detail": "rel=4.275e-09 limits=['4.27e-07', '4.27e-09']"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "负对照：X-PALL-K1-ZARC-Ws 有限扩散参数下 != V-K1-ZARC",
+   "pass_": true,
+   "detail": "rel=3.872e-01"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "负对照：X-QSER-K1-ZARC-Ws 有限扩散参数下 != V-K1-ZARC",
+   "pass_": true,
+   "detail": "rel=6.406e-02"
+  },
+  {
+   "section": "equiv_wswo",
+   "check": "负对照：X-RSER-K1-ZARC-Wo 有限扩散参数下 != V-K1-ZARC",
+   "pass_": true,
+   "detail": "rel=7.979e+00"
+  },
+  {
+   "section": "identify",
+   "check": "name_family('X-PALL-K2-ZARC-W') == 'X'",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "identify",
+   "check": "name_family('V-K2-ZARC-W') == 'V'",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "section": "identify",
+   "check": "expand_models([VX]) 无漏无重",
+   "pass_": true,
+   "detail": "n=54"
+  },
+  {
+   "section": "identify",
+   "check": "MIX 展开 = 注册表且无重复（V_ALL+NA）",
+   "pass_": true,
+   "detail": "n=46"
+  },
+  {
+   "section": "identify",
+   "check": "ALL 展开含 X 且无重复",
+   "pass_": true,
+   "detail": "n=66"
+  },
+  {
+   "section": "identify",
+   "check": "ALL 未因 VX 扩大（仍 66）",
+   "pass_": true,
+   "detail": "n=66"
+  },
+  {
+   "section": "contract",
+   "check": "X-PALL-K1-ZARC-W 参数契约 nparam=5",
+   "pass_": true,
+   "detail": "declared=5 names=5 expect=5"
+  },
+  {
+   "section": "contract",
+   "check": "X-PALL-K1-ZARC-W special_arc=K 且 normal_arcs 不含它",
+   "pass_": true,
+   "detail": "sp=1 K=1"
+  },
+  {
+   "section": "contract",
+   "check": "X-QSER-K3-ZARC-Ws 参数契约 nparam=12",
+   "pass_": true,
+   "detail": "declared=12 names=12 expect=12"
+  },
+  {
+   "section": "contract",
+   "check": "X-QSER-K3-ZARC-Ws special_arc=K 且 normal_arcs 不含它",
+   "pass_": true,
+   "detail": "sp=3 K=3"
+  },
+  {
+   "section": "contract",
+   "check": "X-RSER-K4-ZARC-Wo 参数契约 nparam=15",
+   "pass_": true,
+   "detail": "declared=15 names=15 expect=15"
+  },
+  {
+   "section": "contract",
+   "check": "X-RSER-K4-ZARC-Wo special_arc=K 且 normal_arcs 不含它",
+   "pass_": true,
+   "detail": "sp=4 K=4"
+  },
+  {
+   "section": "decide",
+   "check": "VX 池真实 fit_spectrum 跑通",
+   "pass_": true,
+   "detail": "n_fits=54"
+  },
+  {
+   "section": "decide",
+   "check": "X 候选进入拟合",
+   "pass_": true,
+   "detail": "n_x=36"
+  },
+  {
+   "section": "decide",
+   "check": "chosen 有值",
+   "pass_": true,
+   "detail": "chosen=V-K1-ZARC"
+  },
+  {
+   "section": "decide",
+   "check": "X 候选诊断带 x_features 或 V 候选正常",
+   "pass_": true,
+   "detail": "用户指定；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（无扩散）、K4（无扩散）、K3（QSER·W）、K3（RSER·W）、K4（PALL·W）、K4（QSER·W）、K4（RSER·W）、K3（Wo）、K3（QSER·Wo）、K3（"
+  },
+  {
+   "section": "decide",
+   "check": "降维钩子拒绝 X 候选（只认 V-K* ZARC）",
+   "pass_": true,
+   "detail": ""
+  }
+ ]
+}

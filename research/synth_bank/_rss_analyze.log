@@ -1,0 +1,243 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d7_3_b_rss_audit_analysis.json
+=== S069_arcRL_v8 nonL= P-2arc-Win folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=1.387e+00 mci_diff=8.534e-04 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.3033
+      nonref_base_excess=[0.0209, 3.1006] nonref_eg_q50/95=-0.142684/0.225102 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3033 keep_ci=[-0.00738, 3.05322] mci=[0.00554, 0.01952] pL=0.30333333333333334 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.063 Lfrac(flag/keep)=0.2632/0.306 keep_ci=[-0.00717, 1.90687] mci=[0.00554, 0.01735] pL=0.30604982206405695 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.240 Lfrac(flag/keep)=0.2917/0.307 keep_ci=[-0.00737, 1.69458] mci=[0.00331, 0.01627] pL=0.30701754385964913 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.3033 keep_ci=[-0.00738, 3.05322] mci=[0.00554, 0.01952] pL=0.30333333333333334 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3033 keep_ci=[-0.00738, 3.05322] mci=[0.00554, 0.01952] pL=0.30333333333333334 ht=True
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.3033/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3033/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.997 Lfrac(flag/keep)=0.301/1.0 keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.253 Lfrac(flag/keep)=0.0/0.4062 keep_ci=[-0.00789, 0.20676] mci=[0.00044, 0.00315] pL=0.40625 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.297 Lfrac(flag/keep)=0.0562/0.4076 keep_ci=[-0.00765, 0.20525] mci=[0.00034, 0.00317] pL=0.4075829383886256 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.2, 'rest_abs_diff': 0.0561, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.25, 'pos_tail_L_worse_nonref_eg_gt05': 0.25, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b4: ci_diff=7.330e-01 mci_diff=1.264e-03 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.2733
+      nonref_base_excess=[0.0209, 3.1006] nonref_eg_q50/95=-0.13102/0.354073 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.2733 keep_ci=[-0.00649, 1.85002] mci=[0.00597, 0.02521] pL=0.2733333333333333 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.147 Lfrac(flag/keep)=0.2045/0.2852 keep_ci=[-0.00653, 1.45487] mci=[0.00488, 0.02145] pL=0.28515625 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.297 Lfrac(flag/keep)=0.2584/0.2796 keep_ci=[-0.0072, 1.51326] mci=[0.00236, 0.02167] pL=0.2796208530805687 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.2733 keep_ci=[-0.00649, 1.85002] mci=[0.00597, 0.02521] pL=0.2733333333333333 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.2733 keep_ci=[-0.00649, 1.85002] mci=[0.00597, 0.02521] pL=0.2733333333333333 ht=True
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.2733/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.2733/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.990 Lfrac(flag/keep)=0.2761/0.0 keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.270 Lfrac(flag/keep)=0.0/0.3744 keep_ci=[-0.0074, 0.2199] mci=[0.00064, 0.00365] pL=0.3744292237442922 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.370 Lfrac(flag/keep)=0.0811/0.3862 keep_ci=[-0.00761, 0.21682] mci=[0.0005, 0.00258] pL=0.3862433862433862 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.2667, 'rest_abs_diff': 0.1404, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.125, 'pos_tail_L_worse_nonref_eg_gt05': 0.375, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b8: ci_diff=2.449e-01 mci_diff=1.339e-02 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.28
+      nonref_base_excess=[0.0209, 3.1006] nonref_eg_q50/95=-0.109151/0.593998 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.28 keep_ci=[-0.00586, 1.27737] mci=[0.00487, 0.01015] pL=0.28 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.233 Lfrac(flag/keep)=0.2857/0.2783 keep_ci=[-0.00596, 0.99289] mci=[0.00447, 0.01096] pL=0.2782608695652174 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.350 Lfrac(flag/keep)=0.3048/0.2667 keep_ci=[-0.00593, 0.99353] mci=[0.00428, 0.00978] pL=0.26666666666666666 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.28 keep_ci=[-0.00586, 1.27737] mci=[0.00487, 0.01015] pL=0.28 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.010 Lfrac(flag/keep)=0.6667/0.2761 keep_ci=[-0.00587, 1.28668] mci=[0.00506, 0.01028] pL=0.2760942760942761 ht=True
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.28/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.28/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.990 Lfrac(flag/keep)=0.2795/0.3333 keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.230 Lfrac(flag/keep)=0.0/0.3636 keep_ci=[-0.00622, 0.16819] mci=[0.00081, 0.00379] pL=0.36363636363636365 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.387 Lfrac(flag/keep)=0.1724/0.3478 keep_ci=[-0.00628, 0.16822] mci=[0.00093, 0.00566] pL=0.34782608695652173 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.4, 'rest_abs_diff': 0.2246, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0105, 'neg_tail_L_better_nonref_eg_gt05': 0.125, 'pos_tail_L_worse_nonref_eg_gt05': 0.625, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+=== S073_arc3RL_v2 nonL= V-K3-ZARC folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=2.695e-03 mci_diff=2.573e-05 n_valid=299/300 dropped_L_only=0 dropped_N_only=1 both=0 drop_Lfrac=1.0 vs keep=0.3712
+      nonref_base_excess=[0.0268, 0.4506] nonref_eg_q50/95=-0.125492/-0.021901 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C5_nonref_at_bound                             flag=0.923 Lfrac(flag/keep)=0.3442/0.6957 keep_ci=[-0.00052, 0.00149] mci=[-0.00016, -1e-05] pL=0.6956521739130435 ht=False
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3712/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.676 Lfrac(flag/keep)=0.3465/0.4227 keep_ci=[-0.00063, 0.00236] mci=[-2e-05, 0.00017] pL=0.422680412371134 ht=True
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.000 Lfrac(flag/keep)=None/0.3712 keep_ci=[-0.00076, 0.00806] mci=[9e-05, 0.0002] pL=0.3712374581939799 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b4: ci_diff=2.181e-04 mci_diff=5.450e-05 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.34
+      nonref_base_excess=[0.0268, 0.4506] nonref_eg_q50/95=-0.116723/-0.005323 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.010 Lfrac(flag/keep)=0.0/0.3434 keep_ci=[-0.00058, 0.01266] mci=[9e-05, 0.00019] pL=0.3434343434343434 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      C5_nonref_at_bound                             flag=0.933 Lfrac(flag/keep)=0.3321/0.45 keep_ci=[-0.00032, 0.01252] mci=[-8e-05, 0.00035] pL=0.45 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.34/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.690 Lfrac(flag/keep)=0.3671/0.2796 keep_ci=[-0.00046, 0.001] mci=[9e-05, 0.00023] pL=0.27956989247311825 ht=True
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.000 Lfrac(flag/keep)=None/0.34 keep_ci=[-0.00057, 0.01266] mci=[0.0001, 0.0002] pL=0.34 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 0.875}
+  b8: ci_diff=1.050e-02 mci_diff=4.737e-05 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.3333
+      nonref_base_excess=[0.0268, 0.4506] nonref_eg_q50/95=-0.093202/-0.001848 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.027 Lfrac(flag/keep)=0.375/0.3322 keep_ci=[-0.00042, 0.01243] mci=[8e-05, 0.0002] pL=0.3321917808219178 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      C5_nonref_at_bound                             flag=0.930 Lfrac(flag/keep)=0.3226/0.4762 keep_ci=[-0.00055, 0.00837] mci=[-0.00017, 0.00011] pL=0.47619047619047616 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3333/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.673 Lfrac(flag/keep)=0.3614/0.2755 keep_ci=[-0.00042, 0.00095] mci=[6e-05, 0.00021] pL=0.2755102040816326 ht=True
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.000 Lfrac(flag/keep)=None/0.3333 keep_ci=[-0.00041, 0.0123] mci=[8e-05, 0.0002] pL=0.3333333333333333 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 0.75, 'pos_tail_L_worse_nonref_bound': 0.875}
+=== S076_arc3RL_v5 nonL= V-K3-ZARC folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=1.233e-03 mci_diff=3.476e-05 n_valid=299/300 dropped_L_only=1 dropped_N_only=0 both=0 drop_Lfrac=0.0 vs keep=0.2642
+      nonref_base_excess=[0.0592, 1.1799] nonref_eg_q50/95=-0.063383/0.515508 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.2642 keep_ci=[-0.0004, 0.0103] mci=[0.00015, 0.00031] pL=0.26421404682274247 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.207 Lfrac(flag/keep)=0.3226/0.2489 keep_ci=[-0.00035, 0.01078] mci=[0.00015, 0.00033] pL=0.2489451476793249 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.622 Lfrac(flag/keep)=0.2419/0.3009 keep_ci=[-0.00036, 0.00571] mci=[0.00012, 0.00035] pL=0.3008849557522124 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.023 Lfrac(flag/keep)=0.2857/0.2637 keep_ci=[-0.0004, 0.0089] mci=[0.00015, 0.00031] pL=0.2636986301369863 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.007 Lfrac(flag/keep)=0.0/0.266 keep_ci=[-0.0004, 0.01035] mci=[0.00015, 0.00031] pL=0.265993265993266 ht=True
+      C5_nonref_at_bound                             flag=0.846 Lfrac(flag/keep)=0.2609/0.2826 keep_ci=[-0.00042, 0.00092] mci=[7e-05, 0.00029] pL=0.2826086956521739 ht=False
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.2642/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.706 Lfrac(flag/keep)=0.2607/0.2727 keep_ci=[-0.00025, 0.00103] mci=[0.00012, 0.00042] pL=0.2727272727272727 ht=False
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.2642 keep_ci=[-0.0004, 0.0103] mci=[0.00015, 0.00031] pL=0.26421404682274247 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.224 Lfrac(flag/keep)=0.3284/0.2457 keep_ci=[-0.00036, 0.01013] mci=[0.00015, 0.00034] pL=0.24568965517241378 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.2667, 'rest_abs_diff': 0.2042, 'top5pct_nonref_dev_from_base_gt0p2': 0.0667, 'rest_nonref_dev_from_base_gt0p2': 0.0035, 'neg_tail_L_better_nonref_eg_gt05': 0.25, 'pos_tail_L_worse_nonref_eg_gt05': 0.125, 'neg_tail_L_better_nonref_bound': 0.75, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b4: ci_diff=1.011e-03 mci_diff=5.887e-05 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.23
+      nonref_base_excess=[0.0592, 1.1799] nonref_eg_q50/95=-0.018816/0.5606 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.23 keep_ci=[-0.00036, 0.00642] mci=[0.00021, 0.00039] pL=0.23 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.270 Lfrac(flag/keep)=0.2593/0.2192 keep_ci=[-0.00034, 0.00649] mci=[0.00021, 0.00039] pL=0.2191780821917808 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.693 Lfrac(flag/keep)=0.2212/0.25 keep_ci=[-0.00038, 0.00581] mci=[0.00015, 0.00048] pL=0.25 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.017 Lfrac(flag/keep)=0.2/0.2305 keep_ci=[-0.00036, 0.00644] mci=[0.0002, 0.00038] pL=0.2305084745762712 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.010 Lfrac(flag/keep)=0.3333/0.229 keep_ci=[-0.00036, 0.00643] mci=[0.00021, 0.00039] pL=0.22895622895622897 ht=True
+      C5_nonref_at_bound                             flag=0.853 Lfrac(flag/keep)=0.2383/0.1818 keep_ci=[-0.00036, 0.00138] mci=[0.00027, 0.00045] pL=0.18181818181818182 ht=False
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.23/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.703 Lfrac(flag/keep)=0.1943/0.3146 keep_ci=[-0.00032, 0.0093] mci=[7e-05, 0.00034] pL=0.3146067415730337 ht=True
+      C8_extreme_test_wrms_gt100pct                  flag=0.003 Lfrac(flag/keep)=0.0/0.2308 keep_ci=[-0.00036, 0.00631] mci=[0.00021, 0.00039] pL=0.23076923076923078 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.290 Lfrac(flag/keep)=0.2529/0.2207 keep_ci=[-0.00035, 0.00644] mci=[0.0002, 0.00039] pL=0.22065727699530516 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.4, 'rest_abs_diff': 0.2632, 'top5pct_nonref_dev_from_base_gt0p2': 0.0667, 'rest_nonref_dev_from_base_gt0p2': 0.007, 'neg_tail_L_better_nonref_eg_gt05': 0.375, 'pos_tail_L_worse_nonref_eg_gt05': 0.125, 'neg_tail_L_better_nonref_bound': 0.75, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b8: ci_diff=4.283e-04 mci_diff=4.206e-05 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.21
+      nonref_base_excess=[0.0592, 1.1799] nonref_eg_q50/95=-0.001641/0.786981 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.21 keep_ci=[-0.0003, 0.00658] mci=[0.00026, 0.00047] pL=0.21 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.420 Lfrac(flag/keep)=0.2698/0.1667 keep_ci=[-0.00025, 0.00661] mci=[0.00026, 0.00054] pL=0.16666666666666666 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.790 Lfrac(flag/keep)=0.2194/0.1746 keep_ci=[-0.0002, 0.00492] mci=[0.00016, 0.00072] pL=0.1746031746031746 ht=False
+      C3_any_model_rss_ratio_gt1p0001                flag=0.020 Lfrac(flag/keep)=0.3333/0.2075 keep_ci=[-0.0003, 0.00663] mci=[0.00026, 0.00048] pL=0.20748299319727892 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.053 Lfrac(flag/keep)=0.3125/0.2042 keep_ci=[-0.00031, 0.0064] mci=[0.00027, 0.00049] pL=0.20422535211267606 ht=True
+      C5_nonref_at_bound                             flag=0.857 Lfrac(flag/keep)=0.214/0.186 keep_ci=[-0.00022, 0.00474] mci=[6e-05, 0.00026] pL=0.18604651162790697 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.21/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=0.737 Lfrac(flag/keep)=0.1855/0.2785 keep_ci=[-0.00032, 0.00125] mci=[0.00011, 0.00033] pL=0.27848101265822783 ht=False
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.21 keep_ci=[-0.0003, 0.00658] mci=[0.00026, 0.00047] pL=0.21 ht=True
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.437 Lfrac(flag/keep)=0.2672/0.1657 keep_ci=[-0.00025, 0.00666] mci=[0.00024, 0.00054] pL=0.16568047337278108 ht=True
+      tail_overlap: {'top5pct_abs_diff': 0.4, 'rest_abs_diff': 0.4211, 'top5pct_nonref_dev_from_base_gt0p2': 0.0667, 'rest_nonref_dev_from_base_gt0p2': 0.0526, 'neg_tail_L_better_nonref_eg_gt05': 0.5, 'pos_tail_L_worse_nonref_eg_gt05': 0.375, 'neg_tail_L_better_nonref_bound': 0.875, 'pos_tail_L_worse_nonref_bound': 0.875}
+=== MoO3-OER-0.8V nonL= N-nested2-R folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=3.506e-02 mci_diff=1.315e-03 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.41
+      nonref_base_excess=[0.611, 2.9255] nonref_eg_q50/95=-0.115005/-0.018638 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.41 keep_ci=[-0.07034, 0.29352] mci=[0.00108, 0.00984] pL=0.41 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.41 keep_ci=[-0.07034, 0.29352] mci=[0.00108, 0.00984] pL=0.41 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.41 keep_ci=[-0.07034, 0.29352] mci=[0.00108, 0.00984] pL=0.41 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.003 Lfrac(flag/keep)=1.0/0.408 keep_ci=[-0.06536, 0.29527] mci=[0.00113, 0.01021] pL=0.4080267558528428 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.41 keep_ci=[-0.07034, 0.29352] mci=[0.00108, 0.00984] pL=0.41 ht=True
+      C5_nonref_at_bound                             flag=0.990 Lfrac(flag/keep)=0.4141/0.0 keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.41/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.41/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.043 Lfrac(flag/keep)=0.0769/0.4251 keep_ci=[-0.06543, 0.15898] mci=[0.00078, 0.00758] pL=0.4250871080139373 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.047 Lfrac(flag/keep)=0.1429/0.4231 keep_ci=[-0.06418, 0.15901] mci=[0.00087, 0.00762] pL=0.4230769230769231 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b4: ci_diff=2.331e+00 mci_diff=5.156e-03 n_valid=296/300 dropped_L_only=4 dropped_N_only=0 both=0 drop_Lfrac=0.25 vs keep=0.3649
+      nonref_base_excess=[0.611, 2.9255] nonref_eg_q50/95=-0.168761/-0.023975 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3649 keep_ci=[-0.1131, 2.51639] mci=[0.00389, 0.01018] pL=0.36486486486486486 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3649 keep_ci=[-0.1131, 2.51639] mci=[0.00389, 0.01018] pL=0.36486486486486486 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3649 keep_ci=[-0.1131, 2.51639] mci=[0.00389, 0.01018] pL=0.36486486486486486 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.003 Lfrac(flag/keep)=0.0/0.3661 keep_ci=[-0.11311, 2.52674] mci=[0.00349, 0.01037] pL=0.36610169491525424 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3649 keep_ci=[-0.1131, 2.51639] mci=[0.00389, 0.01018] pL=0.36486486486486486 ht=True
+      C5_nonref_at_bound                             flag=0.993 Lfrac(flag/keep)=0.3639/0.5 keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3649/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.3649/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.091 Lfrac(flag/keep)=0.1852/0.3829 keep_ci=[-0.10363, 0.14684] mci=[0.00222, 0.00829] pL=0.3828996282527881 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.095 Lfrac(flag/keep)=0.1786/0.3843 keep_ci=[-0.10386, 0.14685] mci=[0.00221, 0.00828] pL=0.3843283582089552 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 0.875, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b8: ci_diff=1.347e+00 mci_diff=1.074e-03 n_valid=294/300 dropped_L_only=5 dropped_N_only=1 both=0 drop_Lfrac=0.6667 vs keep=0.3946
+      nonref_base_excess=[0.611, 2.9255] nonref_eg_q50/95=-0.176673/-0.017624 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3946 keep_ci=[-0.31939, 0.2496] mci=[0.00182, 0.01095] pL=0.3945578231292517 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3946 keep_ci=[-0.31939, 0.2496] mci=[0.00182, 0.01095] pL=0.3945578231292517 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3946 keep_ci=[-0.31939, 0.2496] mci=[0.00182, 0.01095] pL=0.3945578231292517 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.3946 keep_ci=[-0.31939, 0.2496] mci=[0.00182, 0.01095] pL=0.3945578231292517 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3946 keep_ci=[-0.31939, 0.2496] mci=[0.00182, 0.01095] pL=0.3945578231292517 ht=True
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.3946/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3946/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.3946/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.082 Lfrac(flag/keep)=0.625/0.3741 keep_ci=[-0.09971, 0.13273] mci=[0.0024, 0.01128] pL=0.37407407407407406 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.082 Lfrac(flag/keep)=0.625/0.3741 keep_ci=[-0.09971, 0.13273] mci=[0.0024, 0.01128] pL=0.37407407407407406 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+=== MoO3-OER-0.9V nonL= N-nested2-R folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=8.706e-03 mci_diff=7.733e-04 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.3133
+      nonref_base_excess=[0.0192, 2.4604] nonref_eg_q50/95=-0.133401/-0.008576 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3133 keep_ci=[-0.0272, 0.0411] mci=[0.00231, 0.00544] pL=0.31333333333333335 ht=False
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3133 keep_ci=[-0.0272, 0.0411] mci=[0.00231, 0.00544] pL=0.31333333333333335 ht=False
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3133 keep_ci=[-0.0272, 0.0411] mci=[0.00231, 0.00544] pL=0.31333333333333335 ht=False
+      C3_any_model_rss_ratio_gt1p0001                flag=0.007 Lfrac(flag/keep)=0.0/0.3154 keep_ci=[-0.0275, 0.03928] mci=[0.00223, 0.00527] pL=0.31543624161073824 ht=False
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3133 keep_ci=[-0.0272, 0.0411] mci=[0.00231, 0.00544] pL=0.31333333333333335 ht=False
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.3133/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3133/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.3133/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.003 Lfrac(flag/keep)=0.0/0.3144 keep_ci=[-0.02735, 0.03923] mci=[0.00226, 0.00529] pL=0.31438127090301005 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.010 Lfrac(flag/keep)=0.0/0.3165 keep_ci=[-0.02766, 0.03677] mci=[0.00226, 0.00527] pL=0.3164983164983165 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b4: ci_diff=1.930e-02 mci_diff=6.839e-04 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.3467
+      nonref_base_excess=[0.0192, 2.4604] nonref_eg_q50/95=-0.220156/-0.025996 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3467 keep_ci=[-0.04265, 0.04834] mci=[0.00162, 0.00478] pL=0.3466666666666667 ht=False
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3467 keep_ci=[-0.04265, 0.04834] mci=[0.00162, 0.00478] pL=0.3466666666666667 ht=False
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3467 keep_ci=[-0.04265, 0.04834] mci=[0.00162, 0.00478] pL=0.3466666666666667 ht=False
+      C3_any_model_rss_ratio_gt1p0001                flag=0.020 Lfrac(flag/keep)=0.1667/0.3503 keep_ci=[-0.04273, 0.03846] mci=[0.00155, 0.00456] pL=0.35034013605442177 ht=False
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3467 keep_ci=[-0.04265, 0.04834] mci=[0.00162, 0.00478] pL=0.3466666666666667 ht=False
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.3467/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3467/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.3467/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.003 Lfrac(flag/keep)=1.0/0.3445 keep_ci=[-0.04067, 0.04841] mci=[0.00162, 0.0049] pL=0.34448160535117056 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.023 Lfrac(flag/keep)=0.2857/0.3481 keep_ci=[-0.04125, 0.03846] mci=[0.0015, 0.00458] pL=0.34812286689419797 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+  b8: ci_diff=1.407e-02 mci_diff=2.788e-04 n_valid=300/300 dropped_L_only=0 dropped_N_only=0 both=0 drop_Lfrac=None vs keep=0.3067
+      nonref_base_excess=[0.0192, 2.4604] nonref_eg_q50/95=-0.294738/-0.0282 atb_nonref/ref=1.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.3067 keep_ci=[-0.04451, 0.04671] mci=[0.00282, 0.00529] pL=0.30666666666666664 ht=False
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.3067 keep_ci=[-0.04451, 0.04671] mci=[0.00282, 0.00529] pL=0.30666666666666664 ht=False
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.3067 keep_ci=[-0.04451, 0.04671] mci=[0.00282, 0.00529] pL=0.30666666666666664 ht=False
+      C3_any_model_rss_ratio_gt1p0001                flag=0.013 Lfrac(flag/keep)=0.0/0.3108 keep_ci=[-0.04489, 0.04224] mci=[0.00262, 0.00527] pL=0.3108108108108108 ht=False
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.3067 keep_ci=[-0.04451, 0.04671] mci=[0.00282, 0.00529] pL=0.30666666666666664 ht=False
+      C5_nonref_at_bound                             flag=1.000 Lfrac(flag/keep)=0.3067/None keep_ci=None mci=None pL=None ht=None
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.3067/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.3067/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.000 Lfrac(flag/keep)=None/0.3067 keep_ci=[-0.04451, 0.04671] mci=[0.00282, 0.00529] pL=0.30666666666666664 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.013 Lfrac(flag/keep)=0.0/0.3108 keep_ci=[-0.04489, 0.04224] mci=[0.00262, 0.00527] pL=0.3108108108108108 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 1.0}
+=== MoO3-环氧化-0.7V nonL= N-nested1-Ws folds ref_unrel= [False, False, False, False]
+  b2: ci_diff=3.324e+01 mci_diff=1.568e-03 n_valid=274/300 dropped_L_only=26 dropped_N_only=0 both=0 drop_Lfrac=0.2692 vs keep=0.354
+      nonref_base_excess=[3.7944, 11.3827] nonref_eg_q50/95=-0.036742/0.006363 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.354 keep_ci=[-0.27808, 35.76719] mci=[0.00783, 0.01954] pL=0.354014598540146 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.354 keep_ci=[-0.27808, 35.76719] mci=[0.00783, 0.01954] pL=0.354014598540146 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.354 keep_ci=[-0.27808, 35.76719] mci=[0.00783, 0.01954] pL=0.354014598540146 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.354 keep_ci=[-0.27808, 35.76719] mci=[0.00783, 0.01954] pL=0.354014598540146 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.354 keep_ci=[-0.27808, 35.76719] mci=[0.00783, 0.01954] pL=0.354014598540146 ht=True
+      C5_nonref_at_bound                             flag=0.493 Lfrac(flag/keep)=0.4593/0.2518 keep_ci=[-0.1099, 2.4748] mci=[0.0114, 0.02791] pL=0.2517985611510791 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.354/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.354/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.223 Lfrac(flag/keep)=0.1967/0.3991 keep_ci=[-0.15043, 0.12348] mci=[0.00165, 0.01137] pL=0.39906103286384975 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.223 Lfrac(flag/keep)=0.1967/0.3991 keep_ci=[-0.15043, 0.12348] mci=[0.00165, 0.01137] pL=0.39906103286384975 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 0.8571, 'pos_tail_L_worse_nonref_bound': 0.8571}
+  b4: ci_diff=1.770e+02 mci_diff=6.609e-03 n_valid=275/300 dropped_L_only=25 dropped_N_only=0 both=0 drop_Lfrac=0.32 vs keep=0.2909
+      nonref_base_excess=[3.7944, 11.3827] nonref_eg_q50/95=-0.042742/0.005418 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.2909 keep_ci=[-0.23425, 335.22784] mci=[0.00992, 0.02392] pL=0.2909090909090909 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.2909 keep_ci=[-0.23425, 335.22784] mci=[0.00992, 0.02392] pL=0.2909090909090909 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.2909 keep_ci=[-0.23425, 335.22784] mci=[0.00992, 0.02392] pL=0.2909090909090909 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.2909 keep_ci=[-0.23425, 335.22784] mci=[0.00992, 0.02392] pL=0.2909090909090909 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.2909 keep_ci=[-0.23425, 335.22784] mci=[0.00992, 0.02392] pL=0.2909090909090909 ht=True
+      C5_nonref_at_bound                             flag=0.589 Lfrac(flag/keep)=0.3333/0.2301 keep_ci=[-0.03946, 134.1245] mci=[0.00811, 0.03287] pL=0.23008849557522124 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.2909/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.2909/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.273 Lfrac(flag/keep)=0.1333/0.35 keep_ci=[-0.11479, 0.15589] mci=[0.00399, 0.0108] pL=0.35 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.273 Lfrac(flag/keep)=0.1333/0.35 keep_ci=[-0.11479, 0.15589] mci=[0.00399, 0.0108] pL=0.35 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 1.0, 'pos_tail_L_worse_nonref_bound': 0.7143}
+  b8: ci_diff=1.079e+03 mci_diff=2.029e-03 n_valid=276/300 dropped_L_only=24 dropped_N_only=0 both=0 drop_Lfrac=0.2917 vs keep=0.279
+      nonref_base_excess=[3.7944, 11.3827] nonref_eg_q50/95=-0.071676/0.001833 atb_nonref/ref=0.0/1.0
+      C0_no_extra_filter(on orig_ok baseline)        flag=0.000 Lfrac(flag/keep)=None/0.279 keep_ci=[-0.07201, 157.84691] mci=[0.01098, 0.02251] pL=0.27898550724637683 ht=True
+      C1_nonref_excess_over_gen_gt0.5                flag=0.000 Lfrac(flag/keep)=None/0.279 keep_ci=[-0.07201, 157.84691] mci=[0.01098, 0.02251] pL=0.27898550724637683 ht=True
+      C2_nonref_excess_over_gen_gt0.2                flag=0.000 Lfrac(flag/keep)=None/0.279 keep_ci=[-0.07201, 157.84691] mci=[0.01098, 0.02251] pL=0.27898550724637683 ht=True
+      C3_any_model_rss_ratio_gt1p0001                flag=0.000 Lfrac(flag/keep)=None/0.279 keep_ci=[-0.07201, 157.84691] mci=[0.01098, 0.02251] pL=0.27898550724637683 ht=True
+      C4_nonref_excess_above_baseline_gt0.2          flag=0.000 Lfrac(flag/keep)=None/0.279 keep_ci=[-0.07201, 157.84691] mci=[0.01098, 0.02251] pL=0.27898550724637683 ht=True
+      C5_nonref_at_bound                             flag=0.489 Lfrac(flag/keep)=0.3111/0.2482 keep_ci=[-0.05416, 179.85745] mci=[0.01008, 0.0258] pL=0.24822695035460993 ht=True
+      C6_any_at_bound(L_or_N)                        flag=1.000 Lfrac(flag/keep)=0.279/None keep_ci=None mci=None pL=None ht=None
+      C7_nonref_large_shift_gt0.5                    flag=1.000 Lfrac(flag/keep)=0.279/None keep_ci=None mci=None pL=None ht=None
+      C8_extreme_test_wrms_gt100pct                  flag=0.206 Lfrac(flag/keep)=0.0702/0.3333 keep_ci=[-0.07133, 0.1269] mci=[0.00533, 0.01371] pL=0.3333333333333333 ht=False
+      C9_numeric_combo(nonref_eg>0.5_or_rr>1.0001_or flag=0.206 Lfrac(flag/keep)=0.0702/0.3333 keep_ci=[-0.07133, 0.1269] mci=[0.00533, 0.01371] pL=0.3333333333333333 ht=False
+      tail_overlap: {'top5pct_abs_diff': 0.0, 'rest_abs_diff': 0.0, 'top5pct_nonref_dev_from_base_gt0p2': 0.0, 'rest_nonref_dev_from_base_gt0p2': 0.0, 'neg_tail_L_better_nonref_eg_gt05': 0.0, 'pos_tail_L_worse_nonref_eg_gt05': 0.0, 'neg_tail_L_better_nonref_bound': 0.8571, 'pos_tail_L_worse_nonref_bound': 0.4286}

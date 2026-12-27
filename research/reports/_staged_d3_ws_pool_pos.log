@@ -1,0 +1,263 @@
+tasks total 324 todo 324
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+[10/324] 9s synth140/S003_K1_v2 ws_b1
+[20/324] 19s synth140/S014_K2_v3 ws_b1
+[30/324] 31s synth140/S018_K2_v7 ws_b2
+[40/324] 54s synth140/S023_K3_v2 ws_b2
+[50/324] 60s synth140/S027_K3_v6 ws_b2
+[60/324] 81s synth140/S033_K1W_v2 ws_b2
+[70/324] 90s synth140/S010_K1_v9 ws_b2
+[80/324] 95s synth140/S040_K1W_v9 ws_b1
+[90/324] 118s synth140/S032_K1W_v1 ws_b2
+[100/324] 200s synth140/S053_K1L_v2 ws_b2
+[110/324] 212s synth140/S055_K1L_v4 ws_b2
+[120/324] 230s synth140/S064_arcRL_v3 ws_b1
+[130/324] 275s synth140/S066_arcRL_v5 ws_b2
+[140/324] 324s synth140/S067_arcRL_v6 ws_b2
+[150/324] 364s synth140/S073_arc3RL_v2 ws_b2
+[160/324] 405s synth140/S083_nested1_v2 ws_b2
+[170/324] 472s synth140/S084_nested1_v3 ws_b1
+[180/324] 488s synth140/S088_nested1_v7 ws_b2
+[190/324] 526s synth140/S098_p03_v7 ws_b2
+[200/324] 562s synth140/S094_p03_v3 ws_b2
+[210/324] 658s synth140/S105_p39_v4 ws_b1
+[220/324] 710s synth140/S111_p40_v0 ws_b2
+[230/324] 765s synth140/S118_p40_v7 ws_b2
+[240/324] 837s synth140/S120_p40_v9 ws_b2
+[250/324] 893s synth140/S123_p3branch_v2 ws_b2
+[260/324] 944s synth140/S132_pads_v1 ws_b2
+[270/324] 975s synth140/S138_pads_v7 ws_b1
+[280/324] 1049s real22/MoO3-OER-0.9V ws_b2
+[290/324] 1113s real22/MoO3-OER-1.3V ws_b2
+[300/324] 1194s real22/MoO3-环氧化-0.9V ws_b2
+[310/324] 1273s real22/2EMC1-1_200mA ws_b1
+[320/324] 1317s real22/2EMC1-1_500mA ws_b1
+[324/324] 1322s real22/2EMC1-1_670mA ws_b2
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 接受：V-K3-ZARC → V-K3-RC-RC-ZARC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K3-ZARC → V-K3-RC-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d3_ws_pool_pos.json n 324 wall 1322.5

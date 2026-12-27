@@ -18,10 +18,18 @@ K 的定义与 V 一致（弧的总数），扩散类型 W/Ws/Wo 与生产元件
   * 普通弧（编号 1..K-1）仍用 V 同款 τ=(RQ)^(1/n) 窗口与诊断。
   * 历史结果按旧编号（特殊弧=1）保存，不得直接套新编号；旧 spec 与参数映射
     留在模型元数据 `legacy` 里供兼容读取。
+  * **命名口径（Stage A，2026-12-27）**：X 的 PALL/QSER/RSER 是三种不同的
+    阻抗数学连接形式，不是"扩散发生在某处"的物理结论；UI/报告只用「X 特殊
+    连接（数学结构）」措辞，不直接称弧内扩散过程。
+  * **同构去重（Stage A）**：`X-RSER-K1-ZARC-{W,Ws,Wo}` 与
+    `N-nested1-{W,Ws,Wo}` 是同一电路 R+(Qw|(R+Wx))（参数名/实现不同，拟合
+    等价）。注册时为 X-RSER-K1 写入 `equivalent_of` 指向 N 规范名；候选池
+    组装时把别名归一到规范名，避免同一拓扑重复计数、重复绕过门禁。
   * 本模块只负责电路串、注册元数据和边界；决策/诊断的 X 分支在 fit_engine。
 """
 from __future__ import annotations
 
+import os
 import re
 
 import numpy as np
@@ -42,9 +50,28 @@ DIFF_DESC = {
 }
 
 
+def x_q_lo_exp():
+    """X 普通弧 Q 下界包络指数：默认 1.0（n=1 端最小包络，与 V 族 Track 1 同口径）。
+
+    旧实现为 0.3（n=0.3 端），会把高 n 普通弧的 Q 下界抬得过高，与 Track 1
+    修正前的 V 族同病；设 BMDRT_V_Q_ENV_EXP=0.3 可回旧口径做 A/B 对照。
+    """
+    s = os.environ.get('BMDRT_V_Q_ENV_EXP', '')
+    if s:
+        try:
+            return float(s)
+        except ValueError:
+            pass
+    return 1.0
+
+
 def x_name(topology, K, diff):
     """X-PALL-K2-ZARC-Ws 这类规范名。"""
     return f'X-{topology}-K{int(K)}-ZARC-{diff}'
+
+
+#: X-RSER-K1 与 N-nested1 同电路（R+(Qw|(R+Wx))）；AUTO 候选池只保留 N 规范名。
+DUPLICATE_OF = {x_name('RSER', 1, d): f'N-nested1-{d}' for d in DIFFS}
 
 
 def _special_arc_block(topology, diff):
@@ -154,8 +181,9 @@ def _x_bounds(static_lo, static_hi, param_names, special_arc):
         r_max = 10.0 * zmax
         r_min = 0.01 * zmax          # 与 V 族同口径（0.1%·max|Z|）
         tau_lo, tau_hi = 1.0 / w_max / 10.0, 10.0 / w_min
+        q_exp = x_q_lo_exp()         # 与 V 族 Track 1 同步：默认 tau_lo/r_max
         for i in _qi:                # 只约束普通弧的 Q
-            lo[i] = max(lo[i], tau_lo ** 0.3 / r_max)
+            lo[i] = max(lo[i], tau_lo ** q_exp / r_max)
             hi[i] = min(hi[i], tau_hi / r_min)
         for i in _ri:                # R1..RK 都别退化成短路/开路
             lo[i] = max(lo[i], r_min)
@@ -192,6 +220,15 @@ def register_x(models, build_circuit):
                 md['normal_arcs'] = normal_arc_numbers(md, K)
                 md['tau_note'] = (f'X 特殊弧 τ_form=(R{K}·Q{K})^(1/n{K}) 仅形式对照，'
                                   '不是标准 ZARC 时间常数；不进 τ 间距硬门')
+                _eq = DUPLICATE_OF.get(nm)
+                if _eq:
+                    md['equivalent_of'] = _eq
+                    md['equivalent_note'] = (
+                        f'与 {_eq} 同电路 R+(Qw|(R+Wx))；AUTO/候选池按规范名 '
+                        f'{_eq} 去重，本名仅保留为手动 X 族入口')
+                else:
+                    md['mechanism_note'] = (
+                        '特殊连接形式只是阻抗数学结构，不证明扩散位置或反应机理')
                 old_names = list(build_circuit(old_spec).get('param_names') or [])
                 md['legacy'] = dict(circuit=old_spec,
                                     param_names=old_names,

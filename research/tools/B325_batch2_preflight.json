@@ -1,0 +1,40 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 2,
+  "mode": "PREFLIGHT_ONLY_NO_FIT_CALLED",
+  "fit_calls": 0,
+  "n_cases": 13,
+  "matrix_sha1": "5c0c4a49507035a4163747d1ee8e5c2b27e2195d",
+  "source_audit": {
+    "fe_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+    "fe_sha256": "c9d0a5855de56c4c9ae2a28ab1add0d15176943bf797e935289d115ba80edcc6",
+    "git_head": "9df71abf47c88c6b693c7409b61bec348b57fcae",
+    "git_status_porcelain": "M tools/B325_test_matrix_batch2.json\n M tools/make_b325_matrix_batch2.py",
+    "captured_at": "2026-12-14T00:48:26",
+    "note": "第二批设计与预检时记录，不是未来真实执行时的状态。"
+  },
+  "self_check": {
+    "independent_forward_all_pass": true,
+    "paired_groups": [
+      "n_window"
+    ],
+    "n_problems": 0,
+    "problems": []
+  },
+  "path_expectations": {
+    "T6-a": "identifiability_hard_gate_or_simplification",
+    "T6-b": "identifiability_gate_pass",
+    "T6-c": "identifiability_hard_gate_challenge",
+    "T7-a": "weak_arc_omission_or_recovery",
+    "T7-b": "weak_arc_omission_or_recovery",
+    "T7-c": "weak_arc_omission_or_recovery",
+    "T8-a": "inline_bic_reduction",
+    "T8-b": "hard_gate_no_reduction",
+    "T8-c": "hook_unreachable_via_decide",
+    "T8-d": "hook_direct_probe",
+    "T9-a": "no_reduction_below_inline_window",
+    "T9-b": "no_reduction_below_inline_window",
+    "T9-c": "no_reduction_not_all_arcs"
+  },
+  "passed": true
+}

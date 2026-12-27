@@ -1,0 +1,26 @@
+probe tags: 18
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+1/18 G01_p18b base=N-nested1-W/A -> gated=N-nested1-W/A changed=False/False flagged=['P-3branch', 'P-ads', 'P-arcLpar']
+2/18 G12_p28_1 base=V-K1-ZARC/A -> gated=V-K1-ZARC/A changed=False/False flagged=['V-K2-ZARC']
+3/18 G06_p39 base=P-arcLpar/B -> gated=P-arcLpar/B changed=False/False flagged=['P-arcRL-mix']
+4/18 G17_p48c base=P-3branch/A -> gated=P-ads/A changed=True/False flagged=['P-3branch', 'P-4branch', 'P-arcLpar']
+5/18 S007_K1_v6 base=P-arcRL1/B -> gated=P-arcRL1/B changed=False/False flagged=['P-3arcRL', 'P-arcRL-mix']
+6/18 S048_RW_v7 base=P-RW/A -> gated=P-RW/A changed=False/False flagged=['V-K1-ZARC', 'P-3arcRL', 'P-arcLpar', 'P-arcRL-mix', 'P-arcRL1']
+7/18 S065_arcRL_v4 base=P-arcRL/B -> gated=P-arcRL/A changed=False/True flagged=['P-3branch', 'P-arcLpar']
+8/18 S066_arcRL_v5 base=N-nested2-R/A -> gated=N-nested2-R/A changed=False/False flagged=['P-3branch', 'P-arcLpar']
+9/18 S082_nested1_v1 base=V-K1-ZARC/B -> gated=V-K1-ZARC/B changed=False/False flagged=['P-arcRL']
+10/18 S084_nested1_v3 base=P-arcRL1/B -> gated=P-arcRL1/A changed=False/True flagged=['P-arcLpar']
+11/18 S113_p40_v2 base=P-arcRL/B -> gated=P-arcRL/A changed=False/True flagged=['P-ads']
+12/18 S117_p40_v6 base=P-ads/A -> gated=P-arcRL/A changed=True/False flagged=['P-ads']
+13/18 MoO3-OER-0.9V base=P-2arc-LR/C -> gated=P-3branch/C changed=True/False flagged=['V-K2-ZARC', 'P-2arc-LR', 'P-arcRL']
+14/18 MoO3-OER-0.7V base=V-K1-ZARC-W/C -> gated=V-K1-ZARC-W/C changed=False/False flagged=['P-3branch', 'P-ads', 'P-arcLpar']
+15/18 2EMC1-1_200mA base=V-K1-ZARC-L/C -> gated=V-K1-ZARC-L/C changed=False/False flagged=['P-3branch', 'P-arcLpar']
+16/18 2EMC1-1_5mA base=P-RW/C -> gated=P-RW/C changed=False/False flagged=['V-K1-ZARC', 'V-K1-ZARC-L', 'V-K2-ZARC-L', 'V-K3-ZARC-L', 'V-K1-ZARC-W', 'P-2arc-LR', 'P-3branch', 'P-arcLpar', 'P-arcRL', 'P-arcRL1']
+17/18 2EMC1-1_500mA base=V-K1-ZARC-L/A -> gated=V-K1-ZARC-L/A changed=False/False flagged=['P-3branch', 'P-4branch', 'P-ads']
+18/18 2EMC1-1_750mA base=V-K1-ZARC-L/A -> gated=V-K1-ZARC-L/A changed=False/False flagged=['V-K2-ZARC', 'V-K1-ZARC-W', 'P-ads']
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\custom_bound_gate_probe.json wall 232.5
+cRL/A changed=False/False flagged=['P-3branch', 'P-arcLpar']

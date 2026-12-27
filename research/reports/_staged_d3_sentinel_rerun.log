@@ -1,0 +1,42 @@
+tasks total 232 todo 232
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+[10/232] 119s real22/MoO3-OER-1.3V cond
+[20/232] 212s real22/MoO3-环氧化-1.2V none
+[30/232] 259s real22/2EMC1-1_100mA cond
+[40/232] 319s real22/2EMC1-1_350mA cond
+[50/232] 371s ext80/2EMC1-3_exp1_0100mA cond
+[60/232] 428s ext80/2EP-1_exp2_0100mA cond
+[70/232] 511s ext80/2EP-2_exp3_0100mA cond
+[80/232] 573s ext80/2EP-2_exp2_0200mA cond
+[90/232] 652s ext80/2EP-2_exp2_0750mA cond
+[100/232] 711s ext80/3E-2_HER_exp2_0100mA cond
+[110/232] 782s ext80/3E-2_OER_exp3_0100mA none
+[120/232] 870s ext80/3E-3_HER_exp2_0100mA cond
+[130/232] 944s ext80/3E-3_OER_exp1_0100mA cond
+[140/232] 1018s ext80/3E-1_OER_exp1_0005mA cond
+[150/232] 1081s ext80/3E-3_full_electrolysis_cell_exp1_0005mA none
+[160/232] 1144s ext80/3E-3_full_electrolysis_cell_exp4_0005mA cond
+[170/232] 1203s ext80/AZ31-12Li_0 cond
+[180/232] 1309s ext80/AZ31-4Li_10 none
+[190/232] 1373s ext80/AZ31-8Li_0 cond
+[200/232] 1460s ext80/AZ31-8Li_150 cond
+[210/232] 1572s moo3_14/MoO3-OER-0.9V none
+[220/232] 1645s moo3_14/MoO3-环氧化-0.7V cond
+[230/232] 1710s moo3_14/MoO3-环氧化-1.2V cond
+[232/232] 1715s moo3_14/MoO3-环氧化-1.3V cond
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d3_sentinel_ab.json n 232 wall 1714.8

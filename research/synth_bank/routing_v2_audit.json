@@ -1,0 +1,5915 @@
+{
+ "n": 140,
+ "proxy_agree": {
+  "tt": 107,
+  "tf": 0,
+  "ft": 1,
+  "ff": 32,
+  "mism_gt10pct": [
+   {
+    "id": "S023_K3_v2",
+    "proxy": 1.3544,
+    "actual": 0.4235,
+    "proxy_model": "V-K2-ZARC",
+    "actual_chosen": "V-K3-ZARC"
+   },
+   {
+    "id": "S110_p39_v9",
+    "proxy": 39.1709,
+    "actual": 7.9986,
+    "proxy_model": "V-K1-ZARC",
+    "actual_chosen": "P-arcRL"
+   },
+   {
+    "id": "S112_p40_v1",
+    "proxy": 3.9581,
+    "actual": 2.8569,
+    "proxy_model": "V-K2-ZARC",
+    "actual_chosen": "V-K3-ZARC"
+   }
+  ]
+ },
+ "first_stage": {
+  "all": {
+   "n": 140,
+   "proxy_recall": 0.764,
+   "actual_recall": 0.771,
+   "regret_mean": 2.068,
+   "regret_median": 1.0,
+   "regret_max": 25.737,
+   "mean_pool": 3.66,
+   "mean_pool_eval": 2.89,
+   "mean_families": 1.35,
+   "actual_mean_secs": 4.8
+  },
+  "valid_oracle": {
+   "n": 122,
+   "proxy_recall": 0.77,
+   "actual_recall": 0.779,
+   "regret_mean": 2.178,
+   "regret_median": 1.0,
+   "regret_max": 25.737,
+   "mean_pool": 3.51,
+   "mean_pool_eval": 2.77,
+   "mean_families": 1.32,
+   "actual_mean_secs": 3.2
+  },
+  "poor_oracle": {
+   "n": 18,
+   "items": [
+    [
+     "S077_arc3RL_v6",
+     "arc3RL",
+     1.2183,
+     "P-arcRL"
+    ],
+    [
+     "S101_p39_v0",
+     "p39",
+     8.779,
+     "V-K1-RC"
+    ],
+    [
+     "S102_p39_v1",
+     "p39",
+     10.5047,
+     "V-K2-ZARC-RC"
+    ],
+    [
+     "S105_p39_v4",
+     "p39",
+     11.2239,
+     "N-nested1-Ws"
+    ],
+    [
+     "S106_p39_v5",
+     "p39",
+     9.0325,
+     "V-K1-ZARC"
+    ],
+    [
+     "S107_p39_v6",
+     "p39",
+     30.808,
+     "V-K1-RC"
+    ],
+    [
+     "S108_p39_v7",
+     "p39",
+     16.5321,
+     "V-K1-RC"
+    ],
+    [
+     "S109_p39_v8",
+     "p39",
+     13.8588,
+     "V-K1-RC"
+    ],
+    [
+     "S110_p39_v9",
+     "p39",
+     39.1709,
+     "V-K1-RC"
+    ],
+    [
+     "S112_p40_v1",
+     "p40",
+     2.5632,
+     "P-3branch"
+    ],
+    [
+     "S120_p40_v9",
+     "p40",
+     1.5886,
+     "P-arcRL"
+    ],
+    [
+     "S122_p3branch_v1",
+     "p3branch",
+     2.776,
+     "V-K1-ZARC"
+    ],
+    [
+     "S123_p3branch_v2",
+     "p3branch",
+     11.8974,
+     "V-K1-RC"
+    ],
+    [
+     "S124_p3branch_v3",
+     "p3branch",
+     23.7289,
+     "V-K1-RC"
+    ],
+    [
+     "S125_p3branch_v4",
+     "p3branch",
+     34.9115,
+     "V-K1-RC"
+    ],
+    [
+     "S126_p3branch_v5",
+     "p3branch",
+     0.9779,
+     "N-nested1-Ws"
+    ],
+    [
+     "S128_p3branch_v7",
+     "p3branch",
+     3.0489,
+     "V-K1-RC"
+    ],
+    [
+     "S130_p3branch_v9",
+     "p3branch",
+     2.4773,
+     "V-K2-RC-ZARC"
+    ]
+   ]
+  }
+ },
+ "states": {
+  "B": 24,
+  "A": 93,
+  "C": 23
+ },
+ "state_vs_fail_valid": {
+  "A": {
+   "n": 90,
+   "fail": 8
+  },
+  "B": {
+   "n": 18,
+   "fail": 5
+  },
+  "C": {
+   "n": 14,
+   "fail": 14
+  },
+  "D": {
+   "n": 0,
+   "fail": 0
+  },
+  "None": {
+   "n": 0,
+   "fail": 0
+  }
+ },
+ "escalation": {
+  "esc_proxy": {
+   "triggered": 44,
+   "valid_coverage": 0.959,
+   "all_coverage": 0.964,
+   "mean_pool_esc": 6.88,
+   "extra_unnecessary": 17
+  },
+  "esc_hi": {
+   "triggered": 43,
+   "valid_coverage": 0.959,
+   "all_coverage": 0.964,
+   "mean_pool_esc": 6.8,
+   "extra_unnecessary": 16
+  },
+  "esc_state": {
+   "triggered": 47,
+   "valid_coverage": 0.934,
+   "all_coverage": 0.929,
+   "mean_pool_esc": 7.09,
+   "extra_unnecessary": 25
+  },
+  "esc_state_cd": {
+   "triggered": 23,
+   "valid_coverage": 0.893,
+   "all_coverage": 0.879,
+   "mean_pool_esc": 5.26,
+   "extra_unnecessary": 8
+  },
+  "esc_a_or_hi": {
+   "triggered": 57,
+   "valid_coverage": 0.975,
+   "all_coverage": 0.979,
+   "mean_pool_esc": 7.86,
+   "extra_unnecessary": 28
+  },
+  "esc_cd_or_hi": {
+   "triggered": 43,
+   "valid_coverage": 0.959,
+   "all_coverage": 0.964,
+   "mean_pool_esc": 6.8,
+   "extra_unnecessary": 16
+  }
+ },
+ "families": {
+  "distribution": {
+   "V": 94,
+   "NA+V": 9,
+   "P+V": 34,
+   "NA+P+V": 3
+  },
+  "mean_families": 1.35
+ },
+ "mean_secs_actual": 4.8,
+ "mean_secs_union14": 29.5,
+ "rows": [
+  {
+   "id": "S001_K1_v0",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3511,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.3511,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.3511,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.3511,
+   "actual_secs": 4.6,
+   "actual_ok": true,
+   "noise_est": 0.521,
+   "esc_thr": 0.651,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S002_K1_v1",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4396,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.4396,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.4396,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 1.4396,
+   "actual_secs": 3.8,
+   "actual_ok": true,
+   "noise_est": 1.359,
+   "esc_thr": 1.699,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S003_K1_v2",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3963,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.3963,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.3963,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.3963,
+   "actual_secs": 7.7,
+   "actual_ok": true,
+   "noise_est": 0.378,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S004_K1_v3",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.3598,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.3598,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.3598,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.3598,
+   "actual_secs": 6.3,
+   "actual_ok": true,
+   "noise_est": 1.249,
+   "esc_thr": 1.561,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S005_K1_v4",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4022,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4022,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4022,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4022,
+   "actual_secs": 5.9,
+   "actual_ok": true,
+   "noise_est": 0.905,
+   "esc_thr": 1.131,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S006_K1_v5",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4126,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4126,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4126,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4126,
+   "actual_secs": 11.2,
+   "actual_ok": true,
+   "noise_est": 0.533,
+   "esc_thr": 0.666,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S007_K1_v6",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3957,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": null,
+   "union_chosen_rwp": null,
+   "proxy_model": null,
+   "proxy_rwp": null,
+   "proxy_ok": false,
+   "actual_chosen": null,
+   "actual_state": "C",
+   "actual_rwp": null,
+   "actual_secs": 7.8,
+   "actual_ok": false,
+   "noise_est": 0.441,
+   "esc_thr": 0.551,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S008_K1_v7",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.434,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.434,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.434,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.434,
+   "actual_secs": 1.8,
+   "actual_ok": true,
+   "noise_est": 0.673,
+   "esc_thr": 0.841,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S009_K1_v8",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4834,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4834,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4834,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4834,
+   "actual_secs": 1.4,
+   "actual_ok": true,
+   "noise_est": 0.797,
+   "esc_thr": 0.996,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S010_K1_v9",
+   "circuit": "K1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.7671,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.7671,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.7671,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.7671,
+   "actual_secs": 4.5,
+   "actual_ok": true,
+   "noise_est": 0.651,
+   "esc_thr": 0.814,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S011_K2_v0",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4801,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.4801,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.4801,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4801,
+   "actual_secs": 3.4,
+   "actual_ok": true,
+   "noise_est": 0.546,
+   "esc_thr": 0.683,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S012_K2_v1",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3766,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.3766,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.3766,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.3766,
+   "actual_secs": 5.2,
+   "actual_ok": true,
+   "noise_est": 0.356,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S013_K2_v2",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4157,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.4157,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.4157,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4157,
+   "actual_secs": 3.8,
+   "actual_ok": true,
+   "noise_est": 0.425,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S014_K2_v3",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.433,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.433,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.433,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.433,
+   "actual_secs": 0.3,
+   "actual_ok": true,
+   "noise_est": 0.421,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S015_K2_v4",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.405,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.405,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.405,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.405,
+   "actual_secs": 2.2,
+   "actual_ok": true,
+   "noise_est": 0.834,
+   "esc_thr": 1.042,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S016_K2_v5",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4387,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.4387,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.4387,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4387,
+   "actual_secs": 2.1,
+   "actual_ok": true,
+   "noise_est": 0.539,
+   "esc_thr": 0.674,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S017_K2_v6",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.7564,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.7564,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.7564,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.7564,
+   "actual_secs": 3.3,
+   "actual_ok": true,
+   "noise_est": 0.743,
+   "esc_thr": 0.929,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S018_K2_v7",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.2565,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 1.2565,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.2565,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.2565,
+   "actual_secs": 7.1,
+   "actual_ok": true,
+   "noise_est": 1.381,
+   "esc_thr": 1.726,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S019_K2_v8",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4247,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.4247,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.4247,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4247,
+   "actual_secs": 5.9,
+   "actual_ok": true,
+   "noise_est": 0.481,
+   "esc_thr": 0.601,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S020_K2_v9",
+   "circuit": "K2",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 3,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 0.3779,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.3779,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.3779,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.3779,
+   "actual_secs": 7.9,
+   "actual_ok": true,
+   "noise_est": 0.394,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S021_K3_v0",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8107,
+   "oracle_model": "V-K3-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K3-ZARC",
+   "union_chosen_rwp": 0.8107,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.8107,
+   "proxy_ok": true,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.8107,
+   "actual_secs": 1.2,
+   "actual_ok": true,
+   "noise_est": 1.378,
+   "esc_thr": 1.722,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S022_K3_v1",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 4,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 1.3223,
+   "oracle_model": "T16_bmdrt_nested2",
+   "oracle_ok": true,
+   "union_chosen": "T16_bmdrt_nested2",
+   "union_chosen_rwp": 1.3223,
+   "proxy_model": "T16_bmdrt_nested2",
+   "proxy_rwp": 1.3223,
+   "proxy_ok": true,
+   "actual_chosen": "T16_bmdrt_nested2",
+   "actual_state": "A",
+   "actual_rwp": 1.3223,
+   "actual_secs": 3.9,
+   "actual_ok": true,
+   "noise_est": 1.184,
+   "esc_thr": 1.48,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S023_K3_v2",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4235,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.4235,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.3544,
+   "proxy_ok": false,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4235,
+   "actual_secs": 1.3,
+   "actual_ok": true,
+   "noise_est": 0.592,
+   "esc_thr": 0.74,
+   "esc_hi": false,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S024_K3_v3",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4176,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.4176,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.4909,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.4909,
+   "actual_secs": 3.8,
+   "actual_ok": true,
+   "noise_est": 1.356,
+   "esc_thr": 1.695,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S025_K3_v4",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8095,
+   "oracle_model": "V-K2-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.8442,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.8442,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.8442,
+   "actual_secs": 2.8,
+   "actual_ok": true,
+   "noise_est": 0.84,
+   "esc_thr": 1.05,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S026_K3_v5",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4409,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "V-K3-ZARC",
+   "union_chosen_rwp": 0.4419,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.4419,
+   "proxy_ok": true,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4419,
+   "actual_secs": 1.4,
+   "actual_ok": true,
+   "noise_est": 0.599,
+   "esc_thr": 0.749,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S027_K3_v6",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3819,
+   "oracle_model": "V-K3-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K3-ZARC",
+   "union_chosen_rwp": 0.3819,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.3819,
+   "proxy_ok": true,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.3819,
+   "actual_secs": 1.0,
+   "actual_ok": true,
+   "noise_est": 0.469,
+   "esc_thr": 0.586,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S028_K3_v7",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3971,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "V-K3-ZARC",
+   "union_chosen_rwp": 0.4052,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.4052,
+   "proxy_ok": true,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4052,
+   "actual_secs": 1.2,
+   "actual_ok": true,
+   "noise_est": 0.359,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S029_K3_v8",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3524,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.3524,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 9.3187,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "C",
+   "actual_rwp": 8.5066,
+   "actual_secs": 2.6,
+   "actual_ok": false,
+   "noise_est": 0.527,
+   "esc_thr": 0.659,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S030_K3_v9",
+   "circuit": "K3",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.5661,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 1.5661,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.5661,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.5661,
+   "actual_secs": 2.0,
+   "actual_ok": true,
+   "noise_est": 1.294,
+   "esc_thr": 1.618,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S031_K1W_v0",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.4407,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.4407,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.4407,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.4407,
+   "actual_secs": 2.2,
+   "actual_ok": true,
+   "noise_est": 0.581,
+   "esc_thr": 0.726,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S032_K1W_v1",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4277,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.4277,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 4.1027,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 4.1027,
+   "actual_secs": 3.1,
+   "actual_ok": false,
+   "noise_est": 0.456,
+   "esc_thr": 0.57,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S033_K1W_v2",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.3722,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.3722,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.3722,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.3722,
+   "actual_secs": 0.7,
+   "actual_ok": true,
+   "noise_est": 0.536,
+   "esc_thr": 0.67,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S034_K1W_v3",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4036,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.4036,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.4036,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.4036,
+   "actual_secs": 0.4,
+   "actual_ok": true,
+   "noise_est": 0.381,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S035_K1W_v4",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.4516,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.4516,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.4516,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.4516,
+   "actual_secs": 2.8,
+   "actual_ok": true,
+   "noise_est": 0.945,
+   "esc_thr": 1.181,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S036_K1W_v5",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.8544,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.8544,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.8544,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.8544,
+   "actual_secs": 0.4,
+   "actual_ok": true,
+   "noise_est": 0.798,
+   "esc_thr": 0.998,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S037_K1W_v6",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.8427,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.8737,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.8737,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.8737,
+   "actual_secs": 0.5,
+   "actual_ok": true,
+   "noise_est": 0.882,
+   "esc_thr": 1.103,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S038_K1W_v7",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 5,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.386,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.386,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.386,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.386,
+   "actual_secs": 6.3,
+   "actual_ok": true,
+   "noise_est": 0.368,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S039_K1W_v8",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.3755,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.3755,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.3755,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.3755,
+   "actual_secs": 2.9,
+   "actual_ok": true,
+   "noise_est": 1.018,
+   "esc_thr": 1.272,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S040_K1W_v9",
+   "circuit": "K1W",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 5,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.8455,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.8718,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.8718,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.8718,
+   "actual_secs": 3.2,
+   "actual_ok": true,
+   "noise_est": 0.835,
+   "esc_thr": 1.044,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S041_RW_v0",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4469,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.4469,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.4469,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.4469,
+   "actual_secs": 0.3,
+   "actual_ok": true,
+   "noise_est": 0.582,
+   "esc_thr": 0.727,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S042_RW_v1",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.8381,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.8381,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.8381,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.8381,
+   "actual_secs": 0.4,
+   "actual_ok": true,
+   "noise_est": 0.677,
+   "esc_thr": 0.846,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S043_RW_v2",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 1.6024,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 1.6024,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 1.6024,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 1.6024,
+   "actual_secs": 1.2,
+   "actual_ok": true,
+   "noise_est": 1.419,
+   "esc_thr": 1.774,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S044_RW_v3",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4031,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.4031,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.4031,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.4031,
+   "actual_secs": 0.4,
+   "actual_ok": true,
+   "noise_est": 0.376,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S045_RW_v4",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4081,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.4081,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.4081,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.4081,
+   "actual_secs": 1.3,
+   "actual_ok": true,
+   "noise_est": 0.606,
+   "esc_thr": 0.757,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S046_RW_v5",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 1.326,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 1.326,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 1.326,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 1.326,
+   "actual_secs": 0.5,
+   "actual_ok": true,
+   "noise_est": 0.913,
+   "esc_thr": 1.141,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S047_RW_v6",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4135,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.4135,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.4135,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.4135,
+   "actual_secs": 0.7,
+   "actual_ok": true,
+   "noise_est": 0.438,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S048_RW_v7",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.8537,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.8537,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.8537,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.8537,
+   "actual_secs": 0.5,
+   "actual_ok": true,
+   "noise_est": 0.713,
+   "esc_thr": 0.891,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S049_RW_v8",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.4649,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.4649,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.4649,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.4649,
+   "actual_secs": 0.7,
+   "actual_ok": true,
+   "noise_est": 0.531,
+   "esc_thr": 0.664,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S050_RW_v9",
+   "circuit": "RW",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": false,
+    "warb": true
+   },
+   "oracle": 0.8461,
+   "oracle_model": "P-RW",
+   "oracle_ok": true,
+   "union_chosen": "P-RW",
+   "union_chosen_rwp": 0.8461,
+   "proxy_model": "P-RW",
+   "proxy_rwp": 0.8461,
+   "proxy_ok": true,
+   "actual_chosen": "P-RW",
+   "actual_state": "A",
+   "actual_rwp": 0.8461,
+   "actual_secs": 0.4,
+   "actual_ok": true,
+   "noise_est": 0.752,
+   "esc_thr": 0.94,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S051_K1L_v0",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.9849,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.9849,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.9849,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.9849,
+   "actual_secs": 0.8,
+   "actual_ok": true,
+   "noise_est": 0.823,
+   "esc_thr": 1.029,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S052_K1L_v1",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.8373,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.8373,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.8373,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.8373,
+   "actual_secs": 0.7,
+   "actual_ok": true,
+   "noise_est": 1.405,
+   "esc_thr": 1.756,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S053_K1L_v2",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.4201,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.4201,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.4201,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.4201,
+   "actual_secs": 1.2,
+   "actual_ok": true,
+   "noise_est": 0.636,
+   "esc_thr": 0.795,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S054_K1L_v3",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.396,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.396,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.396,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.396,
+   "actual_secs": 10.0,
+   "actual_ok": true,
+   "noise_est": 0.653,
+   "esc_thr": 0.816,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S055_K1L_v4",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.4148,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.4148,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.4148,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.4148,
+   "actual_secs": 5.6,
+   "actual_ok": true,
+   "noise_est": 0.935,
+   "esc_thr": 1.169,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S056_K1L_v5",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.4177,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.4177,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.4177,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.4177,
+   "actual_secs": 0.9,
+   "actual_ok": true,
+   "noise_est": 0.872,
+   "esc_thr": 1.09,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S057_K1L_v6",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 6,
+   "n_pool_eval": 5,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "series_L": true,
+    "nested": true
+   },
+   "oracle": 1.3372,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 1.3372,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 1.3372,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 1.3372,
+   "actual_secs": 3.2,
+   "actual_ok": true,
+   "noise_est": 1.444,
+   "esc_thr": 1.805,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S058_K1L_v7",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 6,
+   "n_pool_eval": 4,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "series_L": true,
+    "nested": true
+   },
+   "oracle": 0.9019,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.9019,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.9019,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.9019,
+   "actual_secs": 2.9,
+   "actual_ok": true,
+   "noise_est": 1.248,
+   "esc_thr": 1.56,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S059_K1L_v8",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 1.4698,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 1.4698,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 1.4698,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 1.4698,
+   "actual_secs": 2.2,
+   "actual_ok": true,
+   "noise_est": 1.761,
+   "esc_thr": 2.201,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S060_K1L_v9",
+   "circuit": "K1L",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true,
+    "series_L": true
+   },
+   "oracle": 0.7662,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-L",
+   "union_chosen_rwp": 0.7662,
+   "proxy_model": "V-K1-ZARC-L",
+   "proxy_rwp": 0.7662,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-L",
+   "actual_state": "A",
+   "actual_rwp": 0.7662,
+   "actual_secs": 0.6,
+   "actual_ok": true,
+   "noise_est": 1.132,
+   "esc_thr": 1.415,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S061_arcRL_v0",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 6,
+   "n_pool_eval": 5,
+   "families": [
+    "NA",
+    "P",
+    "V"
+   ],
+   "n_families": 3,
+   "flags": {
+    "arc": true,
+    "loop": true,
+    "nested": true
+   },
+   "oracle": 0.4875,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.4875,
+   "proxy_model": "P-arcRL",
+   "proxy_rwp": 0.4875,
+   "proxy_ok": true,
+   "actual_chosen": "P-arcRL",
+   "actual_state": "A",
+   "actual_rwp": 0.4875,
+   "actual_secs": 4.7,
+   "actual_ok": true,
+   "noise_est": 1.034,
+   "esc_thr": 1.292,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S062_arcRL_v1",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 6,
+   "n_pool_eval": 5,
+   "families": [
+    "NA",
+    "P",
+    "V"
+   ],
+   "n_families": 3,
+   "flags": {
+    "arc": true,
+    "loop": true,
+    "nested": true
+   },
+   "oracle": 0.41,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.41,
+   "proxy_model": "P-arcRL",
+   "proxy_rwp": 0.41,
+   "proxy_ok": true,
+   "actual_chosen": "P-arcRL",
+   "actual_state": "A",
+   "actual_rwp": 0.41,
+   "actual_secs": 12.8,
+   "actual_ok": true,
+   "noise_est": 0.674,
+   "esc_thr": 0.843,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S063_arcRL_v2",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4008,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.4008,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 10.3152,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 10.3152,
+   "actual_secs": 10.2,
+   "actual_ok": false,
+   "noise_est": 0.733,
+   "esc_thr": 0.916,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S064_arcRL_v3",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "loop": true
+   },
+   "oracle": 1.2705,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.2705,
+   "proxy_model": "P-arcRL",
+   "proxy_rwp": 1.2705,
+   "proxy_ok": true,
+   "actual_chosen": "P-arcRL",
+   "actual_state": "A",
+   "actual_rwp": 1.2705,
+   "actual_secs": 10.3,
+   "actual_ok": true,
+   "noise_est": 1.607,
+   "esc_thr": 2.009,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S065_arcRL_v4",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.6723,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 0.6723,
+   "proxy_model": null,
+   "proxy_rwp": null,
+   "proxy_ok": false,
+   "actual_chosen": null,
+   "actual_state": "C",
+   "actual_rwp": null,
+   "actual_secs": 0.5,
+   "actual_ok": false,
+   "noise_est": 1.042,
+   "esc_thr": 1.302,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S066_arcRL_v5",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4281,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.4281,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.5637,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.5637,
+   "actual_secs": 2.3,
+   "actual_ok": true,
+   "noise_est": 1.41,
+   "esc_thr": 1.762,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S067_arcRL_v6",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.2712,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.2712,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 17.3236,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 17.3236,
+   "actual_secs": 0.9,
+   "actual_ok": false,
+   "noise_est": 1.258,
+   "esc_thr": 1.573,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S068_arcRL_v7",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.7412,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.7412,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.9949,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.9949,
+   "actual_secs": 0.5,
+   "actual_ok": false,
+   "noise_est": 0.674,
+   "esc_thr": 0.843,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S069_arcRL_v8",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.1442,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 1.1442,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 9.1627,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 9.1627,
+   "actual_secs": 2.4,
+   "actual_ok": false,
+   "noise_est": 1.213,
+   "esc_thr": 1.516,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S070_arcRL_v9",
+   "circuit": "arcRL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 6,
+   "n_pool_eval": 5,
+   "families": [
+    "NA",
+    "P",
+    "V"
+   ],
+   "n_families": 3,
+   "flags": {
+    "arc": true,
+    "loop": true,
+    "nested": true
+   },
+   "oracle": 0.7661,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.7661,
+   "proxy_model": "P-arcRL",
+   "proxy_rwp": 0.7661,
+   "proxy_ok": true,
+   "actual_chosen": "P-arcRL",
+   "actual_state": "A",
+   "actual_rwp": 0.7661,
+   "actual_secs": 11.7,
+   "actual_ok": true,
+   "noise_est": 1.057,
+   "esc_thr": 1.321,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S071_arc3RL_v0",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3795,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 0.3795,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.6182,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.6182,
+   "actual_secs": 2.1,
+   "actual_ok": false,
+   "noise_est": 0.505,
+   "esc_thr": 0.631,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S072_arc3RL_v1",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3955,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.3955,
+   "proxy_model": null,
+   "proxy_rwp": null,
+   "proxy_ok": false,
+   "actual_chosen": null,
+   "actual_state": "C",
+   "actual_rwp": null,
+   "actual_secs": 1.7,
+   "actual_ok": false,
+   "noise_est": 0.479,
+   "esc_thr": 0.599,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S073_arc3RL_v2",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.428,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.428,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.6488,
+   "proxy_ok": false,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.6488,
+   "actual_secs": 2.1,
+   "actual_ok": false,
+   "noise_est": 0.495,
+   "esc_thr": 0.619,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S074_arc3RL_v3",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.7802,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.7802,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 2.0383,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 2.0383,
+   "actual_secs": 2.0,
+   "actual_ok": false,
+   "noise_est": 0.814,
+   "esc_thr": 1.017,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S075_arc3RL_v4",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 3,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 0.8604,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.8604,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 13.1712,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-ZARC-RC",
+   "actual_state": "B",
+   "actual_rwp": 13.1712,
+   "actual_secs": 5.6,
+   "actual_ok": false,
+   "noise_est": 1.365,
+   "esc_thr": 1.706,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S076_arc3RL_v5",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4655,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.4655,
+   "proxy_model": "V-K3-ZARC",
+   "proxy_rwp": 0.6263,
+   "proxy_ok": false,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.6263,
+   "actual_secs": 1.7,
+   "actual_ok": false,
+   "noise_est": 0.41,
+   "esc_thr": 0.55,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S077_arc3RL_v6",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 3,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 1.2183,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": false,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.2183,
+   "proxy_model": "T16_bmdrt_nested2",
+   "proxy_rwp": 3.7223,
+   "proxy_ok": false,
+   "actual_chosen": "T16_bmdrt_nested2",
+   "actual_state": "A",
+   "actual_rwp": 3.7223,
+   "actual_secs": 2.9,
+   "actual_ok": false,
+   "noise_est": 1.065,
+   "esc_thr": 1.331,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S078_arc3RL_v7",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4101,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.4101,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.0775,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.0775,
+   "actual_secs": 0.6,
+   "actual_ok": false,
+   "noise_est": 0.398,
+   "esc_thr": 0.55,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S079_arc3RL_v8",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4298,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.4298,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 2.1237,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 2.1237,
+   "actual_secs": 1.1,
+   "actual_ok": false,
+   "noise_est": 1.005,
+   "esc_thr": 1.256,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S080_arc3RL_v9",
+   "circuit": "arc3RL",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 4,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 0.3933,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.3933,
+   "proxy_model": "T16_bmdrt_nested2",
+   "proxy_rwp": 6.6677,
+   "proxy_ok": false,
+   "actual_chosen": "T16_bmdrt_nested2",
+   "actual_state": "C",
+   "actual_rwp": 6.6677,
+   "actual_secs": 2.5,
+   "actual_ok": false,
+   "noise_est": 0.519,
+   "esc_thr": 0.649,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S081_nested1_v0",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.5286,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.5286,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.5286,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.5286,
+   "actual_secs": 0.5,
+   "actual_ok": true,
+   "noise_est": 1.888,
+   "esc_thr": 2.36,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S082_nested1_v1",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.3299,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.3299,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.3299,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.3299,
+   "actual_secs": 1.6,
+   "actual_ok": true,
+   "noise_est": 1.317,
+   "esc_thr": 1.646,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S083_nested1_v2",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4359,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4359,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4359,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.4359,
+   "actual_secs": 0.7,
+   "actual_ok": true,
+   "noise_est": 0.412,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S084_nested1_v3",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8873,
+   "oracle_model": "N-nested1-Wo",
+   "oracle_ok": true,
+   "union_chosen": "N-nested1-Wo",
+   "union_chosen_rwp": 0.8873,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.9703,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.9703,
+   "actual_secs": 2.1,
+   "actual_ok": true,
+   "noise_est": 0.884,
+   "esc_thr": 1.105,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S085_nested1_v4",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8365,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.8365,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.8365,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.8365,
+   "actual_secs": 2.5,
+   "actual_ok": true,
+   "noise_est": 1.041,
+   "esc_thr": 1.301,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S086_nested1_v5",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4285,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4285,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4285,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4285,
+   "actual_secs": 3.8,
+   "actual_ok": true,
+   "noise_est": 0.527,
+   "esc_thr": 0.659,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S087_nested1_v6",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.3228,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.3228,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.3228,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.3228,
+   "actual_secs": 1.7,
+   "actual_ok": true,
+   "noise_est": 1.112,
+   "esc_thr": 1.39,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S088_nested1_v7",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8291,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.8291,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.8291,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.8291,
+   "actual_secs": 1.8,
+   "actual_ok": true,
+   "noise_est": 0.721,
+   "esc_thr": 0.901,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S089_nested1_v8",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4748,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4748,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4748,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4748,
+   "actual_secs": 2.1,
+   "actual_ok": true,
+   "noise_est": 0.483,
+   "esc_thr": 0.604,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S090_nested1_v9",
+   "circuit": "nested1",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.9198,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.9198,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.9198,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.9198,
+   "actual_secs": 2.5,
+   "actual_ok": true,
+   "noise_est": 0.943,
+   "esc_thr": 1.179,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S091_p03_v0",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.389,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.389,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.389,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.389,
+   "actual_secs": 2.3,
+   "actual_ok": true,
+   "noise_est": 0.694,
+   "esc_thr": 0.867,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S092_p03_v1",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.3812,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.3812,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.3812,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 1.3812,
+   "actual_secs": 2.1,
+   "actual_ok": true,
+   "noise_est": 1.304,
+   "esc_thr": 1.63,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S093_p03_v2",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4943,
+   "oracle_model": "N-nested1-Wo",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.5195,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.5195,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.5195,
+   "actual_secs": 1.4,
+   "actual_ok": true,
+   "noise_est": 0.735,
+   "esc_thr": 0.919,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S094_p03_v3",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4259,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.4574,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.4574,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.4574,
+   "actual_secs": 1.4,
+   "actual_ok": true,
+   "noise_est": 1.351,
+   "esc_thr": 1.689,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S095_p03_v4",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8533,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.8533,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.8533,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.8533,
+   "actual_secs": 1.5,
+   "actual_ok": true,
+   "noise_est": 0.951,
+   "esc_thr": 1.189,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S096_p03_v5",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 5,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.4259,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4259,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4259,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.4259,
+   "actual_secs": 10.9,
+   "actual_ok": true,
+   "noise_est": 0.644,
+   "esc_thr": 0.805,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S097_p03_v6",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.452,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_ok": true,
+   "union_chosen": "T16_bmdrt_nested2",
+   "union_chosen_rwp": 0.4296,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.946,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 0.946,
+   "actual_secs": 5.1,
+   "actual_ok": false,
+   "noise_est": 0.604,
+   "esc_thr": 0.755,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S098_p03_v7",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4351,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4351,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4351,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.4351,
+   "actual_secs": 3.3,
+   "actual_ok": true,
+   "noise_est": 0.681,
+   "esc_thr": 0.851,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S099_p03_v8",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4632,
+   "oracle_model": "V-K1-ZARC-L",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4773,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4773,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4773,
+   "actual_secs": 8.4,
+   "actual_ok": true,
+   "noise_est": 0.945,
+   "esc_thr": 1.181,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S100_p03_v9",
+   "circuit": "p03",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 5,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.3602,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.3602,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.3554,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.3602,
+   "actual_secs": 7.0,
+   "actual_ok": true,
+   "noise_est": 0.41,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S101_p39_v0",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 8.779,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 8.779,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 8.779,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "B",
+   "actual_rwp": 8.779,
+   "actual_secs": 3.6,
+   "actual_ok": true,
+   "noise_est": 1.761,
+   "esc_thr": 2.201,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S102_p39_v1",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 10.5047,
+   "oracle_model": "V-K2-ZARC-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K2-ZARC-RC",
+   "union_chosen_rwp": 10.5047,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 10.5047,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC-RC",
+   "actual_state": "C",
+   "actual_rwp": 10.5047,
+   "actual_secs": 18.2,
+   "actual_ok": true,
+   "noise_est": 0.867,
+   "esc_thr": 1.084,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S103_p39_v2",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "loop": true
+   },
+   "oracle": 0.6774,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.6774,
+   "proxy_model": "P-3arcRL",
+   "proxy_rwp": 0.6774,
+   "proxy_ok": true,
+   "actual_chosen": "P-3arcRL",
+   "actual_state": "A",
+   "actual_rwp": 0.6774,
+   "actual_secs": 3.2,
+   "actual_ok": true,
+   "noise_est": 0.638,
+   "esc_thr": 0.797,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S104_p39_v3",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 3,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 0.8144,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 0.8144,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 3.1642,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 3.1642,
+   "actual_secs": 8.6,
+   "actual_ok": false,
+   "noise_est": 0.78,
+   "esc_thr": 0.975,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S105_p39_v4",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 11.2239,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_ok": false,
+   "union_chosen": "N-nested1-Ws",
+   "union_chosen_rwp": 11.2239,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 13.3086,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 13.3086,
+   "actual_secs": 4.1,
+   "actual_ok": false,
+   "noise_est": 2.007,
+   "esc_thr": 2.509,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S106_p39_v5",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 9.0325,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 9.0325,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 9.0325,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 9.0325,
+   "actual_secs": 3.0,
+   "actual_ok": true,
+   "noise_est": 0.485,
+   "esc_thr": 0.606,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S107_p39_v6",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 30.808,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 30.808,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 30.808,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "C",
+   "actual_rwp": 30.808,
+   "actual_secs": 42.8,
+   "actual_ok": true,
+   "noise_est": 0.807,
+   "esc_thr": 1.009,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S108_p39_v7",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "loop": true
+   },
+   "oracle": 16.5321,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 16.5321,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 16.5321,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "C",
+   "actual_rwp": 16.5321,
+   "actual_secs": 28.4,
+   "actual_ok": true,
+   "noise_est": 0.7,
+   "esc_thr": 0.875,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S109_p39_v8",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 13.8588,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 13.8588,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 13.8588,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "B",
+   "actual_rwp": 13.8588,
+   "actual_secs": 17.5,
+   "actual_ok": true,
+   "noise_est": 1.126,
+   "esc_thr": 1.407,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S110_p39_v9",
+   "circuit": "p39",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 39.1709,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 39.1709,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 39.1709,
+   "proxy_ok": true,
+   "actual_chosen": "P-arcRL",
+   "actual_state": "C",
+   "actual_rwp": 7.9986,
+   "actual_secs": 53.3,
+   "actual_ok": true,
+   "noise_est": 0.78,
+   "esc_thr": 0.975,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S111_p40_v0",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4659,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.4659,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.4659,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.4659,
+   "actual_secs": 1.0,
+   "actual_ok": true,
+   "noise_est": 1.095,
+   "esc_thr": 1.369,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S112_p40_v1",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 2.5632,
+   "oracle_model": "P-3branch",
+   "oracle_ok": false,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 2.5632,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 3.9581,
+   "proxy_ok": false,
+   "actual_chosen": "V-K3-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 2.8569,
+   "actual_secs": 2.7,
+   "actual_ok": false,
+   "noise_est": 0.865,
+   "esc_thr": 1.081,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S113_p40_v2",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4514,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.4514,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.3792,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 1.3792,
+   "actual_secs": 2.9,
+   "actual_ok": false,
+   "noise_est": 0.574,
+   "esc_thr": 0.717,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S114_p40_v3",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4277,
+   "oracle_model": "T16_bmdrt_nested2",
+   "oracle_ok": true,
+   "union_chosen": "T16_bmdrt_nested2",
+   "union_chosen_rwp": 0.4277,
+   "proxy_model": null,
+   "proxy_rwp": null,
+   "proxy_ok": false,
+   "actual_chosen": null,
+   "actual_state": "C",
+   "actual_rwp": null,
+   "actual_secs": 2.2,
+   "actual_ok": false,
+   "noise_est": 0.459,
+   "esc_thr": 0.574,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S115_p40_v4",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.5171,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 1.5171,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.5171,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.5171,
+   "actual_secs": 3.6,
+   "actual_ok": true,
+   "noise_est": 1.477,
+   "esc_thr": 1.846,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S116_p40_v5",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.7969,
+   "oracle_model": "P-ads",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.8438,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.8438,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.8438,
+   "actual_secs": 3.5,
+   "actual_ok": true,
+   "noise_est": 0.876,
+   "esc_thr": 1.095,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S117_p40_v6",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8455,
+   "oracle_model": "P-ads",
+   "oracle_ok": true,
+   "union_chosen": "P-ads",
+   "union_chosen_rwp": 0.8455,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 1.1741,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.1741,
+   "actual_secs": 0.9,
+   "actual_ok": false,
+   "noise_est": 0.972,
+   "esc_thr": 1.215,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S118_p40_v7",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.509,
+   "oracle_model": "P-ads",
+   "oracle_ok": true,
+   "union_chosen": "P-ads",
+   "union_chosen_rwp": 0.509,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.5792,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.5792,
+   "actual_secs": 3.1,
+   "actual_ok": true,
+   "noise_est": 0.581,
+   "esc_thr": 0.726,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S119_p40_v8",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.5542,
+   "oracle_model": "P-ads",
+   "oracle_ok": true,
+   "union_chosen": "P-ads",
+   "union_chosen_rwp": 0.5542,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.7159,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.7159,
+   "actual_secs": 2.1,
+   "actual_ok": false,
+   "noise_est": 0.85,
+   "esc_thr": 1.062,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S120_p40_v9",
+   "circuit": "p40",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "n_pool": 4,
+   "n_pool_eval": 3,
+   "families": [
+    "NA",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "nested": true
+   },
+   "oracle": 1.5886,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": false,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 1.5886,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 8.7606,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 8.7606,
+   "actual_secs": 15.6,
+   "actual_ok": false,
+   "noise_est": 0.838,
+   "esc_thr": 1.047,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S121_p3branch_v0",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.6104,
+   "oracle_model": "P-arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-arcRL",
+   "union_chosen_rwp": 0.6104,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.9164,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.9164,
+   "actual_secs": 0.4,
+   "actual_ok": false,
+   "noise_est": 0.863,
+   "esc_thr": 1.079,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S122_p3branch_v1",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 3,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 2.776,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 2.776,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 2.776,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 2.776,
+   "actual_secs": 11.5,
+   "actual_ok": true,
+   "noise_est": 0.884,
+   "esc_thr": 1.105,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S123_p3branch_v2",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 11.8974,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 11.8974,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 11.8974,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "C",
+   "actual_rwp": 11.8974,
+   "actual_secs": 36.9,
+   "actual_ok": true,
+   "noise_est": 0.501,
+   "esc_thr": 0.626,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S124_p3branch_v3",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 23.7289,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 23.7289,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 23.7289,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "C",
+   "actual_rwp": 23.7289,
+   "actual_secs": 13.5,
+   "actual_ok": true,
+   "noise_est": 0.607,
+   "esc_thr": 0.759,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S125_p3branch_v4",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 34.9115,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 34.9115,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 34.9115,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "C",
+   "actual_rwp": 34.9115,
+   "actual_secs": 21.1,
+   "actual_ok": true,
+   "noise_est": 1.26,
+   "esc_thr": 1.575,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S126_p3branch_v5",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.9779,
+   "oracle_model": "N-nested1-Ws",
+   "oracle_ok": false,
+   "union_chosen": "N-nested1-Ws",
+   "union_chosen_rwp": 0.9779,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.1141,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "B",
+   "actual_rwp": 1.1147,
+   "actual_secs": 5.2,
+   "actual_ok": false,
+   "noise_est": 0.584,
+   "esc_thr": 0.73,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S127_p3branch_v6",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "n_pool": 7,
+   "n_pool_eval": 6,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "lf_ind": true
+   },
+   "oracle": 0.3855,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 0.3855,
+   "proxy_model": "P-3branch",
+   "proxy_rwp": 0.3855,
+   "proxy_ok": true,
+   "actual_chosen": "P-3branch",
+   "actual_state": "A",
+   "actual_rwp": 0.3855,
+   "actual_secs": 9.5,
+   "actual_ok": true,
+   "noise_est": 0.494,
+   "esc_thr": 0.617,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S128_p3branch_v7",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 3.0489,
+   "oracle_model": "V-K1-RC",
+   "oracle_ok": false,
+   "union_chosen": "V-K1-RC",
+   "union_chosen_rwp": 3.0489,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 3.0489,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-RC",
+   "actual_state": "B",
+   "actual_rwp": 3.0489,
+   "actual_secs": 2.0,
+   "actual_ok": true,
+   "noise_est": 1.425,
+   "esc_thr": 1.781,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S129_p3branch_v8",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4126,
+   "oracle_model": "P-ads",
+   "oracle_ok": true,
+   "union_chosen": "P-ads",
+   "union_chosen_rwp": 0.4126,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 5.0769,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 5.0769,
+   "actual_secs": 2.5,
+   "actual_ok": false,
+   "noise_est": 0.654,
+   "esc_thr": 0.818,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S130_p3branch_v9",
+   "circuit": "p3branch",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 2.4773,
+   "oracle_model": "V-K2-RC-ZARC",
+   "oracle_ok": false,
+   "union_chosen": "V-K2-RC-ZARC",
+   "union_chosen_rwp": 2.4773,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 2.4559,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 2.4773,
+   "actual_secs": 3.8,
+   "actual_ok": true,
+   "noise_est": 0.861,
+   "esc_thr": 1.076,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S131_pads_v0",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.7919,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.7919,
+   "proxy_model": "V-K1-ZARC-W",
+   "proxy_rwp": 0.7919,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC-W",
+   "actual_state": "A",
+   "actual_rwp": 0.7919,
+   "actual_secs": 3.5,
+   "actual_ok": true,
+   "noise_est": 0.74,
+   "esc_thr": 0.925,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S132_pads_v1",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "n_pool": 5,
+   "n_pool_eval": 4,
+   "families": [
+    "P",
+    "V"
+   ],
+   "n_families": 2,
+   "flags": {
+    "arc": true,
+    "warb": true
+   },
+   "oracle": 0.4825,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4825,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4808,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.4825,
+   "actual_secs": 3.2,
+   "actual_ok": true,
+   "noise_est": 0.476,
+   "esc_thr": 0.595,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S133_pads_v2",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.3815,
+   "oracle_model": "P-3branch",
+   "oracle_ok": true,
+   "union_chosen": "P-3branch",
+   "union_chosen_rwp": 0.3815,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.5157,
+   "proxy_ok": false,
+   "actual_chosen": "V-K2-RC-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 0.5157,
+   "actual_secs": 1.2,
+   "actual_ok": false,
+   "noise_est": 0.398,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S134_pads_v3",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4201,
+   "oracle_model": "P-3arcRL",
+   "oracle_ok": true,
+   "union_chosen": "P-3arcRL",
+   "union_chosen_rwp": 0.4201,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 2.0895,
+   "proxy_ok": false,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "C",
+   "actual_rwp": 2.0895,
+   "actual_secs": 0.5,
+   "actual_ok": false,
+   "noise_est": 0.494,
+   "esc_thr": 0.617,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": true,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  },
+  {
+   "id": "S135_pads_v4",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.5852,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.5852,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.5852,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.5852,
+   "actual_secs": 6.2,
+   "actual_ok": true,
+   "noise_est": 1.926,
+   "esc_thr": 2.407,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S136_pads_v5",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4284,
+   "oracle_model": "V-K2-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K2-ZARC",
+   "union_chosen_rwp": 0.4284,
+   "proxy_model": "V-K2-ZARC",
+   "proxy_rwp": 0.4284,
+   "proxy_ok": true,
+   "actual_chosen": "V-K2-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4284,
+   "actual_secs": 4.5,
+   "actual_ok": true,
+   "noise_est": 0.429,
+   "esc_thr": 0.55,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S137_pads_v6",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.8705,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC-W",
+   "union_chosen_rwp": 0.8705,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.9272,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.9272,
+   "actual_secs": 4.2,
+   "actual_ok": true,
+   "noise_est": 0.772,
+   "esc_thr": 0.965,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S138_pads_v7",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.4653,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.4653,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.4653,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 1.4653,
+   "actual_secs": 0.9,
+   "actual_ok": true,
+   "noise_est": 1.269,
+   "esc_thr": 1.586,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S139_pads_v8",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 0.4714,
+   "oracle_model": "V-K1-ZARC",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 0.4714,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 0.4714,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "A",
+   "actual_rwp": 0.4714,
+   "actual_secs": 3.3,
+   "actual_ok": true,
+   "noise_est": 0.848,
+   "esc_thr": 1.06,
+   "esc_hi": false,
+   "esc_proxy": false,
+   "esc_state": false,
+   "esc_state_cd": false,
+   "esc_a_or_hi": false,
+   "esc_cd_or_hi": false
+  },
+  {
+   "id": "S140_pads_v9",
+   "circuit": "pads",
+   "pool": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "n_pool": 3,
+   "n_pool_eval": 2,
+   "families": [
+    "V"
+   ],
+   "n_families": 1,
+   "flags": {
+    "arc": true
+   },
+   "oracle": 1.7776,
+   "oracle_model": "V-K1-ZARC-W",
+   "oracle_ok": true,
+   "union_chosen": "V-K1-ZARC",
+   "union_chosen_rwp": 1.8173,
+   "proxy_model": "V-K1-ZARC",
+   "proxy_rwp": 1.8173,
+   "proxy_ok": true,
+   "actual_chosen": "V-K1-ZARC",
+   "actual_state": "B",
+   "actual_rwp": 1.8173,
+   "actual_secs": 0.6,
+   "actual_ok": true,
+   "noise_est": 1.402,
+   "esc_thr": 1.752,
+   "esc_hi": true,
+   "esc_proxy": true,
+   "esc_state": true,
+   "esc_state_cd": false,
+   "esc_a_or_hi": true,
+   "esc_cd_or_hi": true
+  }
+ ]
+}

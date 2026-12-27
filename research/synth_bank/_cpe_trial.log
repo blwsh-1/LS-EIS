@@ -1,0 +1,19 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+PROD MoO3-OER-1.0V {'chosen': 'P-arcLpar', 'state': 'C', 'rwp_w': 1.6106669645496845, 'bic': -1039.0790508317134, 'hard': ['CPE 指数贴界'], 'secs': 42.5, 'error': None}
+PROD MoO3-环氧化-1V {'chosen': 'P-arcLpar', 'state': 'C', 'rwp_w': 2.207974478362834, 'bic': -962.1148109262648, 'hard': ['CPE 指数贴界'], 'secs': 48.3, 'error': None}
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+TRIAL MoO3-OER-1.0V secs 6.1 None
+  prod params: {'Rs': np.float64(6.3737), 'Q1': np.float64(0.7555), 'n1': np.float64(0.9591), 'R1': np.float64(10000000.0), 'Q2': np.float64(0.0003), 'n2': np.float64(0.8478), 'R2': np.float64(13.3054), 'Q3': np.float64(0.0044), 'n3': np.float64(0.3182), 'R3': np.float64(6.893), 'L1': np.float64(0.0)}
+   prod_recheck rwp=1.611 bic=-1039.1 kfree 11 hard= ['CPE 指数贴界'] extra= {'rs_ref_bad': False, 'rs_used': 9.418374618905938, 'rs_dev': -1.67} fixed= {}
+   relax_n rwp=1.611 bic=-1039.1 kfree 11 hard= ['CPE 指数贴界'] extra= {'rs_ref_bad': False, 'rs_used': 9.41837652690552, 'rs_dev': -1.67} fixed= {}
+   fix_n_flagged rwp=1.611 bic=-1043.9 kfree 10 hard= [] extra= {'rs_ref_bad': False, 'rs_used': 9.418374206083314, 'rs_dev': -1.67} fixed= {'n3': 0.318204}
+TRIAL MoO3-环氧化-1V secs 3.1 None
+  prod params: {'Rs': np.float64(6.3892), 'Q1': np.float64(0.4318), 'n1': np.float64(1.0), 'R1': np.float64(10000000.0), 'Q2': np.float64(0.0003), 'n2': np.float64(0.8347), 'R2': np.float64(27.9752), 'Q3': np.float64(0.0057), 'n3': np.float64(0.3009), 'R3': np.float64(7.7276), 'L1': np.float64(0.0)}
+   prod_recheck rwp=2.208 bic=-962.1 kfree 11 hard= ['CPE 指数贴界'] extra= {'rs_ref_bad': False, 'rs_used': 9.355175188335469, 'rs_dev': -1.25} fixed= {}
+   relax_n rwp=2.208 bic=-962.1 kfree 11 hard= ['CPE 指数贴界'] extra= {'rs_ref_bad': False, 'rs_used': 9.355173829862213, 'rs_dev': -1.25} fixed= {}
+   fix_n_flagged rwp=2.208 bic=-971.7 kfree 9 hard= [] extra= {'rs_ref_bad': False, 'rs_used': 9.35517360435851, 'rs_dev': -1.25} fixed= {'n1': 1.0, 'n3': 0.300944}
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\moo3_cpe_bound_trial.json wall 58.6

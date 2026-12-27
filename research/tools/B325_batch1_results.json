@@ -1,0 +1,5107 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 1,
+  "mode": "EXECUTED",
+  "matrix_sha1": "f883b18c8a83934da05eacedd92ba87d9028e746",
+  "n_cases": 17,
+  "cases": [
+    {
+      "case_id": "T1-a",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3101,
+        "pool": [
+          "V-K1-RC",
+          "V-K1-ZARC",
+          "V-K2-RC",
+          "V-K2-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T1-a"
+      },
+      "truth": {
+        "model": "V-K1-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "C1": 0.0001
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 200.0,
+            "C": 0.0001,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "0061fb8432fee33437458189db5bb87377be34a3",
+        "noise_draw_sha1": "fb70ecf36929edfe59cfb713cbf5624cdd25e8bc",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-RC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-RC",
+            "bic": -1682.72,
+            "dbic": 0.0,
+            "rss_w": 0.003938267557510764,
+            "rwp_w": 0.702,
+            "rwp": 0.094,
+            "params": {
+              "Rs": 9.983854013843835,
+              "R1": 200.00256347600055,
+              "C1": 9.993221255655846e-05
+            },
+            "rel_se": {
+              "Rs": 0.0008235077812654408,
+              "R1": 0.001041638089242638,
+              "C1": 0.0012614234859460614
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1679.53,
+            "dbic": 3.19,
+            "rss_w": 0.0038921946987155853,
+            "rwp_w": 0.698,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.980754129595331,
+              "R1": 200.10064154618678,
+              "Q1": 0.00010043298114596042,
+              "n1": 0.9990743511213971
+            },
+            "rel_se": {
+              "Rs": 0.0008528263312707867,
+              "R1": 0.0011002470637173558,
+              "Q1": 0.003888283879264102,
+              "n1": 0.0006815626369971208
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1664.31,
+            "dbic": 18.42,
+            "rss_w": 0.0038921945753605334,
+            "rwp_w": 0.698,
+            "rwp": 0.101,
+            "params": {
+              "Rs": 9.98075350421609,
+              "R1": 84.4396913875007,
+              "Q1": 0.00023802305631328492,
+              "n1": 0.9990324095149451,
+              "R2": 115.66096955468517,
+              "Q2": 0.00017374367681504202,
+              "n2": 0.9991046595333799
+            },
+            "rel_se": {
+              "Rs": 0.0009260655138588752,
+              "R1": 27.69131846507724,
+              "Q1": 27.694116779548008,
+              "n1": 6.6623218735572145,
+              "R2": 20.215574241584687,
+              "Q2": 20.210271482655816,
+              "n2": 4.865585810430978
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界/R1 标准误 ±2769%（该电阻不可辨识）/R2 标准误 ±2022%（该电阻不可辨识）/多弧 τ 间距 0.00 dec 重合退化",
+            "hard": [
+              "CPE 指数贴界",
+              "R1 标准误 ±2769%（该电阻不可辨识）",
+              "R2 标准误 ±2022%（该电阻不可辨识）",
+              "多弧 τ 间距 0.00 dec 重合退化"
+            ],
+            "warn": [
+              "条件数 4.5e+11（参数尺度病态，CI 可能偏窄）",
+              "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+              "参数强相关（Q1↔R1 ρ=1.0000）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.11218208175999306,
+        "rwp_noise_floor_percent": 0.8104,
+        "rwp_expected_fit_percent": 0.1569,
+        "rwp_max_percent": 0.5,
+        "rss_fit": 0.003938267557510764,
+        "rss_at_truth": 0.004039230777962085,
+        "bic": -1682.7245863656246,
+        "param_error": {
+          "arc1": {
+            "R_rel": 1.2817380002729807e-05,
+            "tau_rel": 0.000665065742986963,
+            "C_rel": 0.0006778744344154545,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.001041638089242638,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T1-a",
+        "obs_source_case": "T1-a",
+        "sha1_before_fit": "0061fb8432fee33437458189db5bb87377be34a3",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 4.0999016761779785
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T1-b",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3002,
+        "pool": [
+          "V-K1-RC",
+          "V-K1-ZARC",
+          "V-K2-RC",
+          "V-K2-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T1-b"
+      },
+      "truth": {
+        "model": "V-K1-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "C1": 1e-06
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 200.0,
+            "C": 1e-06,
+            "tau": 0.00019999999999999998,
+            "f_peak": 795.7747154594767,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "b45e795c640b2085d96100775a541e2918e9a4f9",
+        "noise_draw_sha1": "7a161dacf942fea7dccf374edd44e802cbceb907",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-RC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-RC",
+            "bic": -1764.83,
+            "dbic": 0.0,
+            "rss_w": 0.0023574504612010666,
+            "rwp_w": 0.543,
+            "rwp": 0.098,
+            "params": {
+              "Rs": 9.987382697255475,
+              "R1": 200.00309520863343,
+              "C1": 1.0010708002618448e-06
+            },
+            "rel_se": {
+              "Rs": 0.0011820195094155537,
+              "R1": 0.0005666165842881064,
+              "C1": 0.0009826731819334408
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -983.78,
+            "dbic": 781.05,
+            "rss_w": 0.2737600381188512,
+            "rwp_w": 5.85,
+            "rwp": 4.283,
+            "params": {
+              "Rs": 9.173806390022671,
+              "R1": 102.12579631058529,
+              "Q1": 4.341723475895392e-06,
+              "n1": 0.9247989489108532,
+              "R2": 102.12465744007224,
+              "Q2": 4.341723475910753e-06,
+              "n2": 0.92479825419328
+            },
+            "rel_se": {
+              "Rs": 0.0196603022048759,
+              "R1": 94.94695100077202,
+              "Q1": 94.75257106942757,
+              "n1": 700.1547942503283,
+              "R2": 94.95162283421055,
+              "Q2": 95.13356330486064,
+              "n2": 700.1135935781188
+            },
+            "frac_best": 0.8,
+            "verdict": "剔除：Q 贴界（对数空间）/R1 标准误 ±9495%（该电阻不可辨识）/R2 标准误 ±9495%（该电阻不可辨识）/多弧 τ 间距 0.00 dec 重合退化",
+            "hard": [
+              "Q 贴界（对数空间）",
+              "R1 标准误 ±9495%（该电阻不可辨识）",
+              "R2 标准误 ±9495%（该电阻不可辨识）",
+              "多弧 τ 间距 0.00 dec 重合退化"
+            ],
+            "warn": [
+              "条件数 4.0e+11（参数尺度病态，CI 可能偏窄）",
+              "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+              "参数强相关（R1↔n2 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -799.75,
+            "dbic": 965.08,
+            "rss_w": 0.9510994335798084,
+            "rwp_w": 10.904,
+            "rwp": 8.215,
+            "params": {
+              "Rs": 8.358118665159923,
+              "R1": 207.86791126914812,
+              "Q1": 4.341723470692476e-06,
+              "n1": 0.8580960699225076
+            },
+            "rel_se": {
+              "Rs": 0.035617319782671644,
+              "R1": 0.01249820482677892,
+              "Q1": 0.11951873094816799,
+              "n1": 0.01375177743058036
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：Q 贴界（对数空间）",
+            "hard": [
+              "Q 贴界（对数空间）"
+            ],
+            "warn": [
+              "Rs 偏差 -10.1%",
+              "95% CI 越界：Q1（区间不可靠）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.07043480679873779,
+        "rwp_noise_floor_percent": 0.626,
+        "rwp_expected_fit_percent": 0.1212,
+        "rwp_max_percent": 0.5,
+        "rss_fit": 0.002357450461201067,
+        "rss_at_truth": 0.0023972372454027615,
+        "bic": -1764.8302181043134,
+        "param_error": {
+          "arc1": {
+            "R_rel": 1.5476043167126363e-05,
+            "tau_rel": 0.0010862928767630938,
+            "C_rel": 0.0010708002618448162,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0011820195094155537,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T1-b",
+        "obs_source_case": "T1-b",
+        "sha1_before_fit": "b45e795c640b2085d96100775a541e2918e9a4f9",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 1.9058609008789062
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T1-c",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 40,
+        "seed": 3003,
+        "pool": [
+          "V-K1-RC",
+          "V-K1-ZARC",
+          "V-K2-RC",
+          "V-K2-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T1-c"
+      },
+      "truth": {
+        "model": "V-K1-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 50.0,
+          "C1": 1e-05
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 50.0,
+            "C": 1e-05,
+            "tau": 0.0005,
+            "f_peak": 318.30988618379064,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "01a24d2b248946e44277f0a8a6a1adf393cff8c6",
+        "noise_draw_sha1": "6f02ddf5fc95f7074712f9c63de4262dbbcc888f",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-RC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-RC",
+            "bic": -1289.47,
+            "dbic": 0.0,
+            "rss_w": 0.045998356560289805,
+            "rwp_w": 2.398,
+            "rwp": 0.949,
+            "params": {
+              "Rs": 9.94868614953407,
+              "R1": 50.13702600507689,
+              "C1": 9.985350902775441e-06
+            },
+            "rel_se": {
+              "Rs": 0.0035921229684484153,
+              "R1": 0.0030633745949167753,
+              "C1": 0.006472441766114429
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1269.17,
+            "dbic": 20.3,
+            "rss_w": 0.04599835656835934,
+            "rwp_w": 2.398,
+            "rwp": 0.949,
+            "params": {
+              "Rs": 9.948686179875672,
+              "R1": 33.279048910853106,
+              "Q1": 1.5043454208425823e-05,
+              "n1": 0.9999999999996985,
+              "R2": 16.857977050859265,
+              "Q2": 2.9697728728137686e-05,
+              "n2": 0.9999999999110207
+            },
+            "rel_se": {
+              "Rs": 0.004431742922510238,
+              "R1": 23.60113458987314,
+              "Q1": 23.713902216065243,
+              "n1": 184.13933892735145,
+              "R2": 46.587137185492004,
+              "Q2": 46.527752147375516,
+              "n2": 363.5440045714093
+            },
+            "frac_best": 0.75,
+            "verdict": "剔除：CPE 指数贴界/Q 贴界（对数空间）/R1 标准误 ±2360%（该电阻不可辨识）/R2 标准误 ±4659%（该电阻不可辨识）/多弧 τ 间距 0.00 dec 重合退化",
+            "hard": [
+              "CPE 指数贴界",
+              "Q 贴界（对数空间）",
+              "R1 标准误 ±2360%（该电阻不可辨识）",
+              "R2 标准误 ±4659%（该电阻不可辨识）",
+              "多弧 τ 间距 0.00 dec 重合退化"
+            ],
+            "warn": [
+              "条件数 5.6e+11（参数尺度病态，CI 可能偏窄）",
+              "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+              "参数强相关（R2↔n1 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1159.5,
+            "dbic": 129.96,
+            "rss_w": 0.10039991268560824,
+            "rwp_w": 3.543,
+            "rwp": 2.245,
+            "params": {
+              "Rs": 9.770228001904432,
+              "R1": 50.871990863047756,
+              "Q1": 1.499609495744564e-05,
+              "n1": 0.9535328294329212
+            },
+            "rel_se": {
+              "Rs": 0.006097587152354861,
+              "R1": 0.004969403956375872,
+              "Q1": 0.04901633451464782,
+              "n1": 0.006041613196394748
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：Q 贴界（对数空间）",
+            "hard": [
+              "Q 贴界（对数空间）"
+            ],
+            "warn": [
+              "95% CI 越界：Q1（区间不可靠）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.3008778807465711,
+        "rwp_noise_floor_percent": 2.571,
+        "rwp_expected_fit_percent": 0.4979,
+        "rwp_max_percent": 2.0,
+        "rss_fit": 0.04599835656028981,
+        "rss_at_truth": 0.04672671974564596,
+        "bic": -1289.4662266047485,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.002740520101537811,
+            "tau_rel": 0.0012715957645405198,
+            "C_rel": 0.001464909722455981,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0035921229684484153,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T1-c",
+        "obs_source_case": "T1-c",
+        "sha1_before_fit": "01a24d2b248946e44277f0a8a6a1adf393cff8c6",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 0.5771815776824951
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T2-a",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3101,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K1-RC",
+          "V-K2-ZARC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T2-a"
+      },
+      "truth": {
+        "model": "V-K1-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "Q1": 0.0001798231084395659,
+          "n1": 0.85
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 200.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.0001798231084395659,
+            "n": 0.85,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "1db359403cf78dadf472d573207cf66a26095685",
+        "noise_draw_sha1": "fb70ecf36929edfe59cfb713cbf5624cdd25e8bc",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1707.86,
+            "dbic": 0.0,
+            "rss_w": 0.0032606168427598966,
+            "rwp_w": 0.638,
+            "rwp": 0.092,
+            "params": {
+              "Rs": 9.978982952953828,
+              "R1": 200.08665521057353,
+              "Q1": 0.00018027436232693055,
+              "n1": 0.8493789943112742
+            },
+            "rel_se": {
+              "Rs": 0.0008727923450142852,
+              "R1": 0.0010980752784839549,
+              "Q1": 0.003741336174043285,
+              "n1": 0.0007354189401659131
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1692.81,
+            "dbic": 15.05,
+            "rss_w": 0.0032569685235258952,
+            "rwp_w": 0.638,
+            "rwp": 0.09,
+            "params": {
+              "Rs": 9.979727923860052,
+              "R1": 197.90407705859863,
+              "Q1": 0.00018179934350363782,
+              "n1": 0.8515686403775523,
+              "R2": 2.088261402923171,
+              "Q2": 0.010744264104330622,
+              "n2": 0.793917765331052
+            },
+            "rel_se": {
+              "Rs": 0.0010935177651085174,
+              "R1": 0.12273295695707019,
+              "Q1": 0.1338782621899637,
+              "n1": 0.010869827674052522,
+              "R2": 11.564123864503319,
+              "Q2": 8.0383154424085,
+              "n2": 0.10846519365041878
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：R2 贴下界（该弧退化成短路，参数不被数据需要）/R2 标准误 ±1156%（该电阻不可辨识）/多弧 τ 间距 0.38 dec 重合退化",
+            "hard": [
+              "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+              "R2 标准误 ±1156%（该电阻不可辨识）",
+              "多弧 τ 间距 0.38 dec 重合退化"
+            ],
+            "warn": [
+              "95% CI 越界：R2/Q2（区间不可靠）",
+              "参数强相关（R1↔R2 ρ=0.9999）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -777.98,
+            "dbic": 929.88,
+            "rss_w": 1.1248446686095026,
+            "rwp_w": 11.858,
+            "rwp": 10.234,
+            "params": {
+              "Rs": 10.571880258043768,
+              "R1": 179.61262461801877,
+              "C1": 7.954560462745547e-05
+            },
+            "rel_se": {
+              "Rs": 0.014139152133447647,
+              "R1": 0.017321634639084024,
+              "C1": 0.022347462294316535
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.12622074140422035,
+        "rwp_noise_floor_percent": 0.7257,
+        "rwp_expected_fit_percent": 0.1623,
+        "rwp_max_percent": 0.5,
+        "rss_fit": 0.0032606168427598975,
+        "rss_at_truth": 0.003388442248999109,
+        "bic": -1707.8613369255982,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.00043327605286762604,
+            "tau_rel": 0.0006007161005149031,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0006210056887258064,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0010980752784839549,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T2-a",
+        "obs_source_case": "T2-a",
+        "sha1_before_fit": "1db359403cf78dadf472d573207cf66a26095685",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 2.647887945175171
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T2-b",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3005,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K1-RC",
+          "V-K2-ZARC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T2-b"
+      },
+      "truth": {
+        "model": "V-K1-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 150.0,
+          "Q1": 0.00010565954616407423,
+          "n1": 0.9
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 150.0,
+            "C": null,
+            "tau": 0.01,
+            "f_peak": 15.915494309189533,
+            "Q": 0.00010565954616407423,
+            "n": 0.9,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "a3eed90dceb2bce1e58b0cbcd0b944aeed4bdcb4",
+        "noise_draw_sha1": "4cbdae4daffa67234085305e05fe6edfef08bfe6",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1745.31,
+            "dbic": 0.0,
+            "rss_w": 0.0025802015233892424,
+            "rwp_w": 0.568,
+            "rwp": 0.107,
+            "params": {
+              "Rs": 9.996982217479681,
+              "R1": 150.00489911007745,
+              "Q1": 0.00010571241441688038,
+              "n1": 0.8999885190211577
+            },
+            "rel_se": {
+              "Rs": 0.000776175300690874,
+              "R1": 0.0008896589090857999,
+              "Q1": 0.003871839837635863,
+              "n1": 0.0006756679163289133
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1730.23,
+            "dbic": 15.08,
+            "rss_w": 0.0025778466992968994,
+            "rwp_w": 0.568,
+            "rwp": 0.107,
+            "params": {
+              "Rs": 9.995290692645174,
+              "R1": 66.33641788844061,
+              "Q1": 0.00021812245742705252,
+              "n1": 0.9159699004482664,
+              "R2": 83.68138692630092,
+              "Q2": 0.00020373199816282845,
+              "n2": 0.8873657604654774
+            },
+            "rel_se": {
+              "Rs": 0.0011069673160054433,
+              "R1": 106.84542666852751,
+              "Q1": 98.08594760370262,
+              "n1": 1.672012162270024,
+              "R2": 84.69838944916786,
+              "Q2": 91.65196043599504,
+              "n2": 1.3631816747713394
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：R1 标准误 ±10685%（该电阻不可辨识）/R2 标准误 ±8470%（该电阻不可辨识）/多弧 τ 间距 0.02 dec 重合退化",
+            "hard": [
+              "R1 标准误 ±10685%（该电阻不可辨识）",
+              "R2 标准误 ±8470%（该电阻不可辨识）",
+              "多弧 τ 间距 0.02 dec 重合退化"
+            ],
+            "warn": [
+              "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+              "参数强相关（R2↔R1 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -929.95,
+            "dbic": 815.36,
+            "rss_w": 0.43510916936965094,
+            "rwp_w": 7.375,
+            "rwp": 6.093,
+            "params": {
+              "Rs": 10.38100853779918,
+              "R1": 141.81513492199775,
+              "C1": 5.8331171348265344e-05
+            },
+            "rel_se": {
+              "Rs": 0.009026178118217463,
+              "R1": 0.010293999111637435,
+              "C1": 0.014509721201628325
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.02750247195207789,
+        "rwp_noise_floor_percent": 0.602,
+        "rwp_expected_fit_percent": 0.1346,
+        "rwp_max_percent": 0.5,
+        "rss_fit": 0.0025802015233892424,
+        "rss_at_truth": 0.002586256724981111,
+        "bic": -1745.3091588977945,
+        "param_error": {
+          "arc1": {
+            "R_rel": 3.266073384963875e-05,
+            "tau_rel": 0.0005335128320346078,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 1.1480978842293155e-05,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0008896589090857999,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T2-b",
+        "obs_source_case": "T2-b",
+        "sha1_before_fit": "a3eed90dceb2bce1e58b0cbcd0b944aeed4bdcb4",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 3.2236995697021484
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T2-c",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3006,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K1-RC",
+          "V-K2-ZARC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T2-c"
+      },
+      "truth": {
+        "model": "V-K1-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 300.0,
+          "Q1": 0.0003524570878135214,
+          "n1": 0.75
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 300.0,
+            "C": null,
+            "tau": 0.05,
+            "f_peak": 3.183098861837907,
+            "Q": 0.0003524570878135214,
+            "n": 0.75,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "61c0a4cb890b62bbebf30c306d8eff9c596923f6",
+        "noise_draw_sha1": "1ea81cca52f7885ab53457f5a1f91e17e70c8a53",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1563.3,
+            "dbic": 0.0,
+            "rss_w": 0.008047868373432283,
+            "rwp_w": 1.003,
+            "rwp": 0.109,
+            "params": {
+              "Rs": 10.015423601546605,
+              "R1": 299.98555903981395,
+              "Q1": 0.00035214559455183425,
+              "n1": 0.7500818922786486
+            },
+            "rel_se": {
+              "Rs": 0.0014558916952151855,
+              "R1": 0.0021107364103100435,
+              "Q1": 0.004919323723921981,
+              "n1": 0.0011534639285040516
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1548.15,
+            "dbic": 15.15,
+            "rss_w": 0.008044233448132099,
+            "rwp_w": 1.003,
+            "rwp": 0.11,
+            "params": {
+              "Rs": 10.017751927781749,
+              "R1": 3.010662512855005,
+              "Q1": 0.018580494685924064,
+              "n1": 0.725912148824402,
+              "R2": 296.8969321287197,
+              "Q2": 0.00035673999848170456,
+              "n2": 0.7514022791153477
+            },
+            "rel_se": {
+              "Rs": 0.0017907957814304145,
+              "R1": 30.898358187378978,
+              "Q1": 20.9654013263663,
+              "n1": 0.38079204482623963,
+              "R2": 0.3163852103804957,
+              "Q2": 0.38734521035074587,
+              "n2": 0.02573135484418666
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：R1 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±3090%（该电阻不可辨识）/多弧 τ 间距 0.43 dec 重合退化",
+            "hard": [
+              "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+              "R1 标准误 ±3090%（该电阻不可辨识）",
+              "多弧 τ 间距 0.43 dec 重合退化"
+            ],
+            "warn": [
+              "R2 标准误 ±32%",
+              "95% CI 越界：R1/Q1/n1（区间不可靠）",
+              "参数强相关（R2↔R1 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -598.14,
+            "dbic": 965.16,
+            "rss_w": 3.4612506999284163,
+            "rwp_w": 20.8,
+            "rwp": 19.648,
+            "params": {
+              "Rs": 11.125029151017626,
+              "R1": 229.99113434783087,
+              "C1": 0.00010382673627686453
+            },
+            "rel_se": {
+              "Rs": 0.024402414949069143,
+              "R1": 0.03241894189815674,
+              "C1": 0.03851184583670089
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.09826299006954002,
+        "rwp_noise_floor_percent": 0.8843,
+        "rwp_expected_fit_percent": 0.1977,
+        "rwp_max_percent": 0.5932,
+        "rss_fit": 0.008047868373432283,
+        "rss_at_truth": 0.00812479624773848,
+        "bic": -1563.3027985282092,
+        "param_error": {
+          "arc1": {
+            "R_rel": 4.813653395350078e-05,
+            "tau_rel": 0.0009154507509150089,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 8.189227864863202e-05,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0021107364103100435,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T2-c",
+        "obs_source_case": "T2-c",
+        "sha1_before_fit": "61c0a4cb890b62bbebf30c306d8eff9c596923f6",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 5.947344064712524
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T2-d",
+      "input": {
+        "freq": {
+          "grid": "mid",
+          "f_min": 0.1,
+          "f_max": 100000.0,
+          "n_points": 80
+        },
+        "snr_db": 60,
+        "seed": 3007,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K1-RC",
+          "V-K2-ZARC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T2-d"
+      },
+      "truth": {
+        "model": "V-K1-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "Q1": 0.00011693884504284611,
+          "n1": 0.96
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 200.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.00011693884504284611,
+            "n": 0.96,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": null
+      },
+      "spectrum": {
+        "obs_sha1": "acdb61bfec4bd81cf062998ee24b6dbf1b4ce54e",
+        "noise_draw_sha1": "8e510e6a7d9b08aade84d0c9887f4f2f1d43bb02",
+        "n_points": 80
+      },
+      "fit": {
+        "chosen": "V-K1-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K1-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K1-ZARC",
+          "V-K1-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1660.53,
+            "dbic": 0.0,
+            "rss_w": 0.004383099406116855,
+            "rwp_w": 0.74,
+            "rwp": 0.096,
+            "params": {
+              "Rs": 9.977482666881672,
+              "R1": 200.0105770273135,
+              "Q1": 0.00011701221181669347,
+              "n1": 0.9597174587232533
+            },
+            "rel_se": {
+              "Rs": 0.0009271868378626167,
+              "R1": 0.0011908457842789756,
+              "Q1": 0.004187167078861455,
+              "n1": 0.0007555539798604529
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1645.89,
+            "dbic": 14.64,
+            "rss_w": 0.004367140132620918,
+            "rwp_w": 0.739,
+            "rwp": 0.106,
+            "params": {
+              "Rs": 9.980142762854117,
+              "R1": 2.098466324085799,
+              "Q1": 0.00539895072112835,
+              "n1": 0.9204763812529312,
+              "R2": 197.80621842464694,
+              "Q2": 0.00011788091762789126,
+              "n2": 0.9626476877341518
+            },
+            "rel_se": {
+              "Rs": 0.0010519897486948458,
+              "R1": 5.689960501911301,
+              "Q1": 3.2252030677294927,
+              "n1": 0.1209105426396266,
+              "R2": 0.06112866291912381,
+              "Q2": 0.06517115898754665,
+              "n2": 0.007560350310702449
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：R1 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±569%（该电阻不可辨识）/多弧 τ 间距 0.42 dec 重合退化",
+            "hard": [
+              "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+              "R1 标准误 ±569%（该电阻不可辨识）",
+              "多弧 τ 间距 0.42 dec 重合退化"
+            ],
+            "warn": [
+              "95% CI 越界：R1/Q1/n1（区间不可靠）",
+              "参数强相关（R2↔R1 ρ=0.9997）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -1181.72,
+            "dbic": 478.81,
+            "rss_w": 0.09020145389401935,
+            "rwp_w": 3.358,
+            "rwp": 2.849,
+            "params": {
+              "Rs": 10.116880660990372,
+              "R1": 195.395207629035,
+              "C1": 9.415029348100581e-05
+            },
+            "rel_se": {
+              "Rs": 0.003954067583301468,
+              "R1": 0.004954596788945632,
+              "C1": 0.006093007588354796
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.14799539244159965,
+        "rwp_noise_floor_percent": 0.789,
+        "rwp_expected_fit_percent": 0.1764,
+        "rwp_max_percent": 0.5293,
+        "rss_fit": 0.004383099406116855,
+        "rss_at_truth": 0.004559051145773078,
+        "bic": -1660.5269836366974,
+        "param_error": {
+          "arc1": {
+            "R_rel": 5.288513656751093e-05,
+            "tau_rel": 0.00044297662330407966,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.00028254127674665064,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0011908457842789756,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T2-d",
+        "obs_source_case": "T2-d",
+        "sha1_before_fit": "acdb61bfec4bd81cf062998ee24b6dbf1b4ce54e",
+        "same_as_registered": true,
+        "shape": [
+          80
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 1.704313039779663
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T3-a",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3008,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K2-ZARC",
+          "V-K3-ZARC",
+          "V-K1-RC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T3-a"
+      },
+      "truth": {
+        "model": "V-K2-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 100.0,
+          "Q1": 3.723291133272138e-05,
+          "n1": 0.9,
+          "R2": 300.0,
+          "Q2": 0.0009198197743074765,
+          "n2": 0.8
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 100.0,
+            "C": null,
+            "tau": 0.002,
+            "f_peak": 79.57747154594766,
+            "Q": 3.723291133272138e-05,
+            "n": 0.9,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 300.0,
+            "C": null,
+            "tau": 0.2,
+            "f_peak": 0.7957747154594768,
+            "Q": 0.0009198197743074765,
+            "n": 0.8,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q2",
+              "n": "n2"
+            }
+          }
+        ],
+        "tau_ratio": 100.0
+      },
+      "spectrum": {
+        "obs_sha1": "74a8355c0f8d15ea3863867f9cbcb90ace0bcdab",
+        "noise_draw_sha1": "67167d9934e27163ddd977b50ca865a2e5a778bf",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.6%（打平线需 3.4%），更高的 K 不可能追回 BIC 惩罚",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2271.54,
+            "dbic": 0.0,
+            "rss_w": 0.015859912138628057,
+            "rwp_w": 1.15,
+            "rwp": 0.102,
+            "params": {
+              "Rs": 9.996220419905855,
+              "R1": 299.79244421017216,
+              "Q1": 0.0009200401067031271,
+              "n1": 0.8005098440257638,
+              "R2": 100.14924974457371,
+              "Q2": 3.755762880410243e-05,
+              "n2": 0.8985158950688931
+            },
+            "rel_se": {
+              "Rs": 0.0013716666511568534,
+              "R1": 0.0043304583957285425,
+              "Q1": 0.0073920690427948235,
+              "n1": 0.004989679611820352,
+              "R2": 0.006497662266445992,
+              "Q2": 0.01332491409675074,
+              "n2": 0.002071231127506453
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K3-ZARC",
+            "bic": -2255.71,
+            "dbic": 15.83,
+            "rss_w": 0.01581935671874274,
+            "rwp_w": 1.148,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.991490407824735,
+              "R1": 299.952890536117,
+              "Q1": 0.0009198604877435432,
+              "n1": 0.7999773050228133,
+              "R2": 8.419339922327781,
+              "Q2": 0.00022549009274797609,
+              "n2": 0.9999999977378912,
+              "R3": 91.62132504795467,
+              "Q3": 4.3426576359150416e-05,
+              "n3": 0.8899379337153984
+            },
+            "rel_se": {
+              "Rs": 0.001732176405563271,
+              "R1": 0.006010142529833515,
+              "Q1": 0.008094680585536545,
+              "n1": 0.006161558394772343,
+              "R2": 22.20160301519353,
+              "Q2": 13.66027625780989,
+              "n2": 1.2543633139776424,
+              "R3": 2.0443602991090564,
+              "Q3": 2.753649358673536,
+              "n3": 0.12165866803685366
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界/R2 标准误 ±2220%（该电阻不可辨识）/R3 标准误 ±204%（该电阻不可辨识）",
+            "hard": [
+              "CPE 指数贴界",
+              "R2 标准误 ±2220%（该电阻不可辨识）",
+              "R3 标准误 ±204%（该电阻不可辨识）"
+            ],
+            "warn": [
+              "95% CI 越界：R2/Q2/n2/R3（区间不可靠）",
+              "参数强相关（R3↔R2 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -971.84,
+            "dbic": 1299.7,
+            "rss_w": 3.8188527118474256,
+            "rwp_w": 17.839,
+            "rwp": 10.492,
+            "params": {
+              "Rs": 8.691167967070548,
+              "R1": 389.16174843055506,
+              "Q1": 0.0005207475408686338,
+              "n1": 0.5759230411114854
+            },
+            "rel_se": {
+              "Rs": 0.02737385755459183,
+              "R1": 0.030299800364977612,
+              "Q1": 0.06958313678078672,
+              "n1": 0.018395939107122814
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -12.2%"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -655.55,
+            "dbic": 1615.98,
+            "rss_w": 14.594620894920338,
+            "rwp_w": 34.874,
+            "rwp": 52.451,
+            "params": {
+              "Rs": 10.49084562959809,
+              "R1": 167.83379440517064,
+              "C1": 2.0400495118772276e-05
+            },
+            "rel_se": {
+              "Rs": 0.03644307834486,
+              "R1": 0.04135636313422906,
+              "C1": 0.0618669250908843
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.09636330796733716,
+        "rwp_noise_floor_percent": 1.2053,
+        "rwp_expected_fit_percent": 0.2911,
+        "rwp_max_percent": 0.8733,
+        "rss_fit": 0.015859912138628057,
+        "rss_at_truth": 0.015970926403642387,
+        "bic": -2271.539413762649,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.0014924974457370865,
+            "tau_rel": 0.0010597436457136702,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0014841049311069554,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          },
+          "arc2": {
+            "R_rel": 0.000691852632759454,
+            "tau_rel": 0.0004597879696022211,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.000509844025763706,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.006497662266445992,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）；BIC 前瞻：K3 档最好 rms 只比 K2 好 1.6%（打平线需 3.4%），更高的 K 不可能追回 BIC 惩罚",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": 1.999739640365023,
+            "tau_ids": [
+              1,
+              2
+            ],
+            "applicability": "applicable",
+            "handling": "gate_checked",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "_tau_list 按索引配 R{i}/Q{i}/n{i}；混合拓扑可能是跨弧伪 τ，记录原样，不在执行器内修正。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T3-a",
+        "obs_source_case": "T3-a",
+        "sha1_before_fit": "74a8355c0f8d15ea3863867f9cbcb90ace0bcdab",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 2.7577364444732666
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T3-b",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3009,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K2-ZARC",
+          "V-K3-ZARC",
+          "V-K1-RC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T3-b"
+      },
+      "truth": {
+        "model": "V-K2-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "Q1": 4.7213218618215555e-05,
+          "n1": 0.88,
+          "R2": 200.0,
+          "Q2": 0.0027739236801696127,
+          "n2": 0.85
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 200.0,
+            "C": null,
+            "tau": 0.005,
+            "f_peak": 31.830988618379067,
+            "Q": 4.7213218618215555e-05,
+            "n": 0.88,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 200.0,
+            "C": null,
+            "tau": 0.5,
+            "f_peak": 0.3183098861837907,
+            "Q": 0.0027739236801696127,
+            "n": 0.85,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q2",
+              "n": "n2"
+            }
+          }
+        ],
+        "tau_ratio": 100.0
+      },
+      "spectrum": {
+        "obs_sha1": "e81c6e6fb83ee410af50a4fd7de9bb93f07858ea",
+        "noise_draw_sha1": "e66ece3bd2fea13b1c6e75587ed5af656415b295",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2274.56,
+            "dbic": 0.0,
+            "rss_w": 0.015661797527211037,
+            "rwp_w": 1.142,
+            "rwp": 0.099,
+            "params": {
+              "Rs": 9.98026913756528,
+              "R1": 199.52207531442787,
+              "Q1": 4.685379950245203e-05,
+              "n1": 0.8813259937454649,
+              "R2": 200.63750199338335,
+              "Q2": 0.0027623256630430744,
+              "n2": 0.8477222222165892
+            },
+            "rel_se": {
+              "Rs": 0.0013294867095839742,
+              "R1": 0.004202419247612464,
+              "Q1": 0.0086710029902465,
+              "n1": 0.0014093195736681041,
+              "R2": 0.00787670410978753,
+              "Q2": 0.010960330511550358,
+              "n2": 0.008405306967952813
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K3-ZARC",
+            "bic": -2261.2,
+            "dbic": 13.35,
+            "rss_w": 0.015461442648514154,
+            "rwp_w": 1.135,
+            "rwp": 0.106,
+            "params": {
+              "Rs": 9.990810333646587,
+              "R1": 4.0730954705028255,
+              "Q1": 0.0007874711029052584,
+              "n1": 0.869552595305465,
+              "R2": 194.82152147208947,
+              "Q2": 4.693045595022861e-05,
+              "n2": 0.8887298045533856,
+              "R3": 201.35677102383042,
+              "Q3": 0.002747883189266897,
+              "n3": 0.8459977599382054
+            },
+            "rel_se": {
+              "Rs": 0.0014708288581558404,
+              "R1": 4.24480709775291,
+              "Q1": 1.527830213829701,
+              "n1": 0.20870550154883963,
+              "R2": 0.09699726876430834,
+              "Q2": 0.05938091691073273,
+              "n2": 0.020870645362815143,
+              "R3": 0.013218560488047782,
+              "Q3": 0.018751916009835723,
+              "n3": 0.010910750733934249
+            },
+            "frac_best": 0.5,
+            "verdict": "剔除：R1 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±424%（该电阻不可辨识）",
+            "hard": [
+              "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+              "R1 标准误 ±424%（该电阻不可辨识）"
+            ],
+            "warn": [
+              "95% CI 越界：R1/Q1/n1（区间不可靠）",
+              "参数强相关（R2↔R1 ρ=0.9980）",
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1037.44,
+            "dbic": 1237.12,
+            "rss_w": 2.9056059175036713,
+            "rwp_w": 15.561,
+            "rwp": 22.796,
+            "params": {
+              "Rs": 9.560724657161819,
+              "R1": 295.739765522358,
+              "Q1": 0.00010833825149565253,
+              "n1": 0.7702617033694471
+            },
+            "rel_se": {
+              "Rs": 0.019194344803196338,
+              "R1": 0.01985063355781426,
+              "Q1": 0.08109218671536958,
+              "n1": 0.014880146031551151
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -872.25,
+            "dbic": 1402.3,
+            "rss_w": 5.916525624929439,
+            "rwp_w": 22.205,
+            "rwp": 32.763,
+            "params": {
+              "Rs": 10.429829926930035,
+              "R1": 242.65433580295965,
+              "C1": 2.197887905934479e-05
+            },
+            "rel_se": {
+              "Rs": 0.023021333385015205,
+              "R1": 0.02425523573737866,
+              "C1": 0.03623444901218837
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.18022531528948893,
+        "rwp_noise_floor_percent": 1.229,
+        "rwp_expected_fit_percent": 0.2968,
+        "rwp_max_percent": 0.8905,
+        "rss_fit": 0.01566179752721104,
+        "rss_at_truth": 0.01605371232927203,
+        "bic": -2274.5562636305517,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.0023896234278606696,
+            "tau_rel": 0.0034080711134273564,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0013259937454649373,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          },
+          "arc2": {
+            "R_rel": 0.003187509966916764,
+            "tau_rel": 0.003046170058420672,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0022777777834107615,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.00787670410978753,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": 2.000157680486856,
+            "tau_ids": [
+              1,
+              2
+            ],
+            "applicability": "applicable",
+            "handling": "gate_checked",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "_tau_list 按索引配 R{i}/Q{i}/n{i}；混合拓扑可能是跨弧伪 τ，记录原样，不在执行器内修正。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T3-b",
+        "obs_source_case": "T3-b",
+        "sha1_before_fit": "e81c6e6fb83ee410af50a4fd7de9bb93f07858ea",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 2.903514862060547
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T3-c",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3010,
+        "pool": [
+          "V-K1-ZARC",
+          "V-K2-ZARC",
+          "V-K3-ZARC",
+          "V-K1-RC",
+          "V-K2-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T3-c"
+      },
+      "truth": {
+        "model": "V-K2-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 80.0,
+          "Q1": 2.1722510359367187e-05,
+          "n1": 0.92,
+          "R2": 400.0,
+          "Q2": 0.0004148967268593901,
+          "n2": 0.78
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 80.0,
+            "C": null,
+            "tau": 0.001,
+            "f_peak": 159.15494309189532,
+            "Q": 2.1722510359367187e-05,
+            "n": 0.92,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 400.0,
+            "C": null,
+            "tau": 0.1,
+            "f_peak": 1.5915494309189535,
+            "Q": 0.0004148967268593901,
+            "n": 0.78,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q2",
+              "n": "n2"
+            }
+          }
+        ],
+        "tau_ratio": 100.0
+      },
+      "spectrum": {
+        "obs_sha1": "a7f3e75b69a35248fad75a67e92af95facdb1b7a",
+        "noise_draw_sha1": "2c6ab1534db64a40f574d8e7702b56fd3517f7e3",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-ZARC",
+        "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）；BIC 前瞻：K3 档最好 rms 只比 K2 好 -2.8%（打平线需 3.4%），更高的 K 不可能追回 BIC 惩罚",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2168.16,
+            "dbic": 0.0,
+            "rss_w": 0.024398724856581955,
+            "rwp_w": 1.426,
+            "rwp": 0.113,
+            "params": {
+              "Rs": 9.934196389046951,
+              "R1": 80.6868099226455,
+              "Q1": 2.2645601467015073e-05,
+              "n1": 0.9143102641744225,
+              "R2": 399.2757161484619,
+              "Q2": 0.0004153268619355298,
+              "n2": 0.7812573565080851
+            },
+            "rel_se": {
+              "Rs": 0.0017779342121496706,
+              "R1": 0.010458189750036014,
+              "Q1": 0.021346770639572393,
+              "n1": 0.0031445956125633707,
+              "R2": 0.004273123217629536,
+              "Q2": 0.009617185796633034,
+              "n2": 0.005197825986270836
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K3-ZARC",
+            "bic": -2152.51,
+            "dbic": 15.65,
+            "rss_w": 0.024318325444850946,
+            "rwp_w": 1.424,
+            "rwp": 0.117,
+            "params": {
+              "Rs": 9.920433960223308,
+              "R1": 79.68060936768956,
+              "Q1": 2.2185448520248074e-05,
+              "n1": 0.9183219583189097,
+              "R2": 368.2796257804385,
+              "Q2": 0.0004369027256177087,
+              "n2": 0.7915359401881339,
+              "R3": 32.73963564002201,
+              "Q3": 0.007638318562979742,
+              "n3": 0.6280252241291706
+            },
+            "rel_se": {
+              "Rs": 0.00275952038752096,
+              "R1": 0.036973708878944654,
+              "Q1": 0.04037586538706001,
+              "n1": 0.008635631204884624,
+              "R2": 0.785478267564288,
+              "Q2": 0.6052080475000444,
+              "n2": 0.09320234318666672,
+              "R3": 8.919720615224541,
+              "Q3": 10.800801056961058,
+              "n3": 0.9199781937165679
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：R2 标准误 ±79%（该电阻不可辨识）/R3 标准误 ±892%（该电阻不可辨识）",
+            "hard": [
+              "R2 标准误 ±79%（该电阻不可辨识）",
+              "R3 标准误 ±892%（该电阻不可辨识）"
+            ],
+            "warn": [
+              "95% CI 越界：R2/Q2/R3/Q3（区间不可靠）",
+              "参数强相关（R2↔R3 ρ=1.0000）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1030.01,
+            "dbic": 1138.16,
+            "rss_w": 2.9969546295645015,
+            "rwp_w": 15.803,
+            "rwp": 6.704,
+            "params": {
+              "Rs": 8.60465064718212,
+              "R1": 492.639863339577,
+              "Q1": 0.00038913481631372817,
+              "n1": 0.5791942853760104
+            },
+            "rel_se": {
+              "Rs": 0.025238483858953314,
+              "R1": 0.025483784056635893,
+              "Q1": 0.059283263099060325,
+              "n1": 0.015183234123083107
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -12.6%"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -577.83,
+            "dbic": 1590.34,
+            "rss_w": 20.176537361125863,
+            "rwp_w": 41.005,
+            "rwp": 56.541,
+            "params": {
+              "Rs": 10.547556367187921,
+              "R1": 187.7184638955283,
+              "C1": 1.5698787881513518e-05
+            },
+            "rel_se": {
+              "Rs": 0.043995263510532,
+              "R1": 0.05009645994791435,
+              "C1": 0.07300923698334011
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.3618366295076383,
+        "rwp_noise_floor_percent": 1.4489,
+        "rwp_expected_fit_percent": 0.3499,
+        "rwp_max_percent": 1.0498,
+        "rss_fit": 0.02439872485658195,
+        "rss_at_truth": 0.025980606856801088,
+        "bic": -2168.162727064619,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.008585124033068681,
+            "tau_rel": 0.011950563620070692,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.005689735825577524,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          },
+          "arc2": {
+            "R_rel": 0.0018107096288451886,
+            "tau_rel": 0.0027159894441955434,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0012573565080851168,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.010458189750036014,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；C4 剪枝跳过 K2（无扩散）；BIC 前瞻：K3 档最好 rms 只比 K2 好 -2.8%（打平线需 3.4%），更高的 K 不可能追回 BIC 惩罚",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": 1.9960186436919891,
+            "tau_ids": [
+              1,
+              2
+            ],
+            "applicability": "applicable",
+            "handling": "gate_checked",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "_tau_list 按索引配 R{i}/Q{i}/n{i}；混合拓扑可能是跨弧伪 τ，记录原样，不在执行器内修正。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T3-c",
+        "obs_source_case": "T3-c",
+        "sha1_before_fit": "a7f3e75b69a35248fad75a67e92af95facdb1b7a",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 2.623058319091797
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T4-a",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3111,
+        "pool": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K2-ZARC",
+          "V-K2-RC",
+          "V-K1-RC",
+          "V-K1-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T4-a"
+      },
+      "truth": {
+        "model": "V-K2-RC-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 60.0,
+          "C1": 2e-06,
+          "R2": 250.0,
+          "Q1": 0.00014385848675165273,
+          "n1": 0.85
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 60.0,
+            "C": 2e-06,
+            "tau": 0.00011999999999999999,
+            "f_peak": 1326.2911924324612,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 250.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.00014385848675165273,
+            "n": 0.85,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": 166.6667
+      },
+      "spectrum": {
+        "obs_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "noise_draw_sha1": "329bcd0bf87dfa1d5a310faff8a59638a323aad5",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC-ZARC",
+        "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -2355.96,
+            "dbic": 0.0,
+            "rss_w": 0.011414592959207265,
+            "rwp_w": 0.975,
+            "rwp": 0.104,
+            "params": {
+              "Rs": 10.021005435901387,
+              "R1": 59.94208615928088,
+              "C1": 1.9996049167229493e-06,
+              "R2": 250.08941561007543,
+              "Q1": 0.00014406373106954542,
+              "n1": 0.8495271532927114
+            },
+            "rel_se": {
+              "Rs": 0.001287184370166373,
+              "R1": 0.0028157361404891833,
+              "C1": 0.002518403269413808,
+              "R2": 0.0018420500535865126,
+              "Q1": 0.009434957394641844,
+              "n1": 0.0024866848523964276
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -2355.96,
+            "dbic": 0.0,
+            "rss_w": 0.011414592959207269,
+            "rwp_w": 0.975,
+            "rwp": 0.104,
+            "params": {
+              "Rs": 10.021005436086595,
+              "R1": 250.08941560286286,
+              "Q1": 0.00014406373102434557,
+              "n1": 0.8495271533694275,
+              "R2": 59.942086162824566,
+              "C1": 1.999604916936985e-06
+            },
+            "rel_se": {
+              "Rs": 0.0012871843701283748,
+              "R1": 0.0018420500535135454,
+              "Q1": 0.009434957394574848,
+              "n1": 0.0024866848521651907,
+              "R2": 0.0028157361401885688,
+              "C1": 0.0025184032693696488
+            },
+            "frac_best": 1.0,
+            "verdict": "与最优难以区分",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2350.79,
+            "dbic": 5.16,
+            "rss_w": 0.011399452075799585,
+            "rwp_w": 0.975,
+            "rwp": 0.102,
+            "params": {
+              "Rs": 10.018138114738797,
+              "R1": 60.01544276602581,
+              "Q1": 2.017938992769833e-06,
+              "n1": 0.9990617652307495,
+              "R2": 249.99016895359435,
+              "Q2": 0.0001438638471929425,
+              "n2": 0.850018532783178
+            },
+            "rel_se": {
+              "Rs": 0.0013886836509776244,
+              "R1": 0.0035721355609327943,
+              "Q1": 0.0165934655728633,
+              "n1": 0.0016873117387444375,
+              "R2": 0.0019779255313844557,
+              "Q2": 0.009773282304624101,
+              "n2": 0.002697198288489022
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界/Q 贴界（对数空间）",
+            "hard": [
+              "CPE 指数贴界",
+              "Q 贴界（对数空间）"
+            ],
+            "warn": [
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC",
+            "bic": -1611.94,
+            "dbic": 744.02,
+            "rss_w": 0.2592557395591485,
+            "rwp_w": 4.648,
+            "rwp": 4.762,
+            "params": {
+              "Rs": 10.082382829220814,
+              "R1": 66.96355536426867,
+              "C1": 1.949053230294872e-06,
+              "R2": 231.51887640369984,
+              "C2": 7.719446130567094e-05
+            },
+            "rel_se": {
+              "Rs": 0.006038520578755275,
+              "R1": 0.008586082033517397,
+              "C1": 0.010745618226397722,
+              "R2": 0.0070052611366344195,
+              "C2": 0.015632182969559788
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -913.07,
+            "dbic": 1442.89,
+            "rss_w": 4.878538063195942,
+            "rwp_w": 20.163,
+            "rwp": 9.286,
+            "params": {
+              "Rs": 7.685864977783594,
+              "R1": 331.06741517822627,
+              "Q1": 0.0003157871786501333,
+              "n1": 0.5193180868476356
+            },
+            "rel_se": {
+              "Rs": 0.04736772628158224,
+              "R1": 0.029522246204554105,
+              "Q1": 0.09625015761139676,
+              "n1": 0.023562367585454852
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -16.0%"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -540.86,
+            "dbic": 1815.09,
+            "rss_w": 23.536079896729085,
+            "rwp_w": 44.287,
+            "rwp": 21.192,
+            "params": {
+              "Rs": 11.237557849822187,
+              "R1": 259.09507446839945,
+              "C1": 2.9527808943697642e-05
+            },
+            "rel_se": {
+              "Rs": 0.05064624865353611,
+              "R1": 0.049475905032016536,
+              "C1": 0.0895611771125869
+            },
+            "frac_best": 0.4,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 +13.4%",
+              "多起点不一致（最优解占 40%，自定义拓扑初值不适用，建议换起点复核）",
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.11221582635436986,
+        "rwp_noise_floor_percent": 0.9818,
+        "rwp_expected_fit_percent": 0.2195,
+        "rwp_max_percent": 0.6586,
+        "rss_fit": 0.011414592959207263,
+        "rss_at_truth": 0.011565049739402034,
+        "bic": -2355.956545993998,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.0009652306786519442,
+            "tau_rel": 0.0011625816439273763,
+            "C_rel": 0.00019754163852529413,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.00035766244030173763,
+            "tau_rel": 7.827065740210332e-05,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0004728467072885323,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0028157361404891833,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T4-a",
+        "obs_source_case": "T4-a",
+        "sha1_before_fit": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128",
+        "pair_check": {
+          "other_case": "T4-b",
+          "other_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+          "sha1_equal": true,
+          "array_equal": true,
+          "same_object": true
+        }
+      },
+      "timing": {
+        "elapsed_s": 1.2328550815582275
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T4-b",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3111,
+        "pool": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K2-ZARC",
+          "V-K2-RC",
+          "V-K1-RC",
+          "V-K1-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T4-a"
+      },
+      "truth": {
+        "model": "V-K2-ZARC-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 250.0,
+          "Q1": 0.00014385848675165273,
+          "n1": 0.85,
+          "R2": 60.0,
+          "C1": 2e-06
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "ZARC",
+            "R": 250.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.00014385848675165273,
+            "n": 0.85,
+            "param_names": {
+              "R": "R1",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "RC",
+            "R": 60.0,
+            "C": 2e-06,
+            "tau": 0.00011999999999999999,
+            "f_peak": 1326.2911924324612,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R2",
+              "C": "C1"
+            }
+          }
+        ],
+        "tau_ratio": 166.6667
+      },
+      "spectrum": {
+        "obs_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "noise_draw_sha1": "329bcd0bf87dfa1d5a310faff8a59638a323aad5",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC-ZARC",
+        "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -2355.96,
+            "dbic": 0.0,
+            "rss_w": 0.011414592959207265,
+            "rwp_w": 0.975,
+            "rwp": 0.104,
+            "params": {
+              "Rs": 10.021005435901387,
+              "R1": 59.94208615928088,
+              "C1": 1.9996049167229493e-06,
+              "R2": 250.08941561007543,
+              "Q1": 0.00014406373106954542,
+              "n1": 0.8495271532927114
+            },
+            "rel_se": {
+              "Rs": 0.001287184370166373,
+              "R1": 0.0028157361404891833,
+              "C1": 0.002518403269413808,
+              "R2": 0.0018420500535865126,
+              "Q1": 0.009434957394641844,
+              "n1": 0.0024866848523964276
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -2355.96,
+            "dbic": 0.0,
+            "rss_w": 0.011414592959207269,
+            "rwp_w": 0.975,
+            "rwp": 0.104,
+            "params": {
+              "Rs": 10.021005436086595,
+              "R1": 250.08941560286286,
+              "Q1": 0.00014406373102434557,
+              "n1": 0.8495271533694275,
+              "R2": 59.942086162824566,
+              "C1": 1.999604916936985e-06
+            },
+            "rel_se": {
+              "Rs": 0.0012871843701283748,
+              "R1": 0.0018420500535135454,
+              "Q1": 0.009434957394574848,
+              "n1": 0.0024866848521651907,
+              "R2": 0.0028157361401885688,
+              "C1": 0.0025184032693696488
+            },
+            "frac_best": 1.0,
+            "verdict": "与最优难以区分",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2350.79,
+            "dbic": 5.16,
+            "rss_w": 0.011399452075799585,
+            "rwp_w": 0.975,
+            "rwp": 0.102,
+            "params": {
+              "Rs": 10.018138114738797,
+              "R1": 60.01544276602581,
+              "Q1": 2.017938992769833e-06,
+              "n1": 0.9990617652307495,
+              "R2": 249.99016895359435,
+              "Q2": 0.0001438638471929425,
+              "n2": 0.850018532783178
+            },
+            "rel_se": {
+              "Rs": 0.0013886836509776244,
+              "R1": 0.0035721355609327943,
+              "Q1": 0.0165934655728633,
+              "n1": 0.0016873117387444375,
+              "R2": 0.0019779255313844557,
+              "Q2": 0.009773282304624101,
+              "n2": 0.002697198288489022
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界/Q 贴界（对数空间）",
+            "hard": [
+              "CPE 指数贴界",
+              "Q 贴界（对数空间）"
+            ],
+            "warn": [
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC",
+            "bic": -1611.94,
+            "dbic": 744.02,
+            "rss_w": 0.2592557395591485,
+            "rwp_w": 4.648,
+            "rwp": 4.762,
+            "params": {
+              "Rs": 10.082382829220814,
+              "R1": 66.96355536426867,
+              "C1": 1.949053230294872e-06,
+              "R2": 231.51887640369984,
+              "C2": 7.719446130567094e-05
+            },
+            "rel_se": {
+              "Rs": 0.006038520578755275,
+              "R1": 0.008586082033517397,
+              "C1": 0.010745618226397722,
+              "R2": 0.0070052611366344195,
+              "C2": 0.015632182969559788
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -913.07,
+            "dbic": 1442.89,
+            "rss_w": 4.878538063195942,
+            "rwp_w": 20.163,
+            "rwp": 9.286,
+            "params": {
+              "Rs": 7.685864977783594,
+              "R1": 331.06741517822627,
+              "Q1": 0.0003157871786501333,
+              "n1": 0.5193180868476356
+            },
+            "rel_se": {
+              "Rs": 0.04736772628158224,
+              "R1": 0.029522246204554105,
+              "Q1": 0.09625015761139676,
+              "n1": 0.023562367585454852
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -16.0%"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -540.86,
+            "dbic": 1815.09,
+            "rss_w": 23.536079896729085,
+            "rwp_w": 44.287,
+            "rwp": 21.192,
+            "params": {
+              "Rs": 11.237557849822187,
+              "R1": 259.09507446839945,
+              "C1": 2.9527808943697642e-05
+            },
+            "rel_se": {
+              "Rs": 0.05064624865353611,
+              "R1": 0.049475905032016536,
+              "C1": 0.0895611771125869
+            },
+            "frac_best": 0.4,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 +13.4%",
+              "多起点不一致（最优解占 40%，自定义拓扑初值不适用，建议换起点复核）",
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.11221582635436991,
+        "rwp_noise_floor_percent": 0.9818,
+        "rwp_expected_fit_percent": 0.2195,
+        "rwp_max_percent": 0.6586,
+        "rss_fit": 0.011414592959207263,
+        "rss_at_truth": 0.011565049739402032,
+        "bic": -2355.956545993998,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.00035766244030173763,
+            "tau_rel": 7.827065740210332e-05,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0004728467072885323,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          },
+          "arc2": {
+            "R_rel": 0.0009652306786519442,
+            "tau_rel": 0.0011625816439273763,
+            "C_rel": 0.00019754163852529413,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0028157361404891833,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T4-b",
+        "obs_source_case": "T4-a",
+        "sha1_before_fit": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128",
+        "pair_check": {
+          "other_case": "T4-a",
+          "other_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+          "sha1_equal": true,
+          "array_equal": true,
+          "same_object": true
+        }
+      },
+      "timing": {
+        "elapsed_s": 1.1650488376617432
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T4-c",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3013,
+        "pool": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K2-ZARC",
+          "V-K2-RC",
+          "V-K1-RC",
+          "V-K1-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T4-c"
+      },
+      "truth": {
+        "model": "V-K2-RC-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 200.0,
+          "C1": 1e-05,
+          "R2": 30.0,
+          "Q1": 0.0011988207229304394,
+          "n1": 0.85
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 200.0,
+            "C": 1e-05,
+            "tau": 0.002,
+            "f_peak": 79.57747154594766,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 30.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.0011988207229304394,
+            "n": 0.85,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": 10.0
+      },
+      "spectrum": {
+        "obs_sha1": "4542ef3350c445ae3800df8f211f09ec10498db6",
+        "noise_draw_sha1": "ff81f80e6b9a291a97d5ee9c1ffaaaee5ef30b7d",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC-ZARC",
+        "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K1-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -2386.87,
+            "dbic": 0.0,
+            "rss_w": 0.010035262813577011,
+            "rwp_w": 0.914,
+            "rwp": 0.111,
+            "params": {
+              "Rs": 10.002936563141459,
+              "R1": 201.0280847828649,
+              "C1": 9.976075017741736e-06,
+              "R2": 28.88049520523954,
+              "Q1": 0.0012071572564035893,
+              "n1": 0.8710953927746846
+            },
+            "rel_se": {
+              "Rs": 0.0010814378324115852,
+              "R1": 0.004784075723576856,
+              "C1": 0.0038194158117556935,
+              "R2": 0.035483506385679424,
+              "Q1": 0.0863532004367758,
+              "n1": 0.024326753448295095
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -2386.87,
+            "dbic": 0.0,
+            "rss_w": 0.010035262813577025,
+            "rwp_w": 0.914,
+            "rwp": 0.111,
+            "params": {
+              "Rs": 10.002936562595803,
+              "R1": 28.880495437143843,
+              "Q1": 0.001207157235143127,
+              "n1": 0.8710953912577872,
+              "R2": 201.02808454545243,
+              "C1": 9.976075023985504e-06
+            },
+            "rel_se": {
+              "Rs": 0.0010814378344995294,
+              "R1": 0.035483506125007676,
+              "Q1": 0.08635320059426736,
+              "n1": 0.024326752990495863,
+              "R2": 0.004784075746326638,
+              "C1": 0.003819415847421718
+            },
+            "frac_best": 1.0,
+            "verdict": "与最优难以区分",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2381.38,
+            "dbic": 5.48,
+            "rss_w": 0.010035262813577021,
+            "rwp_w": 0.914,
+            "rwp": 0.111,
+            "params": {
+              "Rs": 10.00293656427543,
+              "R1": 201.0280850159084,
+              "Q1": 9.97607500707703e-06,
+              "n1": 0.9999999999999999,
+              "R2": 28.880494951305856,
+              "Q2": 0.0012071572544161125,
+              "n2": 0.8710953987398335
+            },
+            "rel_se": {
+              "Rs": 0.0010840465420008088,
+              "R1": 0.01246481620947221,
+              "Q1": 0.010235794928807222,
+              "n1": 0.002161030908158213,
+              "R2": 0.09159808818772845,
+              "Q2": 0.09994978034523894,
+              "n2": 0.045601382485533005
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "95% CI 越界：n1（区间不可靠）",
+              "参数强相关（R1↔R2 ρ=0.9941）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC",
+            "bic": -2368.43,
+            "dbic": 18.43,
+            "rss_w": 0.011086591794191416,
+            "rwp_w": 0.961,
+            "rwp": 0.39,
+            "params": {
+              "Rs": 10.013979799862486,
+              "R1": 204.3844064289749,
+              "C1": 9.84531201592494e-06,
+              "R2": 24.931533788754166,
+              "C2": 0.0009850587735010794
+            },
+            "rel_se": {
+              "Rs": 0.0010649915642846465,
+              "R1": 0.0030588345705082286,
+              "C1": 0.0016830865581995136,
+              "R2": 0.02581524000636327,
+              "C2": 0.06716756311306425
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -1903.49,
+            "dbic": 483.37,
+            "rss_w": 0.07871497002869546,
+            "rwp_w": 2.561,
+            "rwp": 2.978,
+            "params": {
+              "Rs": 9.955196397929646,
+              "R1": 224.68203790666527,
+              "Q1": 1.1537270757038517e-05,
+              "n1": 0.9792260709648422
+            },
+            "rel_se": {
+              "Rs": 0.002959220793649333,
+              "R1": 0.0026086348506307285,
+              "Q1": 0.017294856097756883,
+              "n1": 0.0022345224467428836
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -1833.86,
+            "dbic": 553.01,
+            "rss_w": 0.10764322772177713,
+            "rwp_w": 2.995,
+            "rwp": 3.641,
+            "params": {
+              "Rs": 10.028318109979717,
+              "R1": 223.1511553473256,
+              "C1": 9.829642343692427e-06
+            },
+            "rel_se": {
+              "Rs": 0.0032971713590562723,
+              "R1": 0.0029371617130207234,
+              "C1": 0.004925619413909499
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.11000757491354439,
+        "rwp_noise_floor_percent": 0.9604,
+        "rwp_expected_fit_percent": 0.2148,
+        "rwp_max_percent": 0.6443,
+        "rss_fit": 0.010035262813577008,
+        "rss_at_truth": 0.010186067343947551,
+        "bic": -2386.8655338339477,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.005140423914324543,
+            "tau_rel": 0.002735627233403041,
+            "C_rel": 0.002392498225826467,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.03731682649201531,
+            "tau_rel": 0.060811762623847604,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.02109539277468464,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.035483506385679424,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T4-c",
+        "obs_source_case": "T4-c",
+        "sha1_before_fit": "4542ef3350c445ae3800df8f211f09ec10498db6",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 1.1122229099273682
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T4-d",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 40,
+        "seed": 3014,
+        "pool": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K2-ZARC",
+          "V-K2-RC",
+          "V-K1-RC",
+          "V-K1-ZARC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T4-d"
+      },
+      "truth": {
+        "model": "V-K2-RC-ZARC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 60.0,
+          "C1": 2e-06,
+          "R2": 250.0,
+          "Q1": 0.00014385848675165273,
+          "n1": 0.85
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 60.0,
+            "C": 2e-06,
+            "tau": 0.00011999999999999999,
+            "f_peak": 1326.2911924324612,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "ZARC",
+            "R": 250.0,
+            "C": null,
+            "tau": 0.02,
+            "f_peak": 7.957747154594767,
+            "Q": 0.00014385848675165273,
+            "n": 0.85,
+            "param_names": {
+              "R": "R2",
+              "Q": "Q1",
+              "n": "n1"
+            }
+          }
+        ],
+        "tau_ratio": 166.6667
+      },
+      "spectrum": {
+        "obs_sha1": "e9349949ece6f48bb434e2c0c34a5c3f207d8503",
+        "noise_draw_sha1": "97b4fd2632a8a740a73fb849428545d7760de918",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC-ZARC",
+        "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC-ZARC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -1304.71,
+            "dbic": 0.0,
+            "rss_w": 0.9114881833622628,
+            "rwp_w": 8.715,
+            "rwp": 0.957,
+            "params": {
+              "Rs": 10.14347797086822,
+              "R1": 60.51198107607511,
+              "C1": 1.9866897145713734e-06,
+              "R2": 248.90841739346166,
+              "Q1": 0.00014303847765366736,
+              "n1": 0.8524569451429579
+            },
+            "rel_se": {
+              "Rs": 0.011807622550418258,
+              "R1": 0.02483921533449441,
+              "C1": 0.02212349049414788,
+              "R2": 0.01648401877542015,
+              "Q1": 0.08458868651519026,
+              "n1": 0.022229847518138023
+            },
+            "frac_best": 0.9,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -1304.71,
+            "dbic": 0.0,
+            "rss_w": 0.9114881833622629,
+            "rwp_w": 8.715,
+            "rwp": 0.957,
+            "params": {
+              "Rs": 10.143477971946778,
+              "R1": 248.90841719788816,
+              "Q1": 0.00014303847674018748,
+              "n1": 0.8524569466907679,
+              "R2": 60.51198114322444,
+              "C1": 1.986689713887738e-06
+            },
+            "rel_se": {
+              "Rs": 0.011807622547138482,
+              "R1": 0.01648401876172428,
+              "Q1": 0.08458868653292324,
+              "n1": 0.022229847478606027,
+              "R2": 0.024839215259435398,
+              "C1": 0.022123490457228983
+            },
+            "frac_best": 0.6,
+            "verdict": "与最优难以区分",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1299.23,
+            "dbic": 5.48,
+            "rss_w": 0.9114881833622631,
+            "rwp_w": 8.715,
+            "rwp": 0.957,
+            "params": {
+              "Rs": 10.143477970431361,
+              "R1": 60.511981024988145,
+              "Q1": 1.9866897156051487e-06,
+              "n1": 0.9999999999999999,
+              "R2": 248.9084174987842,
+              "Q2": 0.00014303847813931404,
+              "n2": 0.8524569443330982
+            },
+            "rel_se": {
+              "Rs": 0.012803018873400521,
+              "R1": 0.03156801505896966,
+              "Q1": 0.14688102346362727,
+              "n1": 0.014940167927344683,
+              "R2": 0.017694436145779268,
+              "Q2": 0.08759283198819308,
+              "n2": 0.02409586409855525
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界/Q 贴界（对数空间）",
+            "hard": [
+              "CPE 指数贴界",
+              "Q 贴界（对数空间）"
+            ],
+            "warn": [
+              "95% CI 越界：Q1/n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC",
+            "bic": -1253.65,
+            "dbic": 51.06,
+            "rss_w": 1.1536290314527085,
+            "rwp_w": 9.805,
+            "rwp": 4.798,
+            "params": {
+              "Rs": 10.207371581919606,
+              "R1": 67.35144474811078,
+              "C1": 1.9386621221473462e-06,
+              "R2": 230.82445457171562,
+              "C2": 7.76537217541548e-05
+            },
+            "rel_se": {
+              "Rs": 0.013071738283308265,
+              "R1": 0.018028467265361132,
+              "C1": 0.022367462071115046,
+              "R2": 0.014820960290726883,
+              "C2": 0.03307357116995753
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-ZARC",
+            "bic": -860.23,
+            "dbic": 444.48,
+            "rss_w": 6.079881682112367,
+            "rwp_w": 22.509,
+            "rwp": 9.322,
+            "params": {
+              "Rs": 7.738502594143794,
+              "R1": 329.84043698388535,
+              "Q1": 0.00031102002005832036,
+              "n1": 0.520644989653904
+            },
+            "rel_se": {
+              "Rs": 0.054690633204347826,
+              "R1": 0.03291392321207353,
+              "Q1": 0.10815919359083653,
+              "n1": 0.02647972269320237
+            },
+            "frac_best": 1.0,
+            "verdict": "基本无支持",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -24.9%"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -528.58,
+            "dbic": 776.14,
+            "rss_w": 24.772478741631584,
+            "rwp_w": 45.435,
+            "rwp": 21.362,
+            "params": {
+              "Rs": 11.462752831273928,
+              "R1": 257.904204561624,
+              "C1": 2.922782029346733e-05
+            },
+            "rel_se": {
+              "Rs": 0.05284970959946611,
+              "R1": 0.05079434613730552,
+              "C1": 0.09191002328881903
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.7978888741864377,
+        "rwp_noise_floor_percent": 9.8181,
+        "rwp_expected_fit_percent": 2.1954,
+        "rwp_max_percent": 6.5862,
+        "rss_fit": 0.9114881833622629,
+        "rss_at_truth": 0.9186619082903966,
+        "bic": -1304.7119037967068,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.008533017934585156,
+            "tau_rel": 0.0018210867681334765,
+            "C_rel": 0.006655142714313249,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.004366330426153354,
+            "tau_rel": 0.0005637190123052027,
+            "C_rel": null,
+            "C_applicable": false,
+            "C_reason": "C 不适用: truth=ZARC, fit=ZARC",
+            "n_abs": 0.0024569451429579114,
+            "fit_type": "ZARC",
+            "truth_type": "ZARC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.02483921533449441,
+        "frac_best": 0.9,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；争议谱已做 DE 全局复核",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [
+              1
+            ],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T4-d",
+        "obs_source_case": "T4-d",
+        "sha1_before_fit": "e9349949ece6f48bb434e2c0c34a5c3f207d8503",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 1.5099101066589355
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T5-a",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3015,
+        "pool": [
+          "V-K2-RC",
+          "V-K2-ZARC",
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K1-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T5-a"
+      },
+      "truth": {
+        "model": "V-K2-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 100.0,
+          "C1": 0.0001,
+          "R2": 200.0,
+          "C2": 0.002
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 100.0,
+            "C": 0.0001,
+            "tau": 0.01,
+            "f_peak": 15.915494309189533,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "RC",
+            "R": 200.0,
+            "C": 0.002,
+            "tau": 0.4,
+            "f_peak": 0.3978873577297384,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R2",
+              "C": "C2"
+            }
+          }
+        ],
+        "tau_ratio": 40.0
+      },
+      "spectrum": {
+        "obs_sha1": "36744778d0bcb38fb07a48fe2921fbd55651eb30",
+        "noise_draw_sha1": "5f86f4b4a48e05483fe02b9fca02a29aaf08d848",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC",
+        "reason": "BIC 最优且通过可用门",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC",
+            "bic": -2343.8,
+            "dbic": 0.0,
+            "rss_w": 0.012284863520209658,
+            "rwp_w": 1.012,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.996787081520417,
+              "R1": 99.94079395272796,
+              "C1": 0.00010017128702738985,
+              "R2": 200.0316264140362,
+              "C2": 0.001999842005609231
+            },
+            "rel_se": {
+              "Rs": 0.0009668301327619534,
+              "R1": 0.0023394334316639447,
+              "C1": 0.0020950935352086874,
+              "R2": 0.002469320706576455,
+              "C2": 0.005122034959129732
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -2338.32,
+            "dbic": 5.48,
+            "rss_w": 0.012284863520209695,
+            "rwp_w": 1.012,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.996787081517555,
+              "R1": 200.03162641487523,
+              "Q1": 0.0019998420055988794,
+              "n1": 0.9999999999994954,
+              "R2": 99.94079395198965,
+              "C1": 0.00010017128702672968
+            },
+            "rel_se": {
+              "Rs": 0.0009700683184934015,
+              "R1": 0.003549496059581886,
+              "Q1": 0.005544769153796534,
+              "n1": 0.00351639759384105,
+              "R2": 0.003288632629966036,
+              "C1": 0.0022563482316495047
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "n1 贴上界 1（该支路近乎开路/失效）",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -2338.32,
+            "dbic": 5.48,
+            "rss_w": 0.01228486352020973,
+            "rwp_w": 1.012,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.996787081517555,
+              "R1": 99.94079395199363,
+              "C1": 0.00010017128702674566,
+              "R2": 200.03162641492946,
+              "Q1": 0.0019998420056007646,
+              "n1": 0.999999999999165
+            },
+            "rel_se": {
+              "Rs": 0.0009700683184933786,
+              "R1": 0.003288632629966258,
+              "C1": 0.0022563482316508964,
+              "R2": 0.0035494960595523384,
+              "Q1": 0.005544769153799789,
+              "n1": 0.003516397593863467
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "n1 贴上界 1（该支路近乎开路/失效）",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2332.84,
+            "dbic": 10.96,
+            "rss_w": 0.012284863520209702,
+            "rwp_w": 1.012,
+            "rwp": 0.1,
+            "params": {
+              "Rs": 9.996787081517548,
+              "R1": 99.94079395199348,
+              "Q1": 0.00010017128702674044,
+              "n1": 0.9999999999999999,
+              "R2": 200.03162641491022,
+              "Q2": 0.0019998420056001756,
+              "n2": 0.999999999999279
+            },
+            "rel_se": {
+              "Rs": 0.0010096864869731357,
+              "R1": 0.004126828813704646,
+              "Q1": 0.008121062162495654,
+              "n1": 0.001405547751563265,
+              "R2": 0.0039183460342193865,
+              "Q2": 0.005675091495277155,
+              "n2": 0.003800296278673129
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "95% CI 越界：n1/n2（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -783.57,
+            "dbic": 1560.23,
+            "rss_w": 8.561315888042524,
+            "rwp_w": 26.71,
+            "rwp": 43.67,
+            "params": {
+              "Rs": 10.086588117645308,
+              "R1": 161.07359771246158,
+              "C1": 0.00010950707196805633
+            },
+            "rel_se": {
+              "Rs": 0.02513465110274726,
+              "R1": 0.0338199975467341,
+              "C1": 0.047084806484245754
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.06377810731935155,
+        "rwp_noise_floor_percent": 1.0195,
+        "rwp_expected_fit_percent": 0.2081,
+        "rwp_max_percent": 0.6243,
+        "rss_fit": 0.012284863520209658,
+        "rss_at_truth": 0.012333707530927683,
+        "bic": -2343.8031187941874,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.0005920604727204193,
+            "tau_rel": 0.001119795678393952,
+            "C_rel": 0.0017128702738984777,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.00015813207018098297,
+            "tau_rel": 7.912238280630146e-05,
+            "C_rel": 7.899719538457042e-05,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.002469320706576455,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T5-a",
+        "obs_source_case": "T5-a",
+        "sha1_before_fit": "36744778d0bcb38fb07a48fe2921fbd55651eb30",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 0.8399674892425537
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T5-b",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 60,
+        "seed": 3016,
+        "pool": [
+          "V-K2-RC",
+          "V-K2-ZARC",
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K1-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T5-b"
+      },
+      "truth": {
+        "model": "V-K2-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 80.0,
+          "C1": 5e-05,
+          "R2": 250.0,
+          "C2": 0.001
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 80.0,
+            "C": 5e-05,
+            "tau": 0.004,
+            "f_peak": 39.78873577297383,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "RC",
+            "R": 250.0,
+            "C": 0.001,
+            "tau": 0.25,
+            "f_peak": 0.6366197723675814,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R2",
+              "C": "C2"
+            }
+          }
+        ],
+        "tau_ratio": 62.5
+      },
+      "spectrum": {
+        "obs_sha1": "f185ee032c0136e908c53c7ce824def42e9de838",
+        "noise_draw_sha1": "e18ba70e7aa53bc096d77c296a4d8e86ac37b04b",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC",
+        "reason": "BIC 最优且通过可用门",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC",
+            "bic": -2319.2,
+            "dbic": 0.0,
+            "rss_w": 0.01361117670041588,
+            "rwp_w": 1.065,
+            "rwp": 0.099,
+            "params": {
+              "Rs": 9.978753478903723,
+              "R1": 80.00981481821945,
+              "C1": 4.98812975018639e-05,
+              "R2": 250.0325089174872,
+              "C2": 0.0009992804476701863
+            },
+            "rel_se": {
+              "Rs": 0.0010641350819238738,
+              "R1": 0.0023083727534176277,
+              "C1": 0.002346041792594313,
+              "R2": 0.0020679966086253874,
+              "C2": 0.003977178848599823
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -2313.75,
+            "dbic": 5.45,
+            "rss_w": 0.013609581382812423,
+            "rwp_w": 1.065,
+            "rwp": 0.099,
+            "params": {
+              "Rs": 9.978677319722168,
+              "R1": 79.9827718701958,
+              "C1": 4.988606007467044e-05,
+              "R2": 250.1032771177643,
+              "Q1": 0.0009999171766206848,
+              "n1": 0.9995496299061256
+            },
+            "rel_se": {
+              "Rs": 0.0010673482234878438,
+              "R1": 0.003084367606280461,
+              "C1": 0.0024215274718771516,
+              "R2": 0.002685265125628579,
+              "Q1": 0.005539472983872275,
+              "n1": 0.002718630523178532
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "n1 贴上界 1（该支路近乎开路/失效）",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -2313.75,
+            "dbic": 5.45,
+            "rss_w": 0.013609581382812432,
+            "rwp_w": 1.065,
+            "rwp": 0.099,
+            "params": {
+              "Rs": 9.97867731967452,
+              "R1": 250.1032771403301,
+              "Q1": 0.0009999171767390324,
+              "n1": 0.9995496297598987,
+              "R2": 79.98277185707502,
+              "C1": 4.988606007403811e-05
+            },
+            "rel_se": {
+              "Rs": 0.0010673482234967073,
+              "R1": 0.0026852651257825728,
+              "Q1": 0.005539472984106183,
+              "n1": 0.0027186305236463807,
+              "R2": 0.0030843676071895545,
+              "C1": 0.002421527472202511
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "n1 贴上界 1（该支路近乎开路/失效）",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -2308.58,
+            "dbic": 10.62,
+            "rss_w": 0.013591558337794879,
+            "rwp_w": 1.064,
+            "rwp": 0.098,
+            "params": {
+              "Rs": 9.976901273980696,
+              "R1": 80.07373249311522,
+              "Q1": 5.016135276674743e-05,
+              "n1": 0.9991520996780762,
+              "R2": 249.98477416978292,
+              "Q2": 0.0009999960082007788,
+              "n2": 0.9999999999999999
+            },
+            "rel_se": {
+              "Rs": 0.0011174000604364381,
+              "R1": 0.003802458702715821,
+              "Q1": 0.010369754574667815,
+              "n1": 0.0015600220729595753,
+              "R2": 0.002862927316852401,
+              "Q2": 0.005548835535397343,
+              "n2": 0.002900152728834425
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "95% CI 越界：n1/n2（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -651.68,
+            "dbic": 1667.52,
+            "rss_w": 14.832101638275635,
+            "rwp_w": 35.157,
+            "rwp": 56.474,
+            "params": {
+              "Rs": 10.103183533102015,
+              "R1": 133.85384887594606,
+              "C1": 5.701115016282932e-05
+            },
+            "rel_se": {
+              "Rs": 0.0344360628727812,
+              "R1": 0.04549739883007467,
+              "C1": 0.06495456084474183
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.1498890752815109,
+        "rwp_noise_floor_percent": 1.107,
+        "rwp_expected_fit_percent": 0.226,
+        "rwp_max_percent": 0.6779,
+        "rss_fit": 0.01361117670041588,
+        "rss_at_truth": 0.013881451737212485,
+        "bic": -2319.1975087947567,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.00012268522774316892,
+            "tau_rel": 0.0022516559958392357,
+            "C_rel": 0.0023740499627220033,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.00013003566994882477,
+            "tau_rel": 0.0005896102273341697,
+            "C_rel": 0.0007195523298137666,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.0023083727534176277,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T5-b",
+        "obs_source_case": "T5-b",
+        "sha1_before_fit": "f185ee032c0136e908c53c7ce824def42e9de838",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 0.8811471462249756
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    },
+    {
+      "case_id": "T5-c",
+      "input": {
+        "freq": {
+          "grid": "wide",
+          "f_min": 0.01,
+          "f_max": 1000000.0,
+          "n_points": 120
+        },
+        "snr_db": 40,
+        "seed": 3017,
+        "pool": [
+          "V-K2-RC",
+          "V-K2-ZARC",
+          "V-K2-RC-ZARC",
+          "V-K2-ZARC-RC",
+          "V-K1-RC"
+        ],
+        "auto_L": false,
+        "n_starts": 10,
+        "obs_source_case": "T5-c"
+      },
+      "truth": {
+        "model": "V-K2-RC",
+        "params": {
+          "Rs": 10.0,
+          "R1": 100.0,
+          "C1": 0.0001,
+          "R2": 200.0,
+          "C2": 0.002
+        },
+        "arcs": [
+          {
+            "slot": 1,
+            "type": "RC",
+            "R": 100.0,
+            "C": 0.0001,
+            "tau": 0.01,
+            "f_peak": 15.915494309189533,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R1",
+              "C": "C1"
+            }
+          },
+          {
+            "slot": 2,
+            "type": "RC",
+            "R": 200.0,
+            "C": 0.002,
+            "tau": 0.4,
+            "f_peak": 0.3978873577297384,
+            "Q": null,
+            "n": null,
+            "param_names": {
+              "R": "R2",
+              "C": "C2"
+            }
+          }
+        ],
+        "tau_ratio": 40.0
+      },
+      "spectrum": {
+        "obs_sha1": "dfd0fe0d3e5a912da0fee9fd4f3d69265792ef2a",
+        "noise_draw_sha1": "e807d4561e297bc560139cedf099e9ab758c214e",
+        "n_points": 120
+      },
+      "fit": {
+        "chosen": "V-K2-RC",
+        "reason": "BIC 最优且通过可用门；告警：Rs 偏差 -14.6%；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）",
+        "adopt": null,
+        "expected_chosen": [
+          "V-K2-RC"
+        ],
+        "acceptable_chosen": [
+          "V-K2-RC"
+        ],
+        "ranking": [
+          {
+            "model": "V-K2-RC",
+            "bic": -1190.53,
+            "dbic": 0.0,
+            "rss_w": 1.50069538768633,
+            "rwp_w": 11.183,
+            "rwp": 1.073,
+            "params": {
+              "Rs": 9.919510065748224,
+              "R1": 99.73913987516374,
+              "C1": 9.908609731791298e-05,
+              "R2": 200.46818087897228,
+              "C2": 0.0019917628335838207
+            },
+            "rel_se": {
+              "Rs": 0.010820075222118333,
+              "R1": 0.025756886692269422,
+              "C1": 0.023273694010692167,
+              "R2": 0.02721572074622847,
+              "C2": 0.056349804410166446
+            },
+            "frac_best": 1.0,
+            "verdict": "采纳",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -14.6%",
+              "近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-RC-ZARC",
+            "bic": -1185.38,
+            "dbic": 5.14,
+            "rss_w": 1.4985820311306512,
+            "rwp_w": 11.175,
+            "rwp": 1.066,
+            "params": {
+              "Rs": 9.902303526854915,
+              "R1": 199.74416743785255,
+              "C1": 0.002015378207849115,
+              "R2": 100.6546596049453,
+              "Q1": 0.00010392898269044819,
+              "n1": 0.9917302790835436
+            },
+            "rel_se": {
+              "Rs": 0.011281162293270851,
+              "R1": 0.028209986422839114,
+              "C1": 0.060759944479705084,
+              "R2": 0.03059593984964585,
+              "Q1": 0.08680377614229787,
+              "n1": 0.014562733301532712
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "Rs 偏差 -14.7%",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC-RC",
+            "bic": -1185.1,
+            "dbic": 5.43,
+            "rss_w": 1.5003807342716355,
+            "rwp_w": 11.182,
+            "rwp": 1.069,
+            "params": {
+              "Rs": 9.918284518000595,
+              "R1": 201.74157107422008,
+              "Q1": 0.0020019422307735396,
+              "n1": 0.9912938803176807,
+              "R2": 99.16248813720198,
+              "C1": 9.929129549529404e-05
+            },
+            "rel_se": {
+              "Rs": 0.010858551563282982,
+              "R1": 0.039288635443871824,
+              "Q1": 0.061286847848014706,
+              "n1": 0.03915620717949684,
+              "R2": 0.03679441607753796,
+              "C1": 0.025304825030560838
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "Rs 偏差 -14.6%",
+              "95% CI 越界：n1（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K2-ZARC",
+            "bic": -1179.9,
+            "dbic": 10.62,
+            "rss_w": 1.4985818255782515,
+            "rwp_w": 11.175,
+            "rwp": 1.066,
+            "params": {
+              "Rs": 9.902339995311737,
+              "R1": 100.63539500154198,
+              "Q1": 0.00010391540050504014,
+              "n1": 0.9917622685821711,
+              "R2": 199.78159369750972,
+              "Q2": 0.0020155662820590834,
+              "n2": 0.9997621319081784
+            },
+            "rel_se": {
+              "Rs": 0.011325368838869284,
+              "R1": 0.04598559472231504,
+              "Q1": 0.09024127968565922,
+              "n1": 0.015723414441695723,
+              "R2": 0.04369859186528049,
+              "Q2": 0.06298272109911326,
+              "n2": 0.0422422719727372
+            },
+            "frac_best": 1.0,
+            "verdict": "剔除：CPE 指数贴界",
+            "hard": [
+              "CPE 指数贴界"
+            ],
+            "warn": [
+              "Rs 偏差 -14.7%",
+              "95% CI 越界：n1/n2（区间不可靠）"
+            ],
+            "converged": true
+          },
+          {
+            "model": "V-K1-RC",
+            "bic": -744.0,
+            "dbic": 446.52,
+            "rss_w": 10.095733011967582,
+            "rwp_w": 29.005,
+            "rwp": 43.777,
+            "params": {
+              "Rs": 10.010508695522638,
+              "R1": 160.90632311515546,
+              "C1": 0.00010879329707293758
+            },
+            "rel_se": {
+              "Rs": 0.027631697797101416,
+              "R1": 0.03670677174359652,
+              "C1": 0.05132621218030723
+            },
+            "frac_best": 1.0,
+            "verdict": "回退",
+            "hard": [],
+            "warn": [
+              "Rs 偏差 -13.8%"
+            ],
+            "converged": true
+          }
+        ]
+      },
+      "metrics": {
+        "rwp_percent": 0.6047137385746203,
+        "rwp_noise_floor_percent": 10.1954,
+        "rwp_expected_fit_percent": 2.0811,
+        "rwp_max_percent": 6.2434,
+        "rss_fit": 1.5006953876863298,
+        "rss_at_truth": 1.505031593840902,
+        "bic": -1190.5272847917097,
+        "param_error": {
+          "arc1": {
+            "R_rel": 0.002608601248362561,
+            "tau_rel": 0.011723787992459073,
+            "C_rel": 0.0091390268208702,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          },
+          "arc2": {
+            "R_rel": 0.0023409043948613827,
+            "tau_rel": 0.0017873200227606911,
+            "C_rel": 0.004118583208089681,
+            "C_applicable": true,
+            "C_reason": "RC<->RC: 两侧均有显式 C 参数",
+            "n_abs": null,
+            "fit_type": "RC",
+            "truth_type": "RC"
+          }
+        },
+        "omitted_truth_arcs": [],
+        "rel_se_max": 0.02721572074622847,
+        "frac_best": 1.0,
+        "axes": {
+          "fit_ok": true,
+          "par_ok": true,
+          "id_ok": true,
+          "dec_ok": true,
+          "verdict": "PASS"
+        },
+        "notes": {
+          "effective_path": "no_reduction_evidence",
+          "effective_path_determinate": false,
+          "effective_path_detail": {
+            "path": "no_reduction_evidence",
+            "determinate": false,
+            "evidence": {
+              "reason": "BIC 最优且通过可用门；告警：Rs 偏差 -14.6%；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）",
+              "adopt": null
+            },
+            "note": "决策载荷未含降维标记；不得由 chosen 模型名反推实际路径。"
+          },
+          "tau_sep": {
+            "tau_sep": NaN,
+            "tau_ids": [],
+            "applicability": "not_applicable",
+            "handling": "record_only",
+            "threshold_dec": 0.5,
+            "production_hard_gate": [],
+            "executor_gate_triggered": false,
+            "consistent": true,
+            "note": "单弧或 tau_sep=NaN：record_only，不产生硬门，也不视作已过门。"
+          },
+          "hard_gates": [],
+          "note": "converged 仅记录，不作为任何轴的判据。"
+        }
+      },
+      "prefit": {
+        "case_id": "T5-c",
+        "obs_source_case": "T5-c",
+        "sha1_before_fit": "dfd0fe0d3e5a912da0fee9fd4f3d69265792ef2a",
+        "same_as_registered": true,
+        "shape": [
+          120
+        ],
+        "dtype": "complex128"
+      },
+      "timing": {
+        "elapsed_s": 1.1758692264556885
+      },
+      "fit_call_audit": {
+        "started": true,
+        "completed": true,
+        "raised": false,
+        "evaluation_error": false
+      }
+    }
+  ],
+  "prefit_records": [
+    {
+      "case_id": "T1-a",
+      "obs_source_case": "T1-a",
+      "sha1_before_fit": "0061fb8432fee33437458189db5bb87377be34a3",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T1-b",
+      "obs_source_case": "T1-b",
+      "sha1_before_fit": "b45e795c640b2085d96100775a541e2918e9a4f9",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T1-c",
+      "obs_source_case": "T1-c",
+      "sha1_before_fit": "01a24d2b248946e44277f0a8a6a1adf393cff8c6",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-a",
+      "obs_source_case": "T2-a",
+      "sha1_before_fit": "1db359403cf78dadf472d573207cf66a26095685",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-b",
+      "obs_source_case": "T2-b",
+      "sha1_before_fit": "a3eed90dceb2bce1e58b0cbcd0b944aeed4bdcb4",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-c",
+      "obs_source_case": "T2-c",
+      "sha1_before_fit": "61c0a4cb890b62bbebf30c306d8eff9c596923f6",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-d",
+      "obs_source_case": "T2-d",
+      "sha1_before_fit": "acdb61bfec4bd81cf062998ee24b6dbf1b4ce54e",
+      "same_as_registered": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-a",
+      "obs_source_case": "T3-a",
+      "sha1_before_fit": "74a8355c0f8d15ea3863867f9cbcb90ace0bcdab",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-b",
+      "obs_source_case": "T3-b",
+      "sha1_before_fit": "e81c6e6fb83ee410af50a4fd7de9bb93f07858ea",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-c",
+      "obs_source_case": "T3-c",
+      "sha1_before_fit": "a7f3e75b69a35248fad75a67e92af95facdb1b7a",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-a",
+      "obs_source_case": "T4-a",
+      "sha1_before_fit": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128",
+      "pair_check": {
+        "other_case": "T4-b",
+        "other_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "sha1_equal": true,
+        "array_equal": true,
+        "same_object": true
+      }
+    },
+    {
+      "case_id": "T4-b",
+      "obs_source_case": "T4-a",
+      "sha1_before_fit": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128",
+      "pair_check": {
+        "other_case": "T4-a",
+        "other_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+        "sha1_equal": true,
+        "array_equal": true,
+        "same_object": true
+      }
+    },
+    {
+      "case_id": "T4-c",
+      "obs_source_case": "T4-c",
+      "sha1_before_fit": "4542ef3350c445ae3800df8f211f09ec10498db6",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-d",
+      "obs_source_case": "T4-d",
+      "sha1_before_fit": "e9349949ece6f48bb434e2c0c34a5c3f207d8503",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-a",
+      "obs_source_case": "T5-a",
+      "sha1_before_fit": "36744778d0bcb38fb07a48fe2921fbd55651eb30",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-b",
+      "obs_source_case": "T5-b",
+      "sha1_before_fit": "f185ee032c0136e908c53c7ce824def42e9de838",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-c",
+      "obs_source_case": "T5-c",
+      "sha1_before_fit": "dfd0fe0d3e5a912da0fee9fd4f3d69265792ef2a",
+      "same_as_registered": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    }
+  ],
+  "n_fit_calls_started": 17,
+  "n_fit_calls_completed": 17,
+  "n_fit_calls_raised": 0,
+  "n_cases_with_evaluation_error": 0,
+  "n_fit_calls": 17
+}

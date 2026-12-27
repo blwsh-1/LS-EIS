@@ -1,0 +1,97 @@
+ext spectra 80
+done already 0 todo 80
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+1/80 2EMC1-3_exp2_0100mA                      A  V-K2-ZARC-L      rwp=4.6542 esc=True early=False 51.43s 
+2/80 2EMC1-2_0100mA                           B  V-K1-ZARC-L      rwp=6.5283 esc=True early=False 54.11s 
+3/80 2EMC1-3_exp3_0100mA                      B  V-K2-ZARC-L      rwp=4.7116 esc=True early=False 54.65s 
+4/80 2EP-1_exp1_0100mA                        C  V-K1-ZARC-L      rwp=9.7704 esc=True early=False 55.76s 
+5/80 2EMC2-1_0100mA                           B  V-K2-ZARC-L      rwp=5.1027 esc=True early=False 58.05s 
+6/80 2EMC1-3_exp1_0100mA                      A  V-K2-ZARC-L      rwp=5.5025 esc=True early=False 63.8s 
+7/80 2EMC2-2_0100mA                           B  V-K2-ZARC-L      rwp=4.535 esc=True early=False 67.47s 
+8/80 2EP-2_exp2_0100mA                        C  V-K1-ZARC-L      rwp=7.8694 esc=True early=False 63.23s 
+9/80 2EP-1_exp1_0500mA                        A  V-K1-ZARC-L      rwp=9.1373 esc=True early=False 56.95s 
+10/80 2EP-1_exp2_0100mA                        C  V-K1-ZARC-L      rwp=6.6533 esc=True early=False 70.91s 
+11/80 2EP-1_exp3_0100mA                        C  V-K1-ZARC-L      rwp=10.6679 esc=True early=False 68.84s 
+12/80 2EP-2_exp1_0100mA                        C  V-K1-ZARC        rwp=7.5886 esc=True early=False 74.99s 
+13/80 2EP-2_exp2_0005mA                        A  V-K2-ZARC-L      rwp=7.0506 esc=True early=False 70.89s 
+14/80 2EP-2_exp3_0100mA                        C  V-K1-ZARC-L      rwp=6.3156 esc=True early=False 94.6s 
+15/80 2EP-2_exp2_0150mA                        C  V-K1-ZARC-L      rwp=7.1528 esc=True early=False 39.45s 
+16/80 2EP-2_exp2_0200mA                        C  V-K1-ZARC-L      rwp=7.1903 esc=True early=False 42.69s 
+17/80 2EP-2_exp2_0350mA                        C  V-K1-ZARC-L      rwp=7.008 esc=True early=False 44.53s 
+18/80 2EP-2_exp2_0050mA                        A  V-K2-ZARC-L      rwp=7.1121 esc=True early=False 73.06s 
+19/80 2EP-2_exp2_0670mA                        C  P-arcRL1         rwp=13.9018 esc=True early=False 68.09s 
+20/80 2EP-2_exp2_0500mA                        A  V-K1-ZARC-L      rwp=7.821 esc=True early=False 80.25s 
+21/80 3E-1_full_electrolysis_cell_exp1_0100mA  A  V-K3-ZARC-L      rwp=0.2347 esc=True early=False 74.09s 
+22/80 2EP-2_exp2_0750mA                        A  V-K2-ZARC-L      rwp=15.1744 esc=True early=False 81.75s 
+23/80 3E-1_HER_exp1_0100mA                     B  V-K2-ZARC-L      rwp=1.2916 esc=True early=False 78.29s 
+24/80 3E-2_full_electrolysis_cell_exp2_0100mA  C  V-K1-ZARC-L      rwp=1.772 esc=True early=False 43.41s 
+25/80 3E-1_OER_exp1_0100mA                     B  V-K2-ZARC-L      rwp=0.6782 esc=True early=False 86.2s 
+26/80 3E-2_full_electrolysis_cell_exp1_0100mA  C  V-K1-ZARC-L      rwp=2.0612 esc=True early=False 71.48s 
+27/80 3E-2_full_electrolysis_cell_exp3_0100mA  A  V-K3-ZARC-L      rwp=0.2509 esc=True early=False 74.01s 
+28/80 3E-2_HER_exp2_0100mA                     A  P-3arcRL         rwp=1.4471 esc=True early=False 52.1s 
+29/80 3E-2_HER_exp1_0100mA                     B  V-K2-ZARC-L      rwp=1.0488 esc=True early=False 67.23s 
+30/80 3E-2_OER_exp2_0100mA                     B  V-K2-ZARC-L      rwp=0.5939 esc=True early=False 55.64s 
+31/80 3E-2_HER_exp3_0100mA                     A  P-2arc-LR        rwp=0.9383 esc=True early=False 70.13s 
+32/80 3E-2_OER_exp1_0100mA                     A  V-K2-ZARC-L      rwp=0.503 esc=True early=False 70.45s 
+33/80 3E-2_OER_exp3_0100mA                     B  V-K2-ZARC-L      rwp=0.6584 esc=True early=False 69.38s 
+34/80 3E-3_full_electrolysis_cell_exp1_0100mA  A  V-K3-ZARC-L      rwp=0.2352 esc=True early=False 53.0s 
+35/80 3E-3_full_electrolysis_cell_exp3_0100mA  B  V-K2-ZARC-L      rwp=0.3758 esc=True early=False 51.74s 
+36/80 3E-3_full_electrolysis_cell_exp2_0100mA  A  V-K3-ZARC-L      rwp=0.1343 esc=True early=False 63.03s 
+37/80 3E-2_OER_exp4_0100mA                     A  V-K2-ZARC-L      rwp=0.5054 esc=True early=False 90.55s 
+38/80 3E-3_full_electrolysis_cell_exp4_0100mA  A  V-K2-ZARC-L      rwp=0.332 esc=True early=False 78.52s 
+39/80 3E-3_HER_exp3_0100mA                     A  V-K2-ZARC-L      rwp=1.0761 esc=True early=False 53.54s 
+40/80 3E-3_HER_exp1_0100mA                     A  P-2arc-LR        rwp=0.6454 esc=True early=False 72.86s 
+41/80 3E-3_HER_exp2_0100mA                     B  V-K2-ZARC-L      rwp=0.8421 esc=True early=False 83.62s 
+42/80 3E-3_OER_exp1_0100mA                     A  V-K3-ZARC-L      rwp=0.5261 esc=True early=False 74.3s 
+43/80 3E-3_OER_exp3_0100mA                     A  V-K2-ZARC-L      rwp=1.1044 esc=True early=False 64.06s 
+44/80 3E-3_OER_exp2_0100mA                     A  V-K2-ZARC-L      rwp=2.4021 esc=True early=False 77.13s 
+45/80 3E-1_HER_exp1_0005mA                     A  V-K2-ZARC-L      rwp=2.0392 esc=True early=False 60.65s 
+46/80 3E-1_full_electrolysis_cell_exp1_0005mA  A  V-K3-ZARC-L      rwp=0.4313 esc=True early=False 82.92s 
+47/80 3E-1_OER_exp1_0005mA                     A  P-2arc-LR        rwp=0.7312 esc=True early=False 93.1s 
+48/80 3E-2_full_electrolysis_cell_exp3_0005mA  A  V-K2-ZARC-L      rwp=3.014 esc=True early=False 65.74s 
+49/80 3E-2_full_electrolysis_cell_exp1_0005mA  A  V-K1-ZARC-L      rwp=4.5963 esc=True early=False 88.78s 
+50/80 3E-2_HER_exp2_0005mA                     C  V-K1-ZARC-L      rwp=4.5563 esc=True early=False 79.18s 
+51/80 3E-2_full_electrolysis_cell_exp2_0005mA  A  V-K2-ZARC-L      rwp=3.0044 esc=True early=False 101.31s 
+52/80 3E-2_HER_exp3_0005mA                     A  V-K2-ZARC-L      rwp=2.2803 esc=True early=False 91.88s 
+53/80 3E-3_full_electrolysis_cell_exp1_0005mA  A  V-K2-ZARC-L      rwp=2.2052 esc=True early=False 80.65s 
+54/80 3E-3_full_electrolysis_cell_exp3_0005mA  C  V-K1-ZARC-L      rwp=6.122 esc=True early=False 55.28s 
+55/80 3E-3_full_electrolysis_cell_exp2_0005mA  A  P-2arc-LR        rwp=2.8257 esc=True early=False 75.87s 
+56/80 3E-3_full_electrolysis_cell_exp4_0005mA  C  V-K1-ZARC-L      rwp=4.7014 esc=True early=False 86.37s 
+57/80 3E-3_HER_exp1_0005mA                     A  V-K2-ZARC-L      rwp=3.1615 esc=True early=False 81.12s 
+58/80 3E-3_OER_exp2_0300mA                     C  V-K1-ZARC-L      rwp=2.2802 esc=True early=False 52.58s 
+59/80 3E-3_HER_exp2_0005mA                     A  V-K2-ZARC-L      rwp=3.0925 esc=True early=False 76.9s 
+60/80 3E-3_OER_exp1_0300mA                     B  V-K2-ZARC-L      rwp=0.9794 esc=True early=False 59.39s 
+61/80 3E-3_HER_exp3_0300mA                     A  P-2arc-LR        rwp=1.6826 esc=True early=False 69.52s 
+62/80 3E-3_OER_exp3_0300mA                     C  V-K1-ZARC-L      rwp=3.2751 esc=True early=False 70.17s 
+63/80 AZ31-12Li_150                            A  T17_bmdrt_nested1 rwp=12.876 esc=True early=False 31.77s 
+64/80 AZ31-12Li_100                            A  T17_bmdrt_nested1 rwp=8.2849 esc=True early=False 35.51s 
+65/80 AZ31-12Li_10                             B  T17_bmdrt_nested1 rwp=5.398 esc=True early=False 54.63s 
+66/80 AZ31-12Li_0                              C  P-arcLpar        rwp=18.316 esc=True early=False 66.95s 
+67/80 AZ31-12Li_5                              C  T17_bmdrt_nested1 rwp=8.5703 esc=True early=False 44.49s 
+68/80 AZ31-12Li_50                             C  T17_bmdrt_nested1 rwp=8.1314 esc=True early=False 50.28s 
+69/80 AZ31-4Li_10                              B  T17_bmdrt_nested1 rwp=15.7339 esc=True early=False 57.13s 
+70/80 AZ31-4Li_0                               B  T17_bmdrt_nested1 rwp=17.4818 esc=True early=False 79.79s 
+71/80 AZ31-8Li_0                               A  V-K1-ZARC-L      rwp=20.0482 esc=True early=False 52.64s 
+72/80 AZ31-4Li_100                             A  T17_bmdrt_nested1 rwp=11.1701 esc=True early=False 70.98s 
+73/80 AZ31-4Li_50                              C  None             rwp=None esc=True early=False 65.03s 
+74/80 AZ31-4Li_5                               B  T17_bmdrt_nested1 rwp=18.0321 esc=True early=False 79.85s 
+75/80 AZ31-4Li_150                             A  T17_bmdrt_nested1 rwp=11.4424 esc=True early=False 91.67s 
+76/80 AZ31-8Li_150                             C  T17_bmdrt_nested1 rwp=15.6096 esc=True early=False 41.36s 
+77/80 AZ31-8Li_5                               C  P-arcLpar        rwp=14.5462 esc=True early=False 48.71s 
+78/80 AZ31-8Li_10                              A  T17_bmdrt_nested1 rwp=8.6209 esc=True early=False 71.88s 
+79/80 AZ31-8Li_50                              C  T17_bmdrt_nested1 rwp=7.9053 esc=True early=False 67.27s 
+80/80 AZ31-8Li_100                             A  T17_bmdrt_nested1 rwp=9.929 esc=True early=False 91.64s 
+wrote research\synth_bank\route_auto_real_ext_p9_8deg.json n 80 wall 805.4

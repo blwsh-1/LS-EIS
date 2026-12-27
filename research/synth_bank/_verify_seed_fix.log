@@ -1,0 +1,15 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+new ci [-0.00512589633568068, 1.1170635399519027]
+pub ci [-0.00512589633568068, 1.1170635399519027]
+max abs diff vs published ci: 0.0
+new mci [0.007234135188563456, 0.024830144861429974] pub mci [0.007234135188563456, 0.024830144861429974]
+new median 0.013355278443581418 pub median 0.013355278443581418
+new probL 0.25333333333333335 pub 0.25333333333333335
+wall 63.8

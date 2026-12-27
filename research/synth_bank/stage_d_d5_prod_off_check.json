@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "script": "stage_d_d5_regression.py",
+  "flags": {
+   "BMDRT_POOL_PARITY": false,
+   "BMDRT_WINDOW_GATE_SHADOW": false
+  },
+  "baseline": "x_integrated_eval.json"
+ },
+ "n": 8,
+ "identical": 8,
+ "results": {
+  "MoO3-OER-0.7V": {
+   "chosen": "X-QSER-K2-ZARC-W",
+   "state": "C",
+   "rwp_w": 2.016,
+   "bic": -998.722,
+   "admissible": [
+    "X-QSER-K2-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "base_chosen": "X-QSER-K2-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 2.016,
+   "base_bic": -998.722,
+   "base_admissible": [
+    "X-QSER-K2-ZARC-W",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T17_bmdrt_nested1",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "identical": true
+  },
+  "MoO3-环氧化-0.7V": {
+   "chosen": "X-QSER-K1-ZARC-W",
+   "state": "C",
+   "rwp_w": 4.39229,
+   "bic": -823.122,
+   "admissible": [
+    "X-QSER-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "base_chosen": "X-QSER-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 4.39229,
+   "base_bic": -823.122,
+   "base_admissible": [
+    "X-QSER-K1-ZARC-W",
+    "N-nested1-Ws",
+    "T15_bmdrt_adr",
+    "P-RW"
+   ],
+   "identical": true
+  },
+  "MoO3-环氧化-0.8V": {
+   "chosen": "X-QSER-K1-ZARC-W",
+   "state": "C",
+   "rwp_w": 1.94675,
+   "bic": -1021.661,
+   "admissible": [
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "N-nested2-R",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "base_chosen": "X-QSER-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 1.94675,
+   "base_bic": -1021.661,
+   "base_admissible": [
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC-W",
+    "N-nested2-R",
+    "P-par2-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "identical": true
+  },
+  "MoO3-环氧化-1V": {
+   "chosen": "X-QSER-K1-ZARC-W",
+   "state": "B",
+   "rwp_w": 3.29548,
+   "bic": -893.223,
+   "admissible": [
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "base_chosen": "X-QSER-K1-ZARC-W",
+   "base_state": "B",
+   "base_rwp": 3.29548,
+   "base_bic": -893.223,
+   "base_admissible": [
+    "X-QSER-K1-ZARC-W",
+    "P-arcLpar",
+    "V-K1-ZARC-W",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "P-arcRL1",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "identical": true
+  },
+  "z3633835:EIS_state_III_25C01__last": {
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "rwp_w": 11.12183,
+   "bic": -586.343,
+   "admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 11.12183,
+   "base_bic": -586.343,
+   "base_admissible": [
+    "V-K1-ZARC-W",
+    "P-par2-W",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-QSER-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-4branch",
+    "P-RW"
+   ],
+   "identical": true
+  },
+  "z3633835:EIS_state_I_25C08__first": {
+   "chosen": "P-arcRL",
+   "state": "B",
+   "rwp_w": 3.78106,
+   "bic": -830.917,
+   "admissible": [
+    "P-arcRL",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "X-QSER-K2-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "base_chosen": "P-arcRL",
+   "base_state": "B",
+   "base_rwp": 3.78106,
+   "base_bic": -830.917,
+   "base_admissible": [
+    "P-arcRL",
+    "N-nested2-R",
+    "V-K2-ZARC",
+    "T16_bmdrt_nested2",
+    "X-QSER-K2-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC",
+    "N-nested1-W",
+    "V-K1-ZARC-W",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch"
+   ],
+   "identical": true
+  },
+  "S134_pads_v3": {
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "rwp_w": 0.46272,
+   "bic": -1367.437,
+   "admissible": [
+    "P-arcLpar",
+    "X-QSER-K2-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "base_chosen": "P-arcLpar",
+   "base_state": "A",
+   "base_rwp": 0.46272,
+   "base_bic": -1367.437,
+   "base_admissible": [
+    "P-arcLpar",
+    "X-QSER-K2-ZARC-W",
+    "P-arcRL1",
+    "V-K1-ZARC-W",
+    "N-nested1-W",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-ZARC",
+    "T15_bmdrt_adr",
+    "P-par2-W",
+    "P-4branch",
+    "P-RW"
+   ],
+   "identical": true
+  },
+  "S049_RW_v8": {
+   "chosen": "P-RW",
+   "state": "A",
+   "rwp_w": 0.46488,
+   "bic": -928.892,
+   "admissible": [
+    "P-RW"
+   ],
+   "base_chosen": "P-RW",
+   "base_state": "A",
+   "base_rwp": 0.46488,
+   "base_bic": -928.892,
+   "base_admissible": [
+    "P-RW"
+   ],
+   "identical": true
+  }
+ }
+}

@@ -1,0 +1,1897 @@
+[
+ {
+  "file": "EIS基础.pptx",
+  "tag": "EIS基础",
+  "n_slides": 17,
+  "raw_sha1": "1c51ef44d0f78229e27cca7f96d8750227c97066",
+  "slides": [
+   {
+    "slide": 1,
+    "text": "电化学阻抗谱相关知识点 | 汇报人：被被子封印的疯子",
+    "images": [],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 2,
+    "text": "介质电阻 | 介质电阻 | R | u | 当反应介质为溶液时， | 介质电阻等于溶液电阻 | R | s | 在阻抗谱上表现为： | 实部坐标轴（ | x | 轴）上， | 最左侧点的实部坐标 | R | 实",
+    "images": [
+     {
+      "media": "image6.png",
+      "w": 682,
+      "h": 347,
+      "kb": 161.4,
+      "sha1": "764d9d972be0729a2c9d8881e22dd511e69337d8"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 3,
+    "text": "初始高频端信号处于实轴以下 | 阻抗谱伪影 | 1. | 参比电极内阻较大导致 | 2. | 导线电阻（过长）导致 | 3. | 电解质结构导致",
+    "images": [
+     {
+      "media": "image7.png",
+      "w": 522,
+      "h": 721,
+      "kb": 49.0,
+      "sha1": "f37ae8b59802b1425d055e577220ad520602fa6b"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 4,
+    "text": "阻抗谱的实部与虚部 | 电容（电感）控制着阻抗谱的虚部，而电阻控制着阻抗谱的实部。",
+    "images": [
+     {
+      "media": "image11.png",
+      "w": 437,
+      "h": 357,
+      "kb": 26.4,
+      "sha1": "cab32cd017c61351e7a5f0185acdd9d89e507dab"
+     },
+     {
+      "media": "image10.png",
+      "w": 396,
+      "h": 368,
+      "kb": 43.5,
+      "sha1": "c1cea7e5f46257585fbeff4ee9a85888b2dc86f6"
+     },
+     {
+      "media": "image9.png",
+      "w": 823,
+      "h": 380,
+      "kb": 86.5,
+      "sha1": "6c2e318323e7bee6b66e062b677bd1f6bb2b9849"
+     },
+     {
+      "media": "image8.png",
+      "w": 797,
+      "h": 367,
+      "kb": 60.3,
+      "sha1": "9e5470dc083b44c67f7c3bcab39627228ded1ee7"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 5,
+    "text": "阻抗谱信号基础类型 | 电容使阻抗谱向上弯（倾斜），电感使阻抗谱向下弯（倾斜）。",
+    "images": [
+     {
+      "media": "image14.png",
+      "w": 967,
+      "h": 437,
+      "kb": 29.0,
+      "sha1": "5e74f828c7570e7341b012b7d97cc0b59b98f4f2"
+     },
+     {
+      "media": "image13.png",
+      "w": 772,
+      "h": 356,
+      "kb": 110.2,
+      "sha1": "d1d1cc52a4b072fe48a562d1b34789432b1d4d57"
+     },
+     {
+      "media": "image12.png",
+      "w": 405,
+      "h": 400,
+      "kb": 37.1,
+      "sha1": "8b8dbd5f8b49821bc5e6164d80b552d2600cf9fc"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 6,
+    "text": "电路图构思思路",
+    "images": [
+     {
+      "media": "image21.png",
+      "w": 431,
+      "h": 372,
+      "kb": 141.4,
+      "sha1": "26302eb9e285ca1781051d53f78d7e4cff5da6a4"
+     },
+     {
+      "media": "image20.png",
+      "w": 382,
+      "h": 197,
+      "kb": 29.3,
+      "sha1": "73ecf67752b0cd95f3260987d88f0d953d0db2c3"
+     },
+     {
+      "media": "image19.png",
+      "w": 332,
+      "h": 411,
+      "kb": 267.7,
+      "sha1": "aae54a7ab31398480b3c032534378c15807ee5e3"
+     },
+     {
+      "media": "image18.png",
+      "w": 341,
+      "h": 252,
+      "kb": 39.8,
+      "sha1": "e9ba31a251b48e80ace6345da287ede5753001f1"
+     },
+     {
+      "media": "image17.png",
+      "w": 341,
+      "h": 253,
+      "kb": 34.5,
+      "sha1": "17bfa97e008ab829c096a6fd03ac19808cefed41"
+     },
+     {
+      "media": "image16.png",
+      "w": 577,
+      "h": 472,
+      "kb": 118.9,
+      "sha1": "41b979abd39b0b316333eae72b5d7b17a2984df4"
+     },
+     {
+      "media": "image15.png",
+      "w": 580,
+      "h": 477,
+      "kb": 112.8,
+      "sha1": "11e1ad15072f98a3bad87134dc7d9035dcabfbd7"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 7,
+    "text": "扩散阻抗（平面电极） | 平板电极的半无限扩散 | 等效元件： | W | 平板电极的有限层扩散 | 渗透型扩散 | 等效元件： | O | 平板电极的阻挡层扩散 | 反射型扩散 | 等效元件： | T",
+    "images": [
+     {
+      "media": "image24.png",
+      "w": 480,
+      "h": 342,
+      "kb": 14.4,
+      "sha1": "0f75b47d62b05c85982dcdaf27745f05d3176e93"
+     },
+     {
+      "media": "image23.png",
+      "w": 567,
+      "h": 376,
+      "kb": 17.4,
+      "sha1": "a4cd382c686e9d4e4eb1f2edb05dde0f0034b4f5"
+     },
+     {
+      "media": "image22.png",
+      "w": 477,
+      "h": 386,
+      "kb": 18.8,
+      "sha1": "5d62e139a9ccd463ca2bc70e18db62a5b9d2a8fe"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 8,
+    "text": "扩散阻抗（平面电极）",
+    "images": [
+     {
+      "media": "image29.png",
+      "w": 868,
+      "h": 371,
+      "kb": 208.7,
+      "sha1": "ea47cab89243ad5cd8cef74d96fa3f3131e22fd3"
+     },
+     {
+      "media": "image28.png",
+      "w": 663,
+      "h": 536,
+      "kb": 172.1,
+      "sha1": "6ef9f2f453cf0dd238a8db793f6a5fd9d4b82459"
+     },
+     {
+      "media": "image27.png",
+      "w": 666,
+      "h": 522,
+      "kb": 103.9,
+      "sha1": "908a3e55b55b55bf90170e98d2850af871f9b933"
+     },
+     {
+      "media": "image26.png",
+      "w": 653,
+      "h": 526,
+      "kb": 206.5,
+      "sha1": "d72d2727c02b92c8ee1d17ebea3f7b3df6d7bab5"
+     },
+     {
+      "media": "image25.png",
+      "w": 641,
+      "h": 587,
+      "kb": 101.9,
+      "sha1": "98077c56333df83ae58f613c768e694769613bf7"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 9,
+    "text": "高频相移",
+    "images": [
+     {
+      "media": "image32.png",
+      "w": 1311,
+      "h": 267,
+      "kb": 82.4,
+      "sha1": "4046f245cf519ba7d4166f8cad2801801a668bdc"
+     },
+     {
+      "media": "image31.png",
+      "w": 783,
+      "h": 207,
+      "kb": 89.8,
+      "sha1": "56c72cec9860b979fd7d2726fd65fe5d089bd9ce"
+     },
+     {
+      "media": "image30.png",
+      "w": 653,
+      "h": 412,
+      "kb": 25.9,
+      "sha1": "8cfa159e783c3bedc41ecb3a37755fac7a2b4f5a"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 10,
+    "text": "高频相移",
+    "images": [
+     {
+      "media": "image35.png",
+      "w": 902,
+      "h": 613,
+      "kb": 253.0,
+      "sha1": "74db8d31436671446339a53a382239560130f0d3"
+     },
+     {
+      "media": "image34.png",
+      "w": 1453,
+      "h": 618,
+      "kb": 203.9,
+      "sha1": "1d65f399c63f4af5330c8878af93e22ae5888c2d"
+     },
+     {
+      "media": "image33.png",
+      "w": 491,
+      "h": 280,
+      "kb": 112.3,
+      "sha1": "9ffb5a2e4c40894bb731f4148427ab52c3a39ca2"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 11,
+    "text": "电容元件 | C | 与常相位元件 | Q | 电极表面光滑：采用电容元件 | C | 电极表面粗糙：采用常相位元件 | CPE | （ | Q | ），非理想电容 | 电极表面粗糙度，影响了电流在电极表面分布的均匀度， | 使电极表面的电容行为偏离理想电容行为",
+    "images": [
+     {
+      "media": "image13.png",
+      "w": 772,
+      "h": 356,
+      "kb": 110.2,
+      "sha1": "d1d1cc52a4b072fe48a562d1b34789432b1d4d57"
+     },
+     {
+      "media": "image12.png",
+      "w": 405,
+      "h": 400,
+      "kb": 37.1,
+      "sha1": "8b8dbd5f8b49821bc5e6164d80b552d2600cf9fc"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 12,
+    "text": "电容元件 | C | 与常相位元件 | Q | 表面粗糙度的影响： | 1 | ）原生电极（表面不存在附着物、涂层等），表面越粗糙，电容行为越偏离理想电容状态 | 2 | ）表面存在附着物、涂层等，表面越粗糙，越能弥补附着物（涂层）与基体之间的差距，越接近理想电容行为",
+    "images": [
+     {
+      "media": "image12.png",
+      "w": 405,
+      "h": 400,
+      "kb": 37.1,
+      "sha1": "8b8dbd5f8b49821bc5e6164d80b552d2600cf9fc"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 13,
+    "text": "Nyquist | 图与 | Bode | 图（相位角 | - | 频率变化曲线）的关系",
+    "images": [
+     {
+      "media": "image36.png",
+      "w": 1334,
+      "h": 447,
+      "kb": 191.5,
+      "sha1": "ef400c0a1b5a88680c99524be63a0df6b0fb1b39"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 14,
+    "text": "Nyquist | 图与 | Bode | 图（相位角 | - | 频率变化曲线）的关系",
+    "images": [
+     {
+      "media": "image37.png",
+      "w": 1357,
+      "h": 382,
+      "kb": 194.7,
+      "sha1": "c3b2fe2f2a98bf5587bf97a899c8e5585643c25c"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 15,
+    "text": "Nyquist | 图与 | Bode | 图（相位角 | - | 频率变化曲线）的关系",
+    "images": [
+     {
+      "media": "image38.png",
+      "w": 1345,
+      "h": 397,
+      "kb": 229.0,
+      "sha1": "e25412f75204595d113fa0c93d479b24f6f87fed"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 16,
+    "text": "Nyquist | 图与 | Bode | 图（相位角 | - | 频率变化曲线）的关系",
+    "images": [
+     {
+      "media": "image39.png",
+      "w": 925,
+      "h": 495,
+      "kb": 56.2,
+      "sha1": "37f81b5a6a23966a3fd9ac54c2798ff7c4998813"
+     }
+    ],
+    "section": "EIS基础"
+   },
+   {
+    "slide": 17,
+    "text": "Nyquist | 图与 | Bode | 图（相位角 | - | 频率变化曲线）的关系",
+    "images": [
+     {
+      "media": "image42.png",
+      "w": 507,
+      "h": 316,
+      "kb": 20.6,
+      "sha1": "61bc78548fbcac7d101148691ef98c6eb6ec1485"
+     },
+     {
+      "media": "image41.png",
+      "w": 514,
+      "h": 397,
+      "kb": 108.2,
+      "sha1": "83401914e8d7f4ae2bbf5ae56ed417099d81d01c"
+     },
+     {
+      "media": "image40.png",
+      "w": 522,
+      "h": 397,
+      "kb": 90.9,
+      "sha1": "d44b32bcb51a5f978cfc00f0ecd2e4ecfa8ead97"
+     }
+    ],
+    "section": "EIS基础"
+   }
+  ]
+ },
+ {
+  "file": "一些复杂阻抗谱可能对应的电路图及参考文献.pptx",
+  "tag": "复杂阻抗谱",
+  "n_slides": 52,
+  "raw_sha1": "a65c2a2a39abfeef4ed4e6329a5a1367186af1d5",
+  "slides": [
+   {
+    "slide": 1,
+    "text": "一些复杂的阻抗谱可能对应的电路图及参考文献 | 2025 | 汇报人：被被子封印的疯子",
+    "images": [],
+    "section": "封面/其他"
+   },
+   {
+    "slide": 2,
+    "text": "单容抗弧 | R(CR) | 或 | R(QR)",
+    "images": [
+     {
+      "media": "image8.png",
+      "w": 352,
+      "h": 293,
+      "kb": 44.8,
+      "sha1": "278182045442b268fdf11373b85745c5ff4b7c15"
+     }
+    ],
+    "section": "单容抗弧"
+   },
+   {
+    "slide": 3,
+    "text": "若拟合效果不好，可以尝试一下以下复杂些的电路：",
+    "images": [
+     {
+      "media": "image12.png",
+      "w": 1222,
+      "h": 427,
+      "kb": 127.8,
+      "sha1": "e0e3fa93a2b34f347a6a4d828dc074a269050b16"
+     },
+     {
+      "media": "image11.png",
+      "w": 507,
+      "h": 316,
+      "kb": 20.6,
+      "sha1": "61bc78548fbcac7d101148691ef98c6eb6ec1485"
+     },
+     {
+      "media": "image10.png",
+      "w": 514,
+      "h": 397,
+      "kb": 108.2,
+      "sha1": "83401914e8d7f4ae2bbf5ae56ed417099d81d01c"
+     },
+     {
+      "media": "image9.png",
+      "w": 522,
+      "h": 397,
+      "kb": 90.9,
+      "sha1": "d44b32bcb51a5f978cfc00f0ecd2e4ecfa8ead97"
+     }
+    ],
+    "section": "单容抗弧"
+   },
+   {
+    "slide": 4,
+    "text": "",
+    "images": [
+     {
+      "media": "image15.png",
+      "w": 1218,
+      "h": 481,
+      "kb": 145.8,
+      "sha1": "61dfc35ab87b929a955acf3eabbc376075c03a49"
+     },
+     {
+      "media": "image14.png",
+      "w": 456,
+      "h": 415,
+      "kb": 80.9,
+      "sha1": "791e6ce12a06100eacaa03b8ecb8492c1e27f3c5"
+     },
+     {
+      "media": "image13.png",
+      "w": 457,
+      "h": 423,
+      "kb": 88.3,
+      "sha1": "ec4d5abeced0e8fad8931a6e5a6a3f9e945565da"
+     }
+    ],
+    "section": "单容抗弧"
+   },
+   {
+    "slide": 5,
+    "text": "高频容抗弧 | + | 低频感抗弧",
+    "images": [
+     {
+      "media": "image16.png",
+      "w": 667,
+      "h": 313,
+      "kb": 35.4,
+      "sha1": "ef0bb81af00a076307a2c10d2fd53106211f1ef0"
+     }
+    ],
+    "section": "高频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 6,
+    "text": "若拟合效果不好，可以尝试一下以下复杂些的电路：",
+    "images": [
+     {
+      "media": "image19.png",
+      "w": 1231,
+      "h": 316,
+      "kb": 80.2,
+      "sha1": "bac383a4bcaa7a8f14ce79879659b13607e58960"
+     },
+     {
+      "media": "image18.png",
+      "w": 577,
+      "h": 472,
+      "kb": 118.9,
+      "sha1": "41b979abd39b0b316333eae72b5d7b17a2984df4"
+     },
+     {
+      "media": "image17.png",
+      "w": 580,
+      "h": 477,
+      "kb": 112.8,
+      "sha1": "11e1ad15072f98a3bad87134dc7d9035dcabfbd7"
+     }
+    ],
+    "section": "高频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 7,
+    "text": "",
+    "images": [
+     {
+      "media": "image23.png",
+      "w": 341,
+      "h": 252,
+      "kb": 39.8,
+      "sha1": "e9ba31a251b48e80ace6345da287ede5753001f1"
+     },
+     {
+      "media": "image22.png",
+      "w": 1186,
+      "h": 452,
+      "kb": 140.9,
+      "sha1": "839ad09aaa8a548f4dfa60fc9c4d279b041debdb"
+     },
+     {
+      "media": "image21.png",
+      "w": 332,
+      "h": 411,
+      "kb": 267.7,
+      "sha1": "aae54a7ab31398480b3c032534378c15807ee5e3"
+     },
+     {
+      "media": "image20.png",
+      "w": 341,
+      "h": 253,
+      "kb": 34.5,
+      "sha1": "17bfa97e008ab829c096a6fd03ac19808cefed41"
+     }
+    ],
+    "section": "高频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 8,
+    "text": "",
+    "images": [
+     {
+      "media": "image26.png",
+      "w": 1203,
+      "h": 472,
+      "kb": 130.3,
+      "sha1": "a30d65e959ba78694846dd5d435d5a04399aa8ad"
+     },
+     {
+      "media": "image25.png",
+      "w": 513,
+      "h": 166,
+      "kb": 23.4,
+      "sha1": "0f76651124bf52cce0a6817a8ffbd65cb108f9b1"
+     },
+     {
+      "media": "image24.png",
+      "w": 451,
+      "h": 445,
+      "kb": 46.0,
+      "sha1": "444dfe67b5de219e6fffad49ed9adba23e857ad2"
+     }
+    ],
+    "section": "高频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 9,
+    "text": "",
+    "images": [
+     {
+      "media": "image29.png",
+      "w": 1347,
+      "h": 617,
+      "kb": 185.4,
+      "sha1": "70f64b5830cfcc0fcf2189e773c3492ddcf146c9"
+     },
+     {
+      "media": "image28.png",
+      "w": 495,
+      "h": 235,
+      "kb": 46.3,
+      "sha1": "e4a6cccec2b20dfd84fa3e1894905a5419feb9a0"
+     },
+     {
+      "media": "image27.png",
+      "w": 248,
+      "h": 179,
+      "kb": 12.6,
+      "sha1": "c0cd015ad9eefdccf6b6879f2d5352caab1e426d"
+     }
+    ],
+    "section": "高频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 10,
+    "text": "高频容抗弧 | + | 中频容抗弧 | + | 低频感抗弧",
+    "images": [
+     {
+      "media": "image32.png",
+      "w": 1310,
+      "h": 477,
+      "kb": 206.9,
+      "sha1": "58679cce557e973ae225ff9d20fdab2653d6465f"
+     },
+     {
+      "media": "image31.png",
+      "w": 382,
+      "h": 197,
+      "kb": 29.3,
+      "sha1": "73ecf67752b0cd95f3260987d88f0d953d0db2c3"
+     },
+     {
+      "media": "image30.png",
+      "w": 431,
+      "h": 372,
+      "kb": 141.4,
+      "sha1": "26302eb9e285ca1781051d53f78d7e4cff5da6a4"
+     }
+    ],
+    "section": "高频+中频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 11,
+    "text": "",
+    "images": [
+     {
+      "media": "image34.png",
+      "w": 1092,
+      "h": 441,
+      "kb": 111.4,
+      "sha1": "c2d9932895c3bf646d2ae13cb9b7f9500058ada4"
+     },
+     {
+      "media": "image33.png",
+      "w": 1032,
+      "h": 643,
+      "kb": 313.7,
+      "sha1": "8c2fc5d6c8cbc1c634aa6e821093b72076ed44bd"
+     }
+    ],
+    "section": "高频+中频容抗弧+低频感抗弧"
+   },
+   {
+    "slide": 12,
+    "text": "圆弧不全 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "圆弧不全"
+   },
+   {
+    "slide": 13,
+    "text": "即使缺胳膊少腿的人也是人，类似的，即使容抗弧不全，它也是个容抗弧。",
+    "images": [
+     {
+      "media": "image36.png",
+      "w": 1021,
+      "h": 606,
+      "kb": 199.8,
+      "sha1": "730990ccfd7397647c32aa0136d2b2998f34f0d2"
+     },
+     {
+      "media": "image35.png",
+      "w": 512,
+      "h": 423,
+      "kb": 94.9,
+      "sha1": "ba995029015c45ceef95e005e94a01f48f13267e"
+     }
+    ],
+    "section": "圆弧不全"
+   },
+   {
+    "slide": 14,
+    "text": "对勾型信号 | SPECIAL SIGNAL | ",
+    "images": [],
+    "section": "对勾型"
+   },
+   {
+    "slide": 15,
+    "text": "",
+    "images": [
+     {
+      "media": "image38.png",
+      "w": 1251,
+      "h": 446,
+      "kb": 142.2,
+      "sha1": "73db45590039712f8d32b14553d5c75ace9c1c54"
+     },
+     {
+      "media": "image37.png",
+      "w": 440,
+      "h": 313,
+      "kb": 82.0,
+      "sha1": "1d8691c71116804ce4282c8261df12ccabf2d778"
+     }
+    ],
+    "section": "对勾型"
+   },
+   {
+    "slide": 16,
+    "text": "",
+    "images": [
+     {
+      "media": "image40.png",
+      "w": 807,
+      "h": 386,
+      "kb": 105.0,
+      "sha1": "a9940c611a5984984d5f0de4ed7415f47206c916"
+     },
+     {
+      "media": "image39.png",
+      "w": 731,
+      "h": 666,
+      "kb": 119.0,
+      "sha1": "2b66a95e6b26b40b6ff020fe50b6139ad0518ef5"
+     }
+    ],
+    "section": "对勾型"
+   },
+   {
+    "slide": 17,
+    "text": "",
+    "images": [
+     {
+      "media": "image44.png",
+      "w": 891,
+      "h": 346,
+      "kb": 88.4,
+      "sha1": "312c8893a39e6aa9d4f0c383fb3bb383f9a5166b"
+     },
+     {
+      "media": "image43.png",
+      "w": 342,
+      "h": 417,
+      "kb": 21.8,
+      "sha1": "cb8553d4161e0ffc8a92f8bff4b6cabfc70a490f"
+     },
+     {
+      "media": "image42.png",
+      "w": 280,
+      "h": 572,
+      "kb": 31.3,
+      "sha1": "e63b0450161790fdd59f208c212e47e75d1715da"
+     },
+     {
+      "media": "image41.png",
+      "w": 492,
+      "h": 670,
+      "kb": 133.7,
+      "sha1": "64704603d38eebbf791183ed57e534cb12fe521d"
+     }
+    ],
+    "section": "对勾型"
+   },
+   {
+    "slide": 18,
+    "text": "",
+    "images": [
+     {
+      "media": "image47.png",
+      "w": 1070,
+      "h": 491,
+      "kb": 153.3,
+      "sha1": "5428941e1ccc0e66c5a0fac0bb504f33ea5d2540"
+     },
+     {
+      "media": "image46.png",
+      "w": 962,
+      "h": 227,
+      "kb": 61.8,
+      "sha1": "73ffe45e6a548e9dd9595f252a9db616e6dc1154"
+     },
+     {
+      "media": "image45.png",
+      "w": 572,
+      "h": 430,
+      "kb": 107.6,
+      "sha1": "8f78f55846947fa682c0248ba13677214ef68325"
+     }
+    ],
+    "section": "对勾型"
+   },
+   {
+    "slide": 19,
+    "text": "",
+    "images": [
+     {
+      "media": "image49.png",
+      "w": 1156,
+      "h": 532,
+      "kb": 151.9,
+      "sha1": "a5b89a4d77a302185309134ed42e30aaeda67dae"
+     },
+     {
+      "media": "image48.png",
+      "w": 547,
+      "h": 408,
+      "kb": 100.6,
+      "sha1": "135690469108e7c762c065dd0f44b7cce3fa162f"
+     }
+    ],
+    "section": "对勾型"
+   },
+   {
+    "slide": 20,
+    "text": "类直线 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "类直线"
+   },
+   {
+    "slide": 21,
+    "text": "",
+    "images": [
+     {
+      "media": "image44.png",
+      "w": 891,
+      "h": 346,
+      "kb": 88.4,
+      "sha1": "312c8893a39e6aa9d4f0c383fb3bb383f9a5166b"
+     },
+     {
+      "media": "image43.png",
+      "w": 342,
+      "h": 417,
+      "kb": 21.8,
+      "sha1": "cb8553d4161e0ffc8a92f8bff4b6cabfc70a490f"
+     },
+     {
+      "media": "image42.png",
+      "w": 280,
+      "h": 572,
+      "kb": 31.3,
+      "sha1": "e63b0450161790fdd59f208c212e47e75d1715da"
+     },
+     {
+      "media": "image41.png",
+      "w": 492,
+      "h": 670,
+      "kb": 133.7,
+      "sha1": "64704603d38eebbf791183ed57e534cb12fe521d"
+     }
+    ],
+    "section": "类直线"
+   },
+   {
+    "slide": 22,
+    "text": "",
+    "images": [
+     {
+      "media": "image52.png",
+      "w": 1076,
+      "h": 427,
+      "kb": 111.1,
+      "sha1": "bb8e9d1014e1d357a52f738b2bb7227b6b3a228e"
+     },
+     {
+      "media": "image51.png",
+      "w": 317,
+      "h": 308,
+      "kb": 54.4,
+      "sha1": "1053f80d984aae57b283c459190da17fd6d4ac8e"
+     },
+     {
+      "media": "image50.png",
+      "w": 307,
+      "h": 306,
+      "kb": 55.3,
+      "sha1": "329d0ec69851fd9095c383eea6518e553d3349ed"
+     }
+    ],
+    "section": "类直线"
+   },
+   {
+    "slide": 23,
+    "text": "",
+    "images": [
+     {
+      "media": "image54.png",
+      "w": 1158,
+      "h": 458,
+      "kb": 161.2,
+      "sha1": "65ea296a26c964fe1c2b3c04ba1734a56c478de4"
+     },
+     {
+      "media": "image53.png",
+      "w": 436,
+      "h": 317,
+      "kb": 93.6,
+      "sha1": "1807268bb0d30be15c8f49f930f0322a4dfd999b"
+     }
+    ],
+    "section": "类直线"
+   },
+   {
+    "slide": 24,
+    "text": "奇异容抗弧 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 25,
+    "text": "",
+    "images": [
+     {
+      "media": "image56.png",
+      "w": 1080,
+      "h": 427,
+      "kb": 111.1,
+      "sha1": "d42d17187d487c494089fc12ecf5a8358f66ce05"
+     },
+     {
+      "media": "image55.png",
+      "w": 312,
+      "h": 298,
+      "kb": 55.6,
+      "sha1": "446ff0f4fa71430cba30266c54ab18b0d0b72c85"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 26,
+    "text": "",
+    "images": [
+     {
+      "media": "image58.png",
+      "w": 891,
+      "h": 365,
+      "kb": 87.9,
+      "sha1": "41ad7bdf43ce0fe6dd7e303c4f92525e4a58dde2"
+     },
+     {
+      "media": "image57.png",
+      "w": 712,
+      "h": 586,
+      "kb": 181.4,
+      "sha1": "8ebdbb39fa726d56f2377d71b2155dc6b2f469e8"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 27,
+    "text": "",
+    "images": [
+     {
+      "media": "image61.png",
+      "w": 1098,
+      "h": 481,
+      "kb": 152.0,
+      "sha1": "0329fb86fb2afbbdb3afe9c14881d66ff4c48548"
+     },
+     {
+      "media": "image60.png",
+      "w": 485,
+      "h": 321,
+      "kb": 32.6,
+      "sha1": "157f4bd901f3289c6bed3916e31880a34fb512ee"
+     },
+     {
+      "media": "image59.png",
+      "w": 737,
+      "h": 272,
+      "kb": 96.5,
+      "sha1": "719d2ebe706fd317e2acd1501b6d10db83a13c96"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 28,
+    "text": "",
+    "images": [
+     {
+      "media": "image65.png",
+      "w": 1075,
+      "h": 452,
+      "kb": 116.7,
+      "sha1": "5611f8f98765c243bed8a05044be1ef56f4afb3f"
+     },
+     {
+      "media": "image64.png",
+      "w": 488,
+      "h": 568,
+      "kb": 66.7,
+      "sha1": "d0591e941795ab703ece1a63dd3396a094bcd8c4"
+     },
+     {
+      "media": "image63.png",
+      "w": 588,
+      "h": 500,
+      "kb": 70.2,
+      "sha1": "c09d527c2186ba2e26d25529024391fa840079ab"
+     },
+     {
+      "media": "image62.png",
+      "w": 657,
+      "h": 507,
+      "kb": 102.2,
+      "sha1": "e9e43d6cac6b04474d3fac9197e822462a1cd729"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 29,
+    "text": "",
+    "images": [
+     {
+      "media": "image67.png",
+      "w": 905,
+      "h": 356,
+      "kb": 87.1,
+      "sha1": "5319888c97f9ae8a1b5fc0104c839c3ca357ff6f"
+     },
+     {
+      "media": "image66.png",
+      "w": 790,
+      "h": 585,
+      "kb": 118.9,
+      "sha1": "fe27eb299f5c34199f3dfa9e1f0e9a2895113047"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 30,
+    "text": "",
+    "images": [
+     {
+      "media": "image70.png",
+      "w": 1153,
+      "h": 453,
+      "kb": 124.5,
+      "sha1": "4f8f26ad3c34e1fe4b654b2482ca5ec360f32383"
+     },
+     {
+      "media": "image69.png",
+      "w": 470,
+      "h": 322,
+      "kb": 68.6,
+      "sha1": "cb58a0ebd2db0b61ec4c7ba70232c3821e391b56"
+     },
+     {
+      "media": "image68.png",
+      "w": 712,
+      "h": 483,
+      "kb": 202.2,
+      "sha1": "e5473277873b1ec54f6c9c2f615dbae2901a1763"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 31,
+    "text": "",
+    "images": [
+     {
+      "media": "image73.png",
+      "w": 986,
+      "h": 193,
+      "kb": 43.5,
+      "sha1": "2e0b3563c38dbb996eca5fab9f81a7fd1580d389"
+     },
+     {
+      "media": "image72.png",
+      "w": 1272,
+      "h": 266,
+      "kb": 270.3,
+      "sha1": "a4432ee60d21f20d06634db7caf87d8da05b2f43"
+     },
+     {
+      "media": "image71.png",
+      "w": 1007,
+      "h": 273,
+      "kb": 145.1,
+      "sha1": "2670d2ff746be6e84b8597a3fc2d9a3d80a34550"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 32,
+    "text": "《电化学阻抗谱导论》， | 191 | 页",
+    "images": [
+     {
+      "media": "image74.png",
+      "w": 1590,
+      "h": 637,
+      "kb": 85.9,
+      "sha1": "f926998641ee0721b8f676f4ef58cc43df44a5d4"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 33,
+    "text": "",
+    "images": [
+     {
+      "media": "image77.png",
+      "w": 1242,
+      "h": 522,
+      "kb": 154.1,
+      "sha1": "419e688efc8042b7d253bb8c4d73771c01faece6"
+     },
+     {
+      "media": "image76.png",
+      "w": 546,
+      "h": 207,
+      "kb": 22.4,
+      "sha1": "941d5f93e5b94c06f25cb64819fb23bebb7a550c"
+     },
+     {
+      "media": "image75.png",
+      "w": 332,
+      "h": 292,
+      "kb": 41.8,
+      "sha1": "792a0bf857faf5b1dffc377223a194190da02fda"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 34,
+    "text": "",
+    "images": [
+     {
+      "media": "image82.png",
+      "w": 1108,
+      "h": 401,
+      "kb": 102.6,
+      "sha1": "fb488427771019158dbc82152421dddb217f13b9"
+     },
+     {
+      "media": "image81.png",
+      "w": 523,
+      "h": 351,
+      "kb": 17.3,
+      "sha1": "cc5a85777891c0c9a809922d3a9fd74120fbce46"
+     },
+     {
+      "media": "image80.png",
+      "w": 502,
+      "h": 372,
+      "kb": 32.5,
+      "sha1": "e3646bfb7c0e27b0025c444638e816137acd0921"
+     },
+     {
+      "media": "image79.png",
+      "w": 517,
+      "h": 363,
+      "kb": 25.5,
+      "sha1": "e71dce7c9c3841be669e09977a631e066183217c"
+     },
+     {
+      "media": "image78.png",
+      "w": 517,
+      "h": 372,
+      "kb": 41.1,
+      "sha1": "e9a84425f22f291ae8189440b19b297dcf528d5f"
+     }
+    ],
+    "section": "奇异容抗弧"
+   },
+   {
+    "slide": 35,
+    "text": "奇异感抗弧 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 36,
+    "text": "",
+    "images": [
+     {
+      "media": "image82.png",
+      "w": 1108,
+      "h": 401,
+      "kb": 102.6,
+      "sha1": "fb488427771019158dbc82152421dddb217f13b9"
+     },
+     {
+      "media": "image81.png",
+      "w": 523,
+      "h": 351,
+      "kb": 17.3,
+      "sha1": "cc5a85777891c0c9a809922d3a9fd74120fbce46"
+     },
+     {
+      "media": "image80.png",
+      "w": 502,
+      "h": 372,
+      "kb": 32.5,
+      "sha1": "e3646bfb7c0e27b0025c444638e816137acd0921"
+     },
+     {
+      "media": "image79.png",
+      "w": 517,
+      "h": 363,
+      "kb": 25.5,
+      "sha1": "e71dce7c9c3841be669e09977a631e066183217c"
+     },
+     {
+      "media": "image78.png",
+      "w": 517,
+      "h": 372,
+      "kb": 41.1,
+      "sha1": "e9a84425f22f291ae8189440b19b297dcf528d5f"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 37,
+    "text": "",
+    "images": [
+     {
+      "media": "image61.png",
+      "w": 1098,
+      "h": 481,
+      "kb": 152.0,
+      "sha1": "0329fb86fb2afbbdb3afe9c14881d66ff4c48548"
+     },
+     {
+      "media": "image60.png",
+      "w": 485,
+      "h": 321,
+      "kb": 32.6,
+      "sha1": "157f4bd901f3289c6bed3916e31880a34fb512ee"
+     },
+     {
+      "media": "image59.png",
+      "w": 737,
+      "h": 272,
+      "kb": 96.5,
+      "sha1": "719d2ebe706fd317e2acd1501b6d10db83a13c96"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 38,
+    "text": "",
+    "images": [
+     {
+      "media": "image58.png",
+      "w": 891,
+      "h": 365,
+      "kb": 87.9,
+      "sha1": "41ad7bdf43ce0fe6dd7e303c4f92525e4a58dde2"
+     },
+     {
+      "media": "image57.png",
+      "w": 712,
+      "h": 586,
+      "kb": 181.4,
+      "sha1": "8ebdbb39fa726d56f2377d71b2155dc6b2f469e8"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 39,
+    "text": "",
+    "images": [
+     {
+      "media": "image85.png",
+      "w": 923,
+      "h": 168,
+      "kb": 54.9,
+      "sha1": "19de5fcfad7b7ccedd4a9b122edfadc50b719bc4"
+     },
+     {
+      "media": "image84.png",
+      "w": 473,
+      "h": 622,
+      "kb": 145.4,
+      "sha1": "60d731420087b120734e8556c4c32014162891e7"
+     },
+     {
+      "media": "image83.png",
+      "w": 465,
+      "h": 356,
+      "kb": 69.2,
+      "sha1": "75480bff2abce8a0fb7749e63fdcae155d1b78aa"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 40,
+    "text": "",
+    "images": [
+     {
+      "media": "image87.png",
+      "w": 876,
+      "h": 202,
+      "kb": 55.3,
+      "sha1": "6831b5496a11c32d26a6a2d6af09a177a3df5e79"
+     },
+     {
+      "media": "image86.png",
+      "w": 722,
+      "h": 530,
+      "kb": 101.1,
+      "sha1": "155c3231cd78adca128c5632f4761c2e3773a850"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 41,
+    "text": "",
+    "images": [
+     {
+      "media": "image90.png",
+      "w": 1037,
+      "h": 301,
+      "kb": 70.4,
+      "sha1": "f56266e4ffc317ddf6b8922d167085ff8560abe1"
+     },
+     {
+      "media": "image89.png",
+      "w": 485,
+      "h": 366,
+      "kb": 74.7,
+      "sha1": "5e9b4a6c953fe5af5047c49d3c25fcf514205ba9"
+     },
+     {
+      "media": "image88.png",
+      "w": 677,
+      "h": 513,
+      "kb": 175.9,
+      "sha1": "f924483a20c359fe214598aa5f348841da0e6591"
+     }
+    ],
+    "section": "奇异感抗弧"
+   },
+   {
+    "slide": 42,
+    "text": "复杂螺旋 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "复杂螺旋"
+   },
+   {
+    "slide": 43,
+    "text": "",
+    "images": [
+     {
+      "media": "image93.png",
+      "w": 1326,
+      "h": 562,
+      "kb": 161.8,
+      "sha1": "bc3dc9a88772f7f5979848c005753ad1ca59e8e0"
+     },
+     {
+      "media": "image92.png",
+      "w": 529,
+      "h": 182,
+      "kb": 27.3,
+      "sha1": "80f919e27cd9ce2d724fde1d8362a609037ea542"
+     },
+     {
+      "media": "image91.png",
+      "w": 521,
+      "h": 707,
+      "kb": 92.6,
+      "sha1": "53f02ac48d8b856e4298679f095674aa424d2a48"
+     }
+    ],
+    "section": "复杂螺旋"
+   },
+   {
+    "slide": 44,
+    "text": "",
+    "images": [
+     {
+      "media": "image96.png",
+      "w": 896,
+      "h": 158,
+      "kb": 46.0,
+      "sha1": "139ac251dae546dce292e097366138f7a7c3ef2f"
+     },
+     {
+      "media": "image95.png",
+      "w": 467,
+      "h": 522,
+      "kb": 37.1,
+      "sha1": "b925b5dee1025fca58701064a722a7d8ab92592e"
+     },
+     {
+      "media": "image94.png",
+      "w": 416,
+      "h": 327,
+      "kb": 42.3,
+      "sha1": "3f8d1493655f1d7389033a510b59409fbf6d0b26"
+     }
+    ],
+    "section": "复杂螺旋"
+   },
+   {
+    "slide": 45,
+    "text": "",
+    "images": [
+     {
+      "media": "image103.png",
+      "w": 987,
+      "h": 142,
+      "kb": 30.4,
+      "sha1": "d2119fef65077b7efa92d599f176ef395039e5e3"
+     },
+     {
+      "media": "image102.png",
+      "w": 482,
+      "h": 266,
+      "kb": 36.8,
+      "sha1": "b905f39f772bcdd2cc695cd5c79543cfc8d15960"
+     },
+     {
+      "media": "image101.png",
+      "w": 401,
+      "h": 313,
+      "kb": 52.6,
+      "sha1": "55b50e866fd8f433743250c0f8714e3ea13a64a4"
+     },
+     {
+      "media": "image100.png",
+      "w": 487,
+      "h": 271,
+      "kb": 30.3,
+      "sha1": "70514d748ace54ac7af1e15e4eb06487a30cad2d"
+     },
+     {
+      "media": "image99.png",
+      "w": 407,
+      "h": 318,
+      "kb": 40.7,
+      "sha1": "d06d8f4dc43472b87826e136e45f2a5fca3e6a9e"
+     },
+     {
+      "media": "image98.png",
+      "w": 492,
+      "h": 299,
+      "kb": 32.9,
+      "sha1": "aef6b16bcc227f7b3ce786edccb6506e9f48fbd6"
+     },
+     {
+      "media": "image97.png",
+      "w": 835,
+      "h": 657,
+      "kb": 284.8,
+      "sha1": "2c3eeed6cae96871746a1347a373ed19f3474006"
+     }
+    ],
+    "section": "复杂螺旋"
+   },
+   {
+    "slide": 46,
+    "text": "低频信号倾角低甚至水平 | SPECIAL SIGNAL",
+    "images": [],
+    "section": "低频信号倾角低甚至水平"
+   },
+   {
+    "slide": 47,
+    "text": "",
+    "images": [
+     {
+      "media": "image106.png",
+      "w": 893,
+      "h": 487,
+      "kb": 157.9,
+      "sha1": "bc1f65e6598a32f361df24fbfc5dd19218baeaa2"
+     },
+     {
+      "media": "image105.png",
+      "w": 502,
+      "h": 117,
+      "kb": 9.6,
+      "sha1": "933b70619bb89ef4bb895fc6da8630b36d1e1321"
+     },
+     {
+      "media": "image104.png",
+      "w": 376,
+      "h": 342,
+      "kb": 40.6,
+      "sha1": "65bffbc996783c767b693afaee11f76ceaeb778b"
+     }
+    ],
+    "section": "低频信号倾角低甚至水平"
+   },
+   {
+    "slide": 48,
+    "text": "",
+    "images": [
+     {
+      "media": "image108.png",
+      "w": 1060,
+      "h": 420,
+      "kb": 105.5,
+      "sha1": "a7e8896d7c897c19f52f65842caad81fff4d5f86"
+     },
+     {
+      "media": "image107.png",
+      "w": 832,
+      "h": 612,
+      "kb": 240.8,
+      "sha1": "08f2f1dec3f49cf1284f504a6ab1e0bf019e8895"
+     }
+    ],
+    "section": "低频信号倾角低甚至水平"
+   },
+   {
+    "slide": 49,
+    "text": "一般情况下可能遇到的信号 | NORMAL SIGNAL",
+    "images": [],
+    "section": "一般情况下可能遇到的信号"
+   },
+   {
+    "slide": 50,
+    "text": "",
+    "images": [
+     {
+      "media": "image111.png",
+      "w": 560,
+      "h": 669,
+      "kb": 291.0,
+      "sha1": "23f04651b2242909be57d13925d9d5c47a95a8cb"
+     },
+     {
+      "media": "image110.png",
+      "w": 823,
+      "h": 197,
+      "kb": 42.7,
+      "sha1": "2ca5f0fabd18ddc055a8d6aee1e87c47ac88999d"
+     },
+     {
+      "media": "image109.png",
+      "w": 421,
+      "h": 694,
+      "kb": 233.1,
+      "sha1": "c97e5c8a0d4d4f252d486a2e5c6b53d68bd67a5b"
+     }
+    ],
+    "section": "一般情况下可能遇到的信号"
+   },
+   {
+    "slide": 51,
+    "text": "",
+    "images": [
+     {
+      "media": "image111.png",
+      "w": 560,
+      "h": 669,
+      "kb": 291.0,
+      "sha1": "23f04651b2242909be57d13925d9d5c47a95a8cb"
+     },
+     {
+      "media": "image110.png",
+      "w": 823,
+      "h": 197,
+      "kb": 42.7,
+      "sha1": "2ca5f0fabd18ddc055a8d6aee1e87c47ac88999d"
+     },
+     {
+      "media": "image112.png",
+      "w": 422,
+      "h": 735,
+      "kb": 261.6,
+      "sha1": "a5767e0180eddd021a2afc107fe6323cd212519d"
+     }
+    ],
+    "section": "一般情况下可能遇到的信号"
+   },
+   {
+    "slide": 52,
+    "text": "THANK YOU | WPS,a click to unlimited possibilities | 汇报人：WPS",
+    "images": [],
+    "section": "封面/其他"
+   }
+  ]
+ },
+ {
+  "file": "阻抗谱进阶.pptx",
+  "tag": "阻抗谱进阶",
+  "n_slides": 15,
+  "raw_sha1": "8ced9a3f8e6bc5d0043f263baedf11b111a1ff2b",
+  "slides": [
+   {
+    "slide": 1,
+    "text": "电化学阻抗谱进阶分析 | 2025 | 被被子封印的疯子",
+    "images": [],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 2,
+    "text": "",
+    "images": [
+     {
+      "media": "image4.png",
+      "w": 695,
+      "h": 382,
+      "kb": 49.9,
+      "sha1": "7cc9750787471db3aafd20f132f26f1da3d7ef00"
+     },
+     {
+      "media": "image3.png",
+      "w": 697,
+      "h": 345,
+      "kb": 50.3,
+      "sha1": "b4b99ecdac648a97c67c98cf855e312eaeb12e5b"
+     },
+     {
+      "media": "image2.png",
+      "w": 687,
+      "h": 375,
+      "kb": 44.3,
+      "sha1": "29fe7f91e320525a71f5f4e2b75f0af7c9ae389a"
+     },
+     {
+      "media": "image1.png",
+      "w": 661,
+      "h": 386,
+      "kb": 40.8,
+      "sha1": "fe75298b80b8402a6a2a69ac3ae2e72700808639"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 3,
+    "text": "",
+    "images": [
+     {
+      "media": "image6.png",
+      "w": 417,
+      "h": 407,
+      "kb": 23.1,
+      "sha1": "b5588f5ca84b01df2d2b25ed6ffbacf2f61e6811"
+     },
+     {
+      "media": "image5.png",
+      "w": 688,
+      "h": 477,
+      "kb": 54.9,
+      "sha1": "50f8346e58cfc0aab56da133845520f6b14d5981"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 4,
+    "text": "",
+    "images": [
+     {
+      "media": "image7.png",
+      "w": 798,
+      "h": 725,
+      "kb": 215.5,
+      "sha1": "26ab9363cd8c784cc66e280568fec171360c7849"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 5,
+    "text": "",
+    "images": [
+     {
+      "media": "image9.png",
+      "w": 1177,
+      "h": 463,
+      "kb": 101.6,
+      "sha1": "b4ca7a5626f78fff08bba151d5ca7993e5e83e4c"
+     },
+     {
+      "media": "image8.png",
+      "w": 575,
+      "h": 205,
+      "kb": 25.1,
+      "sha1": "219177363f2b00920ef03bf65a6b97bfbd680c46"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 6,
+    "text": "",
+    "images": [
+     {
+      "media": "image10.png",
+      "w": 1015,
+      "h": 703,
+      "kb": 157.4,
+      "sha1": "19aac00570f66857e4ad882a6a3ff34455bad801"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 7,
+    "text": "",
+    "images": [
+     {
+      "media": "image11.png",
+      "w": 1017,
+      "h": 485,
+      "kb": 66.6,
+      "sha1": "95583d83fc0c98480409fe362b6b00aea560ad23"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 8,
+    "text": "",
+    "images": [
+     {
+      "media": "image7.png",
+      "w": 798,
+      "h": 725,
+      "kb": 215.5,
+      "sha1": "26ab9363cd8c784cc66e280568fec171360c7849"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 9,
+    "text": "根据实际情况判断各容抗弧对应表面过程（步骤）。 | 例如：对于研究对象是 | 催化电极 | ， | 电极过程快 | 的是 | 离子 | 在电极表面的 | 放电 | 过程，该过程对应的是阻抗谱尼奎斯特图像是 | 直径较小的那个容抗弧 | ；则另一个容抗弧就是另外的表面过程，例如中间产物在电极表面造成的弛豫效应。",
+    "images": [
+     {
+      "media": "image13.png",
+      "w": 977,
+      "h": 421,
+      "kb": 111.1,
+      "sha1": "f36bc222616b569620e764f58ac848a2458001a0"
+     },
+     {
+      "media": "image12.png",
+      "w": 566,
+      "h": 401,
+      "kb": 50.9,
+      "sha1": "3b2520bdee3e437c8cdc17fb3b440634fea93574"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 10,
+    "text": "根据实际情况判断各容抗弧对应表面过程（步骤）。 | 例如：对于研究对象是耐腐蚀涂层，由于耐腐蚀涂层很好地保护了基体，基体的腐蚀速率很低，基体材料与腐蚀介质间的电荷交换速率慢，则阻抗大，对应阻抗谱上直径大的容抗弧；另一个直径较小的容抗弧我们可以认为是表面涂层的阻抗信号。",
+    "images": [
+     {
+      "media": "image13.png",
+      "w": 977,
+      "h": 421,
+      "kb": 111.1,
+      "sha1": "f36bc222616b569620e764f58ac848a2458001a0"
+     },
+     {
+      "media": "image12.png",
+      "w": 566,
+      "h": 401,
+      "kb": 50.9,
+      "sha1": "3b2520bdee3e437c8cdc17fb3b440634fea93574"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 11,
+    "text": "",
+    "images": [
+     {
+      "media": "image15.png",
+      "w": 691,
+      "h": 297,
+      "kb": 37.8,
+      "sha1": "5d9600df0329b9d62e1e22c8841299ac8ce14cd9"
+     },
+     {
+      "media": "image14.png",
+      "w": 667,
+      "h": 313,
+      "kb": 35.4,
+      "sha1": "ef0bb81af00a076307a2c10d2fd53106211f1ef0"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 12,
+    "text": "阻抗环，与异质成核有关（一个物质上沉积出 | / | 形成另外一个物质）；也可能与氧化膜的孔蚀现象有关。",
+    "images": [
+     {
+      "media": "image16.png",
+      "w": 1022,
+      "h": 354,
+      "kb": 86.2,
+      "sha1": "2f2401f1c2f36a681bd63eaad42f6dd9e3f26698"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 13,
+    "text": "",
+    "images": [
+     {
+      "media": "image18.png",
+      "w": 958,
+      "h": 728,
+      "kb": 129.1,
+      "sha1": "3f4b50d785edfb7e274574bc5275880a1da387a6"
+     },
+     {
+      "media": "image17.png",
+      "w": 433,
+      "h": 411,
+      "kb": 21.3,
+      "sha1": "75ded01a97537b9d89d1504b3b4c1b38dab678ec"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 14,
+    "text": "",
+    "images": [
+     {
+      "media": "image19.png",
+      "w": 535,
+      "h": 630,
+      "kb": 104.3,
+      "sha1": "97854ec22fde7ab30de87b1dba3fd05464199bd8"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   },
+   {
+    "slide": 15,
+    "text": "",
+    "images": [
+     {
+      "media": "image21.png",
+      "w": 955,
+      "h": 365,
+      "kb": 169.1,
+      "sha1": "1fddc4bc9c1c8d35e2efe46f33ed04b43664c781"
+     },
+     {
+      "media": "image20.png",
+      "w": 572,
+      "h": 197,
+      "kb": 28.7,
+      "sha1": "007340e2eb4c1a9a24aca164d9ba00141ae17579"
+     }
+    ],
+    "section": "阻抗谱进阶"
+   }
+  ]
+ }
+]

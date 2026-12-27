@@ -1,0 +1,49 @@
+{
+  "stage": "B-3.2.6",
+  "kind": "PANEL_CONTRACT_SMOKE",
+  "mode": "READ_ONLY_NO_PRODUCTION_CHANGE",
+  "note": "验证 adopt.ok=False 时导出/出图契约；不改代码、不写 state。",
+  "cases": [
+    {
+      "case": "2EMC1-1_0670mA",
+      "chosen": "V-K1-ZARC",
+      "winner": "P-3branch",
+      "chosen_rwp": 30.567708581522336,
+      "adopt_ok": false,
+      "adopt_ratio": 1.92,
+      "unadoptable": true,
+      "fit_model": "P-3branch",
+      "picked_model": "V-K1-ZARC",
+      "fit_model_is_winner": true,
+      "picked_is_chosen": true,
+      "pass_": true,
+      "export_summary": {
+        "chosen_model": "V-K1-ZARC",
+        "adoptable": 0,
+        "fit_model": "P-3branch"
+      },
+      "export_ok": true
+    },
+    {
+      "case": "2EMC1-1_0750mA",
+      "chosen": "N-nested1-W",
+      "winner": "P-3branch",
+      "chosen_rwp": 33.25668201114222,
+      "adopt_ok": false,
+      "adopt_ratio": 1.8,
+      "unadoptable": true,
+      "fit_model": "P-3branch",
+      "picked_model": "N-nested1-W",
+      "fit_model_is_winner": true,
+      "picked_is_chosen": true,
+      "pass_": true,
+      "export_summary": {
+        "chosen_model": "N-nested1-W",
+        "adoptable": 0,
+        "fit_model": "P-3branch"
+      },
+      "export_ok": true
+    }
+  ],
+  "all_pass": true
+}

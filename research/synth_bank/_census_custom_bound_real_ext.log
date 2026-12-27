@@ -1,0 +1,32 @@
+real_ext rows: 22
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  1/22 z3633835:EIS_state_III_25C01__first V-K1-ZARC-W/C 37s err=False
+  2/22 z3633835:EIS_state_II_25C01__first V-K1-ZARC-W/C 43s err=False
+  3/22 z3633835:EIS_state_III_25C01__last V-K1-ZARC-W/C 50s err=False
+  4/22 z3633835:EIS_state_I_25C08__first P-arcRL/A 56s err=False
+  5/22 z3633835:EIS_state_III_45C02__first V-K1-ZARC-W/C 62s err=False
+  6/22 z3633835:EIS_state_IV_35C02__first P-par2-W/C 71s err=False
+  7/22 z3633835:EIS_state_V_25C02__first V-K1-ZARC-W/C 96s err=False
+  8/22 z3633835:EIS_state_VII_25C07__first V-K1-ZARC-W/C 97s err=False
+  9/22 z3633835:EIS_state_VI_25C42__first V-K1-ZARC/B 114s err=False
+  10/22 z3633835:EIS_state_IX_35C01__first N-nested2-R/C 123s err=False
+  11/22 z15422339:ID01 V-K1-ZARC-L/C 127s err=False
+  12/22 z15422339:ID10 V-K1-ZARC-L/A 133s err=False
+  13/22 z15422339:ID20 V-K1-ZARC-L/A 147s err=False
+  14/22 z15422339:ID30 V-K1-ZARC-L/A 154s err=False
+  15/22 z15422339:ID54 V-K1-ZARC-L/C 158s err=False
+  16/22 z15422339:ID40 V-K1-ZARC-L/A 166s err=False
+  17/22 z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965 N-nested1-Wo/C 170s err=False
+  18/22 z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963 N-nested1-Wo/C 188s err=False
+  19/22 z15795175:ID1275 P-RW/C 228s err=False
+  20/22 z15795175:ID0001 P-arcRL1/C 230s err=False
+  21/22 z15528138:RECIRCULATE_cell_01_2Arms_072_cycles P-RW/A 264s err=False
+  22/22 z15528138:RECIRCULATE_cell_01_970_CYCLES P-RW/A 273s err=False
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\census_custom_bound_fits_real_ext.json n 22 wall 273.2

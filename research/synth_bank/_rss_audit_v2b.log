@@ -1,0 +1,4 @@
+resumed cached chunks: 72
+audit chunk jobs: 72 todo: 0
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d7_3_b_rss_audit.json wall 4.0
+verify max abs CI diff vs original run: {'S069_arcRL_v8_b2': 8.673617379884035e-19, 'S069_arcRL_v8_b4': 0.0, 'S069_arcRL_v8_b8': 0.0, 'S073_arc3RL_v2_b2': 0.0, 'S073_arc3RL_v2_b4': 0.0, 'S073_arc3RL_v2_b8': 0.0, 'S076_arc3RL_v5_b2': 0.0, 'S076_arc3RL_v5_b4': 0.0, 'S076_arc3RL_v5_b8': 0.0, 'MoO3-OER-0.8V_b2': 0.0, 'MoO3-OER-0.8V_b4': 0.0, 'MoO3-OER-0.8V_b8': 0.0, 'MoO3-OER-0.9V_b2': 0.0, 'MoO3-OER-0.9V_b4': 0.0, 'MoO3-OER-0.9V_b8': 0.0, 'MoO3-环氧化-0.7V_b2': 0.0, 'MoO3-环氧化-0.7V_b4': 0.0, 'MoO3-环氧化-0.7V_b8': 0.0}

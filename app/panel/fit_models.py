@@ -119,6 +119,26 @@ def name_family(name):
     return ''
 
 
+def canonical_model_name(name):
+    """同构模型的规范名（Stage A）：如 X-RSER-K1-ZARC-W → N-nested1-W。
+
+    模型元数据 `equivalent_of` 指向规范名（当前仅 X-RSER-K1 与 N-nested1
+    同电路）；无别名或规范名不在 MODELS 时原样返回。候选池组装与去重使用。
+    """
+    s = str(name or '')
+    md = MODELS.get(s) if isinstance(MODELS, dict) else None
+    eq = md.get('equivalent_of') if isinstance(md, dict) else None
+    if eq and (not isinstance(MODELS, dict) or eq in MODELS):
+        return str(eq)
+    return s
+
+
+def is_duplicate_alias(name):
+    """是否为已登记的同构别名（原注册名保留，但 AUTO 候选池不再重复计数）。"""
+    md = MODELS.get(str(name or '')) if isinstance(MODELS, dict) else None
+    return bool(isinstance(md, dict) and md.get('equivalent_of'))
+
+
 def _samp_brief(p):
     """把采样越线项压成一句：R̂=1.669/ESS=5/div=63。无诊断则返回空串。
 
@@ -401,12 +421,34 @@ def _vk_desc(K, arc='ZARC', diff=None, with_L=False):
     return s
 
 
+def _v_q_lo_exp():
+    """V 族 Q 下界包络指数：默认 1.0（n=1 端最小包络，Track 1 修正口径）。
+
+    2026-12-27：原实现用 0.3（n=0.3 端），把高 n 的快弧 Q 下界抬得过高——
+    synth 真值审计（research/reports/SYNTH_TRUTH_BOUNDS_AUDIT_2026-12-27.md）
+    中 S007/S029 真值贴/越下界，V 模型被判「Q 贴界」后由 P 族替代。
+    设 BMDRT_V_Q_ENV_EXP=0.3 可回旧口径做 A/B 对照（仅调试用）。
+    """
+    s = os.environ.get('BMDRT_V_Q_ENV_EXP', '')
+    if s:
+        try:
+            return float(s)
+        except ValueError:
+            pass
+    return 1.0
+
+
 def _register_vk(models):
     """bmdrt 同款 V 族：K=1..K_SCAN_MAX 个 ZARC 弧 × 扩散 {none,W,Ws,Wo} × L{无,有}。
 
     V-K* 的 bounds 是 callable(w, z)：每个弧的 Q 按当前频率窗口收窄，使
     τ_i=(R_i Q_i)^(1/n_i) 落在 [1/(2π f_max)/10, 1/(2π f_min)·10]（bmdrt tau
     先验 pad≈1 dec）。这样 ZARC 无法退化成纯电阻/纯电容去冒充 Rs 或 C。
+
+    2026-12-27（Track 1）：Q 下界包络改按 n∈[0.3,1] 的真实最小值
+    Q_lo = tau_lo / r_max（n=1 端；τ<1 时 τ^n 在 n=1 取最小），不再用
+    tau_lo**0.3/r_max。原式把高 n 弧（如 n≈0.8–0.9）的 Q 下界抬高了
+    1–2 个数量级，连窗内峰位的合法弧都会被挡；详见 _v_q_lo_exp 注释。
     """
     made = []
     for K in range(1, K_SCAN_MAX + 1):
@@ -427,7 +469,9 @@ def _register_vk(models):
                 rs_idx = (pn.index('Rs') if 'Rs' in pn
                           else (pn.index('R1') if 'R1' in pn else None))
                 # Q_i 窗口：τ=(R·Q)^(1/n) 落在 [1/(ω_max·10), 10/ω_min]，
-                # R∈[1e-3,R_max]，n∈[0.3,1] 的包络 Q = τ^n/R
+                # R∈[1e-3,R_max]，n∈[0.3,1] 的包络 Q = τ^n/R；下界取 n=1 端
+                # 的 τ_lo/r_max（τ_lo<1 时 τ_lo^n 在 n=1 最小；旧版 0.3 指数
+                # 是错的，会把高 n 快弧的合法解挡在界外，见 Track 1 审计）
                 # R_i 上界：≤ 10·max|Z|，防止用巨大 R + 极小 Q 伪装高频弧
                 # Rs 下界：≥ 0.3·min(Re Z)，防止某个 ZARC 退化成纯电阻把 Rs 抢到 0
                 def _bounds(w, z, _lo=list(static_lo), _hi=list(static_hi),
@@ -445,8 +489,9 @@ def _register_vk(models):
                     # 与 BIC 惩罚承担。
                     r_min = 0.01*zmax        # 一个可见弧的电阻至少占 |Z| 的 1%
                     tau_lo, tau_hi = 1.0/w_max/10.0, 10.0/w_min
+                    q_exp = _v_q_lo_exp()
                     for i in _qi:
-                        lo[i] = max(lo[i], tau_lo ** 0.3 / r_max)
+                        lo[i] = max(lo[i], tau_lo ** q_exp / r_max)
                         hi[i] = min(hi[i], tau_hi / r_min)
                     for i in _ri:
                         lo[i] = max(lo[i], r_min)
@@ -641,8 +686,10 @@ FAMILY_MODELS = {
     # 的 BIC 可直接比，只是机制解释口径不同）。UI 原来按族单选，看不到这个
     # 能力；加一个显式族把两族同时摆进多选列表。
     'MIX': list(dict.fromkeys(V_ALL + NA_NESTED)),
-    # X 族：弧内扩散连接拓扑（PALL/QSER/RSER × W/Ws/Wo × K1..4，36 个）。
-    # 独立族；不塞进 V，避免改变 V 默认池的耗时与结果。
+    # X 族：特殊连接结构（PALL/QSER/RSER × W/Ws/Wo × K1..4，36 个）。
+    # 独立族；不塞进 V，避免改变 V 默认池的耗时与结果。注意这是数学连接
+    # 形式而非已证实的反应机理；X-RSER-K1 与 N-nested1 同电路（注册元数据
+    # equivalent_of 指向 N 规范名，进入 AUTO 候选池时按规范名去重）。
     'X': list(X_MODELS),
     # V+X 同池对照：V 的 K 扫描 + X 全部；用于同数据、同权重公平竞争。
     'VX': list(dict.fromkeys(VK_SCAN + X_MODELS)),
@@ -677,7 +724,7 @@ FAMILY_LABELS = {
     'NA:all': 'N 嵌套 · 全部（%d）' % len(NA_NESTED),
     'MIX': '跨族 · S + N（同池比较）',
     'P': 'P 文献 · 并列/弧内感性支路/直扩散（%d）' % len(P_POOL),
-    'X': 'X 弧内扩散 · PALL/QSER/RSER（%d）' % len(X_MODELS),
+    'X': 'X 特殊连接 · PALL/QSER/RSER（%d）' % len(X_MODELS),
     'VX': 'VX 对照 · V 弧外 + X 弧内（%d）' % len(FAMILY_MODELS['VX']),
     'ALL': '全池 · S + N + P + X（%d）'
            % len(FAMILY_MODELS['ALL']),
@@ -810,7 +857,7 @@ def expand_models(tokens):
 #: 结果页「未采样族」提示用的已知族（顺序即展示顺序）。
 KNOWN_FAMILIES = ('V', 'NA', 'P', 'X')
 FAMILY_CN = {'V': 'S 串联（V）', 'NA': 'N 嵌套（NA）',
-             'P': 'P 文献', 'X': 'X 弧内扩散'}
+             'P': 'P 文献', 'X': 'X 特殊连接（数学结构）'}
 
 
 def unsampled_families(models=None):

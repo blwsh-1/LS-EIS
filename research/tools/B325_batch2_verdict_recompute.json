@@ -1,0 +1,307 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 2,
+  "kind": "POSTHOC_VERDICT_RECOMPUTE",
+  "no_fit_calls": true,
+  "note": "审计复核口径，不替换 B325_batch2_results.json 的官方 verdict。",
+  "tally_recomputed": {
+    "EXPECTED_REJECTION": 4,
+    "PASS": 5,
+    "FIT_QUALITY_FAILURE": 1,
+    "PARAMETER_RECOVERY_FAILURE": 1,
+    "EXPECTED_PATH_NOT_OBSERVED": 1,
+    "HOOK_REJECTED_REDUCTION": 1
+  },
+  "tally_official": {
+    "EXPECTED_REJECTION": 3,
+    "INDETERMINATE": 3,
+    "FIT_FAILURE": 2,
+    "UNEXPECTED_REJECTION": 5
+  },
+  "axes_true_counts": {
+    "fit_ok": 11,
+    "par_ok": 9,
+    "id_ok": 13,
+    "dec_ok": 12,
+    "path_ok": 8
+  },
+  "n_changed": 10,
+  "rows": [
+    {
+      "case_id": "T6-a",
+      "path_expectation": "identifiability_hard_gate_or_simplification",
+      "chosen": "V-K1-ZARC",
+      "official_verdict": "EXPECTED_REJECTION",
+      "recomputed_verdict": "EXPECTED_REJECTION",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": false,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence",
+        "rejection:expected_object_matched"
+      ],
+      "notes": [
+        "V-K2-ZARC:tau_sep_hard",
+        "fallback_par_ok=False"
+      ]
+    },
+    {
+      "case_id": "T6-b",
+      "path_expectation": "identifiability_gate_pass",
+      "chosen": "V-K2-ZARC",
+      "official_verdict": "INDETERMINATE",
+      "recomputed_verdict": "PASS",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": false
+      },
+      "rules": [
+        "path:no_reduction_evidence"
+      ],
+      "notes": [
+        "dec_ok 基于 acceptable_chosen"
+      ]
+    },
+    {
+      "case_id": "T6-c",
+      "path_expectation": "identifiability_hard_gate_challenge",
+      "chosen": "V-K1-ZARC",
+      "official_verdict": "EXPECTED_REJECTION",
+      "recomputed_verdict": "EXPECTED_REJECTION",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": false,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:unknown_expectation",
+        "rejection:expected_object_matched"
+      ],
+      "notes": [
+        "V-K2-ZARC:tau_sep_hard",
+        "fallback_par_ok=False"
+      ]
+    },
+    {
+      "case_id": "T7-a",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "chosen": "V-K2-ZARC",
+      "official_verdict": "INDETERMINATE",
+      "recomputed_verdict": "PASS",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": false
+      },
+      "rules": [
+        "path:no_reduction_evidence"
+      ],
+      "notes": [
+        "dec_ok 基于 acceptable_chosen"
+      ]
+    },
+    {
+      "case_id": "T7-b",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "chosen": "V-K2-RC-ZARC",
+      "official_verdict": "FIT_FAILURE",
+      "recomputed_verdict": "FIT_QUALITY_FAILURE",
+      "axes": {
+        "fit_ok": false,
+        "par_ok": false,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": false
+      },
+      "rules": [
+        "path:no_reduction_evidence",
+        "fit_ok:false"
+      ],
+      "notes": [
+        "rwp=1.0735%> 0.5391%",
+        "调用成功，非调用异常"
+      ]
+    },
+    {
+      "case_id": "T7-c",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "chosen": "V-K2-ZARC",
+      "official_verdict": "INDETERMINATE",
+      "recomputed_verdict": "PARAMETER_RECOVERY_FAILURE",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": false,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": false
+      },
+      "rules": [
+        "path:no_reduction_evidence",
+        "par_ok:false"
+      ],
+      "notes": [
+        "其余轴未见硬门"
+      ]
+    },
+    {
+      "case_id": "T8-a",
+      "path_expectation": "inline_bic_reduction",
+      "chosen": "V-K1-ZARC",
+      "official_verdict": "UNEXPECTED_REJECTION",
+      "recomputed_verdict": "EXPECTED_PATH_NOT_OBSERVED",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": false
+      },
+      "rules": [
+        "path:inline_bic_reduction",
+        "reduction:missing"
+      ],
+      "notes": [
+        "预登记内联降维未发生",
+        "dec_ok 易被 acceptable_chosen 放宽"
+      ]
+    },
+    {
+      "case_id": "T8-b",
+      "path_expectation": "hard_gate_no_reduction",
+      "chosen": "V-K1-RC",
+      "official_verdict": "FIT_FAILURE",
+      "recomputed_verdict": "EXPECTED_REJECTION",
+      "axes": {
+        "fit_ok": false,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence",
+        "rejection:expected_object_matched"
+      ],
+      "notes": [
+        "V-K1-ZARC:cpe_hard_gate",
+        "fallback_par_ok=True"
+      ]
+    },
+    {
+      "case_id": "T8-c",
+      "path_expectation": "hook_unreachable_via_decide",
+      "chosen": "V-K1-RC",
+      "official_verdict": "EXPECTED_REJECTION",
+      "recomputed_verdict": "EXPECTED_REJECTION",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence",
+        "rejection:expected_object_matched"
+      ],
+      "notes": [
+        "V-K1-ZARC:cpe_hard_gate",
+        "fallback_par_ok=True"
+      ]
+    },
+    {
+      "case_id": "T8-d",
+      "path_expectation": "hook_direct_probe",
+      "chosen": "V-K1-RC",
+      "official_verdict": "UNEXPECTED_REJECTION",
+      "recomputed_verdict": "HOOK_REJECTED_REDUCTION",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": null,
+        "path_ok": true
+      },
+      "rules": [
+        "path:hook_direct",
+        "hook:executed"
+      ],
+      "notes": [
+        "accepted=False",
+        "baseline_intact=True",
+        "writeback=[]"
+      ]
+    },
+    {
+      "case_id": "T9-a",
+      "path_expectation": "no_reduction_below_inline_window",
+      "chosen": "V-K1-ZARC",
+      "official_verdict": "UNEXPECTED_REJECTION",
+      "recomputed_verdict": "PASS",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence"
+      ],
+      "notes": [
+        "dec_ok 基于 acceptable_chosen"
+      ]
+    },
+    {
+      "case_id": "T9-b",
+      "path_expectation": "no_reduction_below_inline_window",
+      "chosen": "V-K1-ZARC",
+      "official_verdict": "UNEXPECTED_REJECTION",
+      "recomputed_verdict": "PASS",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence"
+      ],
+      "notes": [
+        "dec_ok 基于 acceptable_chosen"
+      ]
+    },
+    {
+      "case_id": "T9-c",
+      "path_expectation": "no_reduction_not_all_arcs",
+      "chosen": "V-K2-ZARC",
+      "official_verdict": "UNEXPECTED_REJECTION",
+      "recomputed_verdict": "PASS",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true,
+        "path_ok": true
+      },
+      "rules": [
+        "path:no_reduction_evidence"
+      ],
+      "notes": [
+        "dec_ok 基于 acceptable_chosen"
+      ]
+    }
+  ]
+}

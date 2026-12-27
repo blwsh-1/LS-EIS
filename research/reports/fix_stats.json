@@ -1,0 +1,97 @@
+{
+  "early_stop_stats": [
+    {
+      "n_starts_small": 2,
+      "n_starts_full": 4,
+      "cost_small": 0.3116705470884005,
+      "cost_full": 0.31167054708031805,
+      "rwp_cost": 0.10108761774643703,
+      "rwp_w": 0.10108761774643703,
+      "early_stop_possible": true,
+      "tag": "C26"
+    },
+    {
+      "n_starts_small": 2,
+      "n_starts_full": 4,
+      "cost_small": 0.011582740477806762,
+      "cost_full": 0.011582740477806762,
+      "rwp_cost": 0.019487482722991962,
+      "rwp_w": 0.019487482722991965,
+      "early_stop_possible": true,
+      "tag": "C14"
+    },
+    {
+      "n_starts_small": 2,
+      "n_starts_full": 4,
+      "cost_small": 0.0005461352696559061,
+      "cost_full": 0.000546135269655904,
+      "rwp_cost": 0.004231556972905798,
+      "rwp_w": 0.004231556972905797,
+      "early_stop_possible": true,
+      "tag": "C9"
+    },
+    {
+      "n_starts_small": 2,
+      "n_starts_full": 4,
+      "cost_small": 0.06062971504639552,
+      "cost_full": 0.06062971504639552,
+      "rwp_cost": 0.0445854181287771,
+      "rwp_w": 0.0445854181287771,
+      "early_stop_possible": true,
+      "tag": "C27"
+    },
+    {
+      "n_starts_small": 2,
+      "n_starts_full": 4,
+      "cost_small": 0.006715505594418965,
+      "cost_full": 0.006715505594418965,
+      "rwp_cost": 0.01483848076092782,
+      "rwp_w": 0.014838480760927818,
+      "early_stop_possible": true,
+      "tag": "C5"
+    }
+  ],
+  "unconverged_stats": [
+    {
+      "n_starts": 4,
+      "n_converged": 4,
+      "n_unconverged": 0,
+      "best_converged": true,
+      "has_unconverged": false,
+      "tag": "C26"
+    },
+    {
+      "n_starts": 4,
+      "n_converged": 4,
+      "n_unconverged": 0,
+      "best_converged": true,
+      "has_unconverged": false,
+      "tag": "C14"
+    },
+    {
+      "n_starts": 4,
+      "n_converged": 4,
+      "n_unconverged": 0,
+      "best_converged": true,
+      "has_unconverged": false,
+      "tag": "C9"
+    },
+    {
+      "n_starts": 4,
+      "n_converged": 4,
+      "n_unconverged": 0,
+      "best_converged": true,
+      "has_unconverged": false,
+      "tag": "C27"
+    },
+    {
+      "n_starts": 4,
+      "n_converged": 4,
+      "n_unconverged": 0,
+      "best_converged": true,
+      "has_unconverged": false,
+      "tag": "C5"
+    }
+  ],
+  "timestamp": "2026-12-12 22:38:04"
+}

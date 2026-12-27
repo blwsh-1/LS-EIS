@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import os
 import re
 
 import numpy as np
@@ -192,13 +193,127 @@ def _rc_pairs(model):
     return pairs
 
 
+def window_gate_shadow_enabled():
+    """Stage B shadow 开关（BMDRT_WINDOW_GATE_SHADOW=1，默认关闭）。
+
+    打开后 X 特殊弧不再免检弧尾外推/τ 间距门，统一走拓扑无关的窗口证据接口。
+    """
+    s = str(os.environ.get('BMDRT_WINDOW_GATE_SHADOW', '')).strip().lower()
+    return s in ('1', 'true', 'yes', 'on')
+
+
+def candidate_relaxation_scales(model, params):
+    """拓扑无关的候选弛豫尺度表（Stage B 窗口证据接口，只读）。
+
+    输入候选的模型元数据 + 参数，输出各弛豫元的 (name, tau, source)：
+      - 普通/特殊 RQ 弧：tau=(R·Q)^(1/n)；X 特殊弧 source='x_formal'
+        （形式 τ，仅作窗口/尺度证据，不宣称为物理 ZARC 时间常数）；
+      - 理想 C 弧（(C|R) 并联）：tau=R·C，source='rc'；
+      - 有限扩散 tau（taus/taud）：source='diff_tau'。
+    半无限 W 无 τ（尾不闭合），不产生尺度。不同拓扑用参数映射提供尺度，
+    之后与 V 使用同一套窗口判决标准。
+    """
+    md = MODELS.get(model) or {}
+    p = params or {}
+    fam = str(md.get('family') or '')
+    sp = (int(md.get('special_arc') or md.get('K') or 1)
+          if fam == 'X' else None)
+    pairs_c = None
+    out = []
+    for k, v in p.items():
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            continue
+        if not np.isfinite(fv) or fv <= 0:
+            continue
+        mq = re.fullmatch(r'Q(\d+)', str(k))
+        if mq:
+            i = int(mq.group(1))
+            try:
+                R = float(p.get(f'R{i}'))
+                nn = float(p.get(f'n{i}'))
+            except (TypeError, ValueError):
+                continue
+            if R > 0 and nn > 0:
+                try:
+                    tau = (R * fv) ** (1.0 / nn)
+                except (OverflowError, ZeroDivisionError):
+                    continue
+                if np.isfinite(tau) and tau > 0:
+                    out.append(dict(name=f'arc{i}', tau=float(tau),
+                                    source=('x_formal' if sp is not None and i == sp
+                                            else 'zarc')))
+        elif re.fullmatch(r'C\d+', str(k)):
+            if pairs_c is None:
+                pairs_c = _rc_pairs(model)
+            rn = pairs_c.get(str(k))
+            try:
+                R = float(p.get(rn)) if rn else None
+            except (TypeError, ValueError):
+                R = None
+            if R is not None and R > 0:
+                out.append(dict(name=str(k), tau=float(R) * fv, source='rc'))
+        elif re.fullmatch(r'taus\d+|taud\d+', str(k)):
+            out.append(dict(name=str(k), tau=fv, source='diff_tau'))
+    return out
+
+
+def candidate_window_evidence(model, params, f):
+    """候选级窗口证据（只读；与整谱窗口证据严格分开）。
+
+    返回：scales（含各尺度峰位）、slowest_peak_hz、f_min/f_max、
+    extrapolation_ratio=f_min/peak、in_window_support=
+    inside(peak≥f_min) / near_edge(f_min/2≤peak<f_min) / outside(peak<f_min/2)、
+    tail_risk（slowest peak < f_min/2，即当前 V 弧尾外推硬门的判据）。
+    只描述候选自身的弛豫尺度是否落在实测窗口内，不修改、不升级为整谱
+    `window_evidence.insufficient`（后者仍只由数据峰位/DRT 等独立证据给出）。
+    """
+    scales = candidate_relaxation_scales(model, params)
+    f = np.asarray(f, float) if f is not None else None
+    f_min = float(np.min(f)) if f is not None and f.size else None
+    f_max = float(np.max(f)) if f is not None and f.size else None
+    peaks = []
+    for s in scales:
+        tau = s.get('tau')
+        if tau and np.isfinite(tau) and tau > 0:
+            pk = 1.0 / (2.0 * np.pi * tau)
+            peaks.append(dict(s, peak_hz=float(pk)))
+    if not peaks or not f_min:
+        return dict(f_min=f_min, f_max=f_max, scales=peaks,
+                    slowest_peak_hz=None, slowest_name=None,
+                    slowest_source=None, extrapolation_ratio=None,
+                    in_window_support='unknown', tail_risk=False)
+    slow = min(peaks, key=lambda x: x['peak_hz'])
+    pk = float(slow['peak_hz'])
+    if pk >= f_min:
+        support = 'inside'
+    elif pk >= f_min / 2.0:
+        support = 'near_edge'
+    else:
+        support = 'outside'
+    return dict(
+        f_min=f_min, f_max=f_max, scales=peaks,
+        slowest_peak_hz=pk, slowest_name=slow.get('name'),
+        slowest_source=slow.get('source'),
+        extrapolation_ratio=(float(f_min / pk) if pk > 0 else None),
+        in_window_support=support,
+        tail_risk=bool(pk < f_min / 2.0),
+    )
+
+
 def _slow_tau(params, model=None):
     """最慢过程的时间常数：RQ 弧的 (R·Q)^(1/n)、理想 C 弧的 R·C 与 Ws/Wo 的 τ 一起看。
 
     半无限 W 没有 τ（它的尾巴不是弧），所以不参与。弧尾是否闭合要看的就是
     这个值——峰位 1/(2πτ) 落在频率窗口外多少，决定 R/τ 是「轻度外推」还是
     「压根没测到」。理想 C 弧（P-par2-W / RC 类）τ=R·C，配对见 `_rc_pairs`。
+    Stage B shadow（BMDRT_WINDOW_GATE_SHADOW=1）：改用拓扑无关的
+    candidate_relaxation_scales，X 特殊弧的形式 τ 一并纳入（不再免检）。
     """
+    if window_gate_shadow_enabled():
+        _sc = candidate_relaxation_scales(model, params)
+        return max((s['tau'] for s in _sc), default=None)
     taus = []
     _pairs = None
     for k, v in (params or {}).items():
@@ -259,7 +374,24 @@ def _tau_list(p, model=None):
     避免把形式 τ 当物理时间常数去排序/做间距硬门（见 x_family 注释）。
     """
     ids = _arc_ids_for_model(p, model)
-    return ids, [(p[f'R{i}']*p[f'Q{i}'])**(1.0/p[f'n{i}']) for i in ids]
+    taus = [(p[f'R{i}']*p[f'Q{i}'])**(1.0/p[f'n{i}']) for i in ids]
+    if window_gate_shadow_enabled():
+        md = MODELS.get(model) if model else None
+        if md is not None and md.get('family') == 'X':
+            sp = int(md.get('special_arc') or md.get('K') or 1)
+            if sp not in ids:
+                try:
+                    R = float(p.get(f'R{sp}'))
+                    Q = float(p.get(f'Q{sp}'))
+                    nn = float(p.get(f'n{sp}'))
+                    if R > 0 and Q > 0 and nn > 0:
+                        tau = (R * Q) ** (1.0 / nn)
+                        if np.isfinite(tau) and tau > 0:
+                            ids = list(ids) + [sp]
+                            taus = list(taus) + [float(tau)]
+                except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+                    pass
+    return ids, taus
 
 
 # ---------------------------------------------------------------------------
@@ -944,6 +1076,173 @@ def _diagnostics(dec, state, f=None, z=None):
     )
 
 
+# --------------------------------------------------------------------------
+# P / X 族替代拟合保护（Track 2 + Stage A，2026-12-27）
+#
+# P 族（Track 2）：synth140 中 S030_K3_v9 / S084_nested1_v3 被 P 族模型
+# （P-2arc-LR / P-arcRL1）当选：两者多起点最优仅占 25%（frac_best=0.25，
+# custom 模型只告警不硬剔），BIC 却分别优于最佳非 P 可用候选 19.9 / 40.6。
+# 它们不是「P 族真拓扑」，而是数据较弱时的替代拟合；继续给 A 态会让用户
+# 误以为拓扑已唯一确定。
+# 依据（census_custom_bound_fits / q_bound_ab_new）：真 P 电路且
+# frac_best<0.5 的样本，与最佳非 P 可用候选的 BIC 差均 ≥60；阈值 50 有
+# 实测间隔，只命中 S030/S084，不误伤真 P。
+# X 族（Stage A）：X 模型同样 custom=True，原先这道检查只看 P-*；X chosen
+# 若 frac_best<0.5 且与非 X 可用候选 ΔBIC<50，同样不能给 A 态（只读降 B，
+# 不改 chosen/BIC/admissible）。另：chosen 为 X 且独立频段证据提示低频
+# 窗口不足（window_insufficient）时也降 B（X 的优势常出现在低频窗外/弧尾
+# 未闭合的谱上，不能宣称唯一可采纳或反应机理）。
+# 设 BMDRT_P_SURROGATE_GUARD=0 可回滚（P 与 X 的两项多起点/替代检查一起关）。
+# --------------------------------------------------------------------------
+P_SURROGATE_FRAC = 0.5
+P_SURROGATE_DBIC = 50.0
+
+
+def p_surrogate_guard_enabled():
+    return os.environ.get('BMDRT_P_SURROGATE_GUARD', '1') not in (
+        '', '0', 'false', 'False')
+
+
+def _p_surrogate_info(dec, chosen, admissible):
+    """P/X 族替代拟合诊断：满足则返回 dict，否则 None（纯只读）。"""
+    if not p_surrogate_guard_enabled():
+        return None
+    sc = str(chosen or '')
+    if sc.startswith('P-'):
+        fam = 'P'
+    elif sc.startswith('X-'):
+        fam = 'X'
+    else:
+        return None
+    gates = dec.get('gates') if isinstance(dec.get('gates'), dict) else {}
+    g = gates.get(chosen)
+    if not isinstance(g, dict):
+        return None
+    try:
+        fb = float(g.get('frac_best'))
+    except (TypeError, ValueError):
+        return None
+    if not np.isfinite(fb) or fb >= P_SURROGATE_FRAC:
+        return None
+    rows = [r for r in (dec.get('ranking') or [])
+            if isinstance(r, dict) and r.get('model')]
+
+    def _val(m):
+        for r in rows:
+            if r.get('model') != m:
+                continue
+            for k in ('value', 'bic'):
+                try:
+                    v = float(r.get(k))
+                except (TypeError, ValueError):
+                    continue
+                if np.isfinite(v):
+                    return v
+            return None
+        return None
+
+    b_ch = _val(chosen)
+    if b_ch is None:
+        return None
+    best_alt = None
+    for m in (admissible or []):
+        if m == chosen or str(m).startswith(fam + '-'):
+            continue
+        v = _val(m)
+        if v is None:
+            continue
+        if best_alt is None or v < best_alt[1]:
+            best_alt = (m, v)
+    if best_alt is None:
+        return None
+    dbic = best_alt[1] - b_ch          # >0：chosen 的 BIC 更好（更低）
+    if not np.isfinite(dbic) or dbic >= P_SURROGATE_DBIC:
+        return None
+    return dict(model=chosen, frac_best=round(fb, 4), alt=best_alt[0],
+                alt_bic=round(best_alt[1], 2), chosen_bic=round(b_ch, 2),
+                dbic=round(dbic, 1), dbic_limit=P_SURROGATE_DBIC,
+                family=fam)
+
+
+def _window_insufficient_evidence(dec, f=None, z=None):
+    """是否已有独立频段/DRT 证据提示低频窗口不足（只读）。"""
+    ev = (dec or {}).get('window_evidence')
+    if not isinstance(ev, dict) and f is not None and z is not None:
+        ev = window_evidence_from_data(f, z)
+    return bool(isinstance(ev, dict) and ev.get('insufficient'))
+
+
+# --------------------------------------------------------------------------
+# X 族 chosen 的 A 态附加门槛（P0 shadow 后，2026-12-27）
+#
+# 背景：shadow 确认 MoO3-环氧化-1V 上 X-QSER-K1-W 以 adoption 3.295 vs
+# 门槛 3.312（仅 0.5% 裕量）从 C 擦线变 A，且特殊弧 CPE 指数顶在 1.0000
+# 上界、95% CI 越界。X 是宽参数族，若沿用统一 A 态条件，会把「靠少参数
+# 或擦线过门槛」的解标成唯一可采纳。这里只对 X-* chosen 加两条只读封顶：
+#   (1) 采纳裕量：chosen 的加权 Rwp / 全池最优（ranking 的 rwp_w 最小）
+#       > X_STATE_ADOPT_RATIO(=1.4) → 不给 A（adoption 门是 1.5×）；
+#   (2) 特殊弧参数告警：warn 含 CPE 接近理想电容(n≥0.98)、95% CI 越界、
+#       贴界/贴下界、参数强相关、条件数 → 不给 A（特殊弧参数不可信时
+#       连接形式不可采信）。
+# 命中只把 A 降 B 并在 state_note / x_state_cap 说明；不改 chosen/BIC/admissible。
+# --------------------------------------------------------------------------
+X_STATE_ADOPT_RATIO = 1.4
+X_CAP_WARN_KEYS = ('CPE 指数接近理想电容', 'CI 越界', '贴界', '贴下界',
+                   '参数强相关', '条件数')
+
+
+def x_state_cap_reasons(dec, chosen):
+    """X 族 chosen 的 A 态封顶原因列表（空 = 不封顶）；纯只读。"""
+    if not chosen or not str(chosen).startswith('X-'):
+        return []
+    out = []
+    rows = [r for r in ((dec or {}).get('ranking') or [])
+            if isinstance(r, dict) and r.get('model')]
+    vals = {}
+    for r in rows:
+        try:
+            v = float(r.get('rwp_w'))
+        except (TypeError, ValueError):
+            continue
+        if np.isfinite(v):
+            vals[str(r['model'])] = v
+    if vals and str(chosen) in vals:
+        best = min(vals.values())
+        if best > 0:
+            ratio = vals[str(chosen)] / best
+            if ratio > X_STATE_ADOPT_RATIO:
+                out.append(f'加权 Rwp 为全池最优的 {ratio:.2f}×'
+                           f'（>{X_STATE_ADOPT_RATIO:g}×，采纳裕量不足）')
+    gates = (dec or {}).get('gates')
+    g = gates.get(chosen) if isinstance(gates, dict) else None
+    ws = [str(x) for x in ((g or {}).get('warn') or [])] if isinstance(g, dict) else []
+    hit = []
+    for x in ws:
+        for k in X_CAP_WARN_KEYS:
+            if k in x and k not in hit:
+                hit.append(k)
+    if hit:
+        out.append('特殊弧参数告警：' + '、'.join(hit))
+    return out
+
+
+def simple_rank_key(m, fits):
+    """ΔBIC<6 等价带内的简约优先排序键。
+
+    X 族模型名里的 K 不参与跨族比较：`_k_of('X-QSER-K2-ZARC-W')=2`，而
+    `P-*`/`N-*`/`T*` 的 `_k_of` 为 None(→99)，原实现会让 X 在等价带内无
+    条件压过 P/N/T（S116_p40_v5：X-QSER-K2-W BIC 差 +4.1 却把 P-arcRL 换掉）。
+    把 X 的 K 视为 None（与 P/N/T 同档），X 仍按扩散档/with_L/BIC 与 X 内部
+    比较；对未含 X 的 205 条基线零变化（实测 0/59 等价集合改变）。
+    """
+    md = MODELS.get(m, {})
+    k = None if str(m).startswith('X-') else _k_of(m)
+    return (k if k is not None else 99,
+            0 if not md.get('diffusion') else 1,
+            1 if md.get('with_L') else 0,
+            fits[m]['bic'])
+
+
 def result_state(dec, f=None, z=None):
     """dec（或 /api/results 的一行旧结果）→ 四态 + 候选集合。只读，不改判决。
 
@@ -1022,8 +1321,25 @@ def result_state(dec, f=None, z=None):
                 if m != chosen and abs(v - b_ch) < STATE_EQUIV_DBIC:
                     equivalent.append(m)
 
+    surrogate = None
+    if ch_ok and chosen:
+        try:
+            surrogate = _p_surrogate_info(dec, chosen, admissible)
+        except Exception:
+            surrogate = None
+    x_win = False
+    x_cap = []
+    if ch_ok and chosen and str(chosen).startswith('X-'):
+        try:
+            x_win = _window_insufficient_evidence(dec, f, z)
+        except Exception:
+            x_win = False
+        try:
+            x_cap = x_state_cap_reasons(dec, chosen)
+        except Exception:
+            x_cap = []
     if ch_ok:
-        state = 'B' if equivalent else 'A'
+        state = 'B' if (equivalent or surrogate or x_win or x_cap) else 'A'
     elif rows or winner or chosen:
         state = 'C'
     else:
@@ -1040,9 +1356,47 @@ def result_state(dec, f=None, z=None):
             gap = f'（与次优可用候选 {nxt} 的 ΔBIC={b2 - b_ch:.1f}）'
         note = f'唯一可采纳：{chosen} 通过全部门禁{gap}'
     elif state == 'B':
-        eq = '、'.join(equivalent[:4]) + ('…' if len(equivalent) > 4 else '')
-        note = (f'多个候选等价：{chosen} 与 {eq} 的 ΔBIC<'
-                f'{STATE_EQUIV_DBIC:g}，当前数据无法区分（当前按简约优先取 {chosen}）')
+        _sfam = (surrogate or {}).get('family', 'P')
+        _is_x = (_sfam == 'X')
+        _fam_name = 'X 族特殊连接拟合' if _is_x else 'P 族替代拟合'
+        _alt_txt = '最佳非 X 可用候选' if _is_x else '最佳非 P 可用候选'
+        _tail = ('特殊连接形式不等于反应机理，过程归属不可采信，'
+                 '仅作等效经验拟合，建议增加起点/换初值复核') if _is_x else (
+                 '拓扑不可采信，仅作等效经验拟合，建议增加起点/换初值复核')
+        if surrogate and not equivalent:
+            note = (f'{_fam_name}（{chosen} 多起点不稳，frac_best='
+                    f'{surrogate["frac_best"]:.2f}；{_alt_txt} '
+                    f'{surrogate["alt"]} 的 ΔBIC={surrogate["dbic"]:+.1f}，'
+                    f'<{P_SURROGATE_DBIC:g} 未排除）；{_tail}'
+                    + ('；且低频窗口不足，慢过程可能依赖窗外外推'
+                       if x_win else '')
+                    + ('；' + '；'.join(x_cap) if x_cap else ''))
+        elif surrogate and equivalent:
+            eq = '、'.join(equivalent[:4]) + ('…' if len(equivalent) > 4 else '')
+            note = (f'多个候选等价 + {_fam_name}：{chosen}（frac_best='
+                    f'{surrogate["frac_best"]:.2f}）与 {eq} 的 ΔBIC<'
+                    f'{STATE_EQUIV_DBIC:g}，且{_alt_txt} '
+                    f'{surrogate["alt"]} 的 ΔBIC={surrogate["dbic"]:+.1f}'
+                    f'<{P_SURROGATE_DBIC:g}；当前取 {chosen} 仅作等效经验拟合，'
+                    + ('特殊连接形式不等于反应机理，过程归属不可采信'
+                       if _is_x else '拓扑不可采信')
+                    + ('；且低频窗口不足' if x_win else '')
+                    + ('；' + '；'.join(x_cap) if x_cap else ''))
+        elif x_win or x_cap:
+            parts = []
+            if x_win:
+                parts.append('低频窗口不足：慢过程峰未在测量窗口内闭合，'
+                             '参数/连接形式可能依赖窗外外推')
+            if x_cap:
+                parts.append('；'.join(x_cap))
+            note = (f'X 族特殊连接拟合但证据不足以给 A（{chosen}）：'
+                    + '；'.join(parts)
+                    + '；当前仅作等效经验拟合，不得当作唯一可采纳结论或'
+                      '反应机理证据')
+        else:
+            eq = '、'.join(equivalent[:4]) + ('…' if len(equivalent) > 4 else '')
+            note = (f'多个候选等价：{chosen} 与 {eq} 的 ΔBIC<'
+                    f'{STATE_EQUIV_DBIC:g}，当前数据无法区分（当前按简约优先取 {chosen}）')
     elif state == 'C':
         if adopt_failed:
             note = (f'拟合最优但不可采纳：{adopt.get("model") or chosen} 未过采纳门槛'
@@ -1069,6 +1423,8 @@ def result_state(dec, f=None, z=None):
 
     return dict(state=state, state_label=STATE_LABELS[state],
                 state_note=note, admissible=admissible, equivalent=equivalent,
+                surrogate=surrogate, x_window_risk=bool(x_win),
+                x_state_cap=(list(x_cap) if x_cap else None),
                 diagnostics=_diagnostics(dec, state, f=f, z=z))
 
 
@@ -1126,6 +1482,7 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
     if style == 'classic':
         return _decide_classic(fits, z, rs_hf, f_peak, fallback,
                                allow_extrapolate)
+    _win_shadow = window_gate_shadow_enabled()
     fallback = fallback if fallback in fits else FALLBACK
     order = sorted(fits, key=lambda m: fits[m]['bic'])
     winner = order[0]
@@ -1335,16 +1692,32 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
                                   if f is not None else None, md_)
             if _xd.get('overlap_dec') is not None and _xd['overlap_dec'] < 1.0:
                 warn.append(_xd['note'])
+                if _win_shadow:
+                    warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）')
             else:
-                warn.append('X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；'
-                            'V 的弧间 τ 间距门对本拓扑不适用（已跳过）')
+                if _win_shadow:
+                    warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：'
+                                '弧尾外推与 τ 间距门按 V 同口径执行')
+                else:
+                    warn.append('X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；'
+                                'V 的弧间 τ 间距门对本拓扑不适用（已跳过）')
         # 多解诊断：纯告警，不剔除。见 _signature_diagnose 注释。
         _sig = _signature_diagnose(dg, m)
         if _sig:
             warn.append(_sig)
-        diag[m] = dict(hard=hard, warn=warn, peak_out=peak_out,
-                       tau_sep=tau_sep, rs_dev=rs_dev,
-                       signature=_sig, x_features=_xd)
+        try:
+            _fb = (float(dg['frac_best'])
+                   if dg.get('frac_best') is not None
+                   and np.isfinite(float(dg['frac_best'])) else None)
+        except (TypeError, ValueError):
+            _fb = None
+        _de = dict(hard=hard, warn=warn, peak_out=peak_out,
+                   tau_sep=tau_sep, rs_dev=rs_dev,
+                   signature=_sig, x_features=_xd, frac_best=_fb)
+        if _win_shadow:
+            _de['candidate_window'] = (candidate_window_evidence(m, p, f)
+                                       if f is not None else None)
+        diag[m] = _de
 
     # ---- 弧尾超窗（所有候选的主峰都在窗口外）----
     # 不再一刀切 NONE：f_peak 贴在最低频，只说明「弧没闭合」，不说明「一定
@@ -1378,14 +1751,8 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
         best_ok = min(ok, key=lambda m: fits[m]['bic'])
         close = [m for m in ok if fits[m]['bic'] - bic_w < 6]
         # 简约优先：难以区分的候选里取 K 最小；同 K 取无扩散、无 L
-        def _simp(m):
-            md = MODELS.get(m, {})
-            k = _k_of(m)
-            return (k if k is not None else 99,
-                    0 if not md.get('diffusion') else 1,
-                    1 if md.get('with_L') else 0,
-                    fits[m]['bic'])
-        chosen = min(close, key=_simp)
+        # （X-* 的 K 不参与跨族比较，见 simple_rank_key 注释）
+        chosen = min(close, key=lambda m: simple_rank_key(m, fits))
         w = diag[chosen]['warn']
         reason = ('BIC 近优集合内简约优先'
                   if chosen != best_ok else 'BIC 最优且通过可用门')

@@ -36,6 +36,24 @@ from scipy.signal import find_peaks
 #: 路由专属族令牌（面板勾「指纹路由」或脚本 models=['AUTO']）
 AUTO_TOKEN = 'AUTO'
 
+
+def _canon_pool(seq):
+    """把同构别名归一到规范名并去重（Stage A）。
+
+    当前唯一登记的同构是 X-RSER-K1-ZARC-{W,Ws,Wo} ≡ N-nested1-{W,Ws,Wo}
+    （model 元数据 equivalent_of）。候选池只能保留规范名，避免同一电路
+    在池内被当成两个独立候选重复计数/重复绕过门禁。
+    """
+    from fit_models import MODELS, canonical_model_name
+    out = []
+    for m in (seq or []):
+        if m not in MODELS:
+            continue
+        c = canonical_model_name(m)
+        if c in MODELS and c not in out:
+            out.append(c)
+    return out
+
 # ---------------------------------------------------------------------------
 # P9 模型调度（2026-12-21，fingerprint_v3 → p9_v1）
 #   1. 噪声估计：5 点局域二次 + 杠杆校正（替换旧二阶差分/sqrt6）；旧 d2 对
@@ -83,17 +101,41 @@ HF_PHASE_GREY = 4.0           # 相位灰区下界（仅提示）
 #:       在批二选中它（A 0.4319），Stage B 初版批一早停在 P-2arc-Win
 #:       （0.4516，差 4.5%）会漏掉这个已知可竞争拓扑，故 2026-12-22 复审
 #:       升为哨兵（升后 G04 早停仍选中 P-par2-W A 0.4319）。
-#:   低优先级特殊（batch2 4 个）：P-4branch（9 参四支路）/ T15_bmdrt_adr
-#:     （单节点 adr）/ P-RW（无弧纯扩散）/ N-nested1-Wo（Wo 有限长阻挡）——
-#:     140 早停样本里从未以干净拟合实质胜过批一（T15 的 4 例 rwp 与 chosen
-#:     相同，是等价解），留批二；早停时它们未运行，route 如实写
-#:     unrun_models 且 search_complete=False。
+#:   低优先级特殊（batch2 3 个）：P-4branch（9 参四支路）/ T15_bmdrt_adr
+#:     （单节点 adr）/ P-RW（无弧纯扩散）——140 早停样本里从未以干净拟合
+#:     实质胜过批一（T15 的 4 例 rwp 与 chosen 相同，是等价解），留批二；
+#:     早停时它们未运行，route 如实写 unrun_models 且 search_complete=False。
 #:     注：P-RW 虽在 batch2，但首轮池（W 类指纹）始终带它，故早停时通常
 #:     已跑（早停样本 unrun 里不含 P-RW）；blocked 时 W 类（P-2arc-Win /
 #:     P-par2-W / P-RW）从 b1/b2 一并剔除（证据矛盾，属已验证排除）。
+#:   2026-12-27（Track 2）：N-nested1-Wo 从 batch2 升入 batch1。原判断只看
+#:     「是否实质胜过 batch1」，S084_nested1_v3 因批一 P-arcRL1 0.805 更优
+#:     被留在批二；但它是嵌套类真值（N-nested2-R）之外唯一 low-freq 等价
+#:     N 候选，被早停跳过会让 route 的 search_complete=False 与「真值近亲
+#:     已排除」混在一起。升批一后 205 条早停样本每条多跑 1 个模型，代价
+#:     约 +1 次拟合/谱；pool 集合与 seed 不变（只移批次，不改数值）。
 SENTINEL_MODELS = ('N-nested2-R', 'P-2arc-Win', 'P-par2-W')
-LOW_PRIORITY_MODELS = ('P-4branch', 'T15_bmdrt_adr', 'P-RW',
-                       'N-nested1-Wo')
+LOW_PRIORITY_MODELS = ('P-4branch', 'T15_bmdrt_adr', 'P-RW')
+#: X 特殊连接候选（2026-12-27 P0 shadow 后正式接入默认 AUTO 池）。
+#: 只放 P0 shadow 验证过的两条 QSER-W：`X-QSER-K1-ZARC-W` = R+(R|(Q+W))、
+#: `X-QSER-K2-ZARC-W` = R+(R|Q)+(R|(Q+W))；σ→0 分别退化为 V-K1/V-K2-ZARC
+#: （嵌套超模型，+1 参数）。进 **batch2**（不占批一早停窗口，不参与首轮指纹），
+#: 只有批次未早停的谱才拟合 → 205 shadow 实测变化只落在 4 条 MoO3 + S116 等价。
+#: seed 稳定性：fit_pipeline 的 seed_basis 排序排除 X，既有模型 seed 不变；
+#: X 的 seed 仍按完整池位置取（与 shadow 口径一致）。
+X_POOL_MODELS = ('X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W')
+#: 候选池对等 shadow（Stage A，2026-12-27 复核意见）：`BMDRT_POOL_PARITY=1` 时
+#: 把 X-K2 的 V 同构对照 `V-K2-ZARC-W` 加入同一 batch2——X-K2 进池时 V-K2-W
+#: 必须同时在池、共享同一拟合预算与门控，否则「X 胜出」可能只是 V 候选没被采样
+#: （OER-0.7 / 环氧化-0.8 反事实：补入后 chosen 翻回 V-K2-ZARC-W）。默认关闭，
+#: 不改生产默认池；seed 稳定性由 fit_pipeline 排除本模型后编号保证。
+V_PARITY_POOL = ('V-K2-ZARC-W',)
+
+
+def pool_parity_enabled():
+    """Stage A 候选池对等 shadow 开关（默认关闭，不改生产默认行为）。"""
+    s = str(os.environ.get('BMDRT_POOL_PARITY', '')).strip().lower()
+    return s in ('1', 'true', 'yes', 'on')
 
 
 def _p9_enabled():
@@ -676,8 +718,8 @@ def escalation_pool(extra=None, ft=None):
                 continue
             if m in MODELS and m not in pool:
                 pool.append(m)
-        for m in extra or []:
-            if m in MODELS and m not in pool:
+        for m in _canon_pool(extra):
+            if m not in pool:
                 pool.append(m)
         if _feature_gate_enabled() and not inductive_evidence(ft):
             pool = [m for m in pool if m not in L_TOPOLOGY_P]
@@ -692,22 +734,25 @@ def escalation_batches(extra=None, ft=None):
     batch1 = 首轮候选 ∪ 核心 P 子集 ∪ 少量 V/NA 兜底（13 个核心 P/V-NA：
       P-arcRL / P-3arcRL / P-arcRL1 / P-arcLpar / P-3branch / P-ads /
       P-arcRL-mix / P-2arc-LR / V-K1-ZARC-W / N-nested1-W / N-nested1-Ws /
-      T16 / T17）——这些是 140 合成里最常被选中的拓扑；
+      N-nested1-Wo / T16 / T17）——这些是 140 合成里最常被选中的拓扑；
       ∪ **必要竞争哨兵**（Stage B，SENTINEL_MODELS：N-nested2-R、P-2arc-Win、
       P-par2-W）——「未运行的竞争拓扑不能被宣称已排除」：早停前必须跑过
       它们，否则批一早停判据第 6 条失败（见 early_stop_check）。blocked 时
       P-2arc-Win / P-par2-W 按证据矛盾从池里剔除，属「经过验证的排除依据」，
       不算未跑哨兵；
-    batch2 = 剩余低优先级特殊模型（P-4branch / T15 / P-RW / N-nested1-Wo）——
-      140 早停样本里从未以干净拟合实质胜过批一（S084_nested1_v3 的
-      N-nested1-Wo 0.887 vs 批一 P-arcRL1 0.805 是例外：批一更优，故不构成
-      哨兵），留批二；早停时它们未运行，route 如实写 unrun_models +
-      search_complete=False。P-RW 通常已在首轮池（W 类指纹）→ 早停样本的
-      unrun_models 一般含 P-4branch / T15 / P-RW / N-nested1-Wo 中的若干或
-      全部；blocked 时 W 类一并从 b1/b2 剔除。
+    batch2 = 剩余低优先级特殊模型（P-4branch / T15 / P-RW）+ X 特殊连接候选
+      （X_POOL_MODELS：X-QSER-K1/K2-ZARC-W，2026-12-27 P0 shadow 后接入）——
+      低优先级在 140 早停样本里从未以干净拟合实质胜过批一（T15 的 4 例 rwp
+      与 chosen 相同，是等价解），留批二；早停时它们未运行，route 如实写
+      unrun_models + search_complete=False。P-RW 通常已在首轮池（W 类指纹）→
+      早停样本的 unrun_models 一般含 P-4branch / T15 / P-RW 中的若干或全部；
+      blocked 时 W 类一并从 b1/b2 剔除。N-nested1-Wo 于 2026-12-27 升入
+      batch1（见 LOW_PRIORITY_MODELS 上方注释）。X 只放 batch2：P0 shadow
+      显示真实改善集中在未早停的 MoO3 4 条，早停样本无改判。
     返回 (pool, batch1, batch2)，三者均已并入 extra、去重、只含现有模型。
     注：pool 集合与 P9 相同、仅模型在 b1/b2 间移动；seed 按 seed_basis=pool
-    的排序集定位，移动批次不改变任何模型的 seed（不改变拟合数值）。
+    的排序集定位（X 不占既有模型 seed 编号，见 fit_pipeline），移动批次
+    不改变任何模型的 seed（不改变拟合数值）。
     """
     from fit_models import MODELS
     blocked = bool((ft or {}).get('blocked'))
@@ -716,14 +761,16 @@ def escalation_batches(extra=None, ft=None):
         'P-arcRL', 'P-3arcRL', 'P-arcRL1', 'P-arcLpar', 'P-3branch',
         'P-ads', 'P-arcRL-mix', 'P-2arc-LR',
         # V/NA 兜底核心
-        'V-K1-ZARC-W', 'N-nested1-W', 'N-nested1-Ws',
+        'V-K1-ZARC-W', 'N-nested1-W', 'N-nested1-Ws', 'N-nested1-Wo',
         'T16_bmdrt_nested2', 'T17_bmdrt_nested1',
         # 必要竞争哨兵（Stage B）：未跑不得宣称已排除
         *SENTINEL_MODELS,
     ]
-    b2_core = list(LOW_PRIORITY_MODELS)
+    b2_core = (list(X_POOL_MODELS)
+               + (list(V_PARITY_POOL) if pool_parity_enabled() else [])
+               + list(LOW_PRIORITY_MODELS))
     w_models = {'P-RW', 'P-2arc-Win', 'P-par2-W'}
-    extra_l = [m for m in (extra or []) if m in MODELS]
+    extra_l = _canon_pool(extra)
     b1, b2 = [], []
     for m in extra_l:
         if m not in b1:

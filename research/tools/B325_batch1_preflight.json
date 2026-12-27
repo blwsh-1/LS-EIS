@@ -1,0 +1,238 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 1,
+  "mode": "PREFLIGHT_ONLY_NO_FIT_CALLED",
+  "matrix_sha1": "f883b18c8a83934da05eacedd92ba87d9028e746",
+  "n_cases": 17,
+  "fit_calls": 0,
+  "cases": [
+    {
+      "case_id": "T1-a",
+      "obs_source_case": "T1-a",
+      "input_sha1": "0061fb8432fee33437458189db5bb87377be34a3",
+      "registered_sha1": "0061fb8432fee33437458189db5bb87377be34a3",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T1-b",
+      "obs_source_case": "T1-b",
+      "input_sha1": "b45e795c640b2085d96100775a541e2918e9a4f9",
+      "registered_sha1": "b45e795c640b2085d96100775a541e2918e9a4f9",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T1-c",
+      "obs_source_case": "T1-c",
+      "input_sha1": "01a24d2b248946e44277f0a8a6a1adf393cff8c6",
+      "registered_sha1": "01a24d2b248946e44277f0a8a6a1adf393cff8c6",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-a",
+      "obs_source_case": "T2-a",
+      "input_sha1": "1db359403cf78dadf472d573207cf66a26095685",
+      "registered_sha1": "1db359403cf78dadf472d573207cf66a26095685",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-b",
+      "obs_source_case": "T2-b",
+      "input_sha1": "a3eed90dceb2bce1e58b0cbcd0b944aeed4bdcb4",
+      "registered_sha1": "a3eed90dceb2bce1e58b0cbcd0b944aeed4bdcb4",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-c",
+      "obs_source_case": "T2-c",
+      "input_sha1": "61c0a4cb890b62bbebf30c306d8eff9c596923f6",
+      "registered_sha1": "61c0a4cb890b62bbebf30c306d8eff9c596923f6",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T2-d",
+      "obs_source_case": "T2-d",
+      "input_sha1": "acdb61bfec4bd81cf062998ee24b6dbf1b4ce54e",
+      "registered_sha1": "acdb61bfec4bd81cf062998ee24b6dbf1b4ce54e",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        80
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-a",
+      "obs_source_case": "T3-a",
+      "input_sha1": "74a8355c0f8d15ea3863867f9cbcb90ace0bcdab",
+      "registered_sha1": "74a8355c0f8d15ea3863867f9cbcb90ace0bcdab",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-b",
+      "obs_source_case": "T3-b",
+      "input_sha1": "e81c6e6fb83ee410af50a4fd7de9bb93f07858ea",
+      "registered_sha1": "e81c6e6fb83ee410af50a4fd7de9bb93f07858ea",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T3-c",
+      "obs_source_case": "T3-c",
+      "input_sha1": "a7f3e75b69a35248fad75a67e92af95facdb1b7a",
+      "registered_sha1": "a7f3e75b69a35248fad75a67e92af95facdb1b7a",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-a",
+      "obs_source_case": "T4-a",
+      "input_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "registered_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-b",
+      "obs_source_case": "T4-a",
+      "input_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "registered_sha1": "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-c",
+      "obs_source_case": "T4-c",
+      "input_sha1": "4542ef3350c445ae3800df8f211f09ec10498db6",
+      "registered_sha1": "4542ef3350c445ae3800df8f211f09ec10498db6",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T4-d",
+      "obs_source_case": "T4-d",
+      "input_sha1": "e9349949ece6f48bb434e2c0c34a5c3f207d8503",
+      "registered_sha1": "e9349949ece6f48bb434e2c0c34a5c3f207d8503",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-a",
+      "obs_source_case": "T5-a",
+      "input_sha1": "36744778d0bcb38fb07a48fe2921fbd55651eb30",
+      "registered_sha1": "36744778d0bcb38fb07a48fe2921fbd55651eb30",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-b",
+      "obs_source_case": "T5-b",
+      "input_sha1": "f185ee032c0136e908c53c7ce824def42e9de838",
+      "registered_sha1": "f185ee032c0136e908c53c7ce824def42e9de838",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    },
+    {
+      "case_id": "T5-c",
+      "obs_source_case": "T5-c",
+      "input_sha1": "dfd0fe0d3e5a912da0fee9fd4f3d69265792ef2a",
+      "registered_sha1": "dfd0fe0d3e5a912da0fee9fd4f3d69265792ef2a",
+      "sha_match": true,
+      "noise_draw_match": true,
+      "shape": [
+        120
+      ],
+      "dtype": "complex128"
+    }
+  ],
+  "shared_obs_pair_check": {
+    "members": [
+      "T4-a",
+      "T4-b"
+    ],
+    "source_cases": [
+      "T4-a",
+      "T4-a"
+    ],
+    "sha1": [
+      "a00e4d623e07fd48a07e456c92fde085f6d53436",
+      "a00e4d623e07fd48a07e456c92fde085f6d53436"
+    ],
+    "sha1_equal": true,
+    "array_equal": true,
+    "same_object": true,
+    "negative_control": {
+      "method": "T4-b 按自身真值独立重算",
+      "sha1": "d775a0ba2c61016b2efc7eca0953d66af1423db3",
+      "equal_to_shared": false
+    }
+  },
+  "problems": [],
+  "passed": true
+}

@@ -1,0 +1,104 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+prepared S069_arcRL_v8 L= P-arcRL A= [] B= ['P-2arc-Win'] C= ['P-3arcRL']
+prepared S073_arc3RL_v2 L= P-3arcRL A= [] B= ['V-K3-ZARC'] C= ['T16_bmdrt_nested2']
+prepared S076_arc3RL_v5 L= P-3arcRL A= [] B= ['V-K3-ZARC'] C= ['P-arcRL-mix']
+prepared MoO3-OER-0.8V L= P-arcRL-mix A= [] B= ['N-nested2-R'] C= ['P-arcRL']
+prepared MoO3-OER-0.9V L= P-2arc-LR A= [] B= ['N-nested2-R'] C= ['P-3arcRL']
+prepared MoO3-环氧化-0.7V L= P-3arcRL A= [] B= ['N-nested1-Ws'] C= []
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+fold fits 20/204 91s
+fold fits 40/204 114s
+fold fits 60/204 145s
+fold fits 80/204 178s
+fold fits 100/204 220s
+fold fits 120/204 263s
+fold fits 140/204 290s
+fold fits 160/204 360s
+fold fits 180/204 418s
+fold fits 200/204 471s
+fold fits 204/204 482s
+saved fold cache to D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\staged_d7_3_b_foldcache.json
+bootstrap chunk jobs 72
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+boot chunks 7/72 pk_done=4 ('S069_arcRL_v8', 'B', 'P-2arc-Win', 2) 583s
+boot chunks 8/72 pk_done=4 ('S069_arcRL_v8', 'B', 'P-2arc-Win', 4) 583s
+boot chunks 10/72 pk_done=2 ('S069_arcRL_v8', 'B', 'P-2arc-Win', 8) 669s
+boot chunks 12/72 pk_done=4 ('S069_arcRL_v8', 'B', 'P-2arc-Win', 8) 671s
+boot chunks 16/72 pk_done=4 ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 2) 744s
+boot chunks 20/72 pk_done=4 ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 4) 826s
+boot chunks 24/72 pk_done=4 ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 8) 900s
+boot chunks 28/72 pk_done=4 ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 2) 1069s
+boot chunks 30/72 pk_done=2 ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 4) 1134s
+boot chunks 32/72 pk_done=4 ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 4) 1143s
+boot chunks 36/72 pk_done=4 ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 2) 1248s
+boot chunks 40/72 pk_done=4 ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 8) 1303s
+boot chunks 44/72 pk_done=4 ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 4) 1361s
+boot chunks 48/72 pk_done=4 ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 8) 1429s
+boot chunks 50/72 pk_done=2 ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 2) 1454s
+boot chunks 52/72 pk_done=4 ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 2) 1462s
+boot chunks 56/72 pk_done=4 ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 4) 1528s
+boot chunks 60/72 pk_done=4 ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 8) 1558s
+boot chunks 65/72 pk_done=4 ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 2) 1690s
+boot chunks 68/72 pk_done=4 ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 4) 1710s
+boot chunks 70/72 pk_done=2 ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 8) 1803s
+boot chunks 72/72 pk_done=4 ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 8) 1806s
+boot pair merged ('S069_arcRL_v8', 'B', 'P-2arc-Win', 2) ci= [-0.0070069513310892576, 1.665990531332251] mci= [0.004998024703979864, 0.018668953176339518] heavy= True
+boot pair merged ('S069_arcRL_v8', 'B', 'P-2arc-Win', 4) ci= [-0.00512589633568068, 1.1170635399519027] mci= [0.007234135188563456, 0.024830144861429974] heavy= True
+boot pair merged ('S069_arcRL_v8', 'B', 'P-2arc-Win', 8) ci= [-0.005986867419685552, 1.5222828618489481] mci= [0.005469968674502186, 0.023537024488335945] heavy= False
+boot pair merged ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 2) ci= [-0.0008706501399808795, 0.010750324337514284] mci= [6.61676877634154e-05, 0.00018303046916811353] heavy= True
+boot pair merged ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 4) ci= [-0.0007914858226736961, 0.012615366849695274] mci= [6.773589459557245e-05, 0.00014308324265373073] heavy= True
+boot pair merged ('S073_arc3RL_v2', 'B', 'V-K3-ZARC', 8) ci= [-0.0005456419398216575, 0.0018041824396036943] mci= [7.83717913181006e-05, 0.00015050807519036304] heavy= True
+boot pair merged ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 2) ci= [-0.00039687259270337243, 0.009067128800628304] mci= [0.00014749551172978356, 0.0002749733388685768] heavy= True
+boot pair merged ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 4) ci= [-0.0003909103610018686, 0.007436199870203371] mci= [0.000169082335892761, 0.00033401204603298023] heavy= True
+boot pair merged ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 2) ci= [-0.10539976416312305, 0.2748314336754806] mci= [0.0023986942482187934, 0.010545361135239854] heavy= True
+boot pair merged ('S076_arc3RL_v5', 'B', 'V-K3-ZARC', 8) ci= [-0.00033596029715549997, 0.00700820155454446] mci= [0.00023388020532454985, 0.00042856901271237527] heavy= True
+boot pair merged ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 4) ci= [-0.1625728737828381, 0.18582456892643295] mci= [-0.0012704174183510485, 0.00503881607146898] heavy= True
+boot pair merged ('MoO3-OER-0.8V', 'B', 'N-nested2-R', 8) ci= [-0.3193878364449557, 1.5968721649857995] mci= [0.0013919726273790498, 0.0120213073458175] heavy= True
+boot pair merged ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 2) ci= [-0.03590533411648946, 0.04007516267765339] mci= [0.0030784273546842177, 0.005663755067086632] heavy= False
+boot pair merged ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 4) ci= [-0.02335698071095366, 0.03541198570158296] mci= [0.002308658372444813, 0.004789316748300485] heavy= False
+boot pair merged ('MoO3-OER-0.9V', 'B', 'N-nested2-R', 8) ci= [-0.05857045788534766, 0.05489471015524766] mci= [0.002971387887954082, 0.00501319721559677] heavy= False
+boot pair merged ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 2) ci= [-0.20630676222347258, 2.525869603612648] mci= [0.007846282743706445, 0.01796969895472479] heavy= True
+boot pair merged ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 4) ci= [-0.16127692367209748, 158.2629343644825] mci= [0.007983712236904772, 0.017308823199033] heavy= True
+boot pair merged ('MoO3-环氧化-0.7V', 'B', 'N-nested1-Ws', 8) ci= [-0.1208345246859061, 1237.09418887413] mci= [0.008947466899958156, 0.023860233693059826] heavy= True
+wrote research/synth_bank/staged_d7_3_b.json wall 1806.0

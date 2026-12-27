@@ -1,0 +1,448 @@
+{
+ "old_meta": {
+  "corpus": "all",
+  "n": 205,
+  "q_env_exp": "default(1.0)",
+  "generated": "2026-12-27 01:14:05",
+  "script": "q_bound_ab_eval.py",
+  "wall_secs": 1071.1,
+  "failed": []
+ },
+ "new_meta": {
+  "corpus": "all",
+  "n": 205,
+  "q_env_exp": "default(1.0)",
+  "generated": "2026-12-27 02:03:16",
+  "script": "q_bound_ab_eval.py",
+  "wall_secs": 1067.8,
+  "failed": []
+ },
+ "n_old": 205,
+ "n_new": 205,
+ "only_old": [],
+ "only_new": [],
+ "by_kind": {
+  "gaps20": {
+   "n": 20,
+   "adm_changed": 10,
+   "state_changed": 1
+  },
+  "real45": {
+   "n": 45,
+   "state_changed": 1
+  },
+  "synth140": {
+   "n": 140,
+   "state_changed": 2,
+   "adm_changed": 28
+  }
+ },
+ "fam_matrix": {
+  "?": {
+   "?": 2
+  },
+  "N": {
+   "N": 9
+  },
+  "P": {
+   "P": 75
+  },
+  "T15": {
+   "T15": 1
+  },
+  "T16": {
+   "T16": 1
+  },
+  "T17": {
+   "T17": 10
+  },
+  "V": {
+   "V": 107
+  }
+ },
+ "changed_chosen": [],
+ "changed_state": [
+  {
+   "kind": "gaps20",
+   "rid": "G17_p48c",
+   "chosen": "P-ads",
+   "old_state": "A",
+   "new_state": "B",
+   "old_chosen": "P-ads",
+   "rwp": 0.50988
+  },
+  {
+   "kind": "synth140",
+   "rid": "S030_K3_v9",
+   "chosen": "P-2arc-LR",
+   "old_state": "A",
+   "new_state": "B",
+   "old_chosen": "P-2arc-LR",
+   "rwp": 1.38775
+  },
+  {
+   "kind": "synth140",
+   "rid": "S084_nested1_v3",
+   "chosen": "P-arcRL1",
+   "old_state": "A",
+   "new_state": "B",
+   "old_chosen": "P-arcRL1",
+   "rwp": 0.8054
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_I_25C08__first",
+   "chosen": "P-arcRL",
+   "old_state": "A",
+   "new_state": "B",
+   "old_chosen": "P-arcRL",
+   "rwp": 3.78106
+  }
+ ],
+ "changed_admissible": [
+  {
+   "kind": "gaps20",
+   "rid": "G04_p44a",
+   "chosen": "P-par2-W",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G06_p39",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G07_p40",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G08_p25",
+   "chosen": "P-arcRL1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G09_p41",
+   "chosen": "P-arcRL-mix",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G10_p45a",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G11_p45d",
+   "chosen": "P-2arc-Win",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G15_p06",
+   "chosen": "N-nested2-R",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G18_p48d",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G20_p51g",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S032_K1W_v1",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S068_arcRL_v7",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S074_arc3RL_v3",
+   "chosen": "P-3arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S076_arc3RL_v5",
+   "chosen": "P-3arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S081_nested1_v0",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S084_nested1_v3",
+   "chosen": "P-arcRL1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S088_nested1_v7",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S097_p03_v6",
+   "chosen": "N-nested2-R",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S101_p39_v0",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S102_p39_v1",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S105_p39_v4",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S106_p39_v5",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S107_p39_v6",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S108_p39_v7",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S109_p39_v8",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S110_p39_v9",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S113_p40_v2",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S114_p40_v3",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S117_p40_v6",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S119_p40_v8",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S121_p3branch_v0",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S123_p3branch_v2",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S124_p3branch_v3",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S125_p3branch_v4",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S126_p3branch_v5",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S128_p3branch_v7",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S130_p3branch_v9",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S135_pads_v4",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "N-nested1-Wo"
+   ]
+  }
+ ],
+ "rwp_changed": [],
+ "same_rwp_max_abs_diff": 0.0
+}

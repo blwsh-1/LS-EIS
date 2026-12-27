@@ -1,0 +1,33 @@
+{
+  "stage": "B-3.2.6",
+  "kind": "PANEL_CONTRACT_SMOKE_NEGATIVE_CONTROL",
+  "mode": "READ_ONLY_NO_PRODUCTION_CHANGE",
+  "note": "阴性对照：adopt.ok=True 时导出必须给出 adoptable!=0 且 fit_model!=winner，用于排除断言恒真（假阳性）。",
+  "cases": [
+    {
+      "case": "2EMC1-1_0670mA",
+      "adopt_override": "ok=True",
+      "export_summary": {
+        "chosen_model": "V-K1-ZARC",
+        "adoptable": 1,
+        "fit_model": "V-K1-ZARC"
+      },
+      "expected_detected": true,
+      "detected": true,
+      "pass_": true
+    },
+    {
+      "case": "2EMC1-1_0750mA",
+      "adopt_override": "ok=True",
+      "export_summary": {
+        "chosen_model": "N-nested1-W",
+        "adoptable": 1,
+        "fit_model": "N-nested1-W"
+      },
+      "expected_detected": true,
+      "detected": true,
+      "pass_": true
+    }
+  ],
+  "all_pass": true
+}

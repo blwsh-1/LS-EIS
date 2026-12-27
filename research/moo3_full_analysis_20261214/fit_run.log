@@ -1,0 +1,58 @@
+[1/14] fit MoO3-OER-0.7V
+   chosen=V-K2-ZARC-W  rw=2.018064128525765  5.11s
+[1/14] drt MoO3-OER-0.7V
+   peaks=1 supported=0 lam=0.00478630092322638 0.5s
+[2/14] fit MoO3-OER-0.8V
+   chosen=V-K1-ZARC-W  rw=2.6596756120761147  4.39s
+[2/14] drt MoO3-OER-0.8V
+   peaks=3 supported=1 lam=9.549925860214369e-06 0.51s
+[3/14] fit MoO3-OER-0.9V
+   chosen=V-K1-ZARC-Ws  rw=2.2242808555886824  7.33s
+[3/14] drt MoO3-OER-0.9V
+   peaks=2 supported=2 lam=0.0013803842646028838 0.5s
+[4/14] fit MoO3-OER-1.0V
+   chosen=V-K1-ZARC-W  rw=3.204524494278967  6.0s
+[4/14] drt MoO3-OER-1.0V
+   peaks=5 supported=1 lam=0.01096478196143185 0.48s
+[5/14] fit MoO3-OER-1.1V
+   chosen=V-K1-ZARC-W  rw=1.6228873409836901  2.76s
+[5/14] drt MoO3-OER-1.1V
+   peaks=3 supported=1 lam=0.057543993733715666 0.51s
+[6/14] fit MoO3-OER-1.2V
+   chosen=V-K2-ZARC  rw=1.331574809012873  12.53s
+[6/14] drt MoO3-OER-1.2V
+   peaks=2 supported=1 lam=0.1995262314968879 0.5s
+[7/14] fit MoO3-OER-1.3V
+   chosen=V-K1-ZARC-W  rw=2.3112529413423224  12.49s
+[7/14] drt MoO3-OER-1.3V
+   peaks=4 supported=1 lam=0.016595869074375595 0.56s
+[8/14] fit MoO3-环氧化-0.7V
+   chosen=V-K1-ZARC-Wo  rw=4.122990051172299  6.2s
+[8/14] drt MoO3-环氧化-0.7V
+   peaks=2 supported=0 lam=0.0001148153621496883 0.48s
+[9/14] fit MoO3-环氧化-0.8V
+   chosen=V-K1-ZARC-Ws  rw=1.706646779175151  6.23s
+[9/14] drt MoO3-环氧化-0.8V
+   peaks=1 supported=1 lam=0.00478630092322638 0.48s
+[10/14] fit MoO3-环氧化-0.9V
+   chosen=V-K2-ZARC  rw=2.278717148616788  15.6s
+[10/14] drt MoO3-环氧化-0.9V
+   peaks=2 supported=1 lam=0.3019951720402013 0.49s
+[11/14] fit MoO3-环氧化-1.1V
+   chosen=V-K1-ZARC-W  rw=1.9735498933738753  3.48s
+[11/14] drt MoO3-环氧化-1.1V
+   peaks=4 supported=1 lam=0.01096478196143185 0.5s
+[12/14] fit MoO3-环氧化-1.2V
+   chosen=V-K2-ZARC  rw=1.3335255893805773  3.84s
+[12/14] drt MoO3-环氧化-1.2V
+   peaks=2 supported=1 lam=0.1995262314968879 0.48s
+[13/14] fit MoO3-环氧化-1.3V
+   chosen=V-K1-ZARC-W  rw=1.7798981035316586  10.92s
+[13/14] drt MoO3-环氧化-1.3V
+   peaks=4 supported=1 lam=0.01096478196143185 0.46s
+[14/14] fit MoO3-环氧化-1V
+   chosen=V-K1-ZARC-Ws  rw=3.2066686721841724  3.08s
+[14/14] drt MoO3-环氧化-1V
+   peaks=6 supported=1 lam=0.0001148153621496883 0.53s
+state_admittance prior copied: 14 spectra
+DONE. total fit_s=100.0

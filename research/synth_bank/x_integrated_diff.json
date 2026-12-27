@@ -1,0 +1,713 @@
+{
+ "old_meta": {
+  "corpus": "all",
+  "n": 205,
+  "q_env_exp": "default(1.0)",
+  "generated": "2026-12-27 02:03:16",
+  "script": "q_bound_ab_eval.py",
+  "wall_secs": 1067.8,
+  "failed": []
+ },
+ "new_meta": {
+  "corpus": "all",
+  "n": 205,
+  "q_env_exp": "default(1.0)",
+  "generated": "2026-12-27 18:05:15",
+  "script": "q_bound_ab_eval.py",
+  "wall_secs": 1071.2,
+  "failed": []
+ },
+ "n_old": 205,
+ "n_new": 205,
+ "only_old": [],
+ "only_new": [],
+ "by_kind": {
+  "gaps20": {
+   "n": 20,
+   "adm_changed": 1
+  },
+  "real45": {
+   "n": 45,
+   "adm_changed": 34,
+   "chosen_changed": 4,
+   "rwp_changed": 4,
+   "state_changed": 1
+  },
+  "synth140": {
+   "n": 140,
+   "adm_changed": 16,
+   "state_changed": 1
+  }
+ },
+ "fam_matrix": {
+  "?": {
+   "?": 2
+  },
+  "N": {
+   "N": 9
+  },
+  "P": {
+   "P": 74,
+   "X": 1
+  },
+  "T15": {
+   "X": 1
+  },
+  "T16": {
+   "T16": 1
+  },
+  "T17": {
+   "T17": 10
+  },
+  "V": {
+   "V": 105,
+   "X": 2
+  }
+ },
+ "changed_chosen": [
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.7V",
+   "old_chosen": "V-K1-ZARC-W",
+   "old_state": "C",
+   "old_rwp": 2.97384,
+   "old_bic": -918.281,
+   "new_chosen": "X-QSER-K2-ZARC-W",
+   "new_state": "C",
+   "new_rwp": 2.016,
+   "new_bic": -998.722,
+   "old_hard": [],
+   "new_hard": [],
+   "old_params": {
+    "Rs": 9.639589,
+    "R1": 5630.49672,
+    "Q1": 0.000294,
+    "n1": 0.787326,
+    "sigma1": 76.765903
+   },
+   "new_params": {
+    "Rs": 9.41128,
+    "R1": 73.376717,
+    "Q1": 0.000734,
+    "n1": 0.965223,
+    "R2": 5396.727384,
+    "Q2": 0.000305,
+    "n2": 0.846561,
+    "sigma1": 195.756527
+   }
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.7V",
+   "old_chosen": "T15_bmdrt_adr",
+   "old_state": "C",
+   "old_rwp": 5.10272,
+   "old_bic": -781.737,
+   "new_chosen": "X-QSER-K1-ZARC-W",
+   "new_state": "C",
+   "new_rwp": 4.39229,
+   "new_bic": -823.122,
+   "old_hard": [],
+   "new_hard": [],
+   "old_params": {
+    "Rs": 9.361369,
+    "Q": 0.000503,
+    "n": 0.737621,
+    "Rct": 41519.744234,
+    "R_ad": 64498.535562,
+    "tau_ad": 1.78634
+   },
+   "new_params": {
+    "Rs": 9.030419,
+    "R1": 13002.240667,
+    "Q1": 0.000498,
+    "n1": 0.78627,
+    "sigma1": 126.777032
+   }
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.8V",
+   "old_chosen": "V-K1-ZARC-W",
+   "old_state": "C",
+   "old_rwp": 2.11962,
+   "old_bic": -1000.903,
+   "new_chosen": "X-QSER-K1-ZARC-W",
+   "new_state": "C",
+   "new_rwp": 1.94675,
+   "new_bic": -1021.661,
+   "old_hard": [],
+   "new_hard": [],
+   "old_params": {
+    "Rs": 8.476995,
+    "R1": 1038.656892,
+    "Q1": 0.000405,
+    "n1": 0.856343,
+    "sigma1": 195.154658
+   },
+   "new_params": {
+    "Rs": 8.477746,
+    "R1": 1330.78015,
+    "Q1": 0.00039,
+    "n1": 0.858729,
+    "sigma1": 193.897898
+   }
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1V",
+   "old_chosen": "P-arcLpar",
+   "old_state": "C",
+   "old_rwp": 3.34754,
+   "old_bic": -884.594,
+   "new_chosen": "X-QSER-K1-ZARC-W",
+   "new_state": "B",
+   "new_rwp": 3.29548,
+   "new_bic": -893.223,
+   "old_hard": [],
+   "new_hard": [],
+   "old_params": {
+    "Rs": 9.457784,
+    "Q1": 0.001151,
+    "n1": 0.613158,
+    "R1": 33.633403,
+    "L1": 0.1824,
+    "R2": 17.386343
+   },
+   "new_params": {
+    "Rs": 9.277309,
+    "R1": 32.064507,
+    "Q1": 0.000163,
+    "n1": 1.0,
+    "sigma1": 279.844329
+   }
+  }
+ ],
+ "changed_state": [
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "old_state": "C",
+   "new_state": "B",
+   "old_chosen": "P-arcLpar",
+   "rwp": 3.29548
+  },
+  {
+   "kind": "synth140",
+   "rid": "S116_p40_v5",
+   "chosen": "P-arcRL",
+   "old_state": "A",
+   "new_state": "B",
+   "old_chosen": "P-arcRL",
+   "rwp": 0.78884
+  }
+ ],
+ "changed_admissible": [
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_100mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_150mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_200mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_350mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_500mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_50mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "2EMC1-1_670mA",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "gaps20",
+   "rid": "G17_p48c",
+   "chosen": "P-ads",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.7V",
+   "chosen": "X-QSER-K2-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.8V",
+   "chosen": "P-arcRL-mix",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.9V",
+   "chosen": "P-3branch",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-1.0V",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-1.1V",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-1.2V",
+   "chosen": "V-K2-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.7V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.8V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.9V",
+   "chosen": "V-K2-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1.1V",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1.2V",
+   "chosen": "P-3branch",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S010_K1_v9",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S017_K2_v6",
+   "chosen": "V-K2-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S030_K3_v9",
+   "chosen": "P-2arc-LR",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S051_K1L_v0",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S058_K1L_v7",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S066_arcRL_v5",
+   "chosen": "N-nested2-R",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S085_nested1_v4",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S087_nested1_v6",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S093_p03_v2",
+   "chosen": "N-nested1-Ws",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S094_p03_v3",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S104_p39_v3",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S111_p40_v0",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S112_p40_v1",
+   "chosen": "P-arcRL-mix",
+   "removed": [],
+   "added": [
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S116_p40_v5",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S134_pads_v3",
+   "chosen": "P-arcLpar",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W",
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "synth140",
+   "rid": "S140_pads_v9",
+   "chosen": "T17_bmdrt_nested1",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID01",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID10",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID20",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID30",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID40",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15422339:ID54",
+   "chosen": "V-K1-ZARC-L",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z15795175:ID0001",
+   "chosen": "P-arcRL1",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "chosen": "N-nested1-Wo",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_III_25C01__last",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_III_45C02__first",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_II_25C01__first",
+   "chosen": "V-K1-ZARC-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_IV_35C02__first",
+   "chosen": "P-par2-W",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_IX_35C01__first",
+   "chosen": "N-nested2-R",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_I_25C08__first",
+   "chosen": "P-arcRL",
+   "removed": [],
+   "added": [
+    "X-QSER-K2-ZARC-W"
+   ]
+  },
+  {
+   "kind": "real45",
+   "rid": "z3633835:EIS_state_VI_25C42__first",
+   "chosen": "V-K1-ZARC",
+   "removed": [],
+   "added": [
+    "X-QSER-K1-ZARC-W"
+   ]
+  }
+ ],
+ "rwp_changed": [
+  {
+   "kind": "real45",
+   "rid": "MoO3-OER-0.7V",
+   "chosen": "X-QSER-K2-ZARC-W",
+   "old_rwp": 2.97384,
+   "new_rwp": 2.016,
+   "rel": 0.3220886127027681
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.7V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "old_rwp": 5.10272,
+   "new_rwp": 4.39229,
+   "rel": 0.13922574626865666
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-0.8V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "old_rwp": 2.11962,
+   "new_rwp": 1.94675,
+   "rel": 0.08155707155056088
+  },
+  {
+   "kind": "real45",
+   "rid": "MoO3-环氧化-1V",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "old_rwp": 3.34754,
+   "new_rwp": 3.29548,
+   "rel": 0.015551718575431509
+  }
+ ],
+ "same_rwp_max_abs_diff": 0.0
+}

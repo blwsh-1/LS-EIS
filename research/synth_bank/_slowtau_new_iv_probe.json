@@ -1,0 +1,35 @@
+{
+ "tag": "z3633835:EIS_state_IV_35C02__first",
+ "chosen": "P-par2-W",
+ "state": "C",
+ "hard_Ppar2W": {
+  "hard": [],
+  "warn": [
+   "多起点不一致（最优解占 20%，自定义拓扑初值不适用，建议换起点复核）",
+   "条件数 2.3e+11（参数尺度病态，CI 可能偏窄）",
+   "参数强相关（C2↔C1 ρ=1.0000）"
+  ],
+  "peak_out": [],
+  "tau_sep": NaN,
+  "rs_dev": 3.934226952449818,
+  "signature": null,
+  "x_features": null
+ },
+ "hard_P4branch": {
+  "hard": [
+   "弧尾外推（最慢过程峰位 1.6e-05 Hz < f_min/2=0.01 Hz）"
+  ],
+  "warn": [
+   "R2 标准误 ±23%",
+   "R4 标准误 ±22%",
+   "条件数 1.9e+11（参数尺度病态，CI 可能偏窄）",
+   "95% CI 越界：C1（区间不可靠）",
+   "参数强相关（L1↔R1 ρ=1.0000）"
+  ],
+  "peak_out": [],
+  "tau_sep": NaN,
+  "rs_dev": 4.859585683908803,
+  "signature": null,
+  "x_features": null
+ }
+}

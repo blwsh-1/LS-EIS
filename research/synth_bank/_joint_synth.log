@@ -1,0 +1,55 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+single done 84.9 s
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+joint done 338.0 s
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\moo3_joint_synth_validation.json wall 338.0 s
+
+=== 每序列 ===
+SYN0: true Rs=9.57 | single: clean=5/7 Rs[min,med,max]=[9.43,9.58,9.95] degen=0
+   V1_shareRs     Rs_j=9.564 err=0.07% se=0.23% clean=6/7 clean_own=6/7 dBIC=-1.57
+   V3_shareRs_nL  Rs_j=9.465 err=1.10% se=0.30% clean=7/7 clean_own=7/7 dBIC=709.4
+SYN1: true Rs=7.05 | single: clean=3/7 Rs[min,med,max]=[5.92,7.05,7.07] degen=0
+   V1_shareRs     Rs_j=7.051 err=0.06% se=0.23% clean=4/7 clean_own=4/7 dBIC=-44.61
+   V3_shareRs_nL  Rs_j=7.534 err=6.92% se=0.92% clean=7/7 clean_own=7/7 dBIC=2864.29
+SYN2: true Rs=5.24 | single: clean=6/7 Rs[min,med,max]=[5.23,5.23,5.27] degen=0
+   V1_shareRs     Rs_j=5.231 err=0.13% se=0.09% clean=6/7 clean_own=6/7 dBIC=-37.47
+   V3_shareRs_nL  Rs_j=5.302 err=1.22% se=0.90% clean=6/7 clean_own=5/7 dBIC=4316.02
+SYN3: true Rs=8.78 | single: clean=5/7 Rs[min,med,max]=[8.05,8.78,8.98] degen=0
+   V1_shareRs     Rs_j=8.784 err=0.10% se=0.16% clean=5/7 clean_own=6/7 dBIC=-0.57
+   V3_shareRs_nL  Rs_j=8.448 err=3.73% se=0.99% clean=5/7 clean_own=4/7 dBIC=2353.52
+SYN4: true Rs=8.37 | single: clean=5/7 Rs[min,med,max]=[0.00,8.36,8.46] degen=1
+   V1_shareRs     Rs_j=8.359 err=0.16% se=0.19% clean=5/7 clean_own=5/7 dBIC=-46.74
+   V3_shareRs_nL  Rs_j=8.580 err=2.48% se=1.05% clean=6/7 clean_own=5/7 dBIC=3283.34
+SYN5: true Rs=11.77 | single: clean=5/7 Rs[min,med,max]=[11.38,11.73,11.82] degen=0
+   V1_shareRs     Rs_j=11.749 err=0.17% se=0.24% clean=5/7 clean_own=6/7 dBIC=-65.17
+   V3_shareRs_nL  Rs_j=11.846 err=0.65% se=0.67% clean=7/7 clean_own=6/7 dBIC=1942.35
+
+=== 汇总（42 谱） ===
+V1_shareRs: joint |Rs err| mean=0.12% max=0.17% | single |Rs err| median=0.34% max=99.96% | single clean=29/42 joint clean(pool)=31/42 joint clean(own)=33/42 | mean dRwp=+0.004 pp max dRwp=+0.147 pp
+V3_shareRs_nL: joint |Rs err| mean=2.68% max=6.92% | single |Rs err| median=0.34% max=99.96% | single clean=29/42 joint clean(pool)=38/42 joint clean(own)=34/42 | mean dRwp=+3.571 pp max dRwp=+19.616 pp

@@ -1,0 +1,82 @@
+D:\bmdrt_fit/panel\fit_engine.py:830: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+加载：42 原合成 + 26 RC/ZARC + 9 文献 + 24 真实 = 101 条
+[10/101] 已完成，当前: C10
+[20/101] 已完成，当前: C20
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：最终拓扑重新拟合失败或不收敛，回退原始 ZARC
+[30/101] 已完成，当前: C30
+[40/101] 已完成，当前: C40
+[50/101] 已完成，当前: C50
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：最终拓扑重新拟合失败或不收敛，回退原始 ZARC
+[60/101] 已完成，当前: C60
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 拒绝：最终拓扑重新拟合失败或不收敛，回退原始 ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[70/101] 已完成，当前: P-ads
+[80/101] 已完成，当前: MoO3-OER-0.9V
+[90/101] 已完成，当前: 2EMC1-1_0150mA
+[ZARC→RC 简化] 拒绝：最终拓扑重新拟合失败或不收敛，回退原始 ZARC
+[100/101] 已完成，当前: MoO3-环氧化-1.2V
+[101/101] 已完成，当前: MoO3-环氧化-1.3V
+
+已写 D:/bmdrt_fit/LS拟合绿色版/reports/bench_101_gatefix.json
+完成率: 101/101 (100.0%)
+总耗时: 2939.2 s
+
+=== RC/ZARC 专项分析 ===
+n=0.94: 2 条谱
+  C43: truth_n=[0.94], fitted_n=[0.9396490554683169], chosen=V-K1-ZARC
+  C44: truth_n=[0.94], fitted_n=[0.9437239089687073], chosen=V-K1-ZARC
+n=0.95: 5 条谱
+  C45: truth_n=[0.95], fitted_n=[0.9495467891361906], chosen=V-K1-ZARC
+  C46: truth_n=[0.95], fitted_n=[0.9494660469191936], chosen=V-K1-ZARC
+n=0.96: 2 条谱
+  C67: truth_n=[0.96], fitted_n=[0.9604401798445596], chosen=V-K1-ZARC
+  C68: truth_n=[0.96], fitted_n=[0.9589710577127345], chosen=V-K1-ZARC
+n=0.97: 3 条谱
+  C48: truth_n=[0.97], fitted_n=[0.9692674100870127], chosen=V-K1-ZARC
+  C49: truth_n=[0.97], fitted_n=[0.9711058637261284], chosen=V-K1-ZARC
+n=0.98: 7 条谱
+  C51: truth_n=[0.98], fitted_n=[0.9798618308996642], chosen=V-K1-ZARC
+  C52: truth_n=[0.98], fitted_n=[0.9787766432406633], chosen=V-K1-ZARC
+n=0.99: 4 条谱
+  C54: truth_n=[0.99], fitted_n=[0.9888961569723995], chosen=V-K1-ZARC
+  C55: truth_n=[0.99], fitted_n=[0.9891522832105603], chosen=V-K1-ZARC
+n=1.00: 3 条谱
+  C57: truth_n=[1.0], fitted_n=[], chosen=V-K1-RC
+  C58: truth_n=[1.0], fitted_n=[], chosen=V-K1-RC
+
+参数贴界的谱: 13 条
+未收敛的谱: 8 条

@@ -1,0 +1,141 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+affected=50 sample=8 total=58
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  1/58 2EMC1-1_200mA V-K1-ZARC-L/C -> V-K1-ZARC-L/C chg=False/False resid=0 err=False
+  2/58 2EMC1-1_500mA V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  3/58 2EMC1-1_750mA V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  4/58 2EMC1-1_5mA P-RW/C -> P-RW/C chg=False/False resid=0 err=False
+  5/58 G01_p18b N-nested1-W/A -> N-nested1-W/A chg=False/False resid=0 err=False
+  6/58 G04_p44a P-par2-W/A -> P-par2-W/A chg=False/False resid=0 err=False
+  7/58 G09_p41 P-arcRL-mix/B -> P-arcRL-mix/B chg=False/False resid=0 err=False
+  8/58 G06_p39 P-arcLpar/B -> P-arcLpar/B chg=False/False resid=0 err=False
+  9/58 G12_p28_1 V-K1-ZARC/A -> V-K1-ZARC/A chg=False/False resid=0 err=False
+  10/58 G11_p45d P-2arc-Win/A -> P-2arc-Win/A chg=False/False resid=0 err=False
+  11/58 G17_p48c P-3branch/A -> P-ads/A chg=True/False resid=0 err=False
+  12/58 MoO3-OER-0.7V V-K1-ZARC-W/C -> V-K1-ZARC-W/C chg=False/False resid=0 err=False
+  13/58 S007_K1_v6 P-arcRL1/B -> P-arcRL1/B chg=False/False resid=0 err=False
+  14/58 MoO3-OER-0.9V P-2arc-LR/C -> P-3branch/C chg=True/False resid=0 err=False
+  15/58 S017_K2_v6 V-K2-ZARC/B -> V-K2-ZARC/B chg=False/False resid=0 err=False
+  16/58 S029_K3_v8 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  17/58 S010_K1_v9 V-K1-ZARC/B -> V-K1-ZARC/B chg=False/False resid=0 err=False
+  18/58 S048_RW_v7 P-RW/A -> P-RW/A chg=False/False resid=0 err=False
+  19/58 S063_arcRL_v2 P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  20/58 S065_arcRL_v4 P-arcRL/B -> P-arcRL/A chg=False/True resid=0 err=False
+  21/58 S066_arcRL_v5 N-nested2-R/A -> N-nested2-R/A chg=False/False resid=0 err=False
+  22/58 S068_arcRL_v7 P-arcRL/B -> P-arcRL/B chg=False/False resid=0 err=False
+  23/58 S069_arcRL_v8 P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  24/58 S071_arc3RL_v0 P-3branch/B -> P-3branch/B chg=False/False resid=0 err=False
+  25/58 S072_arc3RL_v1 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  26/58 S073_arc3RL_v2 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  27/58 S074_arc3RL_v3 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  28/58 S075_arc3RL_v4 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  29/58 S076_arc3RL_v5 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  30/58 S078_arc3RL_v7 P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  31/58 S077_arc3RL_v6 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  32/58 S079_arc3RL_v8 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  33/58 S080_arc3RL_v9 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  34/58 S082_nested1_v1 V-K1-ZARC/B -> V-K1-ZARC/B chg=False/False resid=0 err=False
+  35/58 S084_nested1_v3 P-arcRL1/B -> P-arcRL1/A chg=False/True resid=0 err=False
+  36/58 S101_p39_v0 P-arcLpar/B -> P-arcLpar/B chg=False/False resid=0 err=False
+  37/58 S113_p40_v2 P-arcRL/B -> P-arcRL/A chg=False/True resid=0 err=False
+  38/58 S112_p40_v1 P-arcRL-mix/A -> P-arcRL-mix/A chg=False/False resid=0 err=False
+  39/58 S116_p40_v5 P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  40/58 S117_p40_v6 P-ads/A -> P-arcRL/A chg=True/False resid=0 err=False
+  41/58 S119_p40_v8 P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  42/58 S120_p40_v9 P-3arcRL/A -> P-3arcRL/A chg=False/False resid=0 err=False
+  43/58 S126_p3branch_v5 P-arcLpar/A -> P-arcLpar/A chg=False/False resid=0 err=False
+  44/58 z15422339:ID01 V-K1-ZARC-L/C -> V-K1-ZARC-L/C chg=False/False resid=0 err=False
+  45/58 z15422339:ID10 V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  46/58 z15422339:ID20 V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  47/58 z15422339:ID30 V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  48/58 z15422339:ID54 V-K1-ZARC-L/C -> V-K1-ZARC-L/C chg=False/False resid=0 err=False
+  49/58 z3633835:EIS_state_III_25C01__last V-K1-ZARC-W/C -> V-K1-ZARC-W/C chg=False/False resid=0 err=False
+  50/58 z3633835:EIS_state_I_25C08__first P-arcRL/A -> P-arcRL/A chg=False/False resid=0 err=False
+  51/58 2EMC1-1_100mA V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  52/58 S011_K2_v0 V-K2-ZARC/A -> V-K2-ZARC/A chg=False/False resid=0 err=False
+  53/58 MoO3-OER-1.0V P-arcLpar/C -> P-arcLpar/C chg=False/False resid=0 err=False
+  54/58 S032_K1W_v1 V-K1-ZARC-W/A -> V-K1-ZARC-W/A chg=False/False resid=0 err=False
+  55/58 S052_K1L_v1 V-K1-ZARC-L/A -> V-K1-ZARC-L/A chg=False/False resid=0 err=False
+  56/58 S088_nested1_v7 V-K1-ZARC/B -> V-K1-ZARC/B chg=False/False resid=0 err=False
+  57/58 S134_pads_v3 P-arcLpar/A -> P-arcLpar/A chg=False/False resid=0 err=False
+  58/58 S108_p39_v7 P-arcLpar/B -> P-arcLpar/B chg=False/False resid=0 err=False
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 接受：V-K3-ZARC → V-K3-RC-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+✓ 注册混合模型: V-K2-RC-ZARC
+  电路: R + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1']
+  参数数量: 6
+✓ 注册混合模型: V-K2-ZARC-RC
+  电路: R + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1']
+  参数数量: 6
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-ZARC-RC
+✓ 注册混合模型: V-K3-RC-ZARC-ZARC
+  电路: R + (R|C) + ARC + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-ZARC-RC-ZARC
+  电路: R + ARC + (R|C) + ARC
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'Q2', 'n2']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-RC-ZARC
+  电路: R + (R|C) + (R|C) + ARC
+  参数: ['Rs', 'R1', 'C1', 'R2', 'C2', 'R3', 'Q1', 'n1']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-ZARC-RC
+  电路: R + ARC + ARC + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'Q2', 'n2', 'R3', 'C1']
+  参数数量: 9
+✓ 注册混合模型: V-K3-RC-ZARC-RC
+  电路: R + (R|C) + ARC + (R|C)
+  参数: ['Rs', 'R1', 'C1', 'R2', 'Q1', 'n1', 'R3', 'C2']
+  参数数量: 8
+✓ 注册混合模型: V-K3-ZARC-RC-RC
+  电路: R + ARC + (R|C) + (R|C)
+  参数: ['Rs', 'R1', 'Q1', 'n1', 'R2', 'C1', 'R3', 'C2']
+  参数数量: 8
+[ZARC→RC 简化] 拒绝：没有拓扑通过判决
+[ZARC→RC 简化] 接受：V-K2-ZARC → V-K2-RC-ZARC
+[ZARC→RC 简化] 接受：V-K1-ZARC → V-K1-RC
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\custom_bound_gate_verify.json wall 836.6

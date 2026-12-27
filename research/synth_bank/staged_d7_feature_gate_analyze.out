@@ -1,0 +1,214 @@
+=== by_corpus ===
+real45 {'n': 45, 'chosen_changed': 7, 'rwp_better': 1, 'rwp_worse': 6, 'gate_open': 28, 'gate_closed': 17, 'gate_closed_changed': 7, 'errors': 0} state_changed= [['MoO3-环氧化-0.9V', 'B', 'A'], ['z3633835:EIS_state_I_25C08__first', 'A', 'C']]
+gaps20 {'n': 20, 'chosen_changed': 6, 'rwp_better': 1, 'rwp_worse': 4, 'gate_open': 4, 'gate_closed': 16, 'gate_closed_changed': 6, 'errors': 0} state_changed= [['G03_p33', 'B', 'A'], ['G07_p40', 'B', 'A'], ['G17_p48c', 'A', 'B'], ['G20_p51g', 'B', 'A']]
+synth140 {'n': 140, 'chosen_changed': 36, 'rwp_better': 0, 'rwp_worse': 34, 'gate_open': 36, 'gate_closed': 104, 'gate_closed_changed': 36, 'errors': 0} state_changed= [['S017_K2_v6', 'B', 'A'], ['S065_arcRL_v4', 'B', 'A'], ['S067_arcRL_v6', 'B', 'A'], ['S068_arcRL_v7', 'B', 'A'], ['S071_arc3RL_v0', 'B', 'A'], ['S074_arc3RL_v3', 'A', 'C'], ['S075_arc3RL_v4', 'A', 'B'], ['S080_arc3RL_v9', 'A', 'C'], ['S084_nested1_v3', 'B', 'A'], ['S093_p03_v2', 'A', 'B'], ['S101_p39_v0', 'B', 'A'], ['S104_p39_v3', 'A', 'C'], ['S105_p39_v4', 'B', 'A'], ['S106_p39_v5', 'B', 'A'], ['S109_p39_v8', 'B', 'A'], ['S113_p40_v2', 'B', 'A'], ['S114_p40_v3', 'B', 'A'], ['S119_p40_v8', 'A', 'B'], ['S120_p40_v9', 'A', 'B'], ['S121_p3branch_v0', 'A', 'C'], ['S122_p3branch_v1', 'B', 'C'], ['S129_p3branch_v8', 'A', 'C'], ['S133_pads_v2', 'A', 'B'], ['S134_pads_v3', 'A', 'C'], ['S135_pads_v4', 'B', 'A']]
+gate stats {'total_open': 68, 'total_closed': 137}
+=== changed rows (56) ===
+gaps20 G03_p33                                    gate=False | P-arcRL/B/0.4105 -> P-2arc-Win/A/0.4099
+      ft {'hf_phase': -6.0, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=203.1）
+gaps20 G07_p40                                    gate=False | T17_bmdrt_nested1/B/0.3861 -> T17_bmdrt_nested1/A/0.3861
+      ft {'hf_phase': -0.8, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=392.8）
+gaps20 G09_p41                                    gate=False | P-arcRL-mix/B/0.3698 -> N-nested2-R/B/3.5206
+      ft {'hf_phase': -1.7, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 多个候选等价：N-nested2-R 与 P-par2-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 N-nested2-R）
+gaps20 G10_p45a                                   gate=False | P-arcLpar/A/0.3831 -> P-2arc-Win/A/0.8994
+      ft {'hf_phase': -0.5, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested1-Ws 的 ΔBIC=45.2）
+gaps20 G14_p28_3                                  gate=False | P-arcRL-mix/B/0.3998 -> V-K2-ZARC/B/0.5963
+      ft {'hf_phase': -12.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 多个候选等价：V-K2-ZARC 与 N-nested2-R、T16_bmdrt_nested2 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）
+gaps20 G17_p48c                                   gate=False | P-3branch/A/0.45 -> N-nested2-R/B/0.5916
+      ft {'hf_phase': -28.5, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 多个候选等价：N-nested2-R 与 P-2arc-Win 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 N-nested2-R）
+gaps20 G20_p51g                                   gate=False | P-arcLpar/B/0.3566 -> T17_bmdrt_nested1/A/0.3566
+      ft {'hf_phase': -0.2, 'loop_amp': 0.0, 'loop_pts': 2, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=14.4）
+real45 MoO3-OER-0.8V                              gate=False | P-arcRL-mix/A/1.018 -> N-nested2-R/A/1.6402
+      ft {'hf_phase': -4.4, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 0}
+      note 唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=9.6）
+real45 MoO3-OER-0.9V                              gate=False | P-2arc-LR/C/1.2007 -> N-nested2-R/C/1.9806
+      ft {'hf_phase': -4.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：N-nested2-R 未过采纳门槛（加权 Rwp 1.981% vs 池最优 1.008%，1.97×）；参数不要引用，建议扩池或检查数据质量
+real45 MoO3-OER-1.0V                              gate=False | P-arcLpar/C/2.7335 -> V-K1-ZARC-W/C/3.2045
+      ft {'hf_phase': -4.1, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 3.205% vs 池最优 1.854%，1.73×）；参数不要引用，建议扩池或检查数据质量
+real45 MoO3-环氧化-0.9V                              gate=False | V-K2-ZARC/B/2.2787 -> V-K2-ZARC/A/2.2787
+      ft {'hf_phase': -3.9, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.0）
+real45 MoO3-环氧化-1.2V                              gate=False | P-3branch/B/1.2267 -> V-K2-ZARC/B/1.3335
+      ft {'hf_phase': -4.0, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 多个候选等价：V-K2-ZARC 与 N-nested1-Ws、N-nested2-R 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）
+real45 MoO3-环氧化-1V                                gate=False | P-arcLpar/C/3.3475 -> V-K1-ZARC/C/4.3543
+      ft {'hf_phase': -4.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K1-ZARC 未过采纳门槛（加权 Rwp 4.354% vs 池最优 2.347%，1.86×）；参数不要引用，建议扩池或检查数据质量
+synth140 S007_K1_v6                                 gate=False | P-arcRL1/B/0.4093 -> T17_bmdrt_nested1/B/0.4114
+      ft {'hf_phase': -47.0, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 多个候选等价：T17_bmdrt_nested1 与 N-nested1-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 T17_bmdrt_nested1）
+synth140 S017_K2_v6                                 gate=False | V-K2-ZARC/B/0.7564 -> V-K2-ZARC/A/0.7564
+      ft {'hf_phase': -32.7, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=6.8）
+synth140 S029_K3_v8                                 gate=False | P-3arcRL/A/0.3546 -> T16_bmdrt_nested2/A/0.6382
+      ft {'hf_phase': -18.6, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=67.6）
+synth140 S030_K3_v9                                 gate=False | P-2arc-LR/A/1.3878 -> V-K2-ZARC/A/1.5661
+      ft {'hf_phase': -4.4, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.07, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 T17_bmdrt_nested1 的 ΔBIC=7.0）
+synth140 S063_arcRL_v2                              gate=False | P-arcRL/A/0.4008 -> P-par2-W/A/8.7454
+      ft {'hf_phase': -23.2, 'loop_amp': 0.0011, 'loop_pts': 1, 'lf_im_frac': 0.2, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：P-par2-W 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=21.1）
+synth140 S065_arcRL_v4                              gate=False | P-arcRL/B/0.6735 -> N-nested2-R/A/0.8897
+      ft {'hf_phase': -19.7, 'loop_amp': 0.0074, 'loop_pts': 3, 'lf_im_frac': 0.6, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=8.8）
+synth140 S067_arcRL_v6                              gate=False | P-arcRL/B/1.2712 -> N-nested2-R/A/3.7798
+      ft {'hf_phase': -13.2, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=6.5）
+synth140 S068_arcRL_v7                              gate=False | P-arcRL/B/0.7412 -> T16_bmdrt_nested2/A/0.8799
+      ft {'hf_phase': -13.6, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=20.4）
+synth140 S069_arcRL_v8                              gate=False | P-arcRL/A/1.2157 -> N-nested2-R/A/2.116
+      ft {'hf_phase': -37.5, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=6.4）
+synth140 S071_arc3RL_v0                             gate=False | P-3branch/B/0.3795 -> P-2arc-Win/A/0.5097
+      ft {'hf_phase': -10.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=13.0）
+synth140 S072_arc3RL_v1                             gate=False | P-3arcRL/A/0.3955 -> N-nested2-R/A/3.6293
+      ft {'hf_phase': -14.3, 'loop_amp': 0.0017, 'loop_pts': 1, 'lf_im_frac': 0.2, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：N-nested2-R 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=9.6）
+synth140 S073_arc3RL_v2                             gate=False | P-3arcRL/A/0.428 -> V-K3-ZARC/A/0.6488
+      ft {'hf_phase': -18.7, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=140.9）
+synth140 S074_arc3RL_v3                             gate=False | P-3arcRL/A/0.7802 -> P-2arc-Win/C/1.8875
+      ft {'hf_phase': -42.7, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：P-2arc-Win 未过采纳门槛（加权 Rwp 1.888% vs 池最优 1.327%，1.42×）；参数不要引用，建议扩池或检查数据质量
+synth140 S075_arc3RL_v4                             gate=False | P-3arcRL/A/0.8604 -> V-K2-ZARC-RC/B/13.1712
+      ft {'hf_phase': -44.5, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.1, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 多个候选等价：V-K2-ZARC-RC 与 N-nested2-R、V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC-RC）
+synth140 S076_arc3RL_v5                             gate=False | P-3arcRL/A/0.4655 -> V-K3-ZARC/A/0.6263
+      ft {'hf_phase': -16.1, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 T16_bmdrt_nested2 的 ΔBIC=116.3）
+synth140 S077_arc3RL_v6                             gate=False | P-3arcRL/A/0.875 -> P-2arc-Win/A/3.1654
+      ft {'hf_phase': -7.6, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.07, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=29.9）
+synth140 S078_arc3RL_v7                             gate=False | P-arcRL/A/0.4101 -> V-K2-ZARC/A/1.0775
+      ft {'hf_phase': -50.6, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.6）
+synth140 S079_arc3RL_v8                             gate=False | P-3arcRL/A/0.4298 -> V-K3-RC-RC-ZARC/A/1.0193
+      ft {'hf_phase': -21.5, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.1, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K3-RC-RC-ZARC 通过全部门禁（与次优可用候选 V-K3-ZARC 的 ΔBIC=8.8）
+synth140 S080_arc3RL_v9                             gate=False | P-3arcRL/A/0.3933 -> P-2arc-Win/C/5.2745
+      ft {'hf_phase': -32.1, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 拟合最优但不可采纳：P-2arc-Win 未过采纳门槛（加权 Rwp 5.275% vs 池最优 3.397%，1.55×）；参数不要引用，建议扩池或检查数据质量
+synth140 S084_nested1_v3                            gate=False | P-arcRL1/B/0.8054 -> N-nested1-W/A/0.8873
+      ft {'hf_phase': -0.2, 'loop_amp': 0.0003, 'loop_pts': 1, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：N-nested1-W 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=17.0）
+synth140 S093_p03_v2                                gate=False | N-nested1-Ws/A/0.4521 -> V-K1-ZARC-W/B/0.5053
+      ft {'hf_phase': -1.1, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 多个候选等价：V-K1-ZARC-W 与 N-nested1-W、N-nested1-Wo、V-K1-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC-W）
+synth140 S101_p39_v0                                gate=False | P-arcLpar/B/0.871 -> T17_bmdrt_nested1/A/0.871
+      ft {'hf_phase': -4.6, 'loop_amp': 0.0013, 'loop_pts': 1, 'lf_im_frac': 0.2, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=370.1）
+synth140 S104_p39_v3                                gate=False | P-arcLpar/A/0.8144 -> V-K2-RC-ZARC/C/3.1642
+      ft {'hf_phase': -11.9, 'loop_amp': 0.0078, 'loop_pts': 2, 'lf_im_frac': 0.2, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 拟合最优但不可采纳：V-K2-RC-ZARC 未过采纳门槛（加权 Rwp 3.164% vs 池最优 0.796%，3.97×）；参数不要引用，建议扩池或检查数据质量
+synth140 S105_p39_v4                                gate=False | T17_bmdrt_nested1/B/0.3705 -> T17_bmdrt_nested1/A/0.3705
+      ft {'hf_phase': -1.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.6, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 N-nested1-Ws 的 ΔBIC=559.4）
+synth140 S106_p39_v5                                gate=False | T17_bmdrt_nested1/B/0.4302 -> T17_bmdrt_nested1/A/0.4302
+      ft {'hf_phase': -2.4, 'loop_amp': 0.0192, 'loop_pts': 7, 'lf_im_frac': 0.13, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=702.4）
+synth140 S109_p39_v8                                gate=False | T17_bmdrt_nested1/B/0.3884 -> T17_bmdrt_nested1/A/0.3884
+      ft {'hf_phase': -0.1, 'loop_amp': 0.0005, 'loop_pts': 1, 'lf_im_frac': 0.6, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=577.4）
+synth140 S112_p40_v1                                gate=False | P-arcRL-mix/A/0.8576 -> V-K3-ZARC/A/2.8569
+      ft {'hf_phase': -4.9, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K3-ZARC 通过全部门禁（与次优可用候选 N-nested2-R 的 ΔBIC=10.8）
+synth140 S113_p40_v2                                gate=False | P-arcRL/B/0.4514 -> P-2arc-Win/A/0.5257
+      ft {'hf_phase': -2.2, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.2, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：P-2arc-Win 通过全部门禁（与次优可用候选 T17_bmdrt_nested1 的 ΔBIC=128.6）
+synth140 S114_p40_v3                                gate=False | T17_bmdrt_nested1/B/0.4277 -> T17_bmdrt_nested1/A/0.4277
+      ft {'hf_phase': -10.9, 'loop_amp': 0.0029, 'loop_pts': 4, 'lf_im_frac': 0.8, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 N-nested1-W 的 ΔBIC=660.4）
+synth140 S116_p40_v5                                gate=False | P-arcRL/A/0.7888 -> V-K2-ZARC/A/0.8438
+      ft {'hf_phase': -8.8, 'loop_amp': 0.0014, 'loop_pts': 1, 'lf_im_frac': 0.07, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：V-K2-ZARC 通过全部门禁（与次优可用候选 P-2arc-Win 的 ΔBIC=9.4）
+synth140 S117_p40_v6                                gate=False | P-ads/A/0.8455 -> T16_bmdrt_nested2/A/1.0492
+      ft {'hf_phase': -0.6, 'loop_amp': 0.0004, 'loop_pts': 1, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：T16_bmdrt_nested2 通过全部门禁（与次优可用候选 V-K2-ZARC 的 ΔBIC=17.8）
+synth140 S119_p40_v8                                gate=False | P-arcRL/A/0.4307 -> V-K2-ZARC/B/0.7159
+      ft {'hf_phase': -3.8, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 多个候选等价：V-K2-ZARC 与 P-2arc-Win 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-ZARC）
+synth140 S120_p40_v9                                gate=False | P-3arcRL/A/0.941 -> V-K2-RC-ZARC/B/8.7606
+      ft {'hf_phase': -1.7, 'loop_amp': 0.0132, 'loop_pts': 2, 'lf_im_frac': 0.13, 'top3_im_pos': 0, 'n_peaks': 2}
+      note 多个候选等价：V-K2-RC-ZARC 与 N-nested2-R、V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-RC-ZARC）
+synth140 S121_p3branch_v0                           gate=False | P-arcLpar/A/0.4267 -> V-K1-ZARC/C/0.9164
+      ft {'hf_phase': -0.1, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K1-ZARC 未过采纳门槛（加权 Rwp 0.916% vs 池最优 0.427%，2.15×）；参数不要引用，建议扩池或检查数据质量
+synth140 S122_p3branch_v1                           gate=False | P-arcLpar/B/0.779 -> P-par2-W/C/1.764
+      ft {'hf_phase': -1.4, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：P-par2-W 未过采纳门槛（加权 Rwp 1.764% vs 池最优 0.775%，2.28×）；参数不要引用，建议扩池或检查数据质量
+synth140 S126_p3branch_v5                           gate=False | P-arcLpar/A/0.3852 -> N-nested1-Ws/A/0.9779
+      ft {'hf_phase': -0.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 唯一可采纳：N-nested1-Ws 通过全部门禁（与次优可用候选 P-par2-W 的 ΔBIC=6.3）
+synth140 S129_p3branch_v8                           gate=False | P-arcLpar/A/0.4247 -> V-K2-RC-ZARC/C/5.0769
+      ft {'hf_phase': -1.3, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K2-RC-ZARC 未过采纳门槛（加权 Rwp 5.077% vs 池最优 0.425%，11.95×）；参数不要引用，建议扩池或检查数据质量
+synth140 S133_pads_v2                               gate=False | P-3branch/A/0.3815 -> V-K2-RC-ZARC/B/0.5157
+      ft {'hf_phase': -1.0, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 多个候选等价：V-K2-RC-ZARC 与 V-K2-ZARC 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K2-RC-ZARC）
+synth140 S134_pads_v3                               gate=False | P-arcLpar/A/0.4627 -> V-K1-ZARC-W/C/1.9007
+      ft {'hf_phase': -5.8, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K1-ZARC-W 未过采纳门槛（加权 Rwp 1.901% vs 池最优 0.778%，2.44×）；参数不要引用，建议扩池或检查数据质量
+synth140 S135_pads_v4                               gate=False | P-arcLpar/B/1.2743 -> T17_bmdrt_nested1/A/1.2743
+      ft {'hf_phase': -0.2, 'loop_amp': 0.001, 'loop_pts': 1, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 唯一可采纳：T17_bmdrt_nested1 通过全部门禁（与次优可用候选 V-K1-ZARC 的 ΔBIC=27.0）
+synth140 S140_pads_v9                               gate=False | T17_bmdrt_nested1/B/1.5738 -> V-K1-ZARC/B/1.8173
+      ft {'hf_phase': -0.2, 'loop_amp': 0.0012, 'loop_pts': 2, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 多个候选等价：V-K1-ZARC 与 V-K1-ZARC-W、N-nested1-W 的 ΔBIC<6，当前数据无法区分（当前按简约优先取 V-K1-ZARC）
+real45 z15795175:ID0001                           gate=False | P-arcRL1/C/1.4649 -> P-par2-W/C/1.4279
+      ft {'hf_phase': -6.0, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 0, 'n_peaks': 1}
+      note 拟合最优但不可采纳：P-par2-W 未过采纳门槛（加权 Rwp 1.428% vs 池最优 0.254%，5.61×）；参数不要引用，建议扩池或检查数据质量
+real45 z3633835:EIS_state_I_25C08__first          gate=False | P-arcRL/A/3.7811 -> V-K2-ZARC/C/4.7382
+      ft {'hf_phase': -10.2, 'loop_amp': 0.0, 'loop_pts': 0, 'lf_im_frac': 0.0, 'top3_im_pos': 1, 'n_peaks': 1}
+      note 拟合最优但不可采纳：V-K2-ZARC 未过采纳门槛（加权 Rwp 4.738% vs 池最优 3.285%，1.44×）；参数不要引用，建议扩池或检查数据质量
+=== synth140 truth hit ===
+{
+ "before": 32,
+ "after": 17,
+ "n": 140,
+ "by_gate": {
+  "closed": {
+   "n": 104,
+   "before": 24,
+   "after": 9
+  },
+  "open": {
+   "n": 36,
+   "before": 8,
+   "after": 8
+  }
+ },
+ "by_truthL": {
+  "noL_closed": {
+   "n": 70,
+   "before": 9,
+   "after": 9
+  },
+  "noL_open": {
+   "n": 20,
+   "before": 1,
+   "after": 1
+  },
+  "L_open": {
+   "n": 16,
+   "before": 7,
+   "after": 7
+  },
+  "L_closed": {
+   "n": 34,
+   "before": 15,
+   "after": 0
+  }
+ }
+}

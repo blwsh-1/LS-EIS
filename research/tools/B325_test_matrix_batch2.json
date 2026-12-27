@@ -1,0 +1,3207 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 2,
+  "status": "DESIGN_AND_PREFLIGHT_ONLY_NOT_EXECUTED",
+  "engine": "fit_engine.fit_spectrum + decide (execution deferred)",
+  "n_cases": 13,
+  "note": "只含输入与预登记阈值；本轮未调用任何拟合函数。",
+  "cases": [
+    {
+      "case_id": "T6-a",
+      "T": "T6",
+      "title": "双 ZARC，τ 间距 0.30 dec（门下）",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 9.976311574844399e-05,
+          "n": 0.85,
+          "tau": 0.01,
+          "f_peak": 15.915494309189533,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0001798231084395659,
+          "n": 0.85,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 2.0,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 9.976311574844399e-05,
+        "n1": 0.85,
+        "R2": 200.0,
+        "Q2": 0.0001798231084395659,
+        "n2": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3201,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_hard_gate_or_simplification",
+      "obs_fingerprint": {
+        "obs_sha1": "78f9fbe9059d981b36c75b2b4f0780deb3ee1a40",
+        "noise_draw_sha1": "e6c037baffb4a5b299ab9c5570adf35b5948b8d8",
+        "obs_source_case": "T6-a",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 1.0731,
+        "rwp_noise_floor_percent": 1.4811,
+        "rwp_expected_fit_percent": 0.3577,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "identifiability_hard_gate_or_simplification",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": "tau_sep_hard",
+        "expected_rejected_model": "V-K2-ZARC",
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "τ 比 2（0.30 dec < 0.5）触发生产重合退化硬门；正确行为应是拒绝对两条近邻弧作分别解释（选 K1），若仍选 K2 则 id_ok 必须为 False。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.401654597702505e-14,
+        "perturbation_control_percent": 0.48766608733119493,
+        "passed": true
+      },
+      "tau_sep_dec": 0.301
+    },
+    {
+      "case_id": "T6-b",
+      "T": "T6",
+      "title": "双 ZARC，τ 间距 0.55 dec（门上）",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 9.976311574844399e-05,
+          "n": 0.85,
+          "tau": 0.01,
+          "f_peak": 15.915494309189533,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0002928627286372067,
+          "n": 0.85,
+          "tau": 0.0355,
+          "f_peak": 4.483237833574517,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 3.55,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 9.976311574844399e-05,
+        "n1": 0.85,
+        "R2": 200.0,
+        "Q2": 0.0002928627286372067,
+        "n2": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3202,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_gate_pass",
+      "obs_fingerprint": {
+        "obs_sha1": "bacb51b9b780c6ab637dc1da438dba85588588fc",
+        "noise_draw_sha1": "c8538b49776fc148f08157f5769e9ffd5aef6928",
+        "obs_source_case": "T6-b",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K2-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 1.0573,
+        "rwp_noise_floor_percent": 1.4592,
+        "rwp_expected_fit_percent": 0.3524,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "identifiability_gate_pass",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "刚过 0.5 dec 硬门：两弧应可分别解释。与 T6-a 只差 τ 比，用来证明硬门是可辨识性判据而非 K 偏好。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.8160568815657887e-14,
+        "perturbation_control_percent": 0.5077671338454863,
+        "passed": true
+      },
+      "tau_sep_dec": 0.55
+    },
+    {
+      "case_id": "T6-c",
+      "T": "T6",
+      "title": "双 ZARC，近邻 τ 但 R/n 不同",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 100.0,
+          "C": null,
+          "Q": 0.00015848931924611134,
+          "n": 0.9,
+          "tau": 0.01,
+          "f_peak": 15.915494309189533,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 300.0,
+          "C": null,
+          "Q": 0.00014578160985910372,
+          "n": 0.8,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 2.0,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 100.0,
+        "Q1": 0.00015848931924611134,
+        "n1": 0.9,
+        "R2": 300.0,
+        "Q2": 0.00014578160985910372,
+        "n2": 0.8
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3203,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_hard_gate_challenge",
+      "obs_fingerprint": {
+        "obs_sha1": "f22a90f07802ee2325838304e2bae6eb84b8d6e9",
+        "noise_draw_sha1": "5577f0dd6a79af535945b2e294d93b3836364104",
+        "obs_source_case": "T6-c",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 1.0556,
+        "rwp_noise_floor_percent": 1.4568,
+        "rwp_expected_fit_percent": 0.3519,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "identifiability_hard_gate_challenge",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": "tau_sep_hard",
+        "expected_rejected_model": "V-K2-ZARC",
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "过度拒识挑战：τ 间距 0.301 dec 应触发生产硬门；但 R=100/300、n=0.90/0.80 不同，需单独判断这是数据本就不可分，还是 τ 硬门误杀物理上可区分的弧。不预设必须识别两弧。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.024321173877208e-14,
+        "perturbation_control_percent": 0.2567835678213343,
+        "passed": true
+      },
+      "tau_sep_dec": 0.301,
+      "challenge_type": "possible_over_rejection",
+      "must_record": [
+        "tau_gate_hard",
+        "cpe_gate_pass",
+        "chosen_before_adopt",
+        "chosen_after_adopt",
+        "gates_raw"
+      ]
+    },
+    {
+      "case_id": "T7-a",
+      "T": "T7",
+      "title": "强弱 ZARC 双弧，弱弧 R=10 vs 200",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 10.0,
+          "C": null,
+          "Q": 0.00028183829312644545,
+          "n": 0.85,
+          "tau": 0.001,
+          "f_peak": 159.15494309189532,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0007062687723113772,
+          "n": 0.85,
+          "tau": 0.1,
+          "f_peak": 1.5915494309189535,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 100.0,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 10.0,
+        "Q1": 0.00028183829312644545,
+        "n1": 0.85,
+        "R2": 200.0,
+        "Q2": 0.0007062687723113772,
+        "n2": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3204,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "obs_fingerprint": {
+        "obs_sha1": "f7206f4fe448dd43739c7f7afbd2ea08d0c70320",
+        "noise_draw_sha1": "dbaf6ed9def8422cdc0a80ed24f87ed46a86f4fb",
+        "obs_source_case": "T7-a",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5448,
+        "rwp_noise_floor_percent": 0.7519,
+        "rwp_expected_fit_percent": 0.1816,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "weak_arc_omission_or_recovery",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "weak_arc_fields": [
+          "weak_arc_detected",
+          "weak_arc_omitted",
+          "omission_justified"
+        ],
+        "omission_justification_inputs": [
+          "truth_contribution",
+          "param_error",
+          "rss_delta",
+          "bic_competition"
+        ]
+      },
+      "purpose": "弱弧仅占总极化 5%：若被省略必须记 par_ok=omitted，不得把「判决轴选 K1」当成参数恢复成功。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.3798257545159554e-14,
+        "perturbation_control_percent": 0.3057358421658828,
+        "passed": true
+      },
+      "weak_arc_fraction": 0.047619047619047616,
+      "must_record": [
+        "weak_arc_detected",
+        "weak_arc_omitted",
+        "omission_justified"
+      ],
+      "omission_justification_inputs": [
+        "truth_contribution",
+        "param_error",
+        "rss_delta",
+        "bic_competition"
+      ]
+    },
+    {
+      "case_id": "T7-b",
+      "T": "T7",
+      "title": "混合拓扑弱 ZARC + 强 RC",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "RC",
+          "R": 200.0,
+          "C": 0.001,
+          "Q": null,
+          "n": null,
+          "tau": 0.2,
+          "f_peak": 0.7957747154594768,
+          "param_names": {
+            "R": "R1",
+            "C": "C1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 10.0,
+          "C": null,
+          "Q": 0.00199526231496888,
+          "n": 0.85,
+          "tau": 0.01,
+          "f_peak": 15.915494309189533,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": 20.0,
+      "model_truth": "V-K2-RC-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "C1": 0.001,
+        "R2": 10.0,
+        "Q1": 0.00199526231496888,
+        "n1": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "C1",
+        "R2",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3205,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "obs_fingerprint": {
+        "obs_sha1": "2426b2baa32f7d5183740ce99d08de9703ad7b14",
+        "noise_draw_sha1": "596800e05ee78e03a35e134450e0eaed27ff83bb",
+        "obs_source_case": "T7-b",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K2-RC-ZARC",
+        "V-K2-ZARC-RC",
+        "V-K2-ZARC",
+        "V-K2-RC",
+        "V-K1-RC",
+        "V-K1-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K2-RC-ZARC",
+        "V-K1-RC"
+      ],
+      "acceptable_chosen": [
+        "V-K2-RC-ZARC",
+        "V-K2-ZARC-RC",
+        "V-K1-RC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5391,
+        "rwp_noise_floor_percent": 0.8036,
+        "rwp_expected_fit_percent": 0.1797,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 6,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "weak_arc_omission_or_recovery",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "weak_arc_fields": [
+          "weak_arc_detected",
+          "weak_arc_omitted",
+          "omission_justified"
+        ],
+        "omission_justification_inputs": [
+          "truth_contribution",
+          "param_error",
+          "rss_delta",
+          "bic_competition"
+        ]
+      },
+      "purpose": "强 RC 主导、弱 ZARC 可省略；检验混合池下省略弧仍被omitted_truth_arcs 记录，且保留弧按 R/τ/C/n 全数过门。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.894303614326445e-14,
+        "perturbation_control_percent": 0.909034676466241,
+        "passed": true
+      },
+      "weak_arc_fraction": 0.047619047619047616,
+      "must_record": [
+        "weak_arc_detected",
+        "weak_arc_omitted",
+        "omission_justified"
+      ],
+      "omission_justification_inputs": [
+        "truth_contribution",
+        "param_error",
+        "rss_delta",
+        "bic_competition"
+      ]
+    },
+    {
+      "case_id": "T7-c",
+      "T": "T7",
+      "title": "强弱 ZARC 双弧，40 dB",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 10.0,
+          "C": null,
+          "Q": 0.00028183829312644545,
+          "n": 0.85,
+          "tau": 0.001,
+          "f_peak": 159.15494309189532,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0007062687723113772,
+          "n": 0.85,
+          "tau": 0.1,
+          "f_peak": 1.5915494309189535,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 100.0,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 10.0,
+        "Q1": 0.00028183829312644545,
+        "n1": 0.85,
+        "R2": 200.0,
+        "Q2": 0.0007062687723113772,
+        "n2": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 40,
+      "seed": 3206,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery",
+      "obs_fingerprint": {
+        "obs_sha1": "7fa2013df5360f535e3ccb935979ff54e0d7aace",
+        "noise_draw_sha1": "c263735943510a60f433f3e7f7640d9476926bcb",
+        "obs_source_case": "T7-c",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC",
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 5.4479,
+        "rwp_noise_floor_percent": 7.5189,
+        "rwp_expected_fit_percent": 1.816,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "weak_arc_omission_or_recovery",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "weak_arc_fields": [
+          "weak_arc_detected",
+          "weak_arc_omitted",
+          "omission_justified"
+        ],
+        "omission_justification_inputs": [
+          "truth_contribution",
+          "param_error",
+          "rss_delta",
+          "bic_competition"
+        ]
+      },
+      "purpose": "同 T7-a 但 40 dB：噪声抬高后弱弧更容易被省略，继续检验 omitted 不得掩盖保留弧失败。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.3798257545159554e-14,
+        "perturbation_control_percent": 0.3057358421658828,
+        "passed": true
+      },
+      "weak_arc_fraction": 0.047619047619047616,
+      "must_record": [
+        "weak_arc_detected",
+        "weak_arc_omitted",
+        "omission_justified"
+      ],
+      "omission_justification_inputs": [
+        "truth_contribution",
+        "param_error",
+        "rss_delta",
+        "bic_competition"
+      ]
+    },
+    {
+      "case_id": "T8-a",
+      "T": "T8",
+      "title": "n=0.975：内联 BIC 降维可达窗口",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.00011027428488358732,
+          "n": 0.975,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.00011027428488358732,
+        "n1": 0.975
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3301,
+      "entry": "fit_spectrum",
+      "path_expectation": "inline_bic_reduction",
+      "obs_fingerprint": {
+        "obs_sha1": "876f169bb1667f0bc0549b55dd80f6945e3bd52d",
+        "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+        "obs_source_case": "T8-a",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K1-RC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-RC",
+        "V-K1-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5347,
+        "rwp_noise_floor_percent": 0.7971,
+        "rwp_expected_fit_percent": 0.1782,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "inline_bic_reduction",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "n_evaluation_authority": "criteria.n_evaluation_rules",
+        "par_rules_note": "criteria.par_rules 的 n_vs_ideal_when 仅为 legacy 不完整描述；第二批 n 评价唯一权威来源是 criteria.n_evaluation_rules。",
+        "n_evaluation_rules": {
+          "authoritative_source": "criteria.n_evaluation_rules",
+          "legacy_source": "criteria.par_rules (incomplete, do not use for n)",
+          "RC_truth_to_ZARC_fit": "fit_n_vs_ideal_1",
+          "ZARC_truth_to_ZARC_fit": "fit_n_vs_truth_n",
+          "ZARC_truth_to_RC_fit": "truth_n_vs_ideal_1",
+          "ZARC_truth_missing_n_to_RC_fit": "fail_closed: n_abs=None 不得视为通过",
+          "tol_n_abs": 0.02,
+          "n_ideal_value": 1.0,
+          "note": "沿用第一批冻结评价规则；本矩阵只登记，不改阈值。"
+        }
+      },
+      "purpose": "生产内联降维条件 n>0.97 且 CPE 硬门 n<0.98，故 (0.97,0.98) 是唯一可达窗口。若 chosen=RC 且 reason 含降维标记，才判 effective_path=inline_bic_reduction。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.7310166575950623e-14,
+        "perturbation_control_percent": 0.9517315054333437,
+        "passed": true
+      },
+      "paired_group": "n_window",
+      "paired_noise_draw_identical": true
+    },
+    {
+      "case_id": "T8-b",
+      "T": "T8",
+      "title": "n=0.985：CPE 硬门拦截区",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0001060436212905795,
+          "n": 0.985,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.0001060436212905795,
+        "n1": 0.985
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3301,
+      "entry": "fit_spectrum",
+      "path_expectation": "hard_gate_no_reduction",
+      "obs_fingerprint": {
+        "obs_sha1": "cc3cc87fa37e4886da87d98548c61248b9891e63",
+        "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+        "obs_source_case": "T8-b",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K1-RC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-RC",
+        "V-K1-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5383,
+        "rwp_noise_floor_percent": 0.8025,
+        "rwp_expected_fit_percent": 0.1794,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "hard_gate_no_reduction",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": "cpe_hard_gate",
+        "expected_rejected_model": "V-K1-ZARC",
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "n_evaluation_authority": "criteria.n_evaluation_rules",
+        "par_rules_note": "criteria.par_rules 的 n_vs_ideal_when 仅为 legacy 不完整描述；第二批 n 评价唯一权威来源是 criteria.n_evaluation_rules。",
+        "n_evaluation_rules": {
+          "authoritative_source": "criteria.n_evaluation_rules",
+          "legacy_source": "criteria.par_rules (incomplete, do not use for n)",
+          "RC_truth_to_ZARC_fit": "fit_n_vs_ideal_1",
+          "ZARC_truth_to_ZARC_fit": "fit_n_vs_truth_n",
+          "ZARC_truth_to_RC_fit": "truth_n_vs_ideal_1",
+          "ZARC_truth_missing_n_to_RC_fit": "fail_closed: n_abs=None 不得视为通过",
+          "tol_n_abs": 0.02,
+          "n_ideal_value": 1.0,
+          "note": "沿用第一批冻结评价规则；本矩阵只登记，不改阈值。"
+        }
+      },
+      "purpose": "n>0.98 先被 CPE 硬门剔除，ZARC 不参与选择；此时 chosen=RC 是直接 BIC 选择，不是降维，effective_path 必须记为 no_reduction_evidence。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.6139496928718554e-14,
+        "perturbation_control_percent": 0.95197509033763,
+        "passed": true
+      },
+      "paired_group": "n_window",
+      "paired_noise_draw_identical": true
+    },
+    {
+      "case_id": "T8-c",
+      "T": "T8",
+      "title": "n=0.995：钩子预筛条件满足但正常链路不可达",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0001019752667477378,
+          "n": 0.995,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.0001019752667477378,
+        "n1": 0.995
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3301,
+      "entry": "fit_spectrum",
+      "path_expectation": "hook_unreachable_via_decide",
+      "obs_fingerprint": {
+        "obs_sha1": "6bfe8679a231a62e415d2779e50f6ccee35ace4a",
+        "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+        "obs_source_case": "T8-c",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K1-RC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-RC",
+        "V-K1-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5419,
+        "rwp_noise_floor_percent": 0.8078,
+        "rwp_expected_fit_percent": 0.1806,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "hook_unreachable_via_decide",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": "cpe_hard_gate",
+        "expected_rejected_model": "V-K1-ZARC",
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "n_evaluation_authority": "criteria.n_evaluation_rules",
+        "par_rules_note": "criteria.par_rules 的 n_vs_ideal_when 仅为 legacy 不完整描述；第二批 n 评价唯一权威来源是 criteria.n_evaluation_rules。",
+        "n_evaluation_rules": {
+          "authoritative_source": "criteria.n_evaluation_rules",
+          "legacy_source": "criteria.par_rules (incomplete, do not use for n)",
+          "RC_truth_to_ZARC_fit": "fit_n_vs_ideal_1",
+          "ZARC_truth_to_ZARC_fit": "fit_n_vs_truth_n",
+          "ZARC_truth_to_RC_fit": "truth_n_vs_ideal_1",
+          "ZARC_truth_missing_n_to_RC_fit": "fail_closed: n_abs=None 不得视为通过",
+          "tol_n_abs": 0.02,
+          "n_ideal_value": 1.0,
+          "note": "沿用第一批冻结评价规则；本矩阵只登记，不改阈值。"
+        }
+      },
+      "purpose": "钩子预筛 n>0.99 成立，但 decide 的 CPE 硬门 n<0.98 先把ZARC 踢出 chosen，故钩子拿不到候选。验证「预筛满足 ≠ 链路可达」。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.7073948775679343e-14,
+        "perturbation_control_percent": 0.95219907361918,
+        "passed": true
+      },
+      "paired_group": "n_window",
+      "paired_noise_draw_identical": true
+    },
+    {
+      "case_id": "T8-d",
+      "T": "T8",
+      "title": "n=0.995：钩子层直接探针（不绕过真实拟合结果）",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.0001019752667477378,
+          "n": 0.995,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.0001019752667477378,
+        "n1": 0.995
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3301,
+      "entry": "hook_direct",
+      "path_expectation": "hook_direct_probe",
+      "obs_fingerprint": {
+        "obs_sha1": "6bfe8679a231a62e415d2779e50f6ccee35ace4a",
+        "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+        "obs_source_case": "T8-d",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [],
+      "acceptable_chosen": [],
+      "criteria": {
+        "rwp_max_percent": 0.5419,
+        "rwp_noise_floor_percent": 0.8078,
+        "rwp_expected_fit_percent": 0.1806,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "hook_direct_probe",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        },
+        "n_evaluation_authority": "criteria.n_evaluation_rules",
+        "par_rules_note": "criteria.par_rules 的 n_vs_ideal_when 仅为 legacy 不完整描述；第二批 n 评价唯一权威来源是 criteria.n_evaluation_rules。",
+        "n_evaluation_rules": {
+          "authoritative_source": "criteria.n_evaluation_rules",
+          "legacy_source": "criteria.par_rules (incomplete, do not use for n)",
+          "RC_truth_to_ZARC_fit": "fit_n_vs_ideal_1",
+          "ZARC_truth_to_ZARC_fit": "fit_n_vs_truth_n",
+          "ZARC_truth_to_RC_fit": "truth_n_vs_ideal_1",
+          "ZARC_truth_missing_n_to_RC_fit": "fail_closed: n_abs=None 不得视为通过",
+          "tol_n_abs": 0.02,
+          "n_ideal_value": 1.0,
+          "note": "沿用第一批冻结评价规则；本矩阵只登记，不改阈值。"
+        },
+        "hook_probe_contract": {
+          "source": "real_fit_spectrum_fits",
+          "steps": [
+            "1) 先正常调用 fit_spectrum 并保存完整 fits/baseline",
+            "2) 仅从真实 fits 中选择 probe_chosen_model 候选",
+            "3) 若真实 fits 中候选不存在，或只剩 skipped 占位、必要字段缺失/非有限，报告 INPUT_INSUFFICIENT；CPE 硬门筛除但 fits 条目完整有效时允许探针，不得伪造候选",
+            "4) 直接调用 try_zarc_to_rc_reduction(probe_chosen_model, fits, f, z)",
+            "5) 对比调用前后 chosen/reason/gates/fits/zmodel/params/bic/rss_w"
+          ],
+          "require_real_candidate": true,
+          "forbid_synthetic_candidate": true,
+          "compare_fields": [
+            "chosen",
+            "reason",
+            "gates",
+            "fits",
+            "zmodel",
+            "params",
+            "bic",
+            "rss_w"
+          ],
+          "output_fields": [
+            "pre_screen_hit",
+            "accepted",
+            "target_model",
+            "decision_reason",
+            "baseline_intact",
+            "side_effects"
+          ],
+          "path_label": "hook_direct_probe",
+          "chain_reachability_claim": false
+        },
+        "hook_interface_audit": {
+          "signature": "(chosen_model: str, fits: Dict[str, Any], f: numpy.ndarray, z: numpy.ndarray) -> Optional[Dict[str, Any]]",
+          "source": "D:\\bmdrt_fit\\panel\\zarc_rc_reduction_integration.py:537",
+          "fits_fields_read": [
+            "fits[chosen_model]",
+            "baseline_raw.params",
+            "baseline_raw.rss_w",
+            "baseline_raw.bic"
+          ],
+          "fit_spectrum_retains_vk1_zarc": "是：fit_spectrum 在 :2877 建 fits，:2968 写入每个候选；decide 只向 diag[model].hard 追加 CPE 门，不删除 fits；:3051 返回完整 fits",
+          "hard_gate_retains_candidate": "是：CPE 硬门 @fit_engine.py:2002 仅写 diag[V-K1-ZARC].hard，@2120 从 ok 列表排除，fits 条目仍可直接读取",
+          "return_none_conditions": [
+            "chosen_model is None",
+            "非 V-K*/ZARC",
+            "diffusion 或 with_L",
+            "fits 无该模型",
+            "K 无效",
+            "无法匹配弧",
+            "无 n>0.99 弧"
+          ],
+          "reject_conditions": [
+            "无合格弧 @632",
+            "无拓扑通过判决 @671",
+            "最终重拟合失败/不收敛/RWP 无效 @751"
+          ],
+          "accept_conditions": "check_arc_eligibility n>0.99 @58-90；rss_loss<=0.01 @293；ΔBIC<-6 强支持、-6..6 简约接受、>6 拒绝 @297-306；最终 fit_one 收敛且 RWP 有效 @718-747",
+          "possible_writeback": "仅当目标模型不在 fits 且最终拟合有效时 fits[target_model]=final_raw @741-743；decide 包装层还写 diag.zarc_rc_reduction 并改 chosen/reason @2234-2248",
+          "return_keys": [
+            "accepted",
+            "original_model",
+            "target_model",
+            "arcs_to_reduce",
+            "original_params",
+            "target_params",
+            "original_bic",
+            "target_bic",
+            "original_rss",
+            "target_rss",
+            "decision",
+            "conversion_diagnostics",
+            "decision_version",
+            "all_eval_results"
+          ],
+          "candidate_availability_rule": "CPE 硬门排除不等于 INPUT_INSUFFICIENT：硬门只写 diag.hard，fits[V-K1-ZARC] 仍存在。只要真实 fits 中该条目含完整 params/rss_w/bic 且非 skipped 占位，即允许直接探针。只有候选不存在、C4/BIC 剪枝后仅剩 skipped 占位、或必要字段缺失时才 INPUT_INSUFFICIENT。不得构造人工候选。",
+          "input_insufficient_record": "若真实 fits 中无 probe_chosen_model，或该条目为 skipped 占位，或 params/rss_w/bic 缺失/非有限，记 hook_probe_status=INPUT_INSUFFICIENT、verdict=INDETERMINATE、path_ok=False，不得伪造候选、不得调用钩子",
+          "side_effect_boundary": "直接调用钩子只审计 fits 是否写回 target_model 及原始 baseline 是否保持不变；chosen/reason/gates 属于 decide 包装层状态，未调用包装层时不得把其变化冒充钩子副作用。",
+          "chain_reachability_claim": false
+        },
+        "entry_note": "钩子层探针：使用真实 fit_spectrum 返回的 fits，直接调用 try_zarc_to_rc_reduction；不得据此声称 decide 链路可达。"
+      },
+      "purpose": "与 T8-c 同谱；执行时对真实 fit_spectrum 返回的 fits 直接调用try_zarc_to_rc_reduction(chosen_model=V-K1-ZARC, ...)，记录预筛是否命中、降维是否被接受、baseline 是否保持。该探针属钩子层证据，不得据此声称 decide 链路已走通。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.7073948775679343e-14,
+        "perturbation_control_percent": 0.95219907361918,
+        "passed": true
+      },
+      "paired_group": "n_window",
+      "probe_chosen_model": "V-K1-ZARC",
+      "hook_probe_contract": {
+        "source": "real_fit_spectrum_fits",
+        "steps": [
+          "1) 先正常调用 fit_spectrum 并保存完整 fits/baseline",
+          "2) 仅从真实 fits 中选择 probe_chosen_model 候选",
+          "3) 若真实 fits 中候选不存在，或只剩 skipped 占位、必要字段缺失/非有限，报告 INPUT_INSUFFICIENT；CPE 硬门筛除但 fits 条目完整有效时允许探针，不得伪造候选",
+          "4) 直接调用 try_zarc_to_rc_reduction(probe_chosen_model, fits, f, z)",
+          "5) 对比调用前后 chosen/reason/gates/fits/zmodel/params/bic/rss_w"
+        ],
+        "require_real_candidate": true,
+        "forbid_synthetic_candidate": true,
+        "compare_fields": [
+          "chosen",
+          "reason",
+          "gates",
+          "fits",
+          "zmodel",
+          "params",
+          "bic",
+          "rss_w"
+        ],
+        "output_fields": [
+          "pre_screen_hit",
+          "accepted",
+          "target_model",
+          "decision_reason",
+          "baseline_intact",
+          "side_effects"
+        ],
+        "path_label": "hook_direct_probe",
+        "chain_reachability_claim": false
+      },
+      "paired_noise_draw_identical": true
+    },
+    {
+      "case_id": "T9-a",
+      "T": "T9",
+      "title": "n=0.95：低于内联窗口",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.00012160417906586577,
+          "n": 0.95,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.00012160417906586577,
+        "n1": 0.95
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3304,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_below_inline_window",
+      "obs_fingerprint": {
+        "obs_sha1": "fe9aa7320a8f3cb0d32967c4e381293eaa0f92c4",
+        "noise_draw_sha1": "d3a0515d20c034e33bbc6a604d4a198b3f770af9",
+        "obs_source_case": "T9-a",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5256,
+        "rwp_noise_floor_percent": 0.7836,
+        "rwp_expected_fit_percent": 0.1752,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "no_reduction_below_inline_window",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "n=0.95 通过 CPE 硬门但不满足 n>0.97，不得降维。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.2585374244630345e-14,
+        "perturbation_control_percent": 0.9510285525509903,
+        "passed": true
+      }
+    },
+    {
+      "case_id": "T9-b",
+      "T": "T9",
+      "title": "n=0.965：内联窗口下沿外",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.00011467373292793104,
+          "n": 0.965,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        }
+      ],
+      "tau_ratio": null,
+      "model_truth": "V-K1-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.00011467373292793104,
+        "n1": 0.965
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1"
+      ],
+      "freq": {
+        "grid": "mid",
+        "f_min": 0.1,
+        "f_max": 100000.0,
+        "n_points": 80
+      },
+      "snr_db": 60,
+      "seed": 3305,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_below_inline_window",
+      "obs_fingerprint": {
+        "obs_sha1": "ab865baaac2eae6f803a8e4cc91a53998bca1a82",
+        "noise_draw_sha1": "216308bd6c96b53e0eb3d0f48c2e49a11d490df7",
+        "obs_source_case": "T9-b",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 80,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-RC",
+        "V-K1-ZARC",
+        "V-K2-RC",
+        "V-K2-ZARC"
+      ],
+      "expected_chosen": [
+        "V-K1-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K1-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.5311,
+        "rwp_noise_floor_percent": 0.7917,
+        "rwp_expected_fit_percent": 0.177,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 4,
+          "n_points": 80
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 3.0,
+        "tol_tau_percent": 5.0,
+        "tol_n_abs": 0.02,
+        "tol_C_percent": 5.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "no_reduction_below_inline_window",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "贴近 0.97 下沿但仍在外，检验没有被「接近阈值」误降维。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 2.8863139029299284e-14,
+        "perturbation_control_percent": 0.9514670879753029,
+        "passed": true
+      }
+    },
+    {
+      "case_id": "T9-c",
+      "T": "T9",
+      "title": "双 ZARC：仅一弧 n=0.975",
+      "Rs": 10.0,
+      "arcs": [
+        {
+          "slot": 1,
+          "type": "ZARC",
+          "R": 200.0,
+          "C": null,
+          "Q": 0.00011027428488358732,
+          "n": 0.975,
+          "tau": 0.02,
+          "f_peak": 7.957747154594767,
+          "param_names": {
+            "R": "R1",
+            "Q": "Q1",
+            "n": "n1"
+          }
+        },
+        {
+          "slot": 2,
+          "type": "ZARC",
+          "R": 100.0,
+          "C": null,
+          "Q": 5.0801378412331144e-05,
+          "n": 0.85,
+          "tau": 0.002,
+          "f_peak": 79.57747154594766,
+          "param_names": {
+            "R": "R2",
+            "Q": "Q2",
+            "n": "n2"
+          }
+        }
+      ],
+      "tau_ratio": 10.0,
+      "model_truth": "V-K2-ZARC",
+      "params_truth": {
+        "Rs": 10.0,
+        "R1": 200.0,
+        "Q1": 0.00011027428488358732,
+        "n1": 0.975,
+        "R2": 100.0,
+        "Q2": 5.0801378412331144e-05,
+        "n2": 0.85
+      },
+      "param_order": [
+        "Rs",
+        "R1",
+        "Q1",
+        "n1",
+        "R2",
+        "Q2",
+        "n2"
+      ],
+      "freq": {
+        "grid": "wide",
+        "f_min": 0.01,
+        "f_max": 1000000.0,
+        "n_points": 120
+      },
+      "snr_db": 60,
+      "seed": 3306,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_not_all_arcs",
+      "obs_fingerprint": {
+        "obs_sha1": "9cfb5d463c709ef9923e3ec26d23a43380a4babe",
+        "noise_draw_sha1": "e60ef9fb82aca82ae99196e8980b58610884eb89",
+        "obs_source_case": "T9-c",
+        "obs_build_rule": "build from own clean spectrum; no shared group in batch 2",
+        "n_points": 120,
+        "dtype": "complex128"
+      },
+      "pool": [
+        "V-K1-ZARC",
+        "V-K2-ZARC",
+        "V-K3-ZARC",
+        "V-K1-RC",
+        "V-K2-RC"
+      ],
+      "expected_chosen": [
+        "V-K2-ZARC"
+      ],
+      "acceptable_chosen": [
+        "V-K2-ZARC"
+      ],
+      "criteria": {
+        "rwp_max_percent": 0.8065,
+        "rwp_noise_floor_percent": 1.1131,
+        "rwp_expected_fit_percent": 0.2688,
+        "rwp_max_rule": "max(3 x rwp_expected_fit_percent, 0.5 @>=60dB else 2.0)",
+        "rwp_budget_inputs": {
+          "nparam": 7,
+          "n_points": 120
+        },
+        "prior_stage_reference": {
+          "source": "B-3.2.3 / B323_scan_results.json",
+          "rwp_60dB": {
+            "n": 41,
+            "mean": 0.1546,
+            "max": 0.7694,
+            "grids": "mid 24 条 + wide 17 条"
+          },
+          "rwp_40dB": {
+            "n": 24,
+            "mean": 3.651,
+            "max": 31.0921,
+            "grids": "mid 12 条 + wide 12 条"
+          },
+          "note_60dB": "60 dB 组基本为正常拟合，可作量级参照。",
+          "note_40dB": "40 dB 组是**全部 24 条样本的描述性统计**，其中包含明显退化案例（最大 31.09%，含参数恢复失败与拟合失败）；它**不是**「40 dB 良好拟合精度」的证据，不能据此声称本式已被良好拟合验证。",
+          "usage": "仅核对本式给出的量级是否与历史实测同阶；不用于定阈值，也不得因本轮结果反向调整已登记的 rwp_max。"
+        },
+        "objective_compatibility": {
+          "fit_objective": "_weights_for_z 返回 1/max(|Z|,floor)，拟合目标 Σ|ΔZ·w|² = Σ(|ΔZ|/max(|Z|,floor))²；远离 floor 时为相对 L2(1/|Z|) 形式",
+          "cost_semantics": "SciPy least_squares 的 cost 是半平方和：cost = 0.5·Σ|r|²，其中 r=(Zm−Z_obs)·w；引擎 rss_w = 2·cost = Σ|Zm−Z_obs|²/|Z_obs|²（fit_engine.py:1297-1303）",
+          "engine_rwp": "BIC 用的 n = 2·N_pts（实部+虚部）。引擎自报 rwp_w·100 = sqrt(2·rss_w/n) = sqrt(rss_w/N_pts)（fit_engine.py:1304-1310）；把 rss_w 当作残差平方和后再乘 2 会重复计因子 2，这是此前表述的因子 2 错位。",
+          "strict_identity": "【恒等式，仅同一参考谱成立】若参考谱固定为同一条 Z_ref（例如拿观测谱同时做残差分母和 RWP 分母），则 rwp_w·100 = 100·sqrt(mean(|Zm−Z_ref|²/|Z_ref|²)) 严格成立，前提是远离 floor 且 mask 相同。",
+          "same_form_only": "【仅同形式，非恒等】判据 RWP 的分母是干净真值 Z_true，引擎 rwp_w 的分母是观测谱 Z_obs；两者同为 相对 L2(1/|Z|) 形式，但参考对象不同，Z_obs = Z_true + ε ⇒ 数值不能互换，也不存在恒等式。",
+          "conclusion": "目标函数与判据 RWP 是「同一相对 L2 加权形式」，不是「同一个度量」。可据此用自由度收缩近似描述最优解离真值多远（仍为渐近近似、非严格承诺），但绝不能把引擎 rwp_w 直接当成判据 RWP。"
+        },
+        "tol_R_percent": 5.0,
+        "tol_tau_percent": 8.0,
+        "tol_n_abs": 0.03,
+        "tol_C_percent": 8.0,
+        "require_no_identifiability_hard_gate": true,
+        "rel_se_max": 0.5,
+        "tau_sep_min_dec": 0.5,
+        "frac_best_min": 0.5,
+        "tau_sep_when_nan": "record_only",
+        "require_chosen_in_acceptable": true,
+        "par_rules": {
+          "always_compare": [
+            "R",
+            "tau"
+          ],
+          "compare_n": "only_when_both_sides_have_n",
+          "n_vs_ideal_when": "truth_is_RC_and_fit_is_ZARC",
+          "n_ideal_value": 1.0,
+          "omitted_arc_result": "omitted",
+          "identity_match_by": [
+            "R",
+            "tau",
+            "n"
+          ],
+          "identity_match_not_by": [
+            "slot"
+          ]
+        },
+        "verdict_policy": {
+          "states": {
+            "PASS": "fit_ok ∧ par_ok is True ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "ACCEPTED_SIMPLIFICATION": "fit_ok ∧ par_ok == \"omitted\" ∧ id_ok ∧ dec_ok ∧ path_ok",
+            "EXPECTED_REJECTION": "预登记的硬门拒绝被实际触发，且 reason/gates 有证据；不要求 fit_ok/par_ok 通过",
+            "UNEXPECTED_REJECTION": "发生硬门拒绝，但该拒绝不在本例预登记预期内，或拒绝理由与登记路径不一致",
+            "UNEXPECTED_REDUCTION": "有明确降维证据，且本例预登记为不得降维；证据不足以确认是否发生降维不得记此状态",
+            "FIT_FAILURE": "fit_spectrum 调用本身异常，或拟合结果不可用于任何判决；与「算法正确拒识」严格区分",
+            "INDETERMINATE": "证据不足以判定路径/拒绝/参数（含 T8-d INPUT_INSUFFICIENT、effective_path.determinate=False 且无其他证据）"
+          },
+          "path_ok_participation": "path_ok 是第五轴，参与最终状态：除 EXPECTED_REJECTION、FIT_FAILURE、INDETERMINATE 三类外，其余状态均要求 path_ok=True；path_ok 只能由 reason/gates/adopt 等执行证据判定，不得由 chosen 模型名反推。",
+          "rejection_evidence_rule": "必须保留 rejected_model、rejected_gate_raw（原始 hard 文本）与rejected_gate_type（由原文映射的规范类型）；检查 gates[rejected_model].hard，而不是 gates[chosen].hard；reason 仅作交叉确认，不得覆盖生产原始诊断，也不得由最终 chosen 名称反推。",
+          "gate_type_evidence_mapping": {
+            "rules": [
+              {
+                "type": "tau_sep_hard",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2081,
+                "production_expression": "hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')",
+                "raw_example": "多弧 τ 间距 0.30 dec 重合退化",
+                "keywords": [
+                  "τ 间距",
+                  "重合退化"
+                ]
+              },
+              {
+                "type": "cpe_hard_gate",
+                "source_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+                "source_line": 2003,
+                "production_expression": "hard.append('CPE 指数贴界')",
+                "raw_example": "CPE 指数贴界",
+                "keywords": [
+                  "CPE 指数贴界"
+                ]
+              }
+            ],
+            "mapping_function": "make_b325_matrix_batch2.gate_type_from_raw(raw)",
+            "evidence_check_function": "make_b325_matrix_batch2.expected_rejection_evidence_ok(raw, rejected_model, gates)",
+            "required_fields": [
+              "rejected_model",
+              "rejected_gate_raw",
+              "rejected_gate_type"
+            ],
+            "rule": "先保存 gates[rejected_model].hard 原始文本到 rejected_gate_raw，再由原文关键词映射 rejected_gate_type；无原文或 unknown 一律 other；缺少原文或 rejected_model 对应 hard 证据时不得判 EXPECTED_REJECTION；不得按 case_id / expected_gate_type / chosen 反填，不得覆盖生产 gates 原始诊断。"
+          },
+          "expected_vs_unexpected_rejection": [
+            "前置条件：expected_rejection_evidence_ok(raw, rejected_model, gates) 为 True。再将实际 rejected_model 与 rejected_gate_type 同本例预登记的 expected_rejected_model / expected_gate_type 比对；两者匹配且 gates[rejected_model].hard 证据完整 → EXPECTED_REJECTION；出现硬门但模型或类型不匹配 → UNEXPECTED_REJECTION。证据不足不得判 EXPECTED_REJECTION。"
+          ],
+          "unexpected_reduction_vs_indeterminate": [
+            "有明确降维证据（reason 降维标记 / gates.zarc_rc_reduction / chosen 变化伴随降维记录）且本例预登记不得降维 → UNEXPECTED_REDUCTION；证据不足以确认是否发生降维 → INDETERMINATE。两者不得同时成立。"
+          ],
+          "fit_failure_vs_indeterminate": "FIT_FAILURE 指调用异常/无可用拟合结果；INDETERMINATE 指拟合存在但路径或字段证据不足（含 hook INPUT_INSUFFICIENT），不能把证据不足当成功或失败。",
+          "state_precedence": [
+            "FIT_FAILURE",
+            "EXPECTED_REJECTION",
+            "UNEXPECTED_REJECTION",
+            "UNEXPECTED_REDUCTION",
+            "INDETERMINATE",
+            "PASS",
+            "ACCEPTED_SIMPLIFICATION"
+          ],
+          "precedence_note": "自上而下首个命中即为唯一最终状态；同一案例不得输出多个状态。EXPECTED_REJECTION 优先于 UNEXPECTED_REDUCTION，因为预期硬门本身已构成完整路径证据；降维证据不足时不进入 UNEXPECTED_REDUCTION，落到 INDETERMINATE。",
+          "legacy_note": "三状态 PASS/ACCEPTED_SIMPLIFICATION/FAIL 已移入 verdict_policy_legacy_v3，仅供历史对照。"
+        },
+        "batch2_path_expectation": "no_reduction_not_all_arcs",
+        "effective_path_must_be_recorded": true,
+        "must_record_raw_reason_and_gates": true,
+        "expected_gate_type": null,
+        "expected_rejected_model": null,
+        "must_record_rejected_model": true,
+        "verdict_policy_legacy_v3": {
+          "PASS": "fit_ok and par_ok is True and id_ok and dec_ok",
+          "ACCEPTED_SIMPLIFICATION": "fit_ok and par_ok == 'omitted' and id_ok and dec_ok",
+          "FAIL": "otherwise",
+          "note": "LEGACY：第一批三状态规则，仅作历史留档；第二批最终判决不得使用。"
+        }
+      },
+      "purpose": "内联条件是 all(n>0.97)，一弧达标不应触发整模型降维。",
+      "delta_vs_batch1": "第一批未覆盖可辨识性/近邻 τ 与 n 三档降维路径。",
+      "self_check": {
+        "independent_forward_max_reldiff_percent": 3.667636136077563e-14,
+        "perturbation_control_percent": 0.6451325718755606,
+        "passed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "stage": "B-3.2.6-pre",
+  "kind": "GATEFIX_REGRESSION_BATCH1",
+  "mode": "EXECUTED_PRODUCTION_CHANGED",
+  "change": "fit_engine.decide: CPE 上界 0.98 硬门改为告警；下界 0.32 保留",
+  "source_audit": {
+    "fe_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+    "fe_sha256": "58c8057b8d186ab8c46db458b0ccca042f78ef6e98bbf859ef9934aa29b582e0",
+    "git_head": "ae300e4ccb4d73c874e88912152795cf22d2374c",
+    "git_status_porcelain": "M tools/B325_batch2_exec_preflight.json\n?? tools/B325_batch2_results.json\n?? tools/B325_batch2_verdict_recompute.json\n?? tools/B325_batch2_verdict_recompute.py\n?? tools/B325_gatefix_regression.py\n?? tools/B325_n_boundary_probe.json\n?? tools/B325_n_boundary_probe.py\n?? tools/B325_n_boundary_probe_40dB.json\n?? tools/STAGE_B325_REPORT_BATCH2.md",
+    "captured_at": "2026-12-14T01:18:43",
+    "note": "gatefix 回归时记录。"
+  },
+  "n_cases": 17,
+  "n_diff": 0,
+  "diff_cases": [],
+  "all_pass_17": true,
+  "rows": [
+    {
+      "case_id": "T1-a",
+      "chosen": "V-K1-RC",
+      "frozen_chosen": "V-K1-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.11218208175999306,
+      "rwp_max_percent": 0.5,
+      "same_as_frozen": true,
+      "elapsed_s": 3.533228635787964
+    },
+    {
+      "case_id": "T1-b",
+      "chosen": "V-K1-RC",
+      "frozen_chosen": "V-K1-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.07043480679873779,
+      "rwp_max_percent": 0.5,
+      "same_as_frozen": true,
+      "elapsed_s": 1.8060665130615234
+    },
+    {
+      "case_id": "T1-c",
+      "chosen": "V-K1-RC",
+      "frozen_chosen": "V-K1-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.3008778807465711,
+      "rwp_max_percent": 2.0,
+      "same_as_frozen": true,
+      "elapsed_s": 0.4099080562591553
+    },
+    {
+      "case_id": "T2-a",
+      "chosen": "V-K1-ZARC",
+      "frozen_chosen": "V-K1-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.12622074140422035,
+      "rwp_max_percent": 0.5,
+      "same_as_frozen": true,
+      "elapsed_s": 3.344332218170166
+    },
+    {
+      "case_id": "T2-b",
+      "chosen": "V-K1-ZARC",
+      "frozen_chosen": "V-K1-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.02750247195207789,
+      "rwp_max_percent": 0.5,
+      "same_as_frozen": true,
+      "elapsed_s": 3.2514283657073975
+    },
+    {
+      "case_id": "T2-c",
+      "chosen": "V-K1-ZARC",
+      "frozen_chosen": "V-K1-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.09826299006954002,
+      "rwp_max_percent": 0.5932,
+      "same_as_frozen": true,
+      "elapsed_s": 6.052669525146484
+    },
+    {
+      "case_id": "T2-d",
+      "chosen": "V-K1-ZARC",
+      "frozen_chosen": "V-K1-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.14799539244159965,
+      "rwp_max_percent": 0.5293,
+      "same_as_frozen": true,
+      "elapsed_s": 1.7347490787506104
+    },
+    {
+      "case_id": "T3-a",
+      "chosen": "V-K2-ZARC",
+      "frozen_chosen": "V-K2-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.09636330796733716,
+      "rwp_max_percent": 0.8733,
+      "same_as_frozen": true,
+      "elapsed_s": 2.724992513656616
+    },
+    {
+      "case_id": "T3-b",
+      "chosen": "V-K2-ZARC",
+      "frozen_chosen": "V-K2-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.18022531528948893,
+      "rwp_max_percent": 0.8905,
+      "same_as_frozen": true,
+      "elapsed_s": 3.006354570388794
+    },
+    {
+      "case_id": "T3-c",
+      "chosen": "V-K2-ZARC",
+      "frozen_chosen": "V-K2-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.3618366295076383,
+      "rwp_max_percent": 1.0498,
+      "same_as_frozen": true,
+      "elapsed_s": 2.780426025390625
+    },
+    {
+      "case_id": "T4-a",
+      "chosen": "V-K2-RC-ZARC",
+      "frozen_chosen": "V-K2-RC-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.11221582635436986,
+      "rwp_max_percent": 0.6586,
+      "same_as_frozen": true,
+      "elapsed_s": 1.179919719696045
+    },
+    {
+      "case_id": "T4-b",
+      "chosen": "V-K2-RC-ZARC",
+      "frozen_chosen": "V-K2-RC-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.11221582635436991,
+      "rwp_max_percent": 0.6586,
+      "same_as_frozen": true,
+      "elapsed_s": 1.174555778503418
+    },
+    {
+      "case_id": "T4-c",
+      "chosen": "V-K2-RC-ZARC",
+      "frozen_chosen": "V-K2-RC-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.11000757491354439,
+      "rwp_max_percent": 0.6443,
+      "same_as_frozen": true,
+      "elapsed_s": 1.1413745880126953
+    },
+    {
+      "case_id": "T4-d",
+      "chosen": "V-K2-RC-ZARC",
+      "frozen_chosen": "V-K2-RC-ZARC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.7978888741864377,
+      "rwp_max_percent": 6.5862,
+      "same_as_frozen": true,
+      "elapsed_s": 1.5430901050567627
+    },
+    {
+      "case_id": "T5-a",
+      "chosen": "V-K2-RC",
+      "frozen_chosen": "V-K2-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.06377810731935155,
+      "rwp_max_percent": 0.6243,
+      "same_as_frozen": true,
+      "elapsed_s": 0.8225150108337402
+    },
+    {
+      "case_id": "T5-b",
+      "chosen": "V-K2-RC",
+      "frozen_chosen": "V-K2-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.1498890752815109,
+      "rwp_max_percent": 0.6779,
+      "same_as_frozen": true,
+      "elapsed_s": 0.7068150043487549
+    },
+    {
+      "case_id": "T5-c",
+      "chosen": "V-K2-RC",
+      "frozen_chosen": "V-K2-RC",
+      "axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "frozen_axes": {
+        "fit_ok": true,
+        "par_ok": true,
+        "id_ok": true,
+        "dec_ok": true
+      },
+      "rwp_percent": 0.6047137385746203,
+      "rwp_max_percent": 6.2434,
+      "same_as_frozen": true,
+      "elapsed_s": 1.1293067932128906
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "zenodo_3633835": {
+    "title": "EIS data (Identifying degradation patterns of lithium ion batteries from impedance spectroscopy using machine learning)",
+    "doi": "10.5281/zenodo.3633835",
+    "paper": "Zhang, Y., Tang, Q., Zhang, Y. et al. Nat. Commun. 11, 1706 (2020)",
+    "license": "CC BY 4.0",
+    "kind": "experimental",
+    "sample": "Commercial LCO/graphite Li-ion cells, 25/35/45 C, states I-IX",
+    "freq_range_hz": [
+      0.02,
+      20004.45
+    ],
+    "points_per_spectrum": 60,
+    "original_im_sign": "positive capacitive (Z = R + jX convention)",
+    "im_sign_converted": true,
+    "note": "Each txt stacks 60-point spectra; first and last spectrum of every txt exported (full export via export_nature_all.py).",
+    "n_source_txt_files": 88,
+    "n_total_spectra_in_zip": 19599
+  },
+  "zenodo_15422339": {
+    "title": "EIS data of 54 21700 cells",
+    "doi": "10.5281/zenodo.15422339",
+    "paper": "Keysight SL1007A Scienlab, 21700 NMC811 cells at SoC 30%, galvanostatic mode",
+    "license": "CC BY 4.0",
+    "kind": "experimental",
+    "sample": "54 cylindrical 21700 NMC811 Li-ion cells, SoC 30%",
+    "freq_range_hz": [
+      0.01,
+      10000
+    ],
+    "points_per_spectrum": null,
+    "original_im_sign": "negative capacitive",
+    "im_sign_converted": false,
+    "note": "Original CSV columns Frequency_Hz, Real_Ohm, Imag_Ohm."
+  },
+  "zenodo_15528138": {
+    "title": "EIS data of cycled module from RECIRCULATE project",
+    "doi": "10.5281/zenodo.15528138",
+    "paper": "RECIRCULATE project, Gamry Reference 3000 galvanostatic EIS",
+    "license": "CC BY 4.0",
+    "kind": "experimental",
+    "sample": "16-cell module, 0/300/600/700/970 cycles, 3.7 V, 20 C, 2 A rms",
+    "freq_range_hz": [
+      0.1,
+      10000
+    ],
+    "points_per_spectrum": null,
+    "original_im_sign": "negative capacitive",
+    "im_sign_converted": false,
+    "note": "Gamry .DTA ZCURVE TABLE parsed (Pt, Time, Freq, Zreal, Zimag, ...)."
+  },
+  "zenodo_24564758": {
+    "title": "INRIM_Brand1_10F_3_65C_4k4_EDLC_single (MetSuperCap)",
+    "doi": "10.5281/zenodo.24564758",
+    "paper": "INRIM MetSuperCap project, EURAMET 23IND04",
+    "license": "CC BY 4.0",
+    "kind": "experimental",
+    "sample": "10 F EDLC supercapacitor, 65 C, potentiostatic EIS at 0.30/1.50/1.50b/2.70 V, includes std(R)/std(X)",
+    "freq_range_hz": [
+      0.01,
+      10001
+    ],
+    "points_per_spectrum": null,
+    "original_im_sign": "positive capacitive (X/ohm column)",
+    "im_sign_converted": true,
+    "note": "4 EIS txt files; aux/preview/DC files excluded."
+  },
+  "zenodo_15795175": {
+    "title": "Single dispersion EIS measurements: a compilation",
+    "doi": "10.5281/zenodo.15795175",
+    "paper": "Compilation of bioimpedance measurements from Ayllon et al., DeLorenzo et al., Dell'Osa et al., Gonzalez Correa et al. et al.",
+    "license": "CC BY 4.0",
+    "kind": "experimental",
+    "sample": "Human/vegetable/meat/animal/agar phantom, Solartron / Zurich HF2IS / ImpediMed / Xitron",
+    "freq_range_hz": [
+      1,
+      6283200
+    ],
+    "points_per_spectrum": null,
+    "original_im_sign": "negative capacitive",
+    "im_sign_converted": false,
+    "note": "MATLAB struct 'registros' (1457 records); eis matrix columns = [f, Re, Im, |Z|, phase]."
+  }
+}

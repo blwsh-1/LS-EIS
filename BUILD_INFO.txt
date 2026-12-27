@@ -1,0 +1,32 @@
+bmdrt_fit LS-only green build
+built: 2026-12-15 (repack 3)
+engine: weighted complex least squares only (no Bayesian / bmdrt auto)
+runtime: embeddable Python 3.10.7
+start: LS拟合.bat (portable + installed: both set BMDRT_FIT_HOME=%HERE%data\, data stays in this folder)
+data: <root>\data\ (workspace/results/figures/logs) for BOTH; session snapshots in <root>\app\results\ (installed: D:/LSFit/app/results, like old D:/EIS/LSFit/app/results); legacy %LOCALAPPDATA%\ls_fit data auto-copied on first start (copy only, kept)
+shutdown: closing panel sends /api/shutdown; background python exits too
+
+installer: dist\LS拟合_setup.exe (Inno Setup 6, 62,165,458 bytes / 59.3 MiB, sha256 799759cea31f04c6e5ed9ac5e8565dc8e04dbbd3a3ccf94888cece7460971b9f)
+  - AppId {{EFCF0268-F1CB-4B7D-9A74-A2F8AE281C93}, separate from bmdrt_fit
+  - setup icon = ls_fit.ico (reused bmdrt_fit cover: Nyquist arc + EIS)
+  - ChineseSimplified.isl, no UAC (per-user install), coexist with bmdrt_fit
+  - data goes to <install dir>\data (no %LOCALAPPDATA%\ls_fit); snapshots to <install dir>\app\results; green data\ not packed; uninstall asks to delete {app}\data
+  - app payload = app\*.py (recursive, no createallsubdirs) + app\panel\panel.html:
+    no *.bak*/ *.orig, __pycache__, panel\workspace\state.json or app\results
+  - install dir also gets LS拟合.bat and LS拟合_debug.bat; both set
+    BMDRT_FIT_HOME=%HERE%data regardless of installed.flag
+  - includes: LS-only panel/candidate-card reshuffle, revamped visual circuit
+    builder (presets/undo/live check/help/two L presets), n_starts 'drt' fix,
+    circuit diagram follows winner when spectrum not adoptable, and
+    source_commit() no longer spawns git.exe console flash on first fit
+    (only runs git when a .git root exists; CREATE_NO_WINDOW on Windows)
+  - rebuild: ISCC.exe packaging\ls_fit_installer.iss
+  - smoke test 2026-12-15 (separate test AppId + temp dir): silent install OK
+    (20 app files, no empty __pycache__/workspace dirs), bat launch health OK,
+    LS-only page (no bayes engine option), installed source_commit=unknown
+    without subprocess, circuit/compare/resid all X-QSER-K3-ZARC-Ws on
+    MoO3-OER-1.0V; test install + uninstall registry entry removed
+  - shortcuts: Start Menu shortcut always created; desktop icon is an
+    [Tasks] desktopicon checkbox, default unchecked (silent install: none)
+  - DisableDirPage=no: destination location page always shows (auto skips it
+    when a previous install of the same AppId is detected).

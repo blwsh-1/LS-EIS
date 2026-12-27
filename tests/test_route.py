@@ -358,10 +358,11 @@ def test_escalation_pool_screened_core_not_full():
     """二档筛选池：P 族非 W 模型（含不可辨识弧内 L）+ 少量 V/NA 核心；
     阻塞/电容尾时才剔除 W 类 P 模型；绝不等于 V+NA+P 全族。"""
     pool = fr.escalation_pool()
-    assert 15 <= len(pool) <= 20, (len(pool), pool)
+    assert 20 <= len(pool) <= 24, (len(pool), pool)
     for m in ('P-arcRL', 'P-3arcRL', 'P-arcRL1', 'P-arcLpar',
               'P-3branch', 'P-ads', 'P-RW', 'T17_bmdrt_nested1',
-              'T16_bmdrt_nested2', 'N-nested2-R', 'V-K1-ZARC-W'):
+              'T16_bmdrt_nested2', 'N-nested2-R', 'V-K1-ZARC-W',
+              'X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W'):
         assert m in pool, m
     assert all(m in fm.MODELS for m in pool)
     # 全族模型不应整族进二档：K2/K3 扩散组合、RC、K4 等明显无关不常驻
@@ -582,11 +583,14 @@ def test_p9_rollback_full_behavior():
         pool = fr.escalation_pool(extra=['V-K1-ZARC'], ft={'blocked': False})
         assert pool[0] == 'P-3branch', pool[:3]
         assert pool.index('V-K1-ZARC') > pool.index('N-nested2-R')
-        # 3) 旧 pool 与 P9 pool 集合相同（只差顺序）
+        # 3) 旧 pool 与 P9 pool：回滚池保持旧集合（不含 2026-12-27 接入的 X），
+        #    P9 池 = 回滚池 ∪ X_POOL_MODELS（顺序也不同）
         os.environ['BMDRT_ROUTE_P9'] = '1'
         pool_p9 = fr.escalation_pool(extra=['V-K1-ZARC'],
                                      ft={'blocked': False})
-        assert set(pool) == set(pool_p9) and pool != pool_p9
+        assert set(pool_p9) == set(pool) | set(fr.X_POOL_MODELS), (
+            sorted(set(pool_p9) - set(pool)), sorted(set(pool) - set(pool_p9)))
+        assert pool != pool_p9
         # 4) 旧 need_escalate why 语义：C 态 + 超阈值会同时列出两条
         os.environ['BMDRT_ROUTE_P9'] = '0'
         res = dict(chosen='m', fits={'m': {'rwp_w': 2.0}}, dec={'state': 'C'})
@@ -615,26 +619,29 @@ def test_p9_rollback_full_behavior():
 
 
 def test_escalation_batches_split():
-    """二档池拆批：批一 13 核心 + 2 哨兵 + 首轮，批二 5 低优先级；合起来等于旧 pool。
+    """二档池拆批：批一核心 14 + 3 哨兵 + 首轮，批二 3 低优先级；合起来等于旧 pool。
 
     Stage B（2026-12-22）：必要竞争哨兵 N-nested2-R / P-2arc-Win / P-par2-W
-    进批一；低优先级特殊 P-4branch / T15 / P-RW / N-nested1-Wo 留批二。
+    进批一；Track 2（2026-12-27）把 N-nested1-Wo 从批二升入批一；剩余低优先级
+    P-4branch / T15 / P-RW 留批二。
     """
     pool = fr.escalation_pool()
     p2, b1, b2 = fr.escalation_batches()
     assert p2 == pool and len(p2) == len(b1) + len(b2), (len(p2), len(b1), len(b2))
     for m in ('P-arcRL', 'P-3arcRL', 'P-arcRL1', 'P-arcLpar', 'P-3branch',
               'P-ads', 'P-arcRL-mix', 'P-2arc-LR', 'V-K1-ZARC-W',
-              'N-nested1-W', 'N-nested1-Ws', 'T16_bmdrt_nested2',
-              'T17_bmdrt_nested1'):
+              'N-nested1-W', 'N-nested1-Ws', 'N-nested1-Wo',
+              'T16_bmdrt_nested2', 'T17_bmdrt_nested1'):
         assert m in b1, m
     # 必要竞争哨兵在批一（未跑不得宣称已排除）
     for m in fr.SENTINEL_MODELS:
         assert m in b1, m
     assert 'N-nested2-R' in b1 and 'P-2arc-Win' in b1 and 'P-par2-W' in b1
-    for m in ('P-RW', 'N-nested1-Wo', 'P-4branch', 'T15_bmdrt_adr'):
+    for m in ('P-RW', 'P-4branch', 'T15_bmdrt_adr',
+              'X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W'):
         assert m in b2, m
-    assert len(b1) == 16 and len(b2) == 4 and len(p2) == 20, (len(b1), len(b2))
+    assert 'N-nested1-Wo' not in b2
+    assert len(b1) == 17 and len(b2) == 5 and len(p2) == 22, (len(b1), len(b2))
     assert set(b1) | set(b2) == set(p2) and not (set(b1) & set(b2))
     # 首轮候选并入批一；blocked 时 W 类（含哨兵 P-2arc-Win）从池里剔除
     _p, b1x, b2x = fr.escalation_batches(extra=['V-K1-ZARC', 'P-arcRL'],
@@ -774,8 +781,9 @@ def test_s066_early_stop_regression():
     2026-12-25：R/Rs 贴有效上界硬门后 P-3branch（R2=1e7）被硬剔，不再进入
     早停竞争集；chosen/状态/早停结果不变，竞争基准改为 N-nested2-R 1.4508。
 
-    同时守住 Stage B：哨兵 N-nested2-R / P-2arc-Win 已在批一（b1 18 个），
-    搜索边界字段如实：full_pool / search_complete=True / unrun=[]。
+    同时守住 Stage B：哨兵 N-nested2-R / P-2arc-Win 已在批一（b1 20 个，
+    含 2026-12-27 Track 2 升入的 N-nested1-Wo），搜索边界字段如实：
+    full_pool / search_complete=True / unrun=[]。
     """
     fx = _fixture('s066_arcRL_v5.json')
     f = np.asarray(fx['f'], float)
@@ -785,7 +793,9 @@ def test_s066_early_stop_regression():
     sel, why, flags, ft = fr.route_models(f, z)
     assert sel == ['V-K1-ZARC', 'V-K2-ZARC', 'V-K3-ZARC'], sel
     pool, b1, b2 = fr.escalation_batches(sel, ft=ft)
-    assert len(pool) == 23 and len(b1) == 19 and len(b2) == 4
+    assert len(pool) == 25 and len(b1) == 20 and len(b2) == 5
+    assert set(fr.X_POOL_MODELS) <= set(b2)
+    assert 'N-nested1-Wo' in b1
     assert set(fr.SENTINEL_MODELS) <= set(b1), '哨兵必须在批一'
     res = fe.fit_spectrum(f, zre, zim, models=['AUTO'])
     dec = res['dec']
@@ -796,7 +806,7 @@ def test_s066_early_stop_regression():
     assert rt['early_stop'] is False, 'S066 必须走到批二（1.50 不能误停）'
     assert any('1.45' in x or '1.433' in x for x in rt['early_stop_reasons']), \
         rt['early_stop_reasons']
-    assert rt['batch1_ran'] == 16 and rt['batch2_ran'] == 4, rt
+    assert rt['batch1_ran'] == 17 and rt['batch2_ran'] == 5, rt
     # Stage B：N-nested2-R 已进批一（哨兵），故最终选中来源是 batch1
     assert rt['selected_from'] == 'batch1', rt['selected_from']
     assert res['chosen'] == 'N-nested2-R' and dec.get('state') == 'A'
@@ -832,7 +842,8 @@ def test_s097_batch1_sentinel_keeps_competitive_topology():
     这里守住两件事：
       - 哨兵在批一，批一 chosen 即最终 chosen（不再靠批二兜底）；
       - 早停时如实写 search_scope='batch1_only'、search_complete=False、
-        unrun_models=b2（批二 5 个低优先级未跑，不得宣称搜索完成）。
+        unrun_models=b2（批二低优先级未跑，不得宣称搜索完成；Track 2 后
+        b2=3 个：P-4branch / T15_bmdrt_adr / P-RW，N-nested1-Wo 已在批一）。
     """
     fx = _fixture('s097_p03_v6.json')
     f = np.asarray(fx['f'], float)
@@ -844,13 +855,14 @@ def test_s097_batch1_sentinel_keeps_competitive_topology():
     assert res['chosen'] == 'N-nested2-R' and dec.get('state') == 'A'
     assert abs(float(res['fits']['N-nested2-R']['rwp_w']) - 0.4296) < 0.002
     assert rt['early_stop'] is True
-    assert rt['batch1_n'] == 19 and rt['batch2_n'] == 4
+    assert rt['batch1_n'] == 20 and rt['batch2_n'] == 5
     assert rt['batch2_ran'] == 0, '早停后不得再跑批二'
     assert rt['selected_from'] == 'batch1'
     assert rt['search_scope'] == 'batch1_only'
     assert rt['search_complete'] is False
-    assert rt['unrun_models'] == ['P-4branch', 'T15_bmdrt_adr', 'P-RW',
-                                  'N-nested1-Wo'], rt['unrun_models']
+    assert rt['unrun_models'] == ['X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W',
+                                  'P-4branch', 'T15_bmdrt_adr',
+                                  'P-RW'], rt['unrun_models']
     det = rt['early_stop_detail']
     assert det['competition_ok'] is True and det['unrun_sentinels'] == []
     # 批内最优与 chosen 0.4296 并列（差 <1e-6，gain=0.0）；最优者必在可采纳集
@@ -1084,7 +1096,8 @@ def test_g04_par2w_sentinel_keeps_known_competitive_topology():
 
     守住：哨兵集合包含 P-par2-W；chosen=P-par2-W、state=A、rwp≈0.4319；
     early_stop=True；competition.best_model='P-par2-W'、gain=0；
-    unrun_models 只剩 P-4branch / T15_bmdrt_adr / N-nested1-Wo。
+    unrun_models 只剩 P-4branch / T15_bmdrt_adr（Track 2 后 N-nested1-Wo
+    已在批一跑过）。
     """
     fx = _fixture('g04_p44a.json')
     f = np.asarray(fx['f'], float)
@@ -1100,8 +1113,8 @@ def test_g04_par2w_sentinel_keeps_known_competitive_topology():
     assert rt['selected_from'] == 'batch1'
     assert rt['search_scope'] == 'batch1_only'
     assert rt['search_complete'] is False
-    assert rt['unrun_models'] == ['P-4branch', 'T15_bmdrt_adr',
-                                  'N-nested1-Wo'], rt['unrun_models']
+    assert rt['unrun_models'] == ['X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W',
+                                  'P-4branch', 'T15_bmdrt_adr'], rt['unrun_models']
     det = rt['early_stop_detail']
     assert det['competition_ok'] is True and det['unrun_sentinels'] == []
     assert det['competition']['best_model'] == 'P-par2-W'

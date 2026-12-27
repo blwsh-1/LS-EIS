@@ -1,0 +1,36 @@
+LS 拟合绿色版（仅最小二乘）
+============================
+
+启动
+  绿色版（免安装）：双击本目录「LS拟合.bat」启动面板
+  安装版：开始菜单「LS拟合」/桌面快捷方式；也可双击安装目录里的
+          「LS拟合.bat」
+  浏览器会自动打开 http://127.0.0.1:8766（端口被占用时自动顺延，以日志为准）。
+
+这个版本只包含加权复数最小二乘拟合引擎：
+  · 没有贝叶斯 NUTS / bmdrt 全自动档
+  · 不导入 jax / numpyro / arviz
+  · 电路串编译、Lin-KK、扩散元件使用本目录内的 ls_*.py 自包含实现
+
+数据（绿色版与安装版一样：都在本目录）
+  绿色版：<绿色版目录>\data\
+  安装版：<安装目录>\data\   （例如 D:/LSFit/data/，不再写到 C 盘）
+    workspace\   会话状态 state.json
+    results\     拟合结果
+    figures\     导出图片
+    logs\        panel.log
+  会话快照（“保存快照”的 JSON）统一放安装目录的 app\results\：
+    安装版 D:/LSFit/app/results/
+    绿色版 <绿色版目录>/data/app/results/
+  （与旧版 D:/EIS/LSFit/app/results 同一个位置；面板里“保存快照”的提示
+  会显示完整路径，鼠标停在快照下拉框上也能看到目录。）
+  把整个目录拷走，谱和快照都跟着走；删掉 data\ 等于清空谱和结果。
+  旧版安装版存在 C 盘 %LOCALAPPDATA%\ls_fit 的数据（15 条谱、快照），在
+  新版首次启动时自动复制一份到 data\ 与 app\results\（旧目录保留不删）。
+
+关闭面板
+  关浏览器窗口不会结束后台服务。请结束 runtime\pythonw.exe 进程，
+  或在任务管理器中结束对应 Python 进程后再启动。
+
+排查
+  双击「LS拟合_debug.bat」保留控制台；详细日志见数据目录的 logs\panel.log。

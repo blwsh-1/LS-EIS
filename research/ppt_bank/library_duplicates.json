@@ -1,0 +1,68 @@
+{
+ "groups": 93,
+ "duplicates": [
+  {
+   "normalized": "R+(C|R)",
+   "models": [
+    "T02_RC",
+    "V-K1-RC"
+   ]
+  },
+  {
+   "normalized": "ARC+R",
+   "models": [
+    "T03_RQ",
+    "M1_Rs_RctCPE"
+   ]
+  },
+  {
+   "normalized": "ARC+R+W",
+   "models": [
+    "T04_RQ_W",
+    "M3_arc_W"
+   ]
+  },
+  {
+   "normalized": "ARC+R+Wo",
+   "models": [
+    "T05_RQ_Wo",
+    "M4_arc_Wo"
+   ]
+  },
+  {
+   "normalized": "ARC+L+R",
+   "models": [
+    "T06_RQ_L",
+    "T13_L_RQ"
+   ]
+  },
+  {
+   "normalized": "R+((R+(Q|R))|Q)",
+   "models": [
+    "T16_bmdrt_nested2",
+    "N-nested2-R"
+   ]
+  },
+  {
+   "normalized": "R+(Q|R)",
+   "models": [
+    "T17_bmdrt_nested1",
+    "V-K1-ZARC"
+   ]
+  },
+  {
+   "normalized": "R+((R+W)|Q)",
+   "models": [
+    "N-nested1-W",
+    "X-RSER-K1-ZARC-W"
+   ]
+  },
+  {
+   "normalized": "R+((R+Wo)|Q)",
+   "models": [
+    "N-nested1-Wo",
+    "X-RSER-K1-ZARC-Wo"
+   ]
+  }
+ ]
+}

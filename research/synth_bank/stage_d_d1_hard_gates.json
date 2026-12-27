@@ -1,0 +1,4278 @@
+{
+ "meta": {
+  "script": "stage_d_d1_audit.py",
+  "flags": [
+   "BMDRT_POOL_PARITY=1",
+   "BMDRT_WINDOW_GATE_SHADOW=1"
+  ]
+ },
+ "summary": {
+  "total_new_gates": 28,
+  "by_gate": {
+   "多弧 τ 间距 0.00 dec 重合退化": 3,
+   "多弧 τ 间距 0.01 dec 重合退化": 1,
+   "多弧 τ 间距 0.26 dec 重合退化": 1,
+   "多弧 τ 间距 0.33 dec 重合退化": 1,
+   "多弧 τ 间距 0.45 dec 重合退化": 1,
+   "多弧 τ 间距 0.46 dec 重合退化": 1,
+   "多弧 τ 间距 0.47 dec 重合退化": 1,
+   "弧尾外推": 19
+  },
+  "decisive_for_admission": [
+   "MoO3-环氧化-0.7V|X-QSER-K1-ZARC-W",
+   "S134_pads_v3|X-QSER-K2-ZARC-W"
+  ],
+  "redundant_with_other_hard": 26,
+  "better_rwp_than_chosen": [
+   "MoO3-OER-1.0V|X-QSER-K2-ZARC-W",
+   "MoO3-环氧化-0.7V|X-QSER-K1-ZARC-W",
+   "MoO3-环氧化-0.7V|X-QSER-K2-ZARC-W",
+   "MoO3-环氧化-1.3V|X-QSER-K2-ZARC-W",
+   "S042_RW_v1|X-QSER-K1-ZARC-W",
+   "S046_RW_v5|X-QSER-K1-ZARC-W",
+   "S049_RW_v8|X-QSER-K1-ZARC-W",
+   "S049_RW_v8|X-QSER-K2-ZARC-W",
+   "S087_nested1_v6|X-QSER-K2-ZARC-W",
+   "S093_p03_v2|X-QSER-K2-ZARC-W",
+   "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963|X-QSER-K2-ZARC-W",
+   "z3633835:EIS_state_III_25C01__first|X-QSER-K2-ZARC-W",
+   "z3633835:EIS_state_III_45C02__first|X-QSER-K2-ZARC-W",
+   "z3633835:EIS_state_IV_35C02__first|X-QSER-K2-ZARC-W",
+   "z3633835:EIS_state_VII_25C07__first|X-QSER-K2-ZARC-W"
+  ],
+  "independent_band_evidence": 21,
+  "boundary_probes": 16,
+  "wall_secs": 208.9
+ },
+ "items": [
+  {
+   "rid": "2EMC1-1_750mA",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.00 dec 重合退化",
+   "detail": "多弧 τ 间距 0.00 dec 重合退化",
+   "other_hard": [
+    "R1 标准误 ±1473734%（该电阻不可辨识）",
+    "R2 标准误 ±1527869%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.0002,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 775.269207,
+    "f_min": 1.001603,
+    "extrapolation_ratio": 0.001,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000205,
+      "peak_hz": 775.636212
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.000205,
+      "peak_hz": 775.269207
+     }
+    ],
+    "params": {
+     "Rs": 0.02109982,
+     "R1": 0.00192456,
+     "Q1": 0.10661851,
+     "n1": 0.99999961,
+     "R2": 0.0018563,
+     "Q2": 0.11059077,
+     "n2": 0.99999988,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 32.558129,
+    "bic": -291.245,
+    "frac_best": 0.75,
+    "max_corr": 1.0,
+    "cond_number": 6.465367249995734e+300,
+    "rel_se": {
+     "Rs": 0.0852,
+     "R1": 14737.3359,
+     "Q1": 14751.1199,
+     "n1": 2850.0996,
+     "R2": 15278.6887,
+     "Q2": 15265.1537,
+     "n2": 2954.8687,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "条件数 6.5e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 25.783,
+     "mid": 8.249,
+     "high": 48.94,
+     "n": {
+      "low": 19,
+      "mid": 18,
+      "high": 19
+     },
+     "f_low_max": 45.35603,
+     "f_mid_max": 2133.545934
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-L",
+    "base_chosen_rwp": 17.49074,
+    "shadow_chosen": "V-K1-ZARC-L",
+    "shadow_chosen_rwp": 17.490742,
+    "rwp_delta_vs_chosen": 15.0674,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.0V",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.47 dec 重合退化",
+   "detail": "多弧 τ 间距 0.47 dec 重合退化",
+   "other_hard": [
+    "CPE 指数贴界"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.4694,
+    "slowest_name": "arc1",
+    "slowest_source": "zarc",
+    "slowest_peak_hz": 106.090653,
+    "f_min": 0.1,
+    "extrapolation_ratio": 0.001,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.0015,
+      "peak_hz": 106.090653
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.000509,
+      "peak_hz": 312.682745
+     }
+    ],
+    "params": {
+     "Rs": 8.32971005,
+     "R1": 11.97453081,
+     "Q1": 0.00028264,
+     "n1": 0.87486845,
+     "R2": 7.00502879,
+     "Q2": 0.01467591,
+     "n2": 0.3,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 2.425907,
+    "bic": -953.559,
+    "frac_best": 0.25,
+    "max_corr": 1.0,
+    "cond_number": 6.618175759934997e+300,
+    "rel_se": {
+     "Rs": 0.0595,
+     "R1": 0.0962,
+     "Q1": 0.1477,
+     "n1": 0.0398,
+     "R2": 0.1318,
+     "Q2": 0.4183,
+     "n2": 0.2237,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "条件数 6.6e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：n2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 3.067,
+     "mid": 2.208,
+     "high": 1.789,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-arcLpar",
+    "base_chosen_rwp": 2.73354,
+    "shadow_chosen": "P-arcLpar",
+    "shadow_chosen_rwp": 2.733536,
+    "rwp_delta_vs_chosen": -0.3076,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.3V",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.0207 Hz < f_min/2=0.05 Hz）",
+   "other_hard": [
+    "R2 标准误 ±76%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 4.2885,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.020749,
+    "f_min": 0.1,
+    "extrapolation_ratio": 4.82,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000395,
+      "peak_hz": 403.184551
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 7.670538,
+      "peak_hz": 0.020749
+     }
+    ],
+    "params": {
+     "Rs": 8.90740042,
+     "R1": 9.93687652,
+     "Q1": 0.00337758,
+     "n1": 0.43310267,
+     "R2": 28.2724249,
+     "Q2": 0.27130812,
+     "n2": 1.0,
+     "sigma1": 6.1390643
+    }
+   },
+   "diag": {
+    "rwp_w": 2.266703,
+    "bic": -970.122,
+    "frac_best": 0.75,
+    "max_corr": 0.9816,
+    "cond_number": 397.9,
+    "rel_se": {
+     "Rs": 0.0171,
+     "R1": 0.0778,
+     "Q1": 0.2102,
+     "n1": 0.059,
+     "R2": 0.7629,
+     "Q2": 0.3268,
+     "n2": 0.5034,
+     "sigma1": 0.5517
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R2/n2（区间不可靠）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.44 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 2.828,
+     "mid": 2.157,
+     "high": 1.618,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.0207 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested1-Ws",
+    "base_chosen_rwp": 2.19217,
+    "shadow_chosen": "N-nested1-Ws",
+    "shadow_chosen_rwp": 2.192167,
+    "rwp_delta_vs_chosen": 0.0745,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.7V",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.0148 Hz < f_min/2=0.05 Hz）",
+   "other_hard": [],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.014779,
+    "f_min": 0.1,
+    "extrapolation_ratio": 6.766,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 10.769064,
+      "peak_hz": 0.014779
+     }
+    ],
+    "params": {
+     "Rs": 9.03041909,
+     "R1": 13002.24066695,
+     "Q1": 0.00049837,
+     "n1": 0.78627021,
+     "sigma1": 126.77703182
+    }
+   },
+   "diag": {
+    "rwp_w": 4.392287,
+    "bic": -823.122,
+    "frac_best": 1.0,
+    "max_corr": 0.9261,
+    "cond_number": 77.46,
+    "rel_se": {
+     "Rs": 0.0092,
+     "R1": 0.1186,
+     "Q1": 0.0122,
+     "n1": 0.0103,
+     "sigma1": 0.1392
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 4.122,
+     "mid": 3.058,
+     "high": 5.626,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.0148 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": true,
+    "shadow_admissible": false,
+    "base_chosen": "X-QSER-K1-ZARC-W",
+    "base_chosen_rwp": 4.39229,
+    "shadow_chosen": "T15_bmdrt_adr",
+    "shadow_chosen_rwp": 5.102719,
+    "rwp_delta_vs_chosen": -0.7104,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": true,
+    "other_hard_gate_exists": false
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.7V",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.0248 Hz < f_min/2=0.05 Hz）",
+   "other_hard": [
+    "R1 标准误 ±58%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 1.6307,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.024828,
+    "f_min": 0.1,
+    "extrapolation_ratio": 4.028,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.150043,
+      "peak_hz": 1.060731
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 6.410362,
+      "peak_hz": 0.024828
+     }
+    ],
+    "params": {
+     "Rs": 8.7762026,
+     "R1": 209.03439046,
+     "Q1": 0.00087761,
+     "n1": 0.89401964,
+     "R2": 9626.7202025,
+     "Q2": 0.00057184,
+     "n2": 0.91804546,
+     "sigma1": 239.7751743
+    }
+   },
+   "diag": {
+    "rwp_w": 2.913465,
+    "bic": -908.874,
+    "frac_best": 1.0,
+    "max_corr": 0.9778,
+    "cond_number": 294.22,
+    "rel_se": {
+     "Rs": 0.0063,
+     "R1": 0.575,
+     "Q1": 0.2008,
+     "n1": 0.0711,
+     "R2": 0.226,
+     "Q2": 0.0381,
+     "n2": 0.0682,
+     "sigma1": 0.041
+    },
+    "identifiable": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "R2 标准误 ±23%",
+     "95% CI 越界：R1/n1/n2（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 1.966,
+     "mid": 1.272,
+     "high": 4.496,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.0248 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "X-QSER-K1-ZARC-W",
+    "base_chosen_rwp": 4.39229,
+    "shadow_chosen": "T15_bmdrt_adr",
+    "shadow_chosen_rwp": 5.102719,
+    "rwp_delta_vs_chosen": -2.1893,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-1.3V",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.0143 Hz < f_min/2=0.05 Hz）",
+   "other_hard": [
+    "R2 标准误 ±110%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 4.6399,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.014294,
+    "f_min": 0.1,
+    "extrapolation_ratio": 6.996,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000255,
+      "peak_hz": 623.806061
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 11.134418,
+      "peak_hz": 0.014294
+     }
+    ],
+    "params": {
+     "Rs": 8.56209863,
+     "R1": 8.68689586,
+     "Q1": 0.00285213,
+     "n1": 0.4469424,
+     "R2": 22.43912537,
+     "Q2": 0.49620553,
+     "n2": 1.0,
+     "sigma1": 4.957987
+    }
+   },
+   "diag": {
+    "rwp_w": 1.760967,
+    "bic": -1031.723,
+    "frac_best": 0.75,
+    "max_corr": 0.9803,
+    "cond_number": 667.37,
+    "rel_se": {
+     "Rs": 0.0135,
+     "R1": 0.0535,
+     "Q1": 0.1684,
+     "n1": 0.0454,
+     "R2": 1.0976,
+     "Q2": 0.5464,
+     "n2": 0.6263,
+     "sigma1": 0.4344
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R2/Q2/n2（区间不可靠）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.26 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 2.267,
+     "mid": 1.438,
+     "high": 1.412,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.0143 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 1.7799,
+    "shadow_chosen": "V-K1-ZARC-W",
+    "shadow_chosen_rwp": 1.779898,
+    "rwp_delta_vs_chosen": -0.0189,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S042_RW_v1",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 7.84e-05 Hz < f_min/2=0.005 Hz）",
+   "other_hard": [
+    "R1 标准误 ±105%（该电阻不可辨识）",
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 7.8e-05,
+    "f_min": 0.01,
+    "extrapolation_ratio": 127.58,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 2030.497863,
+      "peak_hz": 7.8e-05
+     }
+    ],
+    "params": {
+     "Rs": 12.4158314,
+     "R1": 1611.55049435,
+     "Q1": 0.9080891,
+     "n1": 0.95699902,
+     "sigma1": 37.42351218
+    }
+   },
+   "diag": {
+    "rwp_w": 0.820081,
+    "bic": -1232.603,
+    "frac_best": 1.0,
+    "max_corr": 0.9858,
+    "cond_number": 1307.49,
+    "rel_se": {
+     "Rs": 0.0011,
+     "R1": 1.0477,
+     "Q1": 0.708,
+     "n1": 0.1375,
+     "sigma1": 0.0063
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "95% CI 越界：R1/Q1/n1（区间不可靠）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.04 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 0.897,
+     "mid": 0.72,
+     "high": 0.829,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 2.154435,
+     "f_mid_max": 464.158883
+    },
+    "peak_out": [
+     "R1/Q1 峰位 7.84e-05 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-RW",
+    "base_chosen_rwp": 0.83812,
+    "shadow_chosen": "P-RW",
+    "shadow_chosen_rwp": 0.83812,
+    "rwp_delta_vs_chosen": -0.018,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S046_RW_v5",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 7.74e-05 Hz < f_min/2=0.005 Hz）",
+   "other_hard": [
+    "R1 标准误 ±317%（该电阻不可辨识）",
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 7.7e-05,
+    "f_min": 0.01,
+    "extrapolation_ratio": 129.259,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 2057.222175,
+      "peak_hz": 7.7e-05
+     }
+    ],
+    "params": {
+     "Rs": 22.41736434,
+     "R1": 950.46886878,
+     "Q1": 2.16442878,
+     "n1": 1.0,
+     "sigma1": 19.24709494
+    }
+   },
+   "diag": {
+    "rwp_w": 1.322123,
+    "bic": -1116.071,
+    "frac_best": 1.0,
+    "max_corr": 0.9906,
+    "cond_number": 2698.48,
+    "rel_se": {
+     "Rs": 0.0018,
+     "R1": 3.1678,
+     "Q1": 2.2855,
+     "n1": 0.2729,
+     "sigma1": 0.0171
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R1/Q1/n1（区间不可靠）",
+     "参数强相关（Q1↔R1 ρ=0.9906）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.07 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 1.388,
+     "mid": 1.409,
+     "high": 1.15,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.0,
+     "f_mid_max": 100.0
+    },
+    "peak_out": [
+     "R1/Q1 峰位 7.74e-05 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-RW",
+    "base_chosen_rwp": 1.32595,
+    "shadow_chosen": "P-RW",
+    "shadow_chosen_rwp": 1.325951,
+    "rwp_delta_vs_chosen": -0.0038,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S049_RW_v8",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 7.76e-05 Hz < f_min/2=0.005 Hz）",
+   "other_hard": [
+    "R1 标准误 ±114%（该电阻不可辨识）",
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 7.8e-05,
+    "f_min": 0.01,
+    "extrapolation_ratio": 128.804,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 2049.984698,
+      "peak_hz": 7.8e-05
+     }
+    ],
+    "params": {
+     "Rs": 14.87988147,
+     "R1": 957.04319534,
+     "Q1": 2.14199809,
+     "n1": 1.0,
+     "sigma1": 21.12191774
+    }
+   },
+   "diag": {
+    "rwp_w": 0.463689,
+    "bic": -916.093,
+    "frac_best": 1.0,
+    "max_corr": 0.9928,
+    "cond_number": 2384.34,
+    "rel_se": {
+     "Rs": 0.0007,
+     "R1": 1.1366,
+     "Q1": 0.9969,
+     "n1": 0.1032,
+     "sigma1": 0.0055
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R1/Q1/n1（区间不可靠）",
+     "参数强相关（Q1↔R1 ρ=0.9928）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.00 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 0.483,
+     "mid": 0.564,
+     "high": 0.318,
+     "n": {
+      "low": 14,
+      "mid": 13,
+      "high": 14
+     },
+     "f_low_max": 2.154435,
+     "f_mid_max": 464.158883
+    },
+    "peak_out": [
+     "R1/Q1 峰位 7.76e-05 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-RW",
+    "base_chosen_rwp": 0.46488,
+    "shadow_chosen": "P-RW",
+    "shadow_chosen_rwp": 0.464882,
+    "rwp_delta_vs_chosen": -0.0012,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S049_RW_v8",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.000827 Hz < f_min/2=0.005 Hz）",
+   "other_hard": [
+    "R1 标准误 ±125%（该电阻不可辨识）",
+    "R2 标准误 ±80%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.6309,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.000827,
+    "f_min": 0.01,
+    "extrapolation_ratio": 12.09,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 45.01951,
+      "peak_hz": 0.003535
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 192.420902,
+      "peak_hz": 0.000827
+     }
+    ],
+    "params": {
+     "Rs": 14.84875581,
+     "R1": 124.28086603,
+     "Q1": 0.05096072,
+     "n1": 0.48484304,
+     "R2": 319.40014297,
+     "Q2": 0.23427712,
+     "n2": 0.82042821,
+     "sigma1": 2e-08
+    }
+   },
+   "diag": {
+    "rwp_w": 0.408822,
+    "bic": -923.526,
+    "frac_best": 0.25,
+    "max_corr": 0.9998,
+    "cond_number": 312138741017.13,
+    "rel_se": {
+     "Rs": 0.0012,
+     "R1": 1.2525,
+     "Q1": 0.1875,
+     "n1": 0.0492,
+     "R2": 0.8036,
+     "Q2": 1.3452,
+     "n2": 0.2382,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "条件数 3.1e+11（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R1/R2/Q2/n2（区间不可靠）",
+     "参数强相关（Q1↔n2 ρ=0.9998）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 0.37,
+     "mid": 0.542,
+     "high": 0.282,
+     "n": {
+      "low": 14,
+      "mid": 13,
+      "high": 14
+     },
+     "f_low_max": 2.154435,
+     "f_mid_max": 464.158883
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.00354 Hz < f_min",
+     "R2/Q2 峰位 0.000827 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-RW",
+    "base_chosen_rwp": 0.46488,
+    "shadow_chosen": "P-RW",
+    "shadow_chosen_rwp": 0.464882,
+    "rwp_delta_vs_chosen": -0.0561,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S050_RW_v9",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.000105 Hz < f_min/2=0.005 Hz）",
+   "other_hard": [
+    "R1 标准误 ±76%（该电阻不可辨识）",
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.000105,
+    "f_min": 0.01,
+    "extrapolation_ratio": 95.464,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 1519.361241,
+      "peak_hz": 0.000105
+     }
+    ],
+    "params": {
+     "Rs": 3.29475598,
+     "R1": 3664.48416661,
+     "Q1": 0.41461804,
+     "n1": 1.0,
+     "sigma1": 91.76315806
+    }
+   },
+   "diag": {
+    "rwp_w": 0.858434,
+    "bic": -1221.451,
+    "frac_best": 1.0,
+    "max_corr": 0.9948,
+    "cond_number": 969.53,
+    "rel_se": {
+     "Rs": 0.0019,
+     "R1": 0.7646,
+     "Q1": 0.6863,
+     "n1": 0.0604,
+     "sigma1": 0.0024
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R1/Q1/n1（区间不可靠）",
+     "参数强相关（R1↔Q1 ρ=0.9948）",
+     "Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.02 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）"
+    ],
+    "band": {
+     "low": 0.846,
+     "mid": 0.885,
+     "high": 0.844,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.0,
+     "f_mid_max": 100.0
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.000105 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-RW",
+    "base_chosen_rwp": 0.84611,
+    "shadow_chosen": "P-RW",
+    "shadow_chosen_rwp": 0.846111,
+    "rwp_delta_vs_chosen": 0.0123,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S087_nested1_v6",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.01 dec 重合退化",
+   "detail": "多弧 τ 间距 0.01 dec 重合退化",
+   "other_hard": [
+    "R1 标准误 ±860%（该电阻不可辨识）",
+    "R2 标准误 ±56%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.0108,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 11.295724,
+    "f_min": 0.1,
+    "extrapolation_ratio": 0.009,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.013745,
+      "peak_hz": 11.578894
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.01409,
+      "peak_hz": 11.295724
+     }
+    ],
+    "params": {
+     "Rs": 5.9998322,
+     "R1": 29.41815427,
+     "Q1": 0.00046724,
+     "n1": 1.0,
+     "R2": 454.17035438,
+     "Q2": 5.681e-05,
+     "n2": 0.85807831,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 1.311742,
+    "bic": -1103.582,
+    "frac_best": 1.0,
+    "max_corr": 1.0,
+    "cond_number": 2.6045289563459265e+301,
+    "rel_se": {
+     "Rs": 0.0033,
+     "R1": 8.6011,
+     "Q1": 5.4058,
+     "n1": 0.6867,
+     "R2": 0.5579,
+     "Q2": 0.697,
+     "n2": 0.0399,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "条件数 2.6e+301（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R1/Q1/n1/R2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 1.105,
+     "mid": 1.5,
+     "high": 1.31,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 10.0,
+     "f_mid_max": 1000.0
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC",
+    "base_chosen_rwp": 1.32283,
+    "shadow_chosen": "V-K1-ZARC",
+    "shadow_chosen_rwp": 1.322832,
+    "rwp_delta_vs_chosen": -0.0111,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S093_p03_v2",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.26 dec 重合退化",
+   "detail": "多弧 τ 间距 0.26 dec 重合退化",
+   "other_hard": [
+    "R1 标准误 ±116%（该电阻不可辨识）",
+    "R2 标准误 ±395%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.2555,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 9.145723,
+    "f_min": 0.1,
+    "extrapolation_ratio": 0.011,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.009663,
+      "peak_hz": 16.469705
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.017402,
+      "peak_hz": 9.145723
+     }
+    ],
+    "params": {
+     "Rs": 3.61895854,
+     "R1": 142.72993328,
+     "Q1": 0.00016745,
+     "n1": 0.80481846,
+     "R2": 41.76139494,
+     "Q2": 0.00096324,
+     "n2": 0.79316335,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 0.444209,
+    "bic": -1367.789,
+    "frac_best": 1.0,
+    "max_corr": 1.0,
+    "cond_number": 1.9277989250835903e+301,
+    "rel_se": {
+     "Rs": 0.0008,
+     "R1": 1.1553,
+     "Q1": 0.835,
+     "n1": 0.0229,
+     "R2": 3.9527,
+     "Q2": 4.829,
+     "n2": 0.0519,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "条件数 1.9e+301（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R1/Q1/R2/Q2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 0.459,
+     "mid": 0.322,
+     "high": 0.526,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 21.544347,
+     "f_mid_max": 4641.588834
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested1-Ws",
+    "base_chosen_rwp": 0.45213,
+    "shadow_chosen": "N-nested1-Ws",
+    "shadow_chosen_rwp": 0.452135,
+    "rwp_delta_vs_chosen": -0.0079,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "S134_pads_v3",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.45 dec 重合退化",
+   "detail": "多弧 τ 间距 0.45 dec 重合退化",
+   "other_hard": [],
+   "trigger": {
+    "tau_sep_dec": 0.4525,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 23.946678,
+    "f_min": 1.0,
+    "extrapolation_ratio": 0.042,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.002345,
+      "peak_hz": 67.882495
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.006646,
+      "peak_hz": 23.946678
+     }
+    ],
+    "params": {
+     "Rs": 3.35024133,
+     "R1": 31.12071758,
+     "Q1": 7.534e-05,
+     "n1": 1.0,
+     "R2": 67.02547679,
+     "Q2": 0.00027989,
+     "n2": 0.79303157,
+     "sigma1": 78.76911042
+    }
+   },
+   "diag": {
+    "rwp_w": 0.608357,
+    "bic": -1291.06,
+    "frac_best": 1.0,
+    "max_corr": 0.9989,
+    "cond_number": 890.13,
+    "rel_se": {
+     "Rs": 0.0031,
+     "R1": 0.1424,
+     "Q1": 0.0234,
+     "n1": 0.0189,
+     "R2": 0.0652,
+     "Q2": 0.1294,
+     "n2": 0.0085,
+     "sigma1": 0.1394
+    },
+    "identifiable": [
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：n1（区间不可靠）",
+     "参数强相关（R2↔R1 ρ=0.9989）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 0.425,
+     "mid": 0.766,
+     "high": 0.594,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 46.415888,
+     "f_mid_max": 2154.43469
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": true,
+    "shadow_admissible": false,
+    "base_chosen": "P-arcLpar",
+    "base_chosen_rwp": 0.46272,
+    "shadow_chosen": "P-arcLpar",
+    "shadow_chosen_rwp": 0.462717,
+    "rwp_delta_vs_chosen": 0.1456,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": true,
+    "other_hard_gate_exists": false
+   }
+  },
+  {
+   "rid": "S140_pads_v9",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.33 dec 重合退化",
+   "detail": "多弧 τ 间距 0.33 dec 重合退化",
+   "other_hard": [
+    "R1 标准误 ±61%（该电阻不可辨识）",
+    "R2 标准误 ±220%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.3274,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.226076,
+    "f_min": 0.01,
+    "extrapolation_ratio": 0.044,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.331236,
+      "peak_hz": 0.480489
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.703988,
+      "peak_hz": 0.226076
+     }
+    ],
+    "params": {
+     "Rs": 3.54628666,
+     "R1": 37.80286457,
+     "Q1": 0.00876218,
+     "n1": 1.0,
+     "R2": 10.42549258,
+     "Q2": 0.07017984,
+     "n2": 0.89015672,
+     "sigma1": 1.83469675
+    }
+   },
+   "diag": {
+    "rwp_w": 1.638348,
+    "bic": -1049.333,
+    "frac_best": 1.0,
+    "max_corr": 0.9999,
+    "cond_number": 2945.51,
+    "rel_se": {
+     "Rs": 0.004,
+     "R1": 0.6078,
+     "Q1": 0.414,
+     "n1": 0.0541,
+     "R2": 2.2025,
+     "Q2": 3.4387,
+     "n2": 0.0927,
+     "sigma1": 0.6577
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R1/n1/R2/Q2（区间不可靠）",
+     "参数强相关（R1↔R2 ρ=0.9999）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 1.559,
+     "mid": 1.741,
+     "high": 1.613,
+     "n": {
+      "low": 21,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.0,
+     "f_mid_max": 100.0
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "T17_bmdrt_nested1",
+    "base_chosen_rwp": 1.57378,
+    "shadow_chosen": "T17_bmdrt_nested1",
+    "shadow_chosen_rwp": 1.57378,
+    "rwp_delta_vs_chosen": 0.0646,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.00 dec 重合退化",
+   "detail": "多弧 τ 间距 0.00 dec 重合退化",
+   "other_hard": [
+    "Q 贴界（对数空间）",
+    "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.0,
+    "slowest_name": "arc1",
+    "slowest_source": "zarc",
+    "slowest_peak_hz": 1.591549,
+    "f_min": 0.10016,
+    "extrapolation_ratio": 0.063,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.1,
+      "peak_hz": 1.591549
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.1,
+      "peak_hz": 1.591549
+     }
+    ],
+    "params": {
+     "Rs": 0.001,
+     "R1": 0.001,
+     "Q1": 100.0,
+     "n1": 1.0,
+     "R2": 0.001,
+     "Q2": 100.0,
+     "n2": 1.0,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 209.371835,
+    "bic": 72.416,
+    "frac_best": 0.75,
+    "max_corr": 1.0,
+    "cond_number": 9.945622755451579e+300,
+    "rel_se": {
+     "Rs": 0.2135,
+     "R1": 0.3085,
+     "Q1": 0.8812,
+     "n1": 0.3318,
+     "R2": 0.3085,
+     "Q2": 0.8812,
+     "n2": 0.3318,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "高频感抗端：Rs 偏差 +168.8%（rs_hf 参考可能被 ωL 抬高，降级为告警，不硬剔）",
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "Rs 标准误 ±21%",
+     "R1 标准误 ±31%",
+     "R2 标准误 ±31%",
+     "条件数 9.9e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：Rs/R1/Q1/n1（区间不可靠）",
+     "参数强相关（n1↔n2 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 307.995,
+     "mid": 121.974,
+     "high": 136.211,
+     "n": {
+      "low": 9,
+      "mid": 8,
+      "high": 9
+     },
+     "f_low_max": 4.615963,
+     "f_mid_max": 216.079614
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": null,
+    "base_chosen_rwp": null,
+    "shadow_chosen": null,
+    "shadow_chosen_rwp": null,
+    "rwp_delta_vs_chosen": null,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z15528138:RECIRCULATE_cell_01_970_CYCLES",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.00 dec 重合退化",
+   "detail": "多弧 τ 间距 0.00 dec 重合退化",
+   "other_hard": [
+    "Q 贴界（对数空间）",
+    "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.0,
+    "slowest_name": "arc1",
+    "slowest_source": "zarc",
+    "slowest_peak_hz": 1.591549,
+    "f_min": 0.10016,
+    "extrapolation_ratio": 0.063,
+    "in_window_support": "inside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.1,
+      "peak_hz": 1.591549
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 0.1,
+      "peak_hz": 1.591549
+     }
+    ],
+    "params": {
+     "Rs": 0.001,
+     "R1": 0.001,
+     "Q1": 100.0,
+     "n1": 1.0,
+     "R2": 0.001,
+     "Q2": 100.0,
+     "n2": 1.0,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 169.146343,
+    "bic": 50.228,
+    "frac_best": 1.0,
+    "max_corr": 1.0,
+    "cond_number": 9.086539678852253e+300,
+    "rel_se": {
+     "Rs": 0.1705,
+     "R1": 0.2977,
+     "Q1": 0.8833,
+     "n1": 0.325,
+     "R2": 0.2977,
+     "Q2": 0.8833,
+     "n2": 0.325,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "高频感抗端：Rs 偏差 +149.8%（rs_hf 参考可能被 ωL 抬高，降级为告警，不硬剔）",
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "R1 标准误 ±30%",
+     "R2 标准误 ±30%",
+     "条件数 9.1e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：Rs/R1/Q1/n1（区间不可靠）",
+     "参数强相关（n2↔n1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 229.292,
+     "mid": 102.028,
+     "high": 144.307,
+     "n": {
+      "low": 9,
+      "mid": 8,
+      "high": 9
+     },
+     "f_low_max": 4.615963,
+     "f_mid_max": 216.079614
+    },
+    "peak_out": []
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": null,
+    "base_chosen_rwp": null,
+    "shadow_chosen": null,
+    "shadow_chosen_rwp": null,
+    "rwp_delta_vs_chosen": null,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00835 Hz < f_min/2=0.0501 Hz）",
+   "other_hard": [
+    "R2 标准误 ±214%（该电阻不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 5.0153,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.008355,
+    "f_min": 0.100117,
+    "extrapolation_ratio": 11.983,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000184,
+      "peak_hz": 865.487013
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 19.049248,
+      "peak_hz": 0.008355
+     }
+    ],
+    "params": {
+     "Rs": 0.01923914,
+     "R1": 0.04363348,
+     "Q1": 0.00421444,
+     "n1": 1.0,
+     "R2": 2.86158705,
+     "Q2": 6.65688236,
+     "n2": 1.0,
+     "sigma1": 0.03873804
+    }
+   },
+   "diag": {
+    "rwp_w": 15.624592,
+    "bic": -412.391,
+    "frac_best": 0.75,
+    "max_corr": 0.9872,
+    "cond_number": 279.95,
+    "rel_se": {
+     "Rs": 0.061,
+     "R1": 0.0733,
+     "Q1": 0.543,
+     "n1": 0.0625,
+     "R2": 2.137,
+     "Q2": 0.1419,
+     "n2": 0.1785,
+     "sigma1": 0.8892
+    },
+    "identifiable": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     false
+    ],
+    "warn": [
+     "Rs 偏差 +15.5%",
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：Q1/n1/R2/n2（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 2.472,
+     "mid": 2.07,
+     "high": 26.87,
+     "n": {
+      "low": 17,
+      "mid": 17,
+      "high": 17
+     },
+     "f_low_max": 4.642318,
+     "f_mid_max": 215.515175
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.00835 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested1-Wo",
+    "base_chosen_rwp": 16.16866,
+    "shadow_chosen": "N-nested1-Wo",
+    "shadow_chosen_rwp": 16.168664,
+    "rwp_delta_vs_chosen": -0.5441,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00592 Hz < f_min/2=0.0501 Hz）",
+   "other_hard": [
+    "R1 标准误 ±397%（该电阻不可辨识）",
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.005923,
+    "f_min": 0.100117,
+    "extrapolation_ratio": 16.903,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 26.870332,
+      "peak_hz": 0.005923
+     }
+    ],
+    "params": {
+     "Rs": 0.02984164,
+     "R1": 1.86143559,
+     "Q1": 14.4352734,
+     "n1": 1.0,
+     "sigma1": 0.05740971
+    }
+   },
+   "diag": {
+    "rwp_w": 20.687322,
+    "bic": -361.419,
+    "frac_best": 1.0,
+    "max_corr": 0.8975,
+    "cond_number": 153.08,
+    "rel_se": {
+     "Rs": 0.0332,
+     "R1": 3.9747,
+     "Q1": 0.2626,
+     "n1": 0.3033,
+     "sigma1": 0.3659
+    },
+    "identifiable": [
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "高频感抗端：Rs 偏差 +54.6%（rs_hf 参考可能被 ωL 抬高，降级为告警，不硬剔）",
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R1/n1（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 12.305,
+     "mid": 15.331,
+     "high": 29.767,
+     "n": {
+      "low": 17,
+      "mid": 16,
+      "high": 17
+     },
+     "f_low_max": 4.299179,
+     "f_mid_max": 184.846505
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.00592 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested1-Wo",
+    "base_chosen_rwp": 9.8495,
+    "shadow_chosen": "N-nested1-Wo",
+    "shadow_chosen_rwp": 9.849496,
+    "rwp_delta_vs_chosen": 10.8378,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00776 Hz < f_min/2=0.0501 Hz）",
+   "other_hard": [
+    "R2 标准误 ±150%（该电阻不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 5.212,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.007763,
+    "f_min": 0.100117,
+    "extrapolation_ratio": 12.897,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000126,
+      "peak_hz": 1264.917554
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 20.50247,
+      "peak_hz": 0.007763
+     }
+    ],
+    "params": {
+     "Rs": 0.02209534,
+     "R1": 0.01487913,
+     "Q1": 0.0084563,
+     "n1": 1.0,
+     "R2": 1.86143559,
+     "Q2": 11.01433199,
+     "n2": 1.0,
+     "sigma1": 0.0332958
+    }
+   },
+   "diag": {
+    "rwp_w": 10.139075,
+    "bic": -490.228,
+    "frac_best": 0.25,
+    "max_corr": 0.984,
+    "cond_number": 147.86,
+    "rel_se": {
+     "Rs": 0.0432,
+     "R1": 0.1052,
+     "Q1": 0.7944,
+     "n1": 0.0947,
+     "R2": 1.504,
+     "Q2": 0.0912,
+     "n2": 0.124,
+     "sigma1": 0.4154
+    },
+    "identifiable": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "Rs 偏差 +16.2%",
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "95% CI 越界：Q1/n1/R2/n2（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 5.792,
+     "mid": 3.072,
+     "high": 16.122,
+     "n": {
+      "low": 17,
+      "mid": 16,
+      "high": 17
+     },
+     "f_low_max": 4.299179,
+     "f_mid_max": 184.846505
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.00776 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested1-Wo",
+    "base_chosen_rwp": 9.8495,
+    "shadow_chosen": "N-nested1-Wo",
+    "shadow_chosen_rwp": 9.849496,
+    "rwp_delta_vs_chosen": 0.2896,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_III_25C01__first",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00197 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "Q 贴界（对数空间）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.001973,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 10.133,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 80.675909,
+      "peak_hz": 0.001973
+     }
+    ],
+    "params": {
+     "Rs": 0.38101921,
+     "R1": 0.80675909,
+     "Q1": 100.0,
+     "n1": 1.0,
+     "sigma1": 13.78527866
+    }
+   },
+   "diag": {
+    "rwp_w": 13.854111,
+    "bic": -533.621,
+    "frac_best": 1.0,
+    "max_corr": 1.0,
+    "cond_number": 46616981.91,
+    "rel_se": {
+     "Rs": 0.0406,
+     "R1": 0.0381,
+     "Q1": 0.192,
+     "n1": 364.2863,
+     "sigma1": 0.1378
+    },
+    "identifiable": [
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "条件数 4.7e+07（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：Q1/n1（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 23.4,
+     "mid": 1.843,
+     "high": 4.986,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.00197 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 9.95444,
+    "shadow_chosen": "V-K1-ZARC-W",
+    "shadow_chosen_rwp": 9.954438,
+    "rwp_delta_vs_chosen": 3.8997,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_III_25C01__first",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.000925 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "R2 标准误 ±632%（该电阻不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 4.7859,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.000925,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 21.609,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.002817,
+      "peak_hz": 56.497022
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 172.047389,
+      "peak_hz": 0.000925
+     }
+    ],
+    "params": {
+     "Rs": 0.38598637,
+     "R1": 0.76889194,
+     "Q1": 0.05874407,
+     "n1": 0.52747542,
+     "R2": 15.93313455,
+     "Q2": 10.79808801,
+     "n2": 1.0,
+     "sigma1": 0.00863615
+    }
+   },
+   "diag": {
+    "rwp_w": 7.816143,
+    "bic": -656.633,
+    "frac_best": 0.75,
+    "max_corr": 0.9912,
+    "cond_number": 2563.07,
+    "rel_se": {
+     "Rs": 0.0351,
+     "R1": 0.1087,
+     "Q1": 0.2832,
+     "n1": 0.0816,
+     "R2": 6.3202,
+     "Q2": 1.2716,
+     "n2": 0.4154,
+     "sigma1": 20.67
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "95% CI 越界：R2/Q2/n2（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 12.516,
+     "mid": 1.572,
+     "high": 4.914,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.000925 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 9.95444,
+    "shadow_chosen": "V-K1-ZARC-W",
+    "shadow_chosen_rwp": 9.954438,
+    "rwp_delta_vs_chosen": -2.1383,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_III_25C01__last",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00963 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "R2 标准误 ±105%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 2.887,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.009632,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 2.075,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.021432,
+      "peak_hz": 7.426037
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 16.523531,
+      "peak_hz": 0.009632
+     }
+    ],
+    "params": {
+     "Rs": 0.45584352,
+     "R1": 1.27266769,
+     "Q1": 0.11400308,
+     "n1": 0.50233675,
+     "R2": 1.55684514,
+     "Q2": 10.61347113,
+     "n2": 1.0,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 10.470241,
+    "bic": -586.47,
+    "frac_best": 0.75,
+    "max_corr": 1.0,
+    "cond_number": 6.744456255868592e+300,
+    "rel_se": {
+     "Rs": 0.033,
+     "R1": 0.0862,
+     "Q1": 0.2109,
+     "n1": 0.0766,
+     "R2": 1.0472,
+     "Q2": 0.5298,
+     "n2": 0.2668,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "条件数 6.7e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R2/Q2/n2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 16.507,
+     "mid": 5.308,
+     "high": 5.312,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.00963 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 11.12183,
+    "shadow_chosen": "V-K2-ZARC-W",
+    "shadow_chosen_rwp": 10.021661,
+    "rwp_delta_vs_chosen": 0.4486,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_III_45C02__first",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.000707 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "R2 标准误 ±1102%（该电阻不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 5.4291,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.000707,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 28.266,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.000838,
+      "peak_hz": 189.964367
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 225.043237,
+      "peak_hz": 0.000707
+     }
+    ],
+    "params": {
+     "Rs": 0.57539719,
+     "R1": 0.26430608,
+     "Q1": 0.02735134,
+     "n1": 0.69581322,
+     "R2": 12.28728799,
+     "Q2": 18.31512673,
+     "n2": 1.0,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 15.820551,
+    "bic": -487.404,
+    "frac_best": 0.25,
+    "max_corr": 1.0,
+    "cond_number": 6.378604385183866e+300,
+    "rel_se": {
+     "Rs": 0.0462,
+     "R1": 0.1569,
+     "Q1": 1.1371,
+     "n1": 0.2425,
+     "R2": 11.022,
+     "Q2": 0.4628,
+     "n2": 0.235,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "条件数 6.4e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：Q1/n1/R2/n2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 27.061,
+     "mid": 2.914,
+     "high": 3.173,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.000707 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 19.66142,
+    "shadow_chosen": "V-K1-ZARC-W",
+    "shadow_chosen_rwp": 19.661421,
+    "rwp_delta_vs_chosen": -3.8409,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": false,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_IV_35C02__first",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00107 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "R2 标准误 ±110%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 5.0139,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.001069,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 18.697,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.001442,
+      "peak_hz": 110.387619
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 148.858164,
+      "peak_hz": 0.001069
+     }
+    ],
+    "params": {
+     "Rs": 0.47544523,
+     "R1": 0.45021778,
+     "Q1": 0.05278977,
+     "n1": 0.57161925,
+     "R2": 3.41329874,
+     "Q2": 12.19682981,
+     "n2": 0.74532476,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 2.605359,
+    "bic": -920.302,
+    "frac_best": 0.75,
+    "max_corr": 1.0,
+    "cond_number": 6.207500820702917e+300,
+    "rel_se": {
+     "Rs": 0.01,
+     "R1": 0.0263,
+     "Q1": 0.1245,
+     "n1": 0.0333,
+     "R2": 1.0982,
+     "Q2": 0.0891,
+     "n2": 0.0854,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "条件数 6.2e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 2.358,
+     "mid": 1.353,
+     "high": 3.602,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.00107 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "P-par2-W",
+    "base_chosen_rwp": 2.80208,
+    "shadow_chosen": "V-K2-ZARC-W",
+    "shadow_chosen_rwp": 2.638073,
+    "rwp_delta_vs_chosen": -0.0327,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_IX_35C01__first",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "多弧 τ 间距 0.46 dec 重合退化",
+   "detail": "多弧 τ 间距 0.46 dec 重合退化",
+   "other_hard": [
+    "CPE 指数贴界",
+    "弧尾外推（最慢过程峰位 0.00925 Hz < f_min/2=0.01 Hz）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 0.4609,
+    "slowest_name": "arc1",
+    "slowest_source": "zarc",
+    "slowest_peak_hz": 0.009251,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 2.161,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 17.204944,
+      "peak_hz": 0.009251
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 5.953096,
+      "peak_hz": 0.026735
+     }
+    ],
+    "params": {
+     "Rs": 0.29119703,
+     "R1": 1.10963736,
+     "Q1": 15.50501557,
+     "n1": 1.0,
+     "R2": 0.76677264,
+     "Q2": 2.2271848,
+     "n2": 0.3,
+     "sigma1": 8.41776655
+    }
+   },
+   "diag": {
+    "rwp_w": 4.185789,
+    "bic": -806.512,
+    "frac_best": 0.25,
+    "max_corr": 0.9972,
+    "cond_number": 858.28,
+    "rel_se": {
+     "Rs": 0.0851,
+     "R1": 0.3544,
+     "Q1": 0.1894,
+     "n1": 0.0915,
+     "R2": 0.0269,
+     "Q2": 5.2236,
+     "n2": 1.7259,
+     "sigma1": 0.5192
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ],
+    "warn": [
+     "多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）",
+     "R1 标准误 ±35%",
+     "95% CI 越界：n1/Q2/n2（区间不可靠）",
+     "参数强相关（Q2↔sigma1 ρ=0.9972）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 2.083,
+     "mid": 4.001,
+     "high": 5.676,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R1/Q1 峰位 0.00925 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "N-nested2-R",
+    "base_chosen_rwp": 4.18326,
+    "shadow_chosen": "V-K2-ZARC-W",
+    "shadow_chosen_rwp": 3.435064,
+    "rwp_delta_vs_chosen": 0.7507,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_VII_25C07__first",
+   "model": "X-QSER-K2-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 0.00363 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "R2 标准误 ±111%（该电阻不可辨识）"
+   ],
+   "trigger": {
+    "tau_sep_dec": 3.1302,
+    "slowest_name": "arc2",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 0.003625,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 5.514,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "zarc",
+      "tau": 0.032529,
+      "peak_hz": 4.892639
+     },
+     {
+      "name": "arc2",
+      "source": "x_formal",
+      "tau": 43.901192,
+      "peak_hz": 0.003625
+     }
+    ],
+    "params": {
+     "Rs": 0.29252839,
+     "R1": 2.2694735,
+     "Q1": 0.10210906,
+     "n1": 0.42683388,
+     "R2": 12.58396434,
+     "Q2": 3.4886615,
+     "n2": 1.0,
+     "sigma1": 0.0
+    }
+   },
+   "diag": {
+    "rwp_w": 9.748178,
+    "bic": -603.619,
+    "frac_best": 0.75,
+    "max_corr": 1.0,
+    "cond_number": 8.953233548204061e+300,
+    "rel_se": {
+     "Rs": 0.0538,
+     "R1": 0.0832,
+     "Q1": 0.1478,
+     "n1": 0.0573,
+     "R2": 1.1106,
+     "Q2": 0.2409,
+     "n2": 0.1232,
+     "sigma1": 0.0
+    },
+    "identifiable": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "warn": [
+     "CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定",
+     "条件数 9.0e+300（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：R2/n2（区间不可靠）",
+     "参数强相关（sigma1↔sigma1 ρ=1.0000）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 15.1,
+     "mid": 4.329,
+     "high": 6.192,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R2/Q2 峰位 0.00363 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 11.79891,
+    "shadow_chosen": "V-K1-ZARC-W",
+    "shadow_chosen_rwp": 11.798914,
+    "rwp_delta_vs_chosen": -2.0507,
+    "better_rwp_than_chosen": true,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_V_25C02__first",
+   "model": "X-QSER-K1-ZARC-W",
+   "gate": "弧尾外推",
+   "detail": "弧尾外推（最慢过程峰位 1.35e-05 Hz < f_min/2=0.01 Hz）",
+   "other_hard": [
+    "Q 贴界（对数空间）"
+   ],
+   "trigger": {
+    "tau_sep_dec": null,
+    "slowest_name": "arc1",
+    "slowest_source": "x_formal",
+    "slowest_peak_hz": 1.3e-05,
+    "f_min": 0.01999,
+    "extrapolation_ratio": 1482.376,
+    "in_window_support": "outside",
+    "scales": [
+     {
+      "name": "arc1",
+      "source": "x_formal",
+      "tau": 11802.272309,
+      "peak_hz": 1.3e-05
+     }
+    ],
+    "params": {
+     "Rs": 0.24962105,
+     "R1": 1.28300724,
+     "Q1": 80.14056775,
+     "n1": 0.49413028,
+     "sigma1": 20.73435535
+    }
+   },
+   "diag": {
+    "rwp_w": 6.996173,
+    "bic": -697.594,
+    "frac_best": 1.0,
+    "max_corr": 1.0,
+    "cond_number": 56956091.61,
+    "rel_se": {
+     "Rs": 0.036,
+     "R1": 0.0203,
+     "Q1": 0.5441,
+     "n1": 47.5276,
+     "sigma1": 0.0935
+    },
+    "identifiable": [
+     true,
+     true,
+     false,
+     false,
+     true
+    ],
+    "warn": [
+     "条件数 5.7e+07（参数尺度病态，CI 可能偏窄）",
+     "95% CI 越界：Q1/n1（区间不可靠）",
+     "X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：弧尾外推与 τ 间距门按 V 同口径执行"
+    ],
+    "band": {
+     "low": 9.089,
+     "mid": 1.703,
+     "high": 7.832,
+     "n": {
+      "low": 20,
+      "mid": 20,
+      "high": 20
+     },
+     "f_low_max": 1.998326,
+     "f_mid_max": 200.079791
+    },
+    "peak_out": [
+     "R1/Q1 峰位 1.35e-05 Hz < f_min"
+    ]
+   },
+   "ref": {
+    "base_admissible": false,
+    "shadow_admissible": false,
+    "base_chosen": "V-K1-ZARC-W",
+    "base_chosen_rwp": 5.00542,
+    "shadow_chosen": "V-K2-ZARC-W",
+    "shadow_chosen_rwp": 3.803728,
+    "rwp_delta_vs_chosen": 3.1924,
+    "better_rwp_than_chosen": false,
+    "independent_band_evidence": true,
+    "gate_decisive_for_admission": false,
+    "other_hard_gate_exists": true
+   }
+  }
+ ],
+ "boundary_seed_probes": {
+  "MoO3-环氧化-0.7V|X-QSER-K1-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.04392,
+    "bic": -823.122,
+    "params": {
+     "Rs": 9.03041901,
+     "R1": 13002.24023891,
+     "Q1": 0.00049837,
+     "n1": 0.78627022,
+     "sigma1": 126.77706173,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.014779,
+    "extrapolation_ratio": 6.766,
+    "tau_sep_dec": null,
+    "max_corr": 0.9261,
+    "rel_se": {
+     "Rs": 0.0092,
+     "R1": 0.1186,
+     "Q1": 0.0122,
+     "n1": 0.0103,
+     "sigma1": 0.1392
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.04392,
+    "bic": -823.122,
+    "params": {
+     "Rs": 9.03041902,
+     "R1": 13002.23900145,
+     "Q1": 0.00049837,
+     "n1": 0.78627022,
+     "sigma1": 126.77705837,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.014779,
+    "extrapolation_ratio": 6.766,
+    "tau_sep_dec": null,
+    "max_corr": 0.9261,
+    "rel_se": {
+     "Rs": 0.0092,
+     "R1": 0.1186,
+     "Q1": 0.0122,
+     "n1": 0.0103,
+     "sigma1": 0.1392
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.04392,
+    "bic": -823.122,
+    "params": {
+     "Rs": 9.03041897,
+     "R1": 13002.23885149,
+     "Q1": 0.00049837,
+     "n1": 0.78627023,
+     "sigma1": 126.77707817,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.014779,
+    "extrapolation_ratio": 6.766,
+    "tau_sep_dec": null,
+    "max_corr": 0.9261,
+    "rel_se": {
+     "Rs": 0.0092,
+     "R1": 0.1186,
+     "Q1": 0.0122,
+     "n1": 0.0103,
+     "sigma1": 0.1392
+    },
+    "n_unconv": 0
+   }
+  ],
+  "MoO3-OER-1.0V|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.02426,
+    "bic": -953.559,
+    "params": {
+     "Rs": 8.32970999,
+     "R1": 11.97452464,
+     "Q1": 0.00028264,
+     "n1": 0.8748687,
+     "R2": 7.00503684,
+     "Q2": 0.01467591,
+     "n2": 0.3,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 106.090689,
+    "extrapolation_ratio": 0.001,
+    "tau_sep_dec": 0.4694,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0595,
+     "R1": 0.0962,
+     "Q1": 0.1477,
+     "n1": 0.0398,
+     "R2": 0.1318,
+     "Q2": 0.4183,
+     "n2": 0.2237,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.0236,
+    "bic": -960.232,
+    "params": {
+     "Rs": 8.65133335,
+     "R1": 6.40918718,
+     "Q1": 0.02441319,
+     "n1": 0.3,
+     "R2": 12.47924928,
+     "Q2": 0.00014606,
+     "n2": 1.0,
+     "sigma1": 106.51070171,
+     "spec": null
+    },
+    "slowest_peak_hz": 77.101279,
+    "extrapolation_ratio": 0.001,
+    "tau_sep_dec": 0.0541,
+    "max_corr": 0.9836,
+    "rel_se": {
+     "Rs": 0.0471,
+     "R1": 0.1602,
+     "Q1": 1.0989,
+     "n1": 0.3823,
+     "R2": 0.1408,
+     "Q2": 0.4132,
+     "n2": 0.0712,
+     "sigma1": 0.6373
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.0236,
+    "bic": -960.232,
+    "params": {
+     "Rs": 8.65133282,
+     "R1": 6.40918741,
+     "Q1": 0.02441318,
+     "n1": 0.3,
+     "R2": 12.47924878,
+     "Q2": 0.00014606,
+     "n2": 1.0,
+     "sigma1": 106.51065593,
+     "spec": null
+    },
+    "slowest_peak_hz": 77.101455,
+    "extrapolation_ratio": 0.001,
+    "tau_sep_dec": 0.0541,
+    "max_corr": 0.9836,
+    "rel_se": {
+     "Rs": 0.0471,
+     "R1": 0.1602,
+     "Q1": 1.0989,
+     "n1": 0.3823,
+     "R2": 0.1408,
+     "Q2": 0.4132,
+     "n2": 0.0712,
+     "sigma1": 0.6373
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S042_RW_v1|X-QSER-K1-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.0082,
+    "bic": -1232.603,
+    "params": {
+     "Rs": 12.4158314,
+     "R1": 1611.55049435,
+     "Q1": 0.90808918,
+     "n1": 0.95699905,
+     "sigma1": 37.4235123,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 127.58,
+    "tau_sep_dec": null,
+    "max_corr": 0.9858,
+    "rel_se": {
+     "Rs": 0.0011,
+     "R1": 1.0477,
+     "Q1": 0.708,
+     "n1": 0.1375,
+     "sigma1": 0.0063
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.0082,
+    "bic": -1232.603,
+    "params": {
+     "Rs": 12.4158314,
+     "R1": 1611.55049435,
+     "Q1": 0.90808917,
+     "n1": 0.95699904,
+     "sigma1": 37.42351229,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 127.58,
+    "tau_sep_dec": null,
+    "max_corr": 0.9858,
+    "rel_se": {
+     "Rs": 0.0011,
+     "R1": 1.0477,
+     "Q1": 0.708,
+     "n1": 0.1375,
+     "sigma1": 0.0063
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.0082,
+    "bic": -1232.603,
+    "params": {
+     "Rs": 12.4158314,
+     "R1": 1611.55049435,
+     "Q1": 0.90808918,
+     "n1": 0.95699905,
+     "sigma1": 37.4235123,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 127.58,
+    "tau_sep_dec": null,
+    "max_corr": 0.9858,
+    "rel_se": {
+     "Rs": 0.0011,
+     "R1": 1.0477,
+     "Q1": 0.708,
+     "n1": 0.1375,
+     "sigma1": 0.0063
+    },
+    "n_unconv": 0
+   }
+  ],
+  "MoO3-环氧化-1.3V|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.01822,
+    "bic": -1023.354,
+    "params": {
+     "Rs": 8.8074973,
+     "R1": 228.48174345,
+     "Q1": 0.1647363,
+     "n1": 0.46947049,
+     "R2": 7.80512776,
+     "Q2": 57.15013752,
+     "n2": 1.0,
+     "sigma1": 535.28974773,
+     "spec": null
+    },
+    "slowest_peak_hz": 7e-05,
+    "extrapolation_ratio": 1426.883,
+    "tau_sep_dec": 0.7068,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0061,
+     "R1": 3.8071,
+     "Q1": 0.0654,
+     "n1": 0.1081,
+     "R2": 0.0238,
+     "Q2": 0.0,
+     "n2": 0.0005,
+     "sigma1": 0.0316
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.01761,
+    "bic": -1031.723,
+    "params": {
+     "Rs": 8.56210075,
+     "R1": 8.68688856,
+     "Q1": 0.00285212,
+     "n1": 0.44694282,
+     "R2": 22.43920866,
+     "Q2": 0.49620863,
+     "n2": 1.0,
+     "sigma1": 4.9579996,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.014294,
+    "extrapolation_ratio": 6.996,
+    "tau_sep_dec": 4.6399,
+    "max_corr": 0.9803,
+    "rel_se": {
+     "Rs": 0.0135,
+     "R1": 0.0535,
+     "Q1": 0.1684,
+     "n1": 0.0454,
+     "R2": 1.0976,
+     "Q2": 0.5464,
+     "n2": 0.6263,
+     "sigma1": 0.4344
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.01761,
+    "bic": -1031.723,
+    "params": {
+     "Rs": 8.56210039,
+     "R1": 8.68688282,
+     "Q1": 0.00285211,
+     "n1": 0.44694287,
+     "R2": 22.44004984,
+     "Q2": 0.49623163,
+     "n2": 1.0,
+     "sigma1": 4.95804091,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.014293,
+    "extrapolation_ratio": 6.997,
+    "tau_sep_dec": 4.6399,
+    "max_corr": 0.9803,
+    "rel_se": {
+     "Rs": 0.0135,
+     "R1": 0.0535,
+     "Q1": 0.1684,
+     "n1": 0.0454,
+     "R2": 1.0977,
+     "Q2": 0.5465,
+     "n2": 0.6263,
+     "sigma1": 0.4344
+    },
+    "n_unconv": 0
+   }
+  ],
+  "MoO3-环氧化-0.7V|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.02878,
+    "bic": -911.867,
+    "params": {
+     "Rs": 8.76625487,
+     "R1": 8854.08473369,
+     "Q1": 0.00054657,
+     "n1": 0.92122695,
+     "R2": 368.96193242,
+     "Q2": 0.00065655,
+     "n2": 0.93624287,
+     "sigma1": 245.21226011,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.028739,
+    "extrapolation_ratio": 3.48,
+    "tau_sep_dec": 1.401,
+    "max_corr": 0.9883,
+    "rel_se": {
+     "Rs": 0.0062,
+     "R1": 0.2439,
+     "Q1": 0.0752,
+     "n1": 0.0803,
+     "R2": 0.5485,
+     "Q2": 0.1054,
+     "n2": 0.1049,
+     "sigma1": 0.0385
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.02878,
+    "bic": -911.867,
+    "params": {
+     "Rs": 8.76625449,
+     "R1": 8854.09279738,
+     "Q1": 0.00054657,
+     "n1": 0.92122673,
+     "R2": 368.96139618,
+     "Q2": 0.00065655,
+     "n2": 0.93624338,
+     "sigma1": 245.21235895,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.028739,
+    "extrapolation_ratio": 3.48,
+    "tau_sep_dec": 1.401,
+    "max_corr": 0.9883,
+    "rel_se": {
+     "Rs": 0.0062,
+     "R1": 0.2439,
+     "Q1": 0.0752,
+     "n1": 0.0803,
+     "R2": 0.5485,
+     "Q2": 0.1054,
+     "n2": 0.1049,
+     "sigma1": 0.0385
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.02913,
+    "bic": -908.874,
+    "params": {
+     "Rs": 8.77620154,
+     "R1": 209.03219264,
+     "Q1": 0.00087761,
+     "n1": 0.89402152,
+     "R2": 9626.78966541,
+     "Q2": 0.00057184,
+     "n2": 0.91804396,
+     "sigma1": 239.7754541,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.024827,
+    "extrapolation_ratio": 4.028,
+    "tau_sep_dec": 1.6307,
+    "max_corr": 0.9778,
+    "rel_se": {
+     "Rs": 0.0063,
+     "R1": 0.575,
+     "Q1": 0.2008,
+     "n1": 0.0711,
+     "R2": 0.226,
+     "Q2": 0.0381,
+     "n2": 0.0682,
+     "sigma1": 0.041
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S046_RW_v5|X-QSER-K1-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.01322,
+    "bic": -1116.071,
+    "params": {
+     "Rs": 22.41736434,
+     "R1": 950.46886878,
+     "Q1": 2.16442878,
+     "n1": 1.0,
+     "sigma1": 19.24709494,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.7e-05,
+    "extrapolation_ratio": 129.259,
+    "tau_sep_dec": null,
+    "max_corr": 0.9906,
+    "rel_se": {
+     "Rs": 0.0018,
+     "R1": 3.1678,
+     "Q1": 2.2855,
+     "n1": 0.2729,
+     "sigma1": 0.0171
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.01322,
+    "bic": -1116.071,
+    "params": {
+     "Rs": 22.41736434,
+     "R1": 950.46886878,
+     "Q1": 2.16442878,
+     "n1": 1.0,
+     "sigma1": 19.24709494,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.7e-05,
+    "extrapolation_ratio": 129.259,
+    "tau_sep_dec": null,
+    "max_corr": 0.9906,
+    "rel_se": {
+     "Rs": 0.0018,
+     "R1": 3.1678,
+     "Q1": 2.2855,
+     "n1": 0.2729,
+     "sigma1": 0.0171
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.01322,
+    "bic": -1116.071,
+    "params": {
+     "Rs": 22.41736434,
+     "R1": 950.46886878,
+     "Q1": 2.16442878,
+     "n1": 1.0,
+     "sigma1": 19.24709494,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.7e-05,
+    "extrapolation_ratio": 129.259,
+    "tau_sep_dec": null,
+    "max_corr": 0.9906,
+    "rel_se": {
+     "Rs": 0.0018,
+     "R1": 3.1678,
+     "Q1": 2.2855,
+     "n1": 0.2729,
+     "sigma1": 0.0171
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S049_RW_v8|X-QSER-K1-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.00464,
+    "bic": -916.093,
+    "params": {
+     "Rs": 14.87988147,
+     "R1": 957.04319534,
+     "Q1": 2.14199809,
+     "n1": 1.0,
+     "sigma1": 21.12191774,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 128.804,
+    "tau_sep_dec": null,
+    "max_corr": 0.9928,
+    "rel_se": {
+     "Rs": 0.0007,
+     "R1": 1.1366,
+     "Q1": 0.9969,
+     "n1": 0.1032,
+     "sigma1": 0.0055
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.00464,
+    "bic": -916.093,
+    "params": {
+     "Rs": 14.87988147,
+     "R1": 957.04319534,
+     "Q1": 2.14199809,
+     "n1": 1.0,
+     "sigma1": 21.12191774,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 128.804,
+    "tau_sep_dec": null,
+    "max_corr": 0.9928,
+    "rel_se": {
+     "Rs": 0.0007,
+     "R1": 1.1366,
+     "Q1": 0.9969,
+     "n1": 0.1032,
+     "sigma1": 0.0055
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.00464,
+    "bic": -916.093,
+    "params": {
+     "Rs": 14.87988147,
+     "R1": 957.04319534,
+     "Q1": 2.14199809,
+     "n1": 1.0,
+     "sigma1": 21.12191774,
+     "spec": null
+    },
+    "slowest_peak_hz": 7.8e-05,
+    "extrapolation_ratio": 128.804,
+    "tau_sep_dec": null,
+    "max_corr": 0.9928,
+    "rel_se": {
+     "Rs": 0.0007,
+     "R1": 1.1366,
+     "Q1": 0.9969,
+     "n1": 0.1032,
+     "sigma1": 0.0055
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S134_pads_v3|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.00608,
+    "bic": -1291.06,
+    "params": {
+     "Rs": 3.35024133,
+     "R1": 31.12071771,
+     "Q1": 7.534e-05,
+     "n1": 1.0,
+     "R2": 67.02547669,
+     "Q2": 0.00027989,
+     "n2": 0.79303156,
+     "sigma1": 78.76911024,
+     "spec": null
+    },
+    "slowest_peak_hz": 23.946678,
+    "extrapolation_ratio": 0.042,
+    "tau_sep_dec": 0.4525,
+    "max_corr": 0.9989,
+    "rel_se": {
+     "Rs": 0.0031,
+     "R1": 0.1424,
+     "Q1": 0.0234,
+     "n1": 0.0189,
+     "R2": 0.0652,
+     "Q2": 0.1294,
+     "n2": 0.0085,
+     "sigma1": 0.1394
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.00608,
+    "bic": -1291.06,
+    "params": {
+     "Rs": 3.35024133,
+     "R1": 31.12071737,
+     "Q1": 7.534e-05,
+     "n1": 1.0,
+     "R2": 67.02547696,
+     "Q2": 0.00027989,
+     "n2": 0.79303157,
+     "sigma1": 78.76911072,
+     "spec": null
+    },
+    "slowest_peak_hz": 23.946678,
+    "extrapolation_ratio": 0.042,
+    "tau_sep_dec": 0.4525,
+    "max_corr": 0.9989,
+    "rel_se": {
+     "Rs": 0.0031,
+     "R1": 0.1424,
+     "Q1": 0.0234,
+     "n1": 0.0189,
+     "R2": 0.0652,
+     "Q2": 0.1294,
+     "n2": 0.0085,
+     "sigma1": 0.1394
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.00608,
+    "bic": -1291.06,
+    "params": {
+     "Rs": 3.35024133,
+     "R1": 31.1207173,
+     "Q1": 7.534e-05,
+     "n1": 1.0,
+     "R2": 67.02547702,
+     "Q2": 0.00027989,
+     "n2": 0.79303157,
+     "sigma1": 78.76911081,
+     "spec": null
+    },
+    "slowest_peak_hz": 23.946678,
+    "extrapolation_ratio": 0.042,
+    "tau_sep_dec": 0.4525,
+    "max_corr": 0.9989,
+    "rel_se": {
+     "Rs": 0.0031,
+     "R1": 0.1424,
+     "Q1": 0.0234,
+     "n1": 0.0189,
+     "R2": 0.0652,
+     "Q2": 0.1294,
+     "n2": 0.0085,
+     "sigma1": 0.1394
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S049_RW_v8|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.00418,
+    "bic": -919.756,
+    "params": {
+     "Rs": 14.86836222,
+     "R1": 121.43339905,
+     "Q1": 0.81574092,
+     "n1": 1.0,
+     "R2": 299.1724927,
+     "Q2": 99.99993116,
+     "n2": 1.0,
+     "sigma1": 21.34011794,
+     "spec": null
+    },
+    "slowest_peak_hz": 5e-06,
+    "extrapolation_ratio": 1879.755,
+    "tau_sep_dec": 2.48,
+    "max_corr": 0.9996,
+    "rel_se": {
+     "Rs": 0.0007,
+     "R1": 2.6737,
+     "Q1": 3.4196,
+     "n1": 0.4608,
+     "R2": 2.9886,
+     "Q2": 0.0401,
+     "n2": 30.4923,
+     "sigma1": 0.0111
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.00409,
+    "bic": -923.528,
+    "params": {
+     "Rs": 14.84849651,
+     "R1": 310.37964393,
+     "Q1": 0.24372166,
+     "n1": 0.82724927,
+     "R2": 127.45136559,
+     "Q2": 0.08974947,
+     "n2": 0.47529868,
+     "sigma1": 8.62084983,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000852,
+    "extrapolation_ratio": 11.73,
+    "tau_sep_dec": 0.0444,
+    "max_corr": 0.9999,
+    "rel_se": {
+     "Rs": 0.0012,
+     "R1": 1.7158,
+     "Q1": 2.6148,
+     "n1": 0.4992,
+     "R2": 2.0447,
+     "Q2": 19.527,
+     "n2": 0.8156,
+     "sigma1": 26.0812
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.00409,
+    "bic": -923.526,
+    "params": {
+     "Rs": 14.84875546,
+     "R1": 124.27634787,
+     "Q1": 0.050961,
+     "n1": 0.48484237,
+     "R2": 319.40734249,
+     "Q2": 0.234268,
+     "n2": 0.8204226,
+     "sigma1": 3e-08,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000827,
+    "extrapolation_ratio": 12.09,
+    "tau_sep_dec": 0.6309,
+    "max_corr": 0.9998,
+    "rel_se": {
+     "Rs": 0.0012,
+     "R1": 1.2525,
+     "Q1": 0.1875,
+     "n1": 0.0492,
+     "R2": 0.8036,
+     "Q2": 1.3452,
+     "n2": 0.2382,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.39212,
+    "bic": -224.682,
+    "params": {
+     "Rs": 0.01583288,
+     "R1": 0.04809296,
+     "Q1": 0.00421675,
+     "n1": 1.0,
+     "R2": 0.00377639,
+     "Q2": 99.99518837,
+     "n2": 1.0,
+     "sigma1": 675010.47718064,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.421467,
+    "extrapolation_ratio": 0.238,
+    "tau_sep_dec": 3.27,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.1694,
+     "R1": 0.1039,
+     "Q1": 1.122,
+     "n1": 0.1293,
+     "R2": 0.0404,
+     "Q2": 0.0,
+     "n2": 0.0,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.39212,
+    "bic": -224.682,
+    "params": {
+     "Rs": 0.01674762,
+     "R1": 0.04809296,
+     "Q1": 0.00421675,
+     "n1": 1.0,
+     "R2": 0.00286159,
+     "Q2": 0.0,
+     "n2": 0.3000224,
+     "sigma1": 999999.98484025,
+     "spec": null
+    },
+    "slowest_peak_hz": 784.80366,
+    "extrapolation_ratio": 0.0,
+    "tau_sep_dec": 44.7814,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.1645,
+     "R1": 0.1039,
+     "Q1": 1.122,
+     "n1": 0.1293,
+     "R2": 0.0281,
+     "Q2": 0.0,
+     "n2": 0.0,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.39212,
+    "bic": -224.682,
+    "params": {
+     "Rs": 0.00513412,
+     "R1": 0.04809296,
+     "Q1": 0.00421675,
+     "n1": 1.0,
+     "R2": 0.01447509,
+     "Q2": 0.0,
+     "n2": 0.35578286,
+     "sigma1": 999368.53664921,
+     "spec": null
+    },
+    "slowest_peak_hz": 784.803691,
+    "extrapolation_ratio": 0.0,
+    "tau_sep_dec": 35.1642,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0617,
+     "R1": 0.1039,
+     "Q1": 1.122,
+     "n1": 0.1293,
+     "R2": 0.174,
+     "Q2": 0.0,
+     "n2": 0.0,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S093_p03_v2|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.00444,
+    "bic": -1367.789,
+    "params": {
+     "Rs": 3.61895853,
+     "R1": 142.75165014,
+     "Q1": 0.00016743,
+     "n1": 0.80481658,
+     "R2": 41.73968153,
+     "Q2": 0.00096386,
+     "n2": 0.79316525,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 9.144175,
+    "extrapolation_ratio": 0.011,
+    "tau_sep_dec": 0.2555,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0008,
+     "R1": 1.1544,
+     "Q1": 0.8344,
+     "n1": 0.0229,
+     "R2": 3.9525,
+     "Q2": 4.8288,
+     "n2": 0.052,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.00444,
+    "bic": -1367.789,
+    "params": {
+     "Rs": 3.61895842,
+     "R1": 142.73449947,
+     "Q1": 0.00016745,
+     "n1": 0.80481846,
+     "R2": 41.75684996,
+     "Q2": 0.00096338,
+     "n2": 0.79316132,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 9.145415,
+    "extrapolation_ratio": 0.011,
+    "tau_sep_dec": 0.2555,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0008,
+     "R1": 1.1551,
+     "Q1": 0.8349,
+     "n1": 0.0229,
+     "R2": 3.9527,
+     "Q2": 4.829,
+     "n2": 0.0519,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.00444,
+    "bic": -1367.789,
+    "params": {
+     "Rs": 3.61895851,
+     "R1": 41.75240116,
+     "Q1": 0.0009635,
+     "n1": 0.79316369,
+     "R2": 142.73893206,
+     "Q2": 0.00016744,
+     "n2": 0.80481775,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 9.145085,
+    "extrapolation_ratio": 0.011,
+    "tau_sep_dec": 0.2555,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0008,
+     "R1": 3.9526,
+     "Q1": 4.8289,
+     "n1": 0.052,
+     "R2": 1.1549,
+     "Q2": 0.8348,
+     "n2": 0.0229,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "S087_nested1_v6|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.01312,
+    "bic": -1103.582,
+    "params": {
+     "Rs": 5.99983231,
+     "R1": 29.41815129,
+     "Q1": 0.00046724,
+     "n1": 1.0,
+     "R2": 454.17033524,
+     "Q2": 5.681e-05,
+     "n2": 0.85807839,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 11.295733,
+    "extrapolation_ratio": 0.009,
+    "tau_sep_dec": 0.0107,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0033,
+     "R1": 8.601,
+     "Q1": 5.4058,
+     "n1": 0.6867,
+     "R2": 0.5579,
+     "Q2": 0.697,
+     "n2": 0.0399,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.01312,
+    "bic": -1103.582,
+    "params": {
+     "Rs": 5.99983234,
+     "R1": 29.41814965,
+     "Q1": 0.00046724,
+     "n1": 1.0,
+     "R2": 454.17032916,
+     "Q2": 5.681e-05,
+     "n2": 0.85807841,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 11.295736,
+    "extrapolation_ratio": 0.009,
+    "tau_sep_dec": 0.0107,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0033,
+     "R1": 8.601,
+     "Q1": 5.4058,
+     "n1": 0.6867,
+     "R2": 0.5579,
+     "Q2": 0.697,
+     "n2": 0.0399,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.01312,
+    "bic": -1103.582,
+    "params": {
+     "Rs": 5.99983214,
+     "R1": 454.17036605,
+     "Q1": 5.681e-05,
+     "n1": 0.85807827,
+     "R2": 29.41815535,
+     "Q2": 0.00046723,
+     "n2": 1.0,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 11.295718,
+    "extrapolation_ratio": 0.009,
+    "tau_sep_dec": 0.0108,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0033,
+     "R1": 0.5579,
+     "Q1": 0.697,
+     "n1": 0.0399,
+     "R2": 8.6011,
+     "Q2": 5.4058,
+     "n2": 0.6867,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "z3633835:EIS_state_IV_35C02__first|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.02573,
+    "bic": -923.335,
+    "params": {
+     "Rs": 0.46690052,
+     "R1": 11.19470639,
+     "Q1": 10.39378843,
+     "n1": 0.66526153,
+     "R2": 0.43396437,
+     "Q2": 0.01490227,
+     "n2": 1.0,
+     "sigma1": 10.58066128,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000125,
+    "extrapolation_ratio": 160.036,
+    "tau_sep_dec": 5.2945,
+    "max_corr": 0.9683,
+    "rel_se": {
+     "Rs": 0.01,
+     "R1": 4.2979,
+     "Q1": 0.1048,
+     "n1": 0.1202,
+     "R2": 0.0286,
+     "Q2": 0.7871,
+     "n2": 0.1412,
+     "sigma1": 0.0995
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.02605,
+    "bic": -920.302,
+    "params": {
+     "Rs": 0.47544513,
+     "R1": 0.45021815,
+     "Q1": 0.05278997,
+     "n1": 0.57161869,
+     "R2": 3.4132022,
+     "Q2": 12.19686285,
+     "n2": 0.74532672,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.001069,
+    "extrapolation_ratio": 18.696,
+    "tau_sep_dec": 5.0139,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.01,
+     "R1": 0.0263,
+     "Q1": 0.1245,
+     "n1": 0.0333,
+     "R2": 1.0982,
+     "Q2": 0.0891,
+     "n2": 0.0854,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.02605,
+    "bic": -920.302,
+    "params": {
+     "Rs": 0.47544513,
+     "R1": 0.45021819,
+     "Q1": 0.05278999,
+     "n1": 0.57161863,
+     "R2": 3.41319335,
+     "Q2": 12.19686601,
+     "n2": 0.7453269,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.001069,
+    "extrapolation_ratio": 18.696,
+    "tau_sep_dec": 5.0138,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.01,
+     "R1": 0.0263,
+     "Q1": 0.1245,
+     "n1": 0.0333,
+     "R2": 1.0982,
+     "Q2": 0.0891,
+     "n2": 0.0854,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "z3633835:EIS_state_III_25C01__first|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.07816,
+    "bic": -656.633,
+    "params": {
+     "Rs": 0.38598637,
+     "R1": 0.76889193,
+     "Q1": 0.05874407,
+     "n1": 0.52747542,
+     "R2": 15.93313455,
+     "Q2": 10.79808813,
+     "n2": 1.0,
+     "sigma1": 0.00863616,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000925,
+    "extrapolation_ratio": 21.609,
+    "tau_sep_dec": 4.7859,
+    "max_corr": 0.9912,
+    "rel_se": {
+     "Rs": 0.0351,
+     "R1": 0.1087,
+     "Q1": 0.2832,
+     "n1": 0.0816,
+     "R2": 6.3202,
+     "Q2": 1.2716,
+     "n2": 0.4154,
+     "sigma1": 20.67
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.07816,
+    "bic": -656.633,
+    "params": {
+     "Rs": 0.38598636,
+     "R1": 0.76889194,
+     "Q1": 0.05874407,
+     "n1": 0.52747541,
+     "R2": 15.93313455,
+     "Q2": 10.79808798,
+     "n2": 1.0,
+     "sigma1": 0.00863615,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000925,
+    "extrapolation_ratio": 21.609,
+    "tau_sep_dec": 4.7859,
+    "max_corr": 0.9912,
+    "rel_se": {
+     "Rs": 0.0351,
+     "R1": 0.1087,
+     "Q1": 0.2832,
+     "n1": 0.0816,
+     "R2": 6.3202,
+     "Q2": 1.2716,
+     "n2": 0.4154,
+     "sigma1": 20.67
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.07816,
+    "bic": -656.633,
+    "params": {
+     "Rs": 0.38598637,
+     "R1": 0.76889194,
+     "Q1": 0.05874407,
+     "n1": 0.52747542,
+     "R2": 15.93313455,
+     "Q2": 10.79808802,
+     "n2": 1.0,
+     "sigma1": 0.00863615,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.000925,
+    "extrapolation_ratio": 21.609,
+    "tau_sep_dec": 4.7859,
+    "max_corr": 0.9912,
+    "rel_se": {
+     "Rs": 0.0351,
+     "R1": 0.1087,
+     "Q1": 0.2832,
+     "n1": 0.0816,
+     "R2": 6.3202,
+     "Q2": 1.2716,
+     "n2": 0.4154,
+     "sigma1": 20.67
+    },
+    "n_unconv": 0
+   }
+  ],
+  "z3633835:EIS_state_VII_25C07__first|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.09717,
+    "bic": -604.378,
+    "params": {
+     "Rs": 0.27456037,
+     "R1": 11.99849728,
+     "Q1": 3.42341299,
+     "n1": 1.0,
+     "R2": 2.21217063,
+     "Q2": 0.50363564,
+     "n2": 0.30496217,
+     "sigma1": 9.49821452,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.003875,
+    "extrapolation_ratio": 5.159,
+    "tau_sep_dec": 1.4597,
+    "max_corr": 0.9957,
+    "rel_se": {
+     "Rs": 0.2045,
+     "R1": 1.0924,
+     "Q1": 0.288,
+     "n1": 0.1403,
+     "R2": 0.0931,
+     "Q2": 2.8074,
+     "n2": 0.9106,
+     "sigma1": 1.0058
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.09717,
+    "bic": -604.378,
+    "params": {
+     "Rs": 0.27455912,
+     "R1": 11.99858165,
+     "Q1": 3.42341367,
+     "n1": 1.0,
+     "R2": 2.21217152,
+     "Q2": 0.50365621,
+     "n2": 0.30495738,
+     "sigma1": 9.49833144,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.003875,
+    "extrapolation_ratio": 5.159,
+    "tau_sep_dec": 1.4596,
+    "max_corr": 0.9957,
+    "rel_se": {
+     "Rs": 0.2045,
+     "R1": 1.0924,
+     "Q1": 0.288,
+     "n1": 0.1403,
+     "R2": 0.0931,
+     "Q2": 2.8074,
+     "n2": 0.9106,
+     "sigma1": 1.0057
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.09748,
+    "bic": -603.619,
+    "params": {
+     "Rs": 0.29252866,
+     "R1": 2.26946888,
+     "Q1": 0.10210868,
+     "n1": 0.42683447,
+     "R2": 12.58353631,
+     "Q2": 3.48865518,
+     "n2": 1.0,
+     "sigma1": 0.0,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.003625,
+    "extrapolation_ratio": 5.514,
+    "tau_sep_dec": 3.1302,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0538,
+     "R1": 0.0832,
+     "Q1": 0.1478,
+     "n1": 0.0573,
+     "R2": 1.1106,
+     "Q2": 0.2409,
+     "n2": 0.1232,
+     "sigma1": 0.0
+    },
+    "n_unconv": 0
+   }
+  ],
+  "z3633835:EIS_state_III_45C02__first|X-QSER-K2-ZARC-W": [
+   {
+    "seed": 0,
+    "rwp_w": 0.20707,
+    "bic": -422.802,
+    "params": {
+     "Rs": 0.55091533,
+     "R1": 0.13059373,
+     "Q1": 0.02565995,
+     "n1": 0.8945759,
+     "R2": 0.16294479,
+     "Q2": 99.87621537,
+     "n2": 1.0,
+     "sigma1": 10.97974501,
+     "spec": null
+    },
+    "slowest_peak_hz": 0.00978,
+    "extrapolation_ratio": 2.044,
+    "tau_sep_dec": 3.978,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.1447,
+     "R1": 7.0544,
+     "Q1": 4.245,
+     "n1": 2.0338,
+     "R2": 5.5103,
+     "Q2": 5.7698,
+     "n2": 7195.1771,
+     "sigma1": 2.8529
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 11,
+    "rwp_w": 0.20695,
+    "bic": -422.943,
+    "params": {
+     "Rs": 0.4000112,
+     "R1": 0.16065074,
+     "Q1": 6e-08,
+     "n1": 0.30000736,
+     "R2": 0.27974266,
+     "Q2": 0.00948751,
+     "n2": 1.0,
+     "sigma1": 7.34565321,
+     "spec": null
+    },
+    "slowest_peak_hz": 59.966583,
+    "extrapolation_ratio": 0.0,
+    "tau_sep_dec": 24.0324,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0994,
+     "R1": 0.0399,
+     "Q1": 0.0,
+     "n1": 0.0,
+     "R2": 0.1771,
+     "Q2": 5.2359,
+     "n2": 1.0014,
+     "sigma1": 1.5102
+    },
+    "n_unconv": 0
+   },
+   {
+    "seed": 29,
+    "rwp_w": 0.20695,
+    "bic": -422.943,
+    "params": {
+     "Rs": 0.44490253,
+     "R1": 0.11575606,
+     "Q1": 6e-08,
+     "n1": 0.3,
+     "R2": 0.2797446,
+     "Q2": 0.0094883,
+     "n2": 1.0,
+     "sigma1": 7.34593987,
+     "spec": null
+    },
+    "slowest_peak_hz": 59.961164,
+    "extrapolation_ratio": 0.0,
+    "tau_sep_dec": 24.508,
+    "max_corr": 1.0,
+    "rel_se": {
+     "Rs": 0.0973,
+     "R1": 0.0253,
+     "Q1": 0.0,
+     "n1": 0.0,
+     "R2": 0.1771,
+     "Q2": 5.236,
+     "n2": 1.0014,
+     "sigma1": 1.5102
+    },
+    "n_unconv": 0
+   }
+  ]
+ }
+}

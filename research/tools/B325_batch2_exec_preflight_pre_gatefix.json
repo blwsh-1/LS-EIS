@@ -1,0 +1,124 @@
+{
+  "stage": "B-3.2.5",
+  "batch": 2,
+  "mode": "PREFLIGHT_ONLY_NO_FIT_CALLED",
+  "fit_calls": 0,
+  "n_cases": 13,
+  "cases": [
+    {
+      "case_id": "T6-a",
+      "obs_sha1": "78f9fbe9059d981b36c75b2b4f0780deb3ee1a40",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_hard_gate_or_simplification"
+    },
+    {
+      "case_id": "T6-b",
+      "obs_sha1": "bacb51b9b780c6ab637dc1da438dba85588588fc",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_gate_pass"
+    },
+    {
+      "case_id": "T6-c",
+      "obs_sha1": "f22a90f07802ee2325838304e2bae6eb84b8d6e9",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "identifiability_hard_gate_challenge"
+    },
+    {
+      "case_id": "T7-a",
+      "obs_sha1": "f7206f4fe448dd43739c7f7afbd2ea08d0c70320",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery"
+    },
+    {
+      "case_id": "T7-b",
+      "obs_sha1": "2426b2baa32f7d5183740ce99d08de9703ad7b14",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery"
+    },
+    {
+      "case_id": "T7-c",
+      "obs_sha1": "7fa2013df5360f535e3ccb935979ff54e0d7aace",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "weak_arc_omission_or_recovery"
+    },
+    {
+      "case_id": "T8-a",
+      "obs_sha1": "876f169bb1667f0bc0549b55dd80f6945e3bd52d",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "inline_bic_reduction"
+    },
+    {
+      "case_id": "T8-b",
+      "obs_sha1": "cc3cc87fa37e4886da87d98548c61248b9891e63",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "hard_gate_no_reduction"
+    },
+    {
+      "case_id": "T8-c",
+      "obs_sha1": "6bfe8679a231a62e415d2779e50f6ccee35ace4a",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "hook_unreachable_via_decide"
+    },
+    {
+      "case_id": "T8-d",
+      "obs_sha1": "6bfe8679a231a62e415d2779e50f6ccee35ace4a",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "hook_direct",
+      "path_expectation": "hook_direct_probe"
+    },
+    {
+      "case_id": "T9-a",
+      "obs_sha1": "fe9aa7320a8f3cb0d32967c4e381293eaa0f92c4",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_below_inline_window"
+    },
+    {
+      "case_id": "T9-b",
+      "obs_sha1": "ab865baaac2eae6f803a8e4cc91a53998bca1a82",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_below_inline_window"
+    },
+    {
+      "case_id": "T9-c",
+      "obs_sha1": "9cfb5d463c709ef9923e3ec26d23a43380a4babe",
+      "sha_match": true,
+      "draw_match": true,
+      "entry": "fit_spectrum",
+      "path_expectation": "no_reduction_not_all_arcs"
+    }
+  ],
+  "problems": [],
+  "matrix_sha1": "5c0c4a49507035a4163747d1ee8e5c2b27e2195d",
+  "source_audit": {
+    "fe_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+    "fe_sha256": "c9d0a5855de56c4c9ae2a28ab1add0d15176943bf797e935289d115ba80edcc6",
+    "git_head": "ae300e4ccb4d73c874e88912152795cf22d2374c",
+    "git_status_porcelain": "",
+    "captured_at": "2026-12-14T00:52:16",
+    "note": "第二批执行器预检时记录。"
+  },
+  "passed": true
+}

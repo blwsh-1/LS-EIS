@@ -1,0 +1,164 @@
+{
+  "kind": "REPEAT_SCAN_SELFTEST",
+  "stage": "B-3.2.6",
+  "mode": "READ_ONLY",
+  "shape_source": "builtin synthetic",
+  "known_noise": {
+    "rows": [
+      {
+        "rel_noise": 0.002,
+        "true_sigma_per_component": 0.03817777641000573,
+        "est_z_rms": 0.05316666142407646,
+        "true_sigma_z": 0.05399152918027771,
+        "err_vs_sigma_z_pct": -1.5277725389977768
+      },
+      {
+        "rel_noise": 0.01,
+        "true_sigma_per_component": 0.19088888205002863,
+        "est_z_rms": 0.24856404487303804,
+        "true_sigma_z": 0.26995764590138854,
+        "err_vs_sigma_z_pct": -7.924799076135543
+      },
+      {
+        "rel_noise": 0.05,
+        "true_sigma_per_component": 0.9544444102501433,
+        "est_z_rms": 1.2929890426081574,
+        "true_sigma_z": 1.349788229506943,
+        "err_vs_sigma_z_pct": -4.208007275299288
+      }
+    ],
+    "pass_": true
+  },
+  "false_positive": {
+    "trials": 2000,
+    "threshold": 1.0,
+    "rate": 0.9945,
+    "interpretation": "无真实漂移时 normalized>1 概率很高；drift 段仅描述，decision=None、calibrated=False。"
+  },
+  "unit_check": {
+    "construction": "zre 三次为 [9.5,10,10.5]（zim=0）→ |Z̄|=10 Ω，端点变化 1 Ω",
+    "re_endpoint_change_ohm": 1.0,
+    "expected_ohm": 1.0,
+    "re_endpoint_change_pct_rms": 10.000000000000002,
+    "expected_pct": 10.0,
+    "noise_rwp_pct": 5.0,
+    "pass_": true
+  },
+  "drift_injection": {
+    "injected": 1.770462944112565,
+    "baseline": 1.4313659032118997,
+    "note": "仅说明对明显斜坡有响应，不能证明正常测量不误报。"
+  },
+  "negative_controls": {
+    "cases": [
+      {
+        "case": "长度不一致",
+        "rejected": true,
+        "error": "ValueError: len-mismatch: 数组长度不一致 f=61 zre=60 zim=61"
+      },
+      {
+        "case": "实部含 NaN",
+        "rejected": true,
+        "error": "ValueError: nan-zre: 阻抗含非有限值（NaN/Inf）"
+      },
+      {
+        "case": "虚部含 Inf",
+        "rejected": true,
+        "error": "ValueError: inf-zim: 阻抗含非有限值（NaN/Inf）"
+      },
+      {
+        "case": "负频率",
+        "rejected": true,
+        "error": "ValueError: neg-f: 频率必须为正（最小值 -1）"
+      },
+      {
+        "case": "重复频率",
+        "rejected": true,
+        "error": "ValueError: dup-f: 频率点存在重复"
+      },
+      {
+        "case": "点数不同",
+        "rejected": true,
+        "error": "ValueError: b: 点数 60 != 参考 61（a）"
+      },
+      {
+        "case": "频率点错位",
+        "rejected": true,
+        "error": "ValueError: b: 频率点与 a 不一致（1 处偏差 > 1e-12），最大偏差 1.000e-04 Hz （f=1.0001 vs 1）。重复测量要求同一频率序列，请勿重采样/插值。"
+      },
+      {
+        "case": "零阻抗均值",
+        "rejected": true,
+        "error": "ValueError: 频率点 |mean Z| = 0，相对量（noise_rwp / 相对端点变化）无定义；拒绝计算，不静默排除。共 20 点，前 10 点 (index, f/Hz)=[(0, 0.1), (1, 0.16237767391887217), (2, 0.26366508987303583), (3, 0.42813323987193935), (4, 0.6951927961775606), (5, 1.1288378916846888), (6, 1.8329807108324356), (7, 2.9763514416313175), (8, 4.832930238571752), (9, 7.847599703514611)] …"
+      },
+      {
+        "case": "单点零阻抗",
+        "rejected": true,
+        "error": "ValueError: 频率点 |mean Z| = 0，相对量（noise_rwp / 相对端点变化）无定义；拒绝计算，不静默排除。共 1 点，前 1 点 (index, f/Hz)=[(7, 0.5011872336272724)]"
+      }
+    ],
+    "shuffled_accepted": true,
+    "pass_": true
+  },
+  "sample_output": {
+    "source": "sample(1% synthetic)",
+    "n_meas": 3,
+    "n_points": 61,
+    "names": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "freq": {
+      "min": 0.1,
+      "max": 100000.0,
+      "span_dec": 6.0
+    },
+    "definitions": {
+      "sigma_repeat": "sqrt(1/(m-1) * sum_j (Z_j(f)-mean Z(f))^2)，实虚部分列",
+      "sigma_Z": "sqrt(sigma_re^2 + sigma_im^2)，逐频点复阻抗合成尺度",
+      "noise_rwp": "100*sqrt(mean_f[sigma_Z^2/|mean Z|^2])，与 rwp_w 同分母口径",
+      "note": "本量是重复性估计，不证明测量噪声服从高斯分布。"
+    },
+    "sigma_repeat": {
+      "re_rms": 0.20055189943246596,
+      "im_rms": 0.1905353308339781,
+      "z_rms": 0.2766311201979694,
+      "re_median": 0.15295435669943372,
+      "im_median": 0.13982136171804546,
+      "z_median": 0.23445745278234995,
+      "im_over_re": 0.9141378168966083,
+      "re_p10": 0.08002955817011127,
+      "re_p90": 0.2978384270225318,
+      "note": "re_rms/im_rms/z_rms = 逐频点样本标准差的 RMS 汇总（均方意义）；建议引用这一组。median 仅作稳健参考（m=3 时系统性偏低）。"
+    },
+    "relative": {
+      "re_rms_pct": 2.470603849254745,
+      "im_rms_pct": 2.1299081961955,
+      "noise_rwp_pct": 3.2619614197861275,
+      "note": "noise_rwp_pct 用 sigma_Z 逐点合成，不再用 std(|Z|)*sqrt(2)。"
+    },
+    "drift": {
+      "re_slope_median": 0.01978835778838306,
+      "im_slope_median": 0.00035732980012070925,
+      "re_endpoint_change_median": 0.2259511478360947,
+      "im_endpoint_change_median": 0.14960140243916342,
+      "re_endpoint_change_pct_rms": 4.02705751682078,
+      "im_endpoint_change_pct_rms": 2.5083583141738575,
+      "re_normalized_median": 1.5398680211805384,
+      "im_normalized_median": 1.2959151225944028,
+      "re_normalized_p90": 1.998657928044996,
+      "im_normalized_p90": 1.9247000147986646,
+      "calibrated": false,
+      "decision": null,
+      "note": "纯描述性，不输出漂移判决。endpoint_change_* 为 Ω（物理量级），*_pct_rms 为 %（逐频点除以 |Z̄| 后 RMS），后者才可与 rwp_w 比较；normalized=|斜率|*(m-1)/逐点离散，实测三点独立高斯无漂移时 median(normalized)>1 比例 0.995，不得当门用。"
+    },
+    "stationarity": {
+      "sigma_re_cv": 0.5596568154143572,
+      "sigma_im_cv": 0.5597554282698389,
+      "sigma_re_vs_absz_corr": -0.05009201301128928,
+      "note": "CV 小且 corr≈0 → 噪声近似与频率/阻抗无关；corr 显著为正 → 比例噪声；noise_rwp 已按逐点分母计算，比例噪声下仍有效。"
+    }
+  },
+  "all_pass": true
+}

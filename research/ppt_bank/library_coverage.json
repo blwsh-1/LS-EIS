@@ -1,0 +1,383 @@
+{
+ "n_rows": 47,
+ "compile_ok": 47,
+ "in_library": 31,
+ "rows": [
+  {
+   "id": "P02-single-arc",
+   "circuit": "R+(Q|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T17_bmdrt_nested1|V-K1-ZARC",
+   "error": ""
+  },
+  {
+   "id": "P03-ni-co-alloy",
+   "circuit": "R+(Q|(R+(R|Q)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T16_bmdrt_nested2|N-nested2-R",
+   "error": ""
+  },
+  {
+   "id": "P04-nested3",
+   "circuit": "R+(Q|(R+(Q|(R+(Q|R)))))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T18_bmdrt_nested3",
+   "error": ""
+  },
+  {
+   "id": "P05-arc-RL",
+   "circuit": "R+(Q|R)+(Q|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcRL",
+   "error": ""
+  },
+  {
+   "id": "P08-ads-nested",
+   "circuit": "R+(Q|(R+(Q|R|(R+L))))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-ads",
+   "error": ""
+  },
+  {
+   "id": "P09-3branch",
+   "circuit": "R+(Q|(R+(Q|R))|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-3branch",
+   "error": ""
+  },
+  {
+   "id": "P10-3arc-RL",
+   "circuit": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-3arcRL",
+   "error": ""
+  },
+  {
+   "id": "P10-4branch",
+   "circuit": "R+(C|((C|R)+R)|(R+L)|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-4branch",
+   "error": ""
+  },
+  {
+   "id": "P14-arc-RL-case",
+   "circuit": "R+(Q|R)+(Q|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcRL",
+   "error": ""
+  },
+  {
+   "id": "P20-RW",
+   "circuit": "R+W",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-RW",
+   "error": ""
+  },
+  {
+   "id": "P24-nested2",
+   "circuit": "R+(Q|R)+(Q|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "V-K2-ZARC",
+   "error": ""
+  },
+  {
+   "id": "P27-nested1",
+   "circuit": "R+(Q|(R+(Q|R)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T16_bmdrt_nested2|N-nested2-R",
+   "error": ""
+  },
+  {
+   "id": "P35-series-L",
+   "circuit": "R+L+(Q|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "V-K1-ZARC-L",
+   "error": ""
+  },
+  {
+   "id": "P36-arcRL-loop",
+   "circuit": "R+(Q|R)+(Q|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcRL",
+   "error": ""
+  },
+  {
+   "id": "P39-parallel-L",
+   "circuit": "R+(Q|(R+(L|R)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcLpar",
+   "error": ""
+  },
+  {
+   "id": "P40-parallel-LR-C",
+   "circuit": "R+(Q|(R+(R|L)+(C|R)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P43-spiral",
+   "circuit": "R+(Q|R)+(Q|R)+(Q|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "V-K3-ZARC",
+   "error": ""
+  },
+  {
+   "id": "P47-low-slope",
+   "circuit": "R+(Q|R)+W",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "V-K1-ZARC-W",
+   "error": ""
+  },
+  {
+   "id": "P08B-ads-dupe",
+   "circuit": "R+(Q|(R+(Q|R|(R+L))))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-ads",
+   "error": ""
+  },
+  {
+   "id": "P17-par-demo",
+   "circuit": "R+C|R|C",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P18a-film-QQR",
+   "circuit": "R+(Q|(R+(Q|R)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T16_bmdrt_nested2|N-nested2-R",
+   "error": ""
+  },
+  {
+   "id": "P18b-film-W-inner",
+   "circuit": "R+(Q|(R+W+(Q|R)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P18c-film-QRW",
+   "circuit": "R+(Q|(R+W))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "N-nested1-W|X-RSER-K1-ZARC-W",
+   "error": ""
+  },
+  {
+   "id": "P32-pit",
+   "circuit": "R|(R+(C|R))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P33-valued",
+   "circuit": "R+(C|R)+(R|W)",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P44a-parallel-arcs",
+   "circuit": "R+((C|R)|(C|R))+(C|R)+W",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-par2-W",
+   "error": ""
+  },
+  {
+   "id": "P44b-L-branch",
+   "circuit": "R+(((C|R)|(C|R))+(C|R))|(L|R)",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P22-nested1-W",
+   "circuit": "R+(Q|(R+W))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "N-nested1-W|X-RSER-K1-ZARC-W",
+   "error": ""
+  },
+  {
+   "id": "P23-X-QSER",
+   "circuit": "R+(R|(Q+W))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "X-QSER-K1-ZARC-W",
+   "error": ""
+  },
+  {
+   "id": "P25-arcRL-single",
+   "circuit": "R+(Q|(R+L))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcRL1",
+   "error": ""
+  },
+  {
+   "id": "P28-1-nested2-LR",
+   "circuit": "R+(Q|(R+(Q|(R+(L|R)))))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P28-2-nested3-LR",
+   "circuit": "R+(Q|(R+(Q|(R+(Q|(R+(L|R)))))))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P28-3-mixed",
+   "circuit": "R+(Q|R)+(Q|(R+(Q|(R+(L|R)))))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P28-4-nested2b",
+   "circuit": "R+(Q|(R+(Q|(R+(L|R)))))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P41-2arc-LR",
+   "circuit": "R+(Q|R)+(Q|R)+(L|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-2arc-LR",
+   "error": ""
+  },
+  {
+   "id": "P45-100a",
+   "circuit": "R+(Q|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T17_bmdrt_nested1|V-K1-ZARC",
+   "error": ""
+  },
+  {
+   "id": "P45-100c",
+   "circuit": "R+(Q|R)+(Q|(R+W))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "X-RSER-K2-ZARC-W",
+   "error": ""
+  },
+  {
+   "id": "P45-102a",
+   "circuit": "R+(Q|((R|(R+L))+(Q|R)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-arcRL-mix",
+   "error": ""
+  },
+  {
+   "id": "P45-102b",
+   "circuit": "R+(Q|(R+(Q|R)))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T16_bmdrt_nested2|N-nested2-R",
+   "error": ""
+  },
+  {
+   "id": "P45-102d",
+   "circuit": "R+(Q|(R+W))+(Q|(R+W))",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "P-2arc-Win",
+   "error": ""
+  },
+  {
+   "id": "P06-RL-RC-nested",
+   "circuit": "R+(Q|((R|(R+L))+(C|R)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P19-multi-branch",
+   "circuit": "R+R+(Q|C|(R+(R|C)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P48C-2arc-RL",
+   "circuit": "R+(Q|R)+(Q|(R|(R+L)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P48D-1arc-RL",
+   "circuit": "R+(Q|(R|(R+L)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P50a-single-C-RC",
+   "circuit": "R+(C|R)",
+   "compile_ok": "yes",
+   "in_library": "yes",
+   "library_match": "T02_RC|V-K1-RC",
+   "error": ""
+  },
+  {
+   "id": "P50e-nested2-C",
+   "circuit": "R+(C|(R+(C|R)))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  },
+  {
+   "id": "P51g-nested-C-L",
+   "circuit": "R+(C|(R+(C|(R+(C|R))|(R+L))))",
+   "compile_ok": "yes",
+   "in_library": "no",
+   "library_match": "",
+   "error": ""
+  }
+ ]
+}

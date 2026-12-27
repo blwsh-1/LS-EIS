@@ -1,0 +1,19 @@
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+secs 32.4
+err None
+  k_joint 71
+  rwp_total 1.3551
+  n_starts 8
+  n_conv 8
+  frac_best 0.75
+  shared_params {'Rs': 7.957054794065095}
+  shared_rel_se {'Rs': 0.0214}
+  max_corr 0.9956136745804394
+   MoO3-OER-0.7V rwp 1.2637 Rs 7.957 relRs 0.0214 hard ['CPE 指数贴界', 'R3 标准误 ±62%（该电阻不可辨识）']
+   MoO3-OER-0.8V rwp 0.7932 Rs 7.957 relRs 0.0214 hard ['R1 标准误 ±69%（该电阻不可辨识）']
+   MoO3-OER-0.9V rwp 0.4734 Rs 7.957 relRs 0.0214 hard []
+   MoO3-OER-1.0V rwp 2.2432 Rs 7.957 relRs 0.0214 hard ['CPE 指数贴界', 'R1 标准误 ±77%（该电阻不可辨识）']
+   MoO3-OER-1.1V rwp 0.3585 Rs 7.957 relRs 0.0214 hard ['R2 标准误 ±79%（该电阻不可辨识）']
+   MoO3-OER-1.2V rwp 0.8433 Rs 7.957 relRs 0.0214 hard ['R3 标准误 ±134%（该电阻不可辨识）']
+   MoO3-OER-1.3V rwp 2.1289 Rs 7.957 relRs 0.0214 hard ['CPE 指数贴界']

@@ -180,12 +180,35 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
         # 「整池一次跑」逐位一致（否则 P/NA 模型的随机起点会随池大小变，
         # 早停结果就不是同一个模型了）。整池 seq = sorted(seed_basis, _order)，
         # V 模型按 V 子序列编号（与旧口径一致），其余按整池下标。
-        _bseq = sorted([m for m in seed_basis if m in MODELS], key=_order)
+        # 2026-12-27（X 接入）：X_* 不占既有模型 seed 编号——先按不含 X 的
+        # 池给 V/P/N/T 编号（与 X 接入前逐位相同），X 再按含 X 的完整池位置
+        # 取 seed（与 P0 shadow 的 seed_basis=池∪X 口径一致）。
+        _bseq_all = sorted([m for m in seed_basis if m in MODELS], key=_order)
+        # Stage A shadow（候选池对等，2026-12-27）：V_K2_ZARC_W 作为 X-K2 的
+        # V 同构对照加入池时不占既有模型 seed 编号——既有 V/P/N/T 与 X 的
+        # seed 一律按「去掉 parity 新增模型」的基池编号（与接入前逐位相同），
+        # parity 新增模型单独给 900+ 槽位。默认关闭（BMDRT_POOL_PARITY=0）。
+        _parity_new = ()
+        try:
+            from fit_route import pool_parity_enabled, V_PARITY_POOL
+            if pool_parity_enabled():
+                _parity_new = tuple(m for m in V_PARITY_POOL
+                                    if m in _bseq_all)
+        except Exception:
+            _parity_new = ()
+        _bseq_base = [m for m in _bseq_all if m not in _parity_new]
+        _bseq = [m for m in _bseq_base if not str(m).startswith('X-')]
         _bv = [m for m in _bseq if m in VK_SCAN]
         _seed_of = {m: 100 + i for i, m in enumerate(_bv)}
         for _i, _m in enumerate(_bseq):
             if _m not in _seed_of:
                 _seed_of[_m] = 100 + _i
+        for _i, _m in enumerate(_bseq_base):
+            if str(_m).startswith('X-') and _m not in _seed_of:
+                _seed_of[_m] = 100 + _i
+        for _m in _parity_new:
+            if _m not in _seed_of:
+                _seed_of[_m] = 900 + _bseq_all.index(_m)
     _nseq = max(len(seq), 1)       # 谱内进度的分母（候选总数，剪枝前）
     _nskip = 0                     # 已被剪枝跳过、不会真跑的候选数
     fits = {}

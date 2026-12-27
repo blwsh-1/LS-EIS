@@ -1,0 +1,317 @@
+{
+  "stage": "B-3.2.6-pre",
+  "kind": "N_BOUNDARY_PROBE",
+  "mode": "EXECUTED_NO_PRODUCTION_CHANGE",
+  "note": "只读生产代码；仅调用 fit_spectrum 探针，不改判据。",
+  "source_audit": {
+    "fe_file": "D:\\bmdrt_fit\\panel\\fit_engine.py",
+    "fe_sha256": "c9d0a5855de56c4c9ae2a28ab1add0d15176943bf797e935289d115ba80edcc6",
+    "git_head": "ae300e4ccb4d73c874e88912152795cf22d2374c",
+    "git_status_porcelain": "M tools/B325_batch2_exec_preflight.json\n?? tools/B325_batch2_results.json\n?? tools/B325_batch2_verdict_recompute.json\n?? tools/B325_batch2_verdict_recompute.py\n?? tools/B325_n_boundary_probe.json\n?? tools/B325_n_boundary_probe.py\n?? tools/STAGE_B325_REPORT_BATCH2.md",
+    "captured_at": "2026-12-14T01:17:31",
+    "note": "n 边界探针执行时记录。"
+  },
+  "fixed": {
+    "grid": "mid",
+    "f_min": 0.1,
+    "f_max": 100000.0,
+    "n_points": 80,
+    "Rs": 10.0,
+    "R": 200.0,
+    "tau": 0.02,
+    "seed": 3301,
+    "snr_db": 40.0,
+    "pool": [
+      "V-K1-RC",
+      "V-K1-ZARC",
+      "V-K2-RC",
+      "V-K2-ZARC"
+    ],
+    "n_starts": 10,
+    "n_fit_bounds": [
+      0.3,
+      1.0
+    ]
+  },
+  "n_list": [
+    0.98,
+    0.985,
+    0.99,
+    0.995,
+    0.998,
+    1.0
+  ],
+  "n_fit_calls": 6,
+  "rows": [
+    {
+      "n_truth": 0.98,
+      "Q1": 0.00010813826568002933,
+      "obs_sha1": "35a3ff9571495f1810ec735e2d3a84d7a7450a42",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "ZARC→RC 降维（n=0.9754>0.97，ΔBIC=3.7<6）；BIC 最优且通过可用门",
+      "zarc": {
+        "n_fit": 0.9754016364051049,
+        "rel_se_n1": 0.008404661736488305,
+        "bic": -884.9059123421466,
+        "rss_w": 0.5585743849708068,
+        "rwp_w": 8.355943879739192,
+        "rwp_vs_truth": 1.0058803713675464,
+        "rel_se_R1": 0.01333975909634254,
+        "hard": [],
+        "warn": [],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -881.1984220788178,
+        "rss_w": 0.5900925843334198,
+        "rwp_w": 8.588455800764038,
+        "rwp_vs_truth": 1.8574170285120344,
+        "params": {
+          "Rs": 9.937434283620515,
+          "R1": 197.7826735428484,
+          "C1": 9.712810637680134e-05
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": 3.7074902633288502,
+      "budget": {
+        "noise_floor": 7.998193148945113,
+        "expected_fit": 1.7884503578214372,
+        "rwp_max": 5.3653510734643115,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-ZARC",
+      "elapsed_s": 6.60082483291626
+    },
+    {
+      "n_truth": 0.985,
+      "Q1": 0.0001060436212905795,
+      "obs_sha1": "7d12302b3881d0e5086c3974f666513b8a72d798",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "BIC 最优且通过可用门；BIC 最优的 V-K1-ZARC 被剔除：CPE 指数贴界；争议谱已做 DE 全局复核",
+      "zarc": {
+        "n_fit": 0.9804644648154339,
+        "rel_se_n1": 0.00838897658161708,
+        "bic": -883.7780835613601,
+        "rss_w": 0.5625256463647853,
+        "rwp_w": 8.38544607016217,
+        "rwp_vs_truth": 1.0010453326527484,
+        "rel_se_R1": 0.013352912242519223,
+        "hard": [
+          "CPE 指数贴界"
+        ],
+        "warn": [],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -883.2857234709595,
+        "rss_w": 0.5824444484864346,
+        "rwp_w": 8.532617187053708,
+        "rwp_vs_truth": 1.5094218097689411,
+        "params": {
+          "Rs": 9.921151263679997,
+          "R1": 198.34725589512345,
+          "C1": 9.784557224385371e-05
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": 0.4923600904005525,
+      "budget": {
+        "noise_floor": 8.024912166218153,
+        "expected_fit": 1.794424911712888,
+        "rwp_max": 5.383274735138665,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-ZARC",
+      "elapsed_s": 1.637373685836792
+    },
+    {
+      "n_truth": 0.99,
+      "Q1": 0.0001039895502827228,
+      "obs_sha1": "5178cfb6eec31f750ecaeeedca3f43570523c0e3",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "BIC 最优且通过可用门",
+      "zarc": {
+        "n_fit": 0.9855256446379237,
+        "rel_se_n1": 0.00837305293931798,
+        "bic": -882.6583541203058,
+        "rss_w": 0.5664761820734445,
+        "rwp_w": 8.414839437516356,
+        "rwp_vs_truth": 0.9963872561766007,
+        "rel_se_R1": 0.013366142777091156,
+        "hard": [
+          "CPE 指数贴界"
+        ],
+        "warn": [
+          "95% CI 越界：n1（区间不可靠）"
+        ],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -884.6685686361992,
+        "rss_w": 0.5774321990170734,
+        "rwp_w": 8.495823966934237,
+        "rwp_vs_truth": 1.1983688081041028,
+        "params": {
+          "Rs": 9.905020258039839,
+          "R1": 198.90121806534424,
+          "C1": 9.856833783192907e-05
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": -2.010214515893381,
+      "budget": {
+        "noise_floor": 8.051531248183707,
+        "expected_fit": 1.8003771193902498,
+        "rwp_max": 5.401131358170749,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-RC",
+      "elapsed_s": 1.6533324718475342
+    },
+    {
+      "n_truth": 0.995,
+      "Q1": 0.0001019752667477378,
+      "obs_sha1": "34f7181515dd5277a59bf04f8844854168434005",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "BIC 最优且通过可用门",
+      "zarc": {
+        "n_fit": 0.9905851490696747,
+        "rel_se_n1": 0.008356893917038978,
+        "bic": -881.5464890728233,
+        "rss_w": 0.5704264232682453,
+        "rwp_w": 8.44412830957291,
+        "rwp_vs_truth": 0.9919028123266308,
+        "rel_se_R1": 0.013379453087264242,
+        "hard": [
+          "CPE 指数贴界"
+        ],
+        "warn": [
+          "95% CI 越界：n1（区间不可靠）"
+        ],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -885.3243065404498,
+        "rss_w": 0.5750705157140016,
+        "rwp_w": 8.47843231171012,
+        "rwp_vs_truth": 0.9620291753811528,
+        "params": {
+          "Rs": 9.889036648969991,
+          "R1": 199.44448764104393,
+          "C1": 9.929661539173443e-05
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": -3.7778174676265053,
+      "budget": {
+        "noise_floor": 8.078053798149984,
+        "expected_fit": 1.8063077418563729,
+        "rwp_max": 5.418923225569118,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-RC",
+      "elapsed_s": 3.104128122329712
+    },
+    {
+      "n_truth": 0.998,
+      "Q1": 0.0001007854733840968,
+      "obs_sha1": "d77cfb1202b5454576da8bd3040355b18ea2b37d",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "BIC 最优且通过可用门",
+      "zarc": {
+        "n_fit": 0.9936200373888331,
+        "rel_se_n1": 0.008347086803961326,
+        "bic": -880.8830491130069,
+        "rss_w": 0.5727966068759625,
+        "rwp_w": 8.461653258051603,
+        "rwp_vs_truth": 0.989294038852274,
+        "rel_se_R1": 0.013387478539552591,
+        "hard": [
+          "CPE 指数贴界"
+        ],
+        "warn": [
+          "95% CI 越界：n1（区间不可靠）"
+        ],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -885.3629683364297,
+        "rss_w": 0.5749315746328232,
+        "rwp_w": 8.477408025399209,
+        "rwp_vs_truth": 0.8827652985330954,
+        "params": {
+          "Rs": 9.879515354666824,
+          "R1": 199.76528687367517,
+          "C1": 9.97363163913838e-05
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": -4.479919223422826,
+      "budget": {
+        "noise_floor": 8.093922400418244,
+        "expected_fit": 1.8098560691943464,
+        "rwp_max": 5.429568207583039,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-RC",
+      "elapsed_s": 3.8113884925842285
+    },
+    {
+      "n_truth": 1.0,
+      "Q1": 0.0001,
+      "obs_sha1": "bfc6059d0cae1e31b0109e4da204baaf887f6d68",
+      "noise_draw_sha1": "73baaa99a49539d85d2147b7336152faa183eb9f",
+      "chosen": "V-K1-RC",
+      "reason": "BIC 最优且通过可用门",
+      "zarc": {
+        "n_fit": 0.9956429577840238,
+        "rel_se_n1": 0.00834050257301697,
+        "bic": -880.4422585290101,
+        "rss_w": 0.5743768034937229,
+        "rwp_w": 8.47331696779457,
+        "rwp_vs_truth": 0.9875882814948574,
+        "rel_se_R1": 0.01339284547615266,
+        "hard": [
+          "CPE 指数贴界"
+        ],
+        "warn": [
+          "95% CI 越界：n1（区间不可靠）"
+        ],
+        "n_at_upper": false
+      },
+      "rc": {
+        "bic": -885.2400991863552,
+        "rss_w": 0.5753732526625438,
+        "rwp_w": 8.480663687637778,
+        "rwp_vs_truth": 0.8653300117544253,
+        "params": {
+          "Rs": 9.87319593022082,
+          "R1": 199.97699271870334,
+          "C1": 0.00010003061846889731
+        },
+        "hard": []
+      },
+      "delta_bic_rc_minus_zarc": -4.797840657345091,
+      "budget": {
+        "noise_floor": 8.104483197816837,
+        "expected_fit": 1.8122175352823322,
+        "rwp_max": 5.436652605846996,
+        "nparam": 4,
+        "n_points": 80
+      },
+      "bic_best": "V-K1-RC",
+      "elapsed_s": 3.867462396621704
+    }
+  ]
+}

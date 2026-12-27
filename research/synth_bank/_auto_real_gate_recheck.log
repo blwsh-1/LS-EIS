@@ -1,0 +1,43 @@
+specs 45 done 0 todo 45 workers 3
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+D:\bmdrt_fit\LS拟合绿色版\app\panel\fit_core.py:162: SyntaxWarning: invalid escape sequence '\d'
+  2026-12-12：原正则 `n\d*` 漏掉 N-nested2-Qb 的 `n_b`（下标带下划线），
+  3/45 51s
+  6/45 88s
+  9/45 145s
+  12/45 180s
+  15/45 226s
+  18/45 248s
+  21/45 271s
+  24/45 312s
+  27/45 346s
+  30/45 394s
+  33/45 430s
+  36/45 466s
+  39/45 507s
+  42/45 584s
+  45/45 632s
+wrote D:\bmdrt_fit\LS拟合绿色版\research\synth_bank\auto_real_gate_recheck.json n 45 errors 0 changed_chosen 2 changed_state 0 changed_adm 16 residual_rhi 0 wall 632.1
+  CHOSEN MoO3-OER-0.9V P-2arc-LR C 1.2007 -> P-3branch C 1.4625
+  CHOSEN MoO3-环氧化-0.7V P-par2-W C 4.1047 -> T15_bmdrt_adr C 5.1027
+  ADM 2EMC1-1_200mA removed ['P-arcLpar'] added []
+  ADM 2EMC1-1_500mA removed ['P-4branch'] added []
+  ADM 2EMC1-1_5mA removed ['P-arcLpar', 'P-arcRL1'] added []
+  ADM 2EMC1-1_750mA removed ['N-nested1-W'] added []
+  ADM MoO3-OER-0.7V removed ['P-arcLpar'] added []
+  ADM MoO3-OER-0.9V removed ['P-2arc-LR'] added []
+  ADM MoO3-OER-1.3V removed ['P-4branch'] added []
+  ADM MoO3-环氧化-0.7V removed ['P-4branch', 'P-par2-W'] added []
+  ADM z15422339:ID01 removed ['P-arcLpar'] added []
+  ADM z15422339:ID10 removed ['P-arcLpar'] added []
+  ADM z15422339:ID20 removed ['P-arcLpar'] added []
+  ADM z15422339:ID30 removed ['P-arcLpar'] added []
+  ADM z15422339:ID54 removed ['P-arcLpar'] added []
+  ADM z3633835:EIS_state_III_25C01__last removed ['P-arcLpar'] added []
+  ADM z3633835:EIS_state_IV_35C02__first removed ['P-4branch'] added []
+  ADM z3633835:EIS_state_I_25C08__first removed ['P-2arc-Win', 'P-3branch', 'P-arcRL-mix'] added []
+  RWP {'tag': 'MoO3-OER-0.9V', 'base': 1.2007, 'new': 1.4625, 'diff': 0.2618}
+  RWP {'tag': 'MoO3-环氧化-0.7V', 'base': 4.1047, 'new': 5.1027, 'diff': 0.998}

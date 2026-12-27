@@ -1,0 +1,5057 @@
+{
+ "meta": {
+  "script": "stage_ab_shadow_diff.py",
+  "base": "x_integrated_eval.json",
+  "shadow": "stage_ab_shadow_205.json",
+  "flags": [
+   "BMDRT_POOL_PARITY=1",
+   "BMDRT_WINDOW_GATE_SHADOW=1"
+  ]
+ },
+ "summary": {
+  "n": 205,
+  "chosen_changed": 8,
+  "state_changed": 2,
+  "admissible_changed": 18,
+  "by_kind_chosen": {
+   "real45": 8
+  },
+  "by_kind_state": {
+   "real45": 2
+  },
+  "existing_fit_rwp_bic_drift": 0,
+  "route_field_diff": 205,
+  "shadow_errors": 0,
+  "state_move": {
+   "C->A": 1,
+   "B->A": 1
+  },
+  "chosen_to": {
+   "X-QSER-K2-ZARC-W->V-K2-ZARC-W": 1,
+   "X-QSER-K1-ZARC-W->T15_bmdrt_adr": 1,
+   "X-QSER-K1-ZARC-W->V-K2-ZARC-W": 1,
+   "V-K1-ZARC-W->V-K2-ZARC-W": 2,
+   "P-par2-W->V-K2-ZARC-W": 1,
+   "N-nested2-R->V-K2-ZARC-W": 1,
+   "P-arcRL->V-K2-ZARC-W": 1
+  }
+ },
+ "synth140_hit": {
+  "base": {
+   "file": "D:\\bmdrt_fit\\LS拟合绿色版\\research\\synth_bank\\x_integrated_eval.json",
+   "n": 140,
+   "strict": {
+    "hits": 85,
+    "total": 140,
+    "possible": 130,
+    "pct": 60.7
+   },
+   "family": {
+    "hits": 111,
+    "total": 140,
+    "pct": 79.3
+   },
+   "oracle_tol": {
+    "hits": 139,
+    "total": 140,
+    "pct": 99.3
+   },
+   "oracle_tol_valid": {
+    "hits": 121,
+    "total": 122,
+    "pct": 99.2
+   },
+   "states": {
+    "A": 98,
+    "B": 42,
+    "C": 0,
+    "D": 0
+   },
+   "by_family": {
+    "V": {
+     "n": 50,
+     "strict": 46,
+     "strict_possible": 50,
+     "fam": 48,
+     "otol": 50,
+     "A": 46,
+     "B": 4,
+     "C": 0
+    },
+    "N": {
+     "n": 20,
+     "strict": 1,
+     "strict_possible": 20,
+     "fam": 2,
+     "otol": 20,
+     "A": 6,
+     "B": 14,
+     "C": 0
+    },
+    "P": {
+     "n": 70,
+     "strict": 38,
+     "strict_possible": 60,
+     "fam": 61,
+     "otol": 69,
+     "A": 46,
+     "B": 24,
+     "C": 0
+    }
+   },
+   "per_circuit": {
+    "K1": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC": 10
+     }
+    },
+    "K2": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K2-ZARC": 10
+     }
+    },
+    "K3": {
+     "n": 10,
+     "strict": 6,
+     "chosen": {
+      "V-K3-ZARC": 6,
+      "T16_bmdrt_nested2": 1,
+      "V-K2-ZARC": 2,
+      "P-2arc-LR": 1
+     }
+    },
+    "K1W": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC-W": 10
+     }
+    },
+    "K1L": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC-L": 10
+     }
+    },
+    "RW": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "P-RW": 10
+     }
+    },
+    "arcRL": {
+     "n": 10,
+     "strict": 9,
+     "chosen": {
+      "P-arcRL": 9,
+      "N-nested2-R": 1
+     }
+    },
+    "arc3RL": {
+     "n": 10,
+     "strict": 8,
+     "chosen": {
+      "P-3branch": 1,
+      "P-3arcRL": 8,
+      "P-arcRL": 1
+     }
+    },
+    "nested1": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "V-K1-ZARC": 9,
+      "P-arcRL1": 1
+     }
+    },
+    "p03": {
+     "n": 10,
+     "strict": 1,
+     "chosen": {
+      "V-K1-ZARC": 8,
+      "N-nested1-Ws": 1,
+      "N-nested2-R": 1
+     }
+    },
+    "p39": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "P-arcLpar": 4,
+      "T17_bmdrt_nested1": 6
+     }
+    },
+    "p40": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "V-K1-ZARC": 1,
+      "P-arcRL-mix": 1,
+      "P-arcRL": 4,
+      "T17_bmdrt_nested1": 1,
+      "V-K2-ZARC": 2,
+      "P-3arcRL": 1
+     }
+    },
+    "p3branch": {
+     "n": 10,
+     "strict": 1,
+     "chosen": {
+      "P-arcLpar": 9,
+      "P-3branch": 1
+     }
+    },
+    "pads": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "P-arcLpar": 3,
+      "V-K1-ZARC": 4,
+      "P-3branch": 1,
+      "V-K2-ZARC": 1,
+      "T17_bmdrt_nested1": 1
+     }
+    }
+   }
+  },
+  "shadow": {
+   "file": "D:\\bmdrt_fit\\LS拟合绿色版\\research\\synth_bank\\stage_ab_shadow_205.json",
+   "n": 140,
+   "strict": {
+    "hits": 85,
+    "total": 140,
+    "possible": 130,
+    "pct": 60.7
+   },
+   "family": {
+    "hits": 111,
+    "total": 140,
+    "pct": 79.3
+   },
+   "oracle_tol": {
+    "hits": 139,
+    "total": 140,
+    "pct": 99.3
+   },
+   "oracle_tol_valid": {
+    "hits": 121,
+    "total": 122,
+    "pct": 99.2
+   },
+   "states": {
+    "A": 98,
+    "B": 42,
+    "C": 0,
+    "D": 0
+   },
+   "by_family": {
+    "V": {
+     "n": 50,
+     "strict": 46,
+     "strict_possible": 50,
+     "fam": 48,
+     "otol": 50,
+     "A": 46,
+     "B": 4,
+     "C": 0
+    },
+    "N": {
+     "n": 20,
+     "strict": 1,
+     "strict_possible": 20,
+     "fam": 2,
+     "otol": 20,
+     "A": 6,
+     "B": 14,
+     "C": 0
+    },
+    "P": {
+     "n": 70,
+     "strict": 38,
+     "strict_possible": 60,
+     "fam": 61,
+     "otol": 69,
+     "A": 46,
+     "B": 24,
+     "C": 0
+    }
+   },
+   "per_circuit": {
+    "K1": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC": 10
+     }
+    },
+    "K2": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K2-ZARC": 10
+     }
+    },
+    "K3": {
+     "n": 10,
+     "strict": 6,
+     "chosen": {
+      "V-K3-ZARC": 6,
+      "T16_bmdrt_nested2": 1,
+      "V-K2-ZARC": 2,
+      "P-2arc-LR": 1
+     }
+    },
+    "K1W": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC-W": 10
+     }
+    },
+    "K1L": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "V-K1-ZARC-L": 10
+     }
+    },
+    "RW": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "P-RW": 10
+     }
+    },
+    "arcRL": {
+     "n": 10,
+     "strict": 9,
+     "chosen": {
+      "P-arcRL": 9,
+      "N-nested2-R": 1
+     }
+    },
+    "arc3RL": {
+     "n": 10,
+     "strict": 8,
+     "chosen": {
+      "P-3branch": 1,
+      "P-3arcRL": 8,
+      "P-arcRL": 1
+     }
+    },
+    "nested1": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "V-K1-ZARC": 9,
+      "P-arcRL1": 1
+     }
+    },
+    "p03": {
+     "n": 10,
+     "strict": 1,
+     "chosen": {
+      "V-K1-ZARC": 8,
+      "N-nested1-Ws": 1,
+      "N-nested2-R": 1
+     }
+    },
+    "p39": {
+     "n": 10,
+     "strict": 10,
+     "chosen": {
+      "P-arcLpar": 4,
+      "T17_bmdrt_nested1": 6
+     }
+    },
+    "p40": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "V-K1-ZARC": 1,
+      "P-arcRL-mix": 1,
+      "P-arcRL": 4,
+      "T17_bmdrt_nested1": 1,
+      "V-K2-ZARC": 2,
+      "P-3arcRL": 1
+     }
+    },
+    "p3branch": {
+     "n": 10,
+     "strict": 1,
+     "chosen": {
+      "P-arcLpar": 9,
+      "P-3branch": 1
+     }
+    },
+    "pads": {
+     "n": 10,
+     "strict": 0,
+     "chosen": {
+      "P-arcLpar": 3,
+      "V-K1-ZARC": 4,
+      "P-3branch": 1,
+      "V-K2-ZARC": 1,
+      "T17_bmdrt_nested1": 1
+     }
+    }
+   }
+  }
+ },
+ "auto_real_vs_prod": {
+  "n": 45,
+  "chosen_changed": [
+   "MoO3-OER-0.7V",
+   "MoO3-环氧化-0.7V",
+   "MoO3-环氧化-0.8V",
+   "z3633835:EIS_state_III_25C01__last",
+   "z3633835:EIS_state_IV_35C02__first",
+   "z3633835:EIS_state_IX_35C01__first",
+   "z3633835:EIS_state_I_25C08__first",
+   "z3633835:EIS_state_V_25C02__first"
+  ],
+  "state_changed": [
+   "z3633835:EIS_state_III_25C01__last",
+   "z3633835:EIS_state_I_25C08__first"
+  ],
+  "admissible_changed": [
+   "MoO3-OER-0.7V",
+   "MoO3-环氧化-0.7V",
+   "MoO3-环氧化-0.8V",
+   "MoO3-环氧化-0.9V",
+   "z3633835:EIS_state_III_25C01__last",
+   "z3633835:EIS_state_II_25C01__first",
+   "z3633835:EIS_state_IV_35C02__first",
+   "z3633835:EIS_state_IX_35C01__first",
+   "z3633835:EIS_state_I_25C08__first",
+   "z3633835:EIS_state_V_25C02__first"
+  ],
+  "matches_auto_shadow": true
+ },
+ "drift_existing": [],
+ "route_diff": [
+  {
+   "rid": "2EMC1-1_100mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_150mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_200mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_350mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_500mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_50mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_5mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 27,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_670mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "2EMC1-1_750mA",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "G01_p18b",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G02_p32",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G03_p33",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G04_p44a",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "G05_p44b",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G06_p39",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G07_p40",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G08_p25",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G09_p41",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G10_p45a",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G11_p45d",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 23,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 24,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "G12_p28_1",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G13_p28_2",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G14_p28_3",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G15_p06",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G16_p19",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G17_p48c",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "G18_p48d",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G19_p50e",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "G20_p51g",
+   "kind": "gaps20",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "MoO3-OER-0.7V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-0.8V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-0.9V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.0V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.1V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.2V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-OER-1.3V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.7V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.8V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.9V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-1.1V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-1.2V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-1.3V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-1V",
+   "kind": "real45",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S001_K1_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S002_K1_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S003_K1_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S004_K1_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S005_K1_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S006_K1_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S007_K1_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S008_K1_v7",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S009_K1_v8",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S010_K1_v9",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S011_K2_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S012_K2_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S013_K2_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S014_K2_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S015_K2_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S016_K2_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S017_K2_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S018_K2_v7",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S019_K2_v8",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S020_K2_v9",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S021_K3_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S022_K3_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S023_K3_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S024_K3_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S025_K3_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S026_K3_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S027_K3_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S028_K3_v7",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S029_K3_v8",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S030_K3_v9",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 25,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 26,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S031_K1W_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S032_K1W_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 25,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 26,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S033_K1W_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S034_K1W_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S035_K1W_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S036_K1W_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S037_K1W_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S038_K1W_v7",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S039_K1W_v8",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S040_K1W_v9",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S041_RW_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S042_RW_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S043_RW_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S044_RW_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S045_RW_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S046_RW_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S047_RW_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr"
+    ]
+   }
+  },
+  {
+   "rid": "S048_RW_v7",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S049_RW_v8",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S050_RW_v9",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 23,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 24,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S051_K1L_v0",
+   "kind": "synth140",
+   "base": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 28,
+    "unrun_models": []
+   },
+   "shadow": {
+    "search_complete": true,
+    "early_stop": false,
+    "esc_pool_n": 29,
+    "unrun_models": []
+   }
+  },
+  {
+   "rid": "S052_K1L_v1",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 28,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 29,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S053_K1L_v2",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S054_K1L_v3",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S055_K1L_v4",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S056_K1L_v5",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": false,
+    "esc_pool_n": null,
+    "unrun_models": [
+     "P-arcRL",
+     "P-3arcRL",
+     "P-arcRL1",
+     "P-arcLpar",
+     "P-3branch",
+     "P-ads",
+     "P-arcRL-mix",
+     "P-2arc-LR",
+     "V-K1-ZARC-W",
+     "N-nested1-W",
+     "N-nested1-Ws",
+     "N-nested1-Wo",
+     "T16_bmdrt_nested2",
+     "T17_bmdrt_nested1",
+     "N-nested2-R",
+     "P-2arc-Win",
+     "P-par2-W",
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  },
+  {
+   "rid": "S057_K1L_v6",
+   "kind": "synth140",
+   "base": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 28,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   },
+   "shadow": {
+    "search_complete": false,
+    "early_stop": true,
+    "esc_pool_n": 29,
+    "unrun_models": [
+     "X-QSER-K1-ZARC-W",
+     "X-QSER-K2-ZARC-W",
+     "V-K2-ZARC-W",
+     "P-4branch",
+     "T15_bmdrt_adr",
+     "P-RW"
+    ]
+   }
+  }
+ ],
+ "changes": [
+  {
+   "rid": "G17_p48c",
+   "kind": "gaps20",
+   "base_chosen": "P-ads",
+   "base_state": "B",
+   "base_rwp": 0.50988,
+   "shadow_chosen": "P-ads",
+   "shadow_state": "B",
+   "shadow_rwp": 0.50988,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "MoO3-OER-0.7V",
+   "kind": "real45",
+   "base_chosen": "X-QSER-K2-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 2.016,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 2.01806,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.7V",
+   "kind": "real45",
+   "base_chosen": "X-QSER-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 4.39229,
+   "shadow_chosen": "T15_bmdrt_adr",
+   "shadow_state": "C",
+   "shadow_rwp": 5.10272,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [],
+   "adm_removed": [
+    "X-QSER-K1-ZARC-W"
+   ],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.8V",
+   "kind": "real45",
+   "base_chosen": "X-QSER-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 1.94675,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 1.71776,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "MoO3-环氧化-0.9V",
+   "kind": "real45",
+   "base_chosen": "V-K2-ZARC",
+   "base_state": "B",
+   "base_rwp": 2.27872,
+   "shadow_chosen": "V-K2-ZARC",
+   "shadow_state": "B",
+   "shadow_rwp": 2.27872,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S017_K2_v6",
+   "kind": "synth140",
+   "base_chosen": "V-K2-ZARC",
+   "base_state": "B",
+   "base_rwp": 0.75641,
+   "shadow_chosen": "V-K2-ZARC",
+   "shadow_state": "B",
+   "shadow_rwp": 0.75641,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S030_K3_v9",
+   "kind": "synth140",
+   "base_chosen": "P-2arc-LR",
+   "base_state": "B",
+   "base_rwp": 1.38775,
+   "shadow_chosen": "P-2arc-LR",
+   "shadow_state": "B",
+   "shadow_rwp": 1.38775,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S066_arcRL_v5",
+   "kind": "synth140",
+   "base_chosen": "N-nested2-R",
+   "base_state": "A",
+   "base_rwp": 1.45082,
+   "shadow_chosen": "N-nested2-R",
+   "shadow_state": "A",
+   "shadow_rwp": 1.45082,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S104_p39_v3",
+   "kind": "synth140",
+   "base_chosen": "P-arcLpar",
+   "base_state": "A",
+   "base_rwp": 0.81437,
+   "shadow_chosen": "P-arcLpar",
+   "shadow_state": "A",
+   "shadow_rwp": 0.81437,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S112_p40_v1",
+   "kind": "synth140",
+   "base_chosen": "P-arcRL-mix",
+   "base_state": "A",
+   "base_rwp": 0.85759,
+   "shadow_chosen": "P-arcRL-mix",
+   "shadow_state": "A",
+   "shadow_rwp": 0.85759,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S116_p40_v5",
+   "kind": "synth140",
+   "base_chosen": "P-arcRL",
+   "base_state": "B",
+   "base_rwp": 0.78884,
+   "shadow_chosen": "P-arcRL",
+   "shadow_state": "B",
+   "shadow_rwp": 0.78884,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "S134_pads_v3",
+   "kind": "synth140",
+   "base_chosen": "P-arcLpar",
+   "base_state": "A",
+   "base_rwp": 0.46272,
+   "shadow_chosen": "P-arcLpar",
+   "shadow_state": "A",
+   "shadow_rwp": 0.46272,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [],
+   "adm_removed": [
+    "X-QSER-K2-ZARC-W"
+   ],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_III_25C01__last",
+   "kind": "real45",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 11.12183,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "A",
+   "shadow_rwp": 10.02166,
+   "chosen_changed": true,
+   "state_changed": true,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_II_25C01__first",
+   "kind": "real45",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 11.52924,
+   "shadow_chosen": "V-K1-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 11.52924,
+   "chosen_changed": false,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_IV_35C02__first",
+   "kind": "real45",
+   "base_chosen": "P-par2-W",
+   "base_state": "C",
+   "base_rwp": 2.80208,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 2.63807,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_IX_35C01__first",
+   "kind": "real45",
+   "base_chosen": "N-nested2-R",
+   "base_state": "C",
+   "base_rwp": 4.18326,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 3.43506,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_I_25C08__first",
+   "kind": "real45",
+   "base_chosen": "P-arcRL",
+   "base_state": "B",
+   "base_rwp": 3.78106,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "A",
+   "shadow_rwp": 3.36516,
+   "chosen_changed": true,
+   "state_changed": true,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  },
+  {
+   "rid": "z3633835:EIS_state_V_25C02__first",
+   "kind": "real45",
+   "base_chosen": "V-K1-ZARC-W",
+   "base_state": "C",
+   "base_rwp": 5.00542,
+   "shadow_chosen": "V-K2-ZARC-W",
+   "shadow_state": "C",
+   "shadow_rwp": 3.80373,
+   "chosen_changed": true,
+   "state_changed": false,
+   "admissible_changed": true,
+   "adm_added": [
+    "V-K2-ZARC-W"
+   ],
+   "adm_removed": [],
+   "base_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   },
+   "shadow_diag": {
+    "window_risk_candidate_seen": null,
+    "window_insufficient": null
+   }
+  }
+ ]
+}

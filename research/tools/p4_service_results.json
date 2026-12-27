@@ -1,0 +1,266 @@
+{
+ "repo": "LS-EIS",
+ "production_source_commit": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "verification_commit": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "repository_head": "d7e5bfaa8ee16f4afdba6cfc472c1e1d8d186938",
+ "seed": 20261214,
+ "test_time": "2026-12-15T00:50:05",
+ "test_scope": "P4 服务级：真实 server.py HTTP 端到端（导入→拟合→结果→电路图→导出）",
+ "budget": {
+  "n_starts": 2,
+  "pool": "VX",
+  "auto": true
+ },
+ "input_hash": "3bdc83641c4638c2",
+ "elapsed_s": 182.4,
+ "n_pass": 41,
+ "n_total": 41,
+ "results": [
+  {
+   "section": "service",
+   "check": "服务健康",
+   "pass_": true,
+   "detail": "port=8901"
+  },
+  {
+   "section": "service",
+   "check": "导入 4 条合成谱",
+   "pass_": true,
+   "detail": "n=4"
+  },
+  {
+   "section": "service",
+   "check": "UI 模型列表 VX 与引擎展开一致",
+   "pass_": true,
+   "detail": "api=54 engine=54"
+  },
+  {
+   "section": "service",
+   "check": "提交 VX 拟合任务（auto=True）",
+   "pass_": true,
+   "detail": "{'ok': True, 'id': '045b24e8'}"
+  },
+  {
+   "section": "service",
+   "check": "拟合任务完成",
+   "pass_": true,
+   "detail": "state=done"
+  },
+  {
+   "section": "service",
+   "check": "4 条结果落盘",
+   "pass_": true,
+   "detail": "n=4"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W chosen/winner 语义存在",
+   "pass_": true,
+   "detail": "chosen=X-RSER-K1-ZARC-W winner=X-RSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W reason 非空",
+   "pass_": true,
+   "detail": "reason=低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZAR"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W ranking 非空",
+   "pass_": true,
+   "detail": "ranking_n=37"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W winner 属于实际候选",
+   "pass_": true,
+   "detail": "winner=X-RSER-K1-ZARC-W in_fits=True"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W chosen 与决策一致",
+   "pass_": true,
+   "detail": "chosen=X-RSER-K1-ZARC-W winner=X-RSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W chosen/winner 语义存在",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W reason 非空",
+   "pass_": true,
+   "detail": "reason=BIC 最优且通过可用门；告警：R1 标准误 ±22%；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（W）、K3（QSER·W）、K3（RSER·W）、K4"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W ranking 非空",
+   "pass_": true,
+   "detail": "ranking_n=38"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W winner 属于实际候选",
+   "pass_": true,
+   "detail": "winner=V-K1-RC in_fits=True"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W chosen 与决策一致",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W chosen/winner 语义存在",
+   "pass_": true,
+   "detail": "chosen=X-QSER-K1-ZARC-W winner=X-QSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W reason 非空",
+   "pass_": true,
+   "detail": "reason=BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；争议谱已做 "
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W ranking 非空",
+   "pass_": true,
+   "detail": "ranking_n=32"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W winner 属于实际候选",
+   "pass_": true,
+   "detail": "winner=X-QSER-K1-ZARC-W in_fits=True"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W chosen 与决策一致",
+   "pass_": true,
+   "detail": "chosen=X-QSER-K1-ZARC-W winner=X-QSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W chosen/winner 语义存在",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W reason 非空",
+   "pass_": true,
+   "detail": "reason=BIC 最优且通过可用门；告警：R1 标准误 ±29%；95% CI 越界：C1（区间不可靠）；争议谱已做 DE 全局复核；C4 剪枝跳过 K3（W）、K3（Q"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W ranking 非空",
+   "pass_": true,
+   "detail": "ranking_n=33"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W winner 属于实际候选",
+   "pass_": true,
+   "detail": "winner=V-K1-RC in_fits=True"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W chosen 与决策一致",
+   "pass_": true,
+   "detail": "chosen=V-K1-RC winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W [链7] 服务 chosen 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_chosen=X-RSER-K1-ZARC-W eng_chosen=X-RSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-V-K2-W [链7] 服务 winner 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_winner=X-RSER-K1-ZARC-W eng_winner=X-RSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W [链7] 服务 chosen 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_chosen=V-K1-RC eng_chosen=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-PALL-K2-W [链7] 服务 winner 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_winner=V-K1-RC eng_winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W [链7] 服务 chosen 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_chosen=X-QSER-K1-ZARC-W eng_chosen=X-QSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-QSER-K2-W [链7] 服务 winner 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_winner=X-QSER-K1-ZARC-W eng_winner=X-QSER-K1-ZARC-W"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W [链7] 服务 chosen 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_chosen=V-K1-RC eng_chosen=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "P4-RSER-K2-W [链7] 服务 winner 与引擎决策一致",
+   "pass_": true,
+   "detail": "svc_winner=V-K1-RC eng_winner=V-K1-RC"
+  },
+  {
+   "section": "service",
+   "check": "候选页含 X 候选",
+   "pass_": true,
+   "detail": "keys=['ok', 'id', 'name', 'potential_V', 'reason', 'rows']"
+  },
+  {
+   "section": "service",
+   "check": "电路图端点返回 PNG",
+   "pass_": true,
+   "detail": "31624 bytes"
+  },
+  {
+   "section": "service",
+   "check": "summary CSV 含元数据列",
+   "pass_": true,
+   "detail": "3424 bytes"
+  },
+  {
+   "section": "service",
+   "check": "params CSV 含元数据列",
+   "pass_": true,
+   "detail": "49175 bytes"
+  },
+  {
+   "section": "service",
+   "check": "summary+params xlsx 生成",
+   "pass_": true,
+   "detail": "37739 bytes"
+  },
+  {
+   "section": "service",
+   "check": "旧 X legacy 映射可用",
+   "pass_": true,
+   "detail": "spec=R + (R|(Q+Ws)) + (R|Q)"
+  },
+  {
+   "section": "service",
+   "check": "旧 X mapped 规范名齐全",
+   "pass_": true,
+   "detail": "keys=['Q1', 'Q2', 'R1', 'R2', 'Rs', 'Rws1', 'n1', 'n2', 'taus1']"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "script": "stage_d_d4_coverage.py"
+ },
+ "semantics": {
+  "search_complete": "not route[\"unrun_models\"]，其中 unrun_models 针对条件计划池 pool（fit_route.py:1309）；语义为「本次条件搜索范围完成」，不是「完整注册模型库全部搜索完成」",
+  "search_scope": "full_pool 指条件计划池（fit_route.py:1310 / fit_auto_real.py:364）",
+  "early_stop": "早停时 route[\"search_complete\"]=False 且 unrun_models 如实列未跑模型（fit_route.py:1208/1286）",
+  "auto_real": "search_complete=(len(unrun)==0)，同样针对 AUTO_REAL 自己的条件池（fit_auto_real.py:366）"
+ },
+ "combinatorial_counts": {
+  "base_sc_shadow_sc_base_unrun_shadow_unrun_base_ran_shadow_ran": {
+   "(True, True, False, False, False, True)": 67,
+   "(False, False, False, True, False, False)": 138
+  }
+ },
+ "contradictory_records": [],
+ "auto_real_probes": {
+  "MoO3-OER-0.7V": {
+   "auto": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   },
+   "auto_real": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   }
+  },
+  "MoO3-环氧化-0.7V": {
+   "auto": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   },
+   "auto_real": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   }
+  },
+  "z3633835:EIS_state_III_25C01__last": {
+   "auto": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   },
+   "auto_real": {
+    "search_scope": "full_pool",
+    "search_complete": true,
+    "early_stop": false,
+    "unrun_models": []
+   }
+  }
+ }
+}

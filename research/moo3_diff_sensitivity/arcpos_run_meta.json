@@ -1,0 +1,26 @@
+{
+  "generated": "2026-12-14",
+  "note": "弧内vs弧外严格配对：同扩散类型、同参数个数、唯一变量=扩散位置；8条代表谱；未改生产代码/判据/边界/adopt/基线；未扩展14条",
+  "seed": 20261214,
+  "n_starts": 12,
+  "positions": {
+    "out": "弧外(串联弧后)",
+    "pall": "弧内·并联跨弧",
+    "Qser": "弧内·串CPE",
+    "Rser": "弧内·串R"
+  },
+  "tau_caveat": "pall/Qser/Rser 拓扑里 τ1=(R1·Q1)^(1/n1) 仅作形式对照，非标准ZARC物理时间常数",
+  "engine": "LS green build_circuit + fit_one（只读生产API）",
+  "python": "3.10.7",
+  "numpy": "2.2.6",
+  "input_sha256": {
+    "MoO3-OER-0.7V": "5b17521d4921f0fd47a0a826cf6da30c7bf4e055521839b689eb45ff078f1827",
+    "MoO3-OER-0.8V": "833112141d737b33f5766c7c21db353bcb0930b0e0717512f8d39fbe7206bc77",
+    "MoO3-OER-1.0V": "063a378ec80654893816a21d1ffdddbc1df454e3328224795b81d25ec923a917",
+    "MoO3-OER-1.2V": "3933bcd95edca2a1b286d1bd3d35b8465cf3f2ae460c866052f81f29f9a3d063",
+    "MoO3-环氧化-0.7V": "060c45d6eb83a6ed5404cc076e6fa88b65e44943a5750db8e96e81af93457e5f",
+    "MoO3-环氧化-0.8V": "dd62314595cc6d02f87783f1bfcbd37228f5d53321aaedd805e27e2cbda1f8cb",
+    "MoO3-环氧化-1.2V": "6154b14968332ce9c3edb2f1954cc1e6d2de3fcab6bfc0ba99fafed1c47f1840",
+    "MoO3-环氧化-1V": "46de2b68a4be2c82ef64f594b37fe7a2ca9b827eadb638fe88b7640ef5030bc4"
+  }
+}
