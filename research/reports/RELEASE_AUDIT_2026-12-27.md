@@ -127,3 +127,10 @@ Git HEAD：`79d360116852ca39ebf4a634d9b4eb33c69eba86`（工作区有未提交改
 - `docs/软件使用指南.md` 版本日期更新为 `2026-12-27`；§3.1 X 族描述更正为「特殊连接结构（PALL/QSER/RSER），含 W/Ws/Wo 变体；扩散耦合为数学阻抗结构描述，不应解释为独立物理扩散过程」。
 - `app/panel/panel.js` AUTO 说明同步更正过时的「X 族不在路由范围内」，写明二档池含 `X-QSER-K1/K2-ZARC-W` 与 parity 开关下的 `V-K2-ZARC-W`。
 - 未新增模型池、硬门或大规模拟合实验；Stage A–D 判据与回归结论保持不变。
+
+### 6.3 面板 AUTO 令牌校验修复（提交后补丁）
+
+- 现象：面板勾选「指纹路由」提交批量拟合时报错 `未知电路 ['AUTO']；用 /api/models 查可用列表`。
+- 根因：`/api/models` 将 `AUTO` 作为伪模型令牌暴露给前端，但 `/api/fit` 的电路名白名单只认固定电路 `MODELS`，未包含 `AUTO` 令牌；下游 `fit_spectrum` 本就会在展开前拦截 `AUTO` 进入 `fit_route`。与发布收尾文案改动无关。
+- 修复：`panel_routes.py` 白名单在 `AUTO in FAMILY_MODELS` 时纳入 `AUTO`；新增接口回归 `tests/test_api_auto_token.py`（注册于 `tests/run_all.py --api`），覆盖 AUTO 受理并完成拟合、非法电路名仍拒绝。
+- 验证：`python tests/run_all.py --api` → **141 通过，0 失败**（核心 139 + 接口 2）。需重启面板进程后生效。

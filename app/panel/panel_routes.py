@@ -1073,7 +1073,12 @@ def _api_fit(h, u, q, body):
                               n_max=1.5 if adv else 1.0, neg_r=adv)
                 if 'CUSTOM' not in models:
                     models = list(models) + ['CUSTOM']
-    bad = [m for m in models if m not in MODELS and m != 'CUSTOM']
+    # AUTO 是 /api/models 暴露的伪模型令牌（不是固定电路），由 fit_spectrum
+    # 在展开前拦截进 fit_route；不能按固定电路名白名单拒绝。
+    _known = set(MODELS) | {'CUSTOM'}
+    if 'AUTO' in FAMILY_MODELS:
+        _known.add('AUTO')
+    bad = [m for m in models if m not in _known]
     if bad:
         return h._json({'ok': False,
                            'error': f'未知电路 {bad}；用 /api/models 查可用列表'}, 400)

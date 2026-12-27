@@ -47,7 +47,7 @@ SUITES = {
         'test_auto_real.py',
         'test_d7_v2.py',
     ],
-    'api': ['test_server_api.py'],
+    'api': ['test_server_api.py', 'test_api_auto_token.py'],
     'fuzz': ['test_fuzz_api.py'],
     'real': ['test_real_state.py'],
 }
