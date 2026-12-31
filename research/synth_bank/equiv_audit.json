@@ -1,0 +1,966 @@
+{
+ "meta": {
+  "generated": "2027-01-01",
+  "script": "research/tools/equiv_audit.py",
+  "models_total": 108,
+  "universe_n": 76,
+  "note": "structural_equivalence = 串联/并联结合律+交换律归一；参数域等价需单独人工确认"
+ },
+ "canonical_rules": [
+  "Qw 与 Q 按同一阻抗族归一（窗口幅值参数化 Qw 已含 w_ref 重标定）；若参数域/窗口参考不同，需按参数转换处理，不能只凭结构折叠。",
+  "RL 宏按 (R|L) 并联展开：与显式 R,L 并联同结构，但参数化为 (R,τ)，映射到 (R,L) 需 L=τ·R 并核对边界。",
+  "边界（bounds）动态模型（V-K*/X-*）无法静态比较，参数域等价须人工复核。"
+ ],
+ "duplicate_groups": [
+  {
+   "canonical": "L+R+(Q|R)",
+   "models": [
+    "T06_RQ_L",
+    "T13_L_RQ",
+    "V-K1-ZARC-L"
+   ],
+   "in_universe": [
+    "V-K1-ZARC-L"
+   ],
+   "nparam": {
+    "T06_RQ_L": 5,
+    "T13_L_RQ": 5,
+    "V-K1-ZARC-L": 5
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T06_RQ_L": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "L1"
+    ],
+    "T13_L_RQ": [
+     "Rs",
+     "L1",
+     "R1",
+     "Q1",
+     "n1"
+    ],
+    "V-K1-ZARC-L": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "L1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T06_RQ_L": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.0
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000.0
+     ]
+    },
+    "T13_L_RQ": {
+     "lo": [
+      0.001,
+      0.0,
+      0.001,
+      1e-12,
+      0.3
+     ],
+     "hi": [
+      10000000.0,
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0
+     ]
+    },
+    "V-K1-ZARC-L": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+(Q|R)",
+   "models": [
+    "M1_Rs_RctCPE",
+    "T03_RQ",
+    "V-K1-ZARC"
+   ],
+   "in_universe": [
+    "V-K1-ZARC"
+   ],
+   "nparam": {
+    "M1_Rs_RctCPE": 4,
+    "T03_RQ": 4,
+    "V-K1-ZARC": 4
+   },
+   "nparam_same": true,
+   "param_names": {
+    "M1_Rs_RctCPE": [],
+    "T03_RQ": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1"
+    ],
+    "V-K1-ZARC": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "M1_Rs_RctCPE": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0
+     ]
+    },
+    "T03_RQ": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0
+     ]
+    },
+    "V-K1-ZARC": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+W+(Q|R)",
+   "models": [
+    "M3_arc_W",
+    "T04_RQ_W",
+    "V-K1-ZARC-W"
+   ],
+   "in_universe": [
+    "V-K1-ZARC-W"
+   ],
+   "nparam": {
+    "M3_arc_W": 5,
+    "T04_RQ_W": 5,
+    "V-K1-ZARC-W": 5
+   },
+   "nparam_same": true,
+   "param_names": {
+    "M3_arc_W": [],
+    "T04_RQ_W": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "sigma1"
+    ],
+    "V-K1-ZARC-W": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "sigma1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "M3_arc_W": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3,
+      0.0
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000000.0
+     ]
+    },
+    "T04_RQ_W": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.0
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000000.0
+     ]
+    },
+    "V-K1-ZARC-W": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+Wo+(Q|R)",
+   "models": [
+    "M4_arc_Wo",
+    "T05_RQ_Wo",
+    "V-K1-ZARC-Wo"
+   ],
+   "in_universe": [
+    "V-K1-ZARC-Wo"
+   ],
+   "nparam": {
+    "M4_arc_Wo": 6,
+    "T05_RQ_Wo": 6,
+    "V-K1-ZARC-Wo": 6
+   },
+   "nparam_same": true,
+   "param_names": {
+    "M4_arc_Wo": [],
+    "T05_RQ_Wo": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "Rw1",
+     "taud1"
+    ],
+    "V-K1-ZARC-Wo": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "Rw1",
+     "taud1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "M4_arc_Wo": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3,
+      0.0,
+      1e-06
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000000.0,
+      1000000.0
+     ]
+    },
+    "T05_RQ_Wo": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.0,
+      1e-06
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      1000000.0
+     ]
+    },
+    "V-K1-ZARC-Wo": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+(C|R)",
+   "models": [
+    "T02_RC",
+    "V-K1-RC"
+   ],
+   "in_universe": [
+    "V-K1-RC"
+   ],
+   "nparam": {
+    "T02_RC": 3,
+    "V-K1-RC": 3
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T02_RC": [
+     "Rs",
+     "R1",
+     "C1"
+    ],
+    "V-K1-RC": [
+     "Rs",
+     "R1",
+     "C1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T02_RC": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0
+     ]
+    },
+    "V-K1-RC": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+(Q|(R+(L|R)))",
+   "models": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ],
+   "in_universe": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ],
+   "nparam": {
+    "P-arcLpar": 6,
+    "T17_bmdrt_nested1": 6
+   },
+   "nparam_same": true,
+   "param_names": {
+    "P-arcLpar": [
+     "Rs",
+     "Q1",
+     "n1",
+     "R1",
+     "L1",
+     "R2"
+    ],
+    "T17_bmdrt_nested1": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R_ad",
+     "tau_ad"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "P-arcLpar": {
+     "lo": [
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      0.0,
+      0.001
+     ],
+     "hi": [
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      1000.0,
+      10000000.0
+     ]
+    },
+    "T17_bmdrt_nested1": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-06
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      1000000.0
+     ]
+    }
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+(Q|(R+W))",
+   "models": [
+    "N-nested1-W",
+    "X-RSER-K1-ZARC-W"
+   ],
+   "in_universe": [
+    "N-nested1-W"
+   ],
+   "nparam": {
+    "N-nested1-W": 5,
+    "X-RSER-K1-ZARC-W": 5
+   },
+   "nparam_same": true,
+   "param_names": {
+    "N-nested1-W": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "Aw"
+    ],
+    "X-RSER-K1-ZARC-W": [
+     "Rs",
+     "R1",
+     "sigma1",
+     "Q1",
+     "n1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "N-nested1-W": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3,
+      0.0
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000000.0
+     ]
+    },
+    "X-RSER-K1-ZARC-W": "dynamic"
+   },
+   "equivalent_of": {
+    "X-RSER-K1-ZARC-W": "N-nested1-W"
+   }
+  },
+  {
+   "canonical": "R+(Q|(R+Wo))",
+   "models": [
+    "N-nested1-Wo",
+    "X-RSER-K1-ZARC-Wo"
+   ],
+   "in_universe": [
+    "N-nested1-Wo"
+   ],
+   "nparam": {
+    "N-nested1-Wo": 6,
+    "X-RSER-K1-ZARC-Wo": 6
+   },
+   "nparam_same": true,
+   "param_names": {
+    "N-nested1-Wo": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "Rwo",
+     "tauD"
+    ],
+    "X-RSER-K1-ZARC-Wo": [
+     "Rs",
+     "R1",
+     "Rw1",
+     "taud1",
+     "Q1",
+     "n1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "N-nested1-Wo": {
+     "lo": [
+      0.0,
+      0.001,
+      1e-12,
+      0.3,
+      0.0,
+      1e-06
+     ],
+     "hi": [
+      1000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      1000000.0
+     ]
+    },
+    "X-RSER-K1-ZARC-Wo": "dynamic"
+   },
+   "equivalent_of": {
+    "X-RSER-K1-ZARC-Wo": "N-nested1-Wo"
+   }
+  },
+  {
+   "canonical": "R+(Q|R)+(Q|R)",
+   "models": [
+    "T08_2RQ",
+    "V-K2-ZARC"
+   ],
+   "in_universe": [
+    "V-K2-ZARC"
+   ],
+   "nparam": {
+    "T08_2RQ": 7,
+    "V-K2-ZARC": 7
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T08_2RQ": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2"
+    ],
+    "V-K2-ZARC": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T08_2RQ": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-12,
+      0.3
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      100.0,
+      1.0
+     ]
+    },
+    "V-K2-ZARC": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+(Q|R)+(Q|R)+(Q|R)",
+   "models": [
+    "T09_3RQ",
+    "V-K3-ZARC"
+   ],
+   "in_universe": [
+    "V-K3-ZARC"
+   ],
+   "nparam": {
+    "T09_3RQ": 10,
+    "V-K3-ZARC": 10
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T09_3RQ": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "R3",
+     "Q3",
+     "n3"
+    ],
+    "V-K3-ZARC": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "R3",
+     "Q3",
+     "n3"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T09_3RQ": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-12,
+      0.3
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      100.0,
+      1.0
+     ]
+    },
+    "V-K3-ZARC": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+W+(Q|R)+(Q|R)",
+   "models": [
+    "T10_2RQ_W",
+    "V-K2-ZARC-W"
+   ],
+   "in_universe": [
+    "V-K2-ZARC-W"
+   ],
+   "nparam": {
+    "T10_2RQ_W": 8,
+    "V-K2-ZARC-W": 8
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T10_2RQ_W": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "sigma1"
+    ],
+    "V-K2-ZARC-W": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "sigma1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T10_2RQ_W": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-12,
+      0.3,
+      0.0
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      100.0,
+      1.0,
+      1000000.0
+     ]
+    },
+    "V-K2-ZARC-W": "dynamic"
+   },
+   "equivalent_of": {}
+  },
+  {
+   "canonical": "R+Wo+(Q|R)+(Q|R)",
+   "models": [
+    "T11_2RQ_Wo",
+    "V-K2-ZARC-Wo"
+   ],
+   "in_universe": [
+    "V-K2-ZARC-Wo"
+   ],
+   "nparam": {
+    "T11_2RQ_Wo": 9,
+    "V-K2-ZARC-Wo": 9
+   },
+   "nparam_same": true,
+   "param_names": {
+    "T11_2RQ_Wo": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "Rw1",
+     "taud1"
+    ],
+    "V-K2-ZARC-Wo": [
+     "Rs",
+     "R1",
+     "Q1",
+     "n1",
+     "R2",
+     "Q2",
+     "n2",
+     "Rw1",
+     "taud1"
+    ]
+   },
+   "bounds_same": false,
+   "bounds": {
+    "T11_2RQ_Wo": {
+     "lo": [
+      0.001,
+      0.001,
+      1e-12,
+      0.3,
+      0.001,
+      1e-12,
+      0.3,
+      0.0,
+      1e-06
+     ],
+     "hi": [
+      10000000.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      100.0,
+      1.0,
+      10000000.0,
+      1000000.0
+     ]
+    },
+    "V-K2-ZARC-Wo": "dynamic"
+   },
+   "equivalent_of": {}
+  }
+ ],
+ "truth_circuits": {
+  "K1": {
+   "spec": "R+(Q|R)",
+   "canonical": "R+(Q|R)",
+   "library_matches": [
+    "M1_Rs_RctCPE",
+    "T03_RQ",
+    "V-K1-ZARC"
+   ],
+   "in_universe": [
+    "V-K1-ZARC"
+   ]
+  },
+  "K2": {
+   "spec": "R+(Q|R)+(Q|R)",
+   "canonical": "R+(Q|R)+(Q|R)",
+   "library_matches": [
+    "T08_2RQ",
+    "V-K2-ZARC"
+   ],
+   "in_universe": [
+    "V-K2-ZARC"
+   ]
+  },
+  "K3": {
+   "spec": "R+(Q|R)+(Q|R)+(Q|R)",
+   "canonical": "R+(Q|R)+(Q|R)+(Q|R)",
+   "library_matches": [
+    "T09_3RQ",
+    "V-K3-ZARC"
+   ],
+   "in_universe": [
+    "V-K3-ZARC"
+   ]
+  },
+  "K1W": {
+   "spec": "R+(Q|R)+W",
+   "canonical": "R+W+(Q|R)",
+   "library_matches": [
+    "M3_arc_W",
+    "T04_RQ_W",
+    "V-K1-ZARC-W"
+   ],
+   "in_universe": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "RW": {
+   "spec": "R+W",
+   "canonical": "R+W",
+   "library_matches": [
+    "P-RW"
+   ],
+   "in_universe": [
+    "P-RW"
+   ]
+  },
+  "K1L": {
+   "spec": "R+L+(Q|R)",
+   "canonical": "L+R+(Q|R)",
+   "library_matches": [
+    "T06_RQ_L",
+    "T13_L_RQ",
+    "V-K1-ZARC-L"
+   ],
+   "in_universe": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "arcRL": {
+   "spec": "R+(Q|R)+(Q|(R+L))",
+   "canonical": "R+(Q|R)+(Q|(L+R))",
+   "library_matches": [
+    "P-arcRL"
+   ],
+   "in_universe": [
+    "P-arcRL"
+   ]
+  },
+  "arc3RL": {
+   "spec": "R+(Q|R)+(Q|R)+(Q|(R+L))",
+   "canonical": "R+(Q|R)+(Q|R)+(Q|(L+R))",
+   "library_matches": [
+    "P-3arcRL"
+   ],
+   "in_universe": [
+    "P-3arcRL"
+   ]
+  },
+  "nested1": {
+   "spec": "R+(Q|(R+(Q|R)))",
+   "canonical": "R+(Q|(R+(Q|R)))",
+   "library_matches": [
+    "N-nested2-R"
+   ],
+   "in_universe": [
+    "N-nested2-R"
+   ]
+  },
+  "p03": {
+   "spec": "R+(Q|(R+(R|Q)))",
+   "canonical": "R+(Q|(R+(Q|R)))",
+   "library_matches": [
+    "N-nested2-R"
+   ],
+   "in_universe": [
+    "N-nested2-R"
+   ]
+  },
+  "p39": {
+   "spec": "R+(Q|(R+(L|R)))",
+   "canonical": "R+(Q|(R+(L|R)))",
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ],
+   "in_universe": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "p40": {
+   "spec": "R+(Q|(R+(R|L)+(C|R)))",
+   "canonical": "R+(Q|(R+(C|R)+(L|R)))",
+   "library_matches": [],
+   "in_universe": []
+  },
+  "p3branch": {
+   "spec": "R+(Q|(R+(Q|R))|(R+L))",
+   "canonical": "R+(Q|(L+R)|(R+(Q|R)))",
+   "library_matches": [
+    "P-3branch"
+   ],
+   "in_universe": [
+    "P-3branch"
+   ]
+  },
+  "pads": {
+   "spec": "R+(Q|(R+(Q|R|(R+L))))",
+   "canonical": "R+(Q|(R+(Q|R|(L+R))))",
+   "library_matches": [
+    "P-ads"
+   ],
+   "in_universe": [
+    "P-ads"
+   ]
+  }
+ },
+ "truth_exact": [
+  "K1",
+  "K2",
+  "K3",
+  "K1W",
+  "RW",
+  "K1L",
+  "arcRL",
+  "arc3RL",
+  "nested1",
+  "p03",
+  "p39",
+  "p3branch",
+  "pads"
+ ],
+ "truth_gap": [
+  "p40"
+ ]
+}
