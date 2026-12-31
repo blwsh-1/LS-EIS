@@ -1,0 +1,1220 @@
+{
+ "meta": {
+  "generated": "2027-01-01",
+  "script": "research/tools/synth_truth_labels.py",
+  "priority": "no_library_model > gate_rejected_truth > boundary_truth > window_limited_truth > topology_ambiguous_truth > identifiable_truth",
+  "sources": [
+   "synth_140_20261220.jsonl"
+  ],
+  "counts": {
+   "identifiable_truth": 94,
+   "gate_rejected_truth": 26,
+   "topology_ambiguous_truth": 10,
+   "no_library_model": 10
+  }
+ },
+ "labels": {
+  "S001_K1_v0": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S002_K1_v1": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S003_K1_v2": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S004_K1_v3": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S005_K1_v4": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S006_K1_v5": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S007_K1_v6": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S008_K1_v7": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S009_K1_v8": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S010_K1_v9": {
+   "circuit": "K1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC"
+   ]
+  },
+  "S011_K2_v0": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S012_K2_v1": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S013_K2_v2": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S014_K2_v3": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S015_K2_v4": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S016_K2_v5": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S017_K2_v6": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S018_K2_v7": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S019_K2_v8": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S020_K2_v9": {
+   "circuit": "K2",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K2-ZARC"
+   ]
+  },
+  "S021_K3_v0": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S022_K3_v1": {
+   "circuit": "K3",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'V-K3-ZARC': ['R3 标准误 ±113%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S023_K3_v2": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S024_K3_v3": {
+   "circuit": "K3",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'V-K3-ZARC': ['R1 标准误 ±136%（该电阻不可辨识）', 'R2 标准误 ±74%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S025_K3_v4": {
+   "circuit": "K3",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'V-K3-ZARC': ['R1 标准误 ±57%（该电阻不可辨识）', 'R2 标准误 ±83%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S026_K3_v5": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S027_K3_v6": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S028_K3_v7": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S029_K3_v8": {
+   "circuit": "K3",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S030_K3_v9": {
+   "circuit": "K3",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'V-K3-ZARC': ['R1 标准误 ±109%（该电阻不可辨识）', 'R3 标准误 ±117%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "V-K3-ZARC"
+   ]
+  },
+  "S031_K1W_v0": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S032_K1W_v1": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S033_K1W_v2": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S034_K1W_v3": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S035_K1W_v4": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S036_K1W_v5": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S037_K1W_v6": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S038_K1W_v7": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S039_K1W_v8": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S040_K1W_v9": {
+   "circuit": "K1W",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-W"
+   ]
+  },
+  "S041_RW_v0": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S042_RW_v1": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S043_RW_v2": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S044_RW_v3": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S045_RW_v4": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S046_RW_v5": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S047_RW_v6": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S048_RW_v7": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S049_RW_v8": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S050_RW_v9": {
+   "circuit": "RW",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-RW"
+   ]
+  },
+  "S051_K1L_v0": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S052_K1L_v1": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S053_K1L_v2": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S054_K1L_v3": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S055_K1L_v4": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S056_K1L_v5": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S057_K1L_v6": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S058_K1L_v7": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S059_K1L_v8": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S060_K1L_v9": {
+   "circuit": "K1L",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "V-K1-ZARC-L"
+   ]
+  },
+  "S061_arcRL_v0": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S062_arcRL_v1": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S063_arcRL_v2": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S064_arcRL_v3": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S065_arcRL_v4": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S066_arcRL_v5": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S067_arcRL_v6": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S068_arcRL_v7": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S069_arcRL_v8": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S070_arcRL_v9": {
+   "circuit": "arcRL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-arcRL"
+   ]
+  },
+  "S071_arc3RL_v0": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S072_arc3RL_v1": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S073_arc3RL_v2": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S074_arc3RL_v3": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S075_arc3RL_v4": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S076_arc3RL_v5": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S077_arc3RL_v6": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S078_arc3RL_v7": {
+   "circuit": "arc3RL",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3arcRL': ['R2 标准误 ±101%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S079_arc3RL_v8": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S080_arc3RL_v9": {
+   "circuit": "arc3RL",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3arcRL"
+   ]
+  },
+  "S081_nested1_v0": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±195%（该电阻不可辨识）', 'R2 标准误 ±342%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S082_nested1_v1": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±104%（该电阻不可辨识）', '多弧 τ 间距 0.28 dec 重合退化']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S083_nested1_v2": {
+   "circuit": "nested1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S084_nested1_v3": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±110%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S085_nested1_v4": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±146%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S086_nested1_v5": {
+   "circuit": "nested1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S087_nested1_v6": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±149%（该电阻不可辨识）', 'R2 标准误 ±70%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S088_nested1_v7": {
+   "circuit": "nested1",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±106%（该电阻不可辨识）', 'R2 标准误 ±51%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S089_nested1_v8": {
+   "circuit": "nested1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S090_nested1_v9": {
+   "circuit": "nested1",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S091_p03_v0": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S092_p03_v1": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S093_p03_v2": {
+   "circuit": "p03",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R1 标准误 ±53%（该电阻不可辨识）', '多弧 τ 间距 0.30 dec 重合退化']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S094_p03_v3": {
+   "circuit": "p03",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'N-nested2-R': ['R2 标准误 ±437%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S095_p03_v4": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S096_p03_v5": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S097_p03_v6": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S098_p03_v7": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S099_p03_v8": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S100_p03_v9": {
+   "circuit": "p03",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "N-nested2-R"
+   ]
+  },
+  "S101_p39_v0": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S102_p39_v1": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S103_p39_v2": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S104_p39_v3": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S105_p39_v4": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S106_p39_v5": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S107_p39_v6": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S108_p39_v7": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S109_p39_v8": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S110_p39_v9": {
+   "circuit": "p39",
+   "label": "topology_ambiguous_truth",
+   "why": [
+    "库内多个结构等价参数化: P-arcLpar,T17_bmdrt_nested1"
+   ],
+   "library_matches": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ]
+  },
+  "S111_p40_v0": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S112_p40_v1": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S113_p40_v2": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S114_p40_v3": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S115_p40_v4": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S116_p40_v5": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S117_p40_v6": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S118_p40_v7": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S119_p40_v8": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S120_p40_v9": {
+   "circuit": "p40",
+   "label": "no_library_model",
+   "why": [
+    "库内无结构等价模型"
+   ],
+   "library_matches": []
+  },
+  "S121_p3branch_v0": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R1 标准误 ±126%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S122_p3branch_v1": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R2 标准误 ±133%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S123_p3branch_v2": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R1 标准误 ±88%（该电阻不可辨识）', 'R2 标准误 ±101%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S124_p3branch_v3": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R1 标准误 ±566%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S125_p3branch_v4": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R1 标准误 ±575%（该电阻不可辨识）', 'R2 标准误 ±302%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S126_p3branch_v5": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R1 标准误 ±228%（该电阻不可辨识）', 'R2 标准误 ±1199%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S127_p3branch_v6": {
+   "circuit": "p3branch",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S128_p3branch_v7": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R2 标准误 ±192%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S129_p3branch_v8": {
+   "circuit": "p3branch",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S130_p3branch_v9": {
+   "circuit": "p3branch",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-3branch': ['R2 标准误 ±322%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-3branch"
+   ]
+  },
+  "S131_pads_v0": {
+   "circuit": "pads",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-ads': ['R1 标准误 ±730%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S132_pads_v1": {
+   "circuit": "pads",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S133_pads_v2": {
+   "circuit": "pads",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-ads': ['CPE 指数贴界', 'Rs 贴下界（某弧退化成纯电阻抢走 Rs）']}"
+   ],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S134_pads_v3": {
+   "circuit": "pads",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-ads': ['R1 标准误 ±367%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S135_pads_v4": {
+   "circuit": "pads",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-ads': ['R1 标准误 ±158%（该电阻不可辨识）', 'R2 标准误 ±278%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S136_pads_v5": {
+   "circuit": "pads",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S137_pads_v6": {
+   "circuit": "pads",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S138_pads_v7": {
+   "circuit": "pads",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S139_pads_v8": {
+   "circuit": "pads",
+   "label": "identifiable_truth",
+   "why": [],
+   "library_matches": [
+    "P-ads"
+   ]
+  },
+  "S140_pads_v9": {
+   "circuit": "pads",
+   "label": "gate_rejected_truth",
+   "why": [
+    "等价真值模型全部被硬门剔除: {'P-ads': ['R1 标准误 ±417%（该电阻不可辨识）']}"
+   ],
+   "library_matches": [
+    "P-ads"
+   ]
+  }
+ }
+}

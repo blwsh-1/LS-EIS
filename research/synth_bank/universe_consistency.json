@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "generated": "2027-01-01",
+  "universe_id": "univ_v0:48ac155fb054",
+  "universe_n": 76,
+  "models_n": 108,
+  "ok": true
+ },
+ "issues": [],
+ "warnings": [
+  "universe 内存在未折叠结构重复 1 组: [['P-arcLpar', 'T17_bmdrt_nested1']]"
+ ],
+ "duplicate_groups_in_universe": [
+  {
+   "canonical": "R+(Q|(R+(L|R)))",
+   "models": [
+    "P-arcLpar",
+    "T17_bmdrt_nested1"
+   ],
+   "bounds_same": false
+  }
+ ],
+ "excluded_non_alias_n": 17,
+ "excluded_non_alias_family": []
+}

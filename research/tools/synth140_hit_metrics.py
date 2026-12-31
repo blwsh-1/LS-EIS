@@ -79,10 +79,42 @@ def load_oracle():
     return out
 
 
-def evaluate(path, truth, oracle, verbose=True):
+def load_equiv_audit():
+    """结构等价审计（equiv_audit.json）：模型 → 规范结构类；真值 → 库内匹配。"""
+    try:
+        d = json.load(open(BANK / 'equiv_audit.json', encoding='utf-8'))
+    except Exception:
+        return {}, {}
+    cls = {}
+    for g in d.get('duplicate_groups') or []:
+        for m in g.get('models') or []:
+            cls[m] = g.get('canonical')
+    tm = {}
+    for k, v in (d.get('truth_circuits') or {}).items():
+        tm[k] = list(v.get('in_universe') or v.get('library_matches') or [])
+    return cls, tm
+
+
+def load_labels():
+    """Q3 真值分层标签（synth_truth_labels.json），不存在时返回 {}。"""
+    try:
+        d = json.load(open(BANK / 'synth_truth_labels.json', encoding='utf-8'))
+        return {k: v.get('label') for k, v in (d.get('labels') or {}).items()}
+    except Exception:
+        return {}
+
+
+def _cls_of(m, cls):
+    return cls.get(m, m)
+
+
+def evaluate(path, truth, oracle, verbose=True, labels=None):
     d = json.load(open(path, encoding='utf-8'))
     res = d.get('results') or d
     ids = sorted(truth)
+    cls, tm = load_equiv_audit()
+    if labels is None:
+        labels = load_labels()
     rows = []
     for rid in ids:
         v = res.get(rid) or {}
@@ -92,32 +124,68 @@ def evaluate(path, truth, oracle, verbose=True):
         rw = v.get('rwp_w_chosen')
         o = oracle.get(rid) or {}
         orc = o.get('rwp_w')
+        oc = o.get('chosen')
         strict = bool(ch in EQUIV[t['circuit']])
+        matches = tm.get(t['circuit']) or sorted(EQUIV[t['circuit']])
+        named = bool(ch is not None and ch == (matches[0] if matches else None))
         fam_ok = (_fam(ch) == TRUTH_FAM[t['circuit']])
         otol = None
         if rw is not None and orc is not None:
             otol = bool(float(rw) <= max(1.1 * float(orc), float(orc) + 0.1))
+        same_top = (bool(_cls_of(ch, cls) == _cls_of(oc, cls))
+                    if (ch and oc) else None)
         valid = bool(o.get('valid'))
         rows.append(dict(rid=rid, circuit=t['circuit'], chosen=ch, state=st,
-                         rwp_w=rw, oracle=orc, strict=strict, fam_ok=fam_ok,
-                         otol=otol, valid=valid))
+                         rwp_w=rw, oracle=orc, oracle_chosen=oc,
+                         strict=strict, strict_named=named, fam_ok=fam_ok,
+                         oracle_best_topology=same_top, otol=otol, valid=valid,
+                         label=labels.get(rid)))
     n = len(rows)
     strict = sum(r['strict'] for r in rows)
+    named = sum(r['strict_named'] for r in rows)
     poss = sum(1 for r in rows if EQUIV[r['circuit']])
     fam = sum(r['fam_ok'] for r in rows)
     otol_rows = [r for r in rows if r['otol'] is not None]
     otol = sum(r['otol'] for r in otol_rows)
     vrows = [r for r in rows if r['valid'] and r['otol'] is not None]
     votol = sum(r['otol'] for r in vrows)
+    best_rows = [r for r in rows if r['oracle_best_topology'] is not None]
+    best = sum(r['oracle_best_topology'] for r in best_rows)
+    vbest_rows = [r for r in best_rows if r['valid']]
+    vbest = sum(r['oracle_best_topology'] for r in vbest_rows)
+    # oracle 容差内但拓扑不同（非 oracle 最优拓扑）
+    diff_topo = sum(1 for r in otol_rows
+                    if r['otol'] and not r['oracle_best_topology'])
+    # 按真值标签分组（Q3）
+    by_label = {}
+    for r in rows:
+        lb = r['label'] or 'unknown'
+        g = by_label.setdefault(lb, dict(n=0, strict=0, strict_named=0,
+                                         otol=0, otol_n=0, A=0, B=0, C=0, D=0))
+        g['n'] += 1
+        g['strict'] += int(r['strict'])
+        g['strict_named'] += int(r['strict_named'])
+        g['otol'] += int(bool(r['otol']))
+        g['otol_n'] += int(r['otol'] is not None)
+        if r['state'] in ('A', 'B', 'C', 'D'):
+            g[r['state']] += 1
+    ident = [r for r in rows if r['label'] == 'identifiable_truth']
+    idn = len(ident)
+    id_strict = sum(1 for r in ident if r['strict'])
+    id_named = sum(1 for r in ident if r['strict_named'])
+    id_otol = sum(1 for r in ident if r['otol'])
+    id_otol_n = sum(1 for r in ident if r['otol'] is not None)
     st = Counter(r['state'] for r in rows)
     by_fam = {}
     for tf in ('V', 'N', 'P'):
         sub = [r for r in rows if TRUTH_FAM[r['circuit']] == tf]
         by_fam[tf] = dict(
             n=len(sub), strict=sum(r['strict'] for r in sub),
+            strict_named=sum(r['strict_named'] for r in sub),
             strict_possible=sum(1 for r in sub if EQUIV[r['circuit']]),
             fam=sum(r['fam_ok'] for r in sub),
             otol=sum(1 for r in sub if r['otol']),
+            best_topo=sum(1 for r in sub if r['oracle_best_topology']),
             A=sum(1 for r in sub if r['state'] == 'A'),
             B=sum(1 for r in sub if r['state'] == 'B'),
             C=sum(1 for r in sub if r['state'] == 'C'))
@@ -125,16 +193,36 @@ def evaluate(path, truth, oracle, verbose=True):
         file=str(path), n=n,
         strict=dict(hits=strict, total=n,
                     possible=poss, pct=round(100 * strict / n, 1)),
+        strict_named=dict(hits=named, total=n, pct=round(100 * named / n, 1)),
+        equivalent_topology=dict(hits=strict, total=n, possible=poss,
+                                 pct=round(100 * strict / n, 1),
+                                 note='与 strict 同口径（EQUIV 为结构等价类）；'
+                                      'strict_named 才要求规范库名本身'),
         family=dict(hits=fam, total=n, pct=round(100 * fam / n, 1)),
         oracle_tol=dict(hits=otol, total=len(otol_rows),
                         pct=round(100 * otol / max(len(otol_rows), 1), 1)),
         oracle_tol_valid=dict(hits=votol, total=len(vrows),
                               pct=round(100 * votol / max(len(vrows), 1), 1)),
+        oracle_best_topology=dict(
+            hits=best, total=len(best_rows),
+            pct=round(100 * best / max(len(best_rows), 1), 1),
+            valid_hits=vbest, valid_total=len(vbest_rows),
+            valid_pct=round(100 * vbest / max(len(vbest_rows), 1), 1)),
+        oracle_tol_diff_topology=diff_topo,
+        labels=dict(by_label=by_label,
+                    identifiable=dict(
+                        n=idn, strict=id_strict, strict_named=id_named,
+                        strict_pct=round(100 * id_strict / max(idn, 1), 1),
+                        strict_named_pct=round(100 * id_named / max(idn, 1), 1),
+                        otol=id_otol, otol_n=id_otol_n,
+                        otol_pct=round(100 * id_otol / max(id_otol_n, 1), 1))),
         states={k: int(st.get(k, 0)) for k in ('A', 'B', 'C', 'D')},
         by_family=by_fam,
         per_circuit={c: dict(
             n=sum(1 for r in rows if r['circuit'] == c),
             strict=sum(1 for r in rows if r['circuit'] == c and r['strict']),
+            strict_named=sum(1 for r in rows if r['circuit'] == c
+                             and r['strict_named']),
             chosen=dict(Counter(r['chosen'] for r in rows if r['circuit'] == c)))
             for c in EQUIV},
         rows=rows,
@@ -143,9 +231,19 @@ def evaluate(path, truth, oracle, verbose=True):
         print('=' * 78)
         print(path)
         print(f"  n={n}  strict_topology={strict}/{n} ({100*strict/n:.1f}%)"
-              f"  [可命中上限 {poss}]  family={fam}/{n} ({100*fam/n:.1f}%)")
-        print(f"  oracle_tol={otol}/{len(otol_rows)} ({100*otol/max(len(otol_rows),1):.1f}%)"
-              f"  oracle_tol_valid={votol}/{len(vrows)} ({100*votol/max(len(vrows),1):.1f}%)")
+              f"  [可命中上限 {poss}]  strict_named={named}/{n}"
+              f"  family={fam}/{n} ({100*fam/n:.1f}%)")
+        print(f"  oracle_best_topology={best}/{len(best_rows)}"
+              f" ({100*best/max(len(best_rows),1):.1f}%)"
+              f"  valid={vbest}/{len(vbest_rows)}"
+              f"  oracle_tol={otol}/{len(otol_rows)}"
+              f" ({100*otol/max(len(otol_rows),1):.1f}%)"
+              f"  tol_diff_topo={diff_topo}")
+        print(f"  oracle_tol_valid={votol}/{len(vrows)}"
+              f" ({100*votol/max(len(vrows),1):.1f}%)")
+        print(f"  identifiable_truth: n={idn} strict={id_strict}"
+              f" ({100*id_strict/max(idn,1):.1f}%) named={id_named}")
+        print('  labels:', {k: v['n'] for k, v in sorted(by_label.items())})
         print('  states:', out['states'])
         for tf in ('V', 'N', 'P'):
             print('   ', tf, by_fam[tf])
@@ -163,4 +261,4 @@ if __name__ == '__main__':
     truth = load_truth()
     oracle = load_oracle()
     for f in sys.argv[1:]:
-        evaluate(f, truth, oracle)
+        evaluate(f, truth, oracle, labels=load_labels())

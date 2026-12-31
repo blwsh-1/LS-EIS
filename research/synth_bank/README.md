@@ -69,3 +69,11 @@ runtime\python.exe research\tools\fingerprint_probe.py --route
 | `route_auto_real22.json` | 22 条真实谱（13 MoO3 + 9 2EMC）× AUTO 二档路由（A8/B4/C10，eq>0 4 条，13/22 C 理由与候选数） | `research/tools/route_real_eval.py` |
 | `route_auto_moo3_series.json` | MoO3 14 条（OER 0.7–1.3V + 环氧化 0.7–1.3V）× AUTO（A2/B4/C8；拓扑漂移见报告） | `research/tools/moo3_series_consensus.py` |
 | `moo3_consensus.json` | 14 条 admissible BIC 权重跨条件支持度（最高 V-K1-ZARC-W 3.23/14，无共识） | 同上 |
+
+## 2027-01-01：等价审计 / 真值标签 / universe 一致性（夜间静默）
+
+| 文件 | 内容 | 生成 |
+|---|---|---|
+| `equiv_audit.json` | 108 模型结构同构（12 组）+ 14 真值电路匹配（唯一缺口 p40；nested1/p03=N-nested2-R） | `research/tools/equiv_audit.py` |
+| `synth_truth_labels.json` | 140 条真值分层（identifiable 94 / gate_rejected 26 / ambiguous 10 / no_library 10） | `research/tools/synth_truth_labels.py` |
+| `universe_consistency.json` | universe 76 一致性检查（唯一告警 T17≡P-arcLpar） | `research/tools/universe_consistency.py` |
