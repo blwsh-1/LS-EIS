@@ -3,7 +3,8 @@
 
 把真实 state.json 拷到临时 home 后起服务，验证：
 - 加载时旧全精度曲线降精度迁移 + 首次保存后 state 体积大幅减小（剔除 zfits_plot）
-- 保存后 state.prev.json 存在、schema=3、磁盘结果不含 zfits_plot
+- 保存后 state.prev.json 存在、schema=4（结果按索引 + 内容哈希载荷）、
+  磁盘结果不含 zfits_plot
 - 8 种图与 xlsx/zip/csv 导出全部 200；重启后曲线按模型参数重建，图/导出仍正常
 
 不读写真实 data/ 目录（只读拷贝源文件）。真实状态不存在时跳过。
@@ -38,6 +39,11 @@ def test_real_state_copy():
         dst = os.path.join(home.workspace, 'state.json')
         import shutil
         shutil.copy2(src, dst)
+        # task 3：schema 4 的结果载荷在 workspace/results/，随 state.json 一起拷
+        src_blobs = src.parent / 'results'
+        if src_blobs.is_dir():
+            shutil.copytree(src_blobs, Path(home.workspace) / 'results',
+                            dirs_exist_ok=True)
         size0 = os.path.getsize(dst)
         with ServerProc(home) as srv:
             code, data, _ = srv.req('GET', '/api/spectra')
@@ -52,13 +58,21 @@ def test_real_state_copy():
             prev = os.path.join(home.workspace, 'state.prev.json')
             assert os.path.exists(prev), '保存后应有 state.prev.json'
             saved = json.loads(Path(dst).read_text(encoding='utf-8'))
-            assert saved.get('schema') == 3, '保存后应带 schema=3'
+            assert saved.get('schema') == 4, '保存后应带 schema=4（结果按索引存）'
             assert size1 <= size0 * 1.02 + 4096, (
                 f'state 保存后不应变大: {size0} -> {size1}')
             assert not any('zfits_plot' in r
                            for r in saved.get('results', {}).values()), \
                 '落盘 state 不应再保存 zfits_plot 派生曲线'
-            print(f'  state size: {size0/1e6:.2f} MB -> {size1/1e6:.2f} MB')
+            # task 3：每条结果是 {_ref,...} 索引，完整载荷在 workspace/results/
+            refs = [r.get('_ref') for r in saved.get('results', {}).values()
+                    if isinstance(r, dict)]
+            assert refs and all(refs), '结果索引缺少 _ref'
+            blob_dir = Path(home.workspace) / 'results'
+            for h in refs:
+                assert (blob_dir / f'{h}.json').exists(), f'结果载荷缺失: {h}'
+            print(f'  state size: {size0/1e6:.2f} MB -> {size1/1e6:.2f} MB'
+                  f'（{len(refs)} 条结果，载荷 {len(list(blob_dir.glob("*.json")))} 个）')
 
             # /api/results 两次一致（旧结果 adopt 补算走内存缓存，第二次应命中）
             import time

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,8 @@ SUITES = {
         'test_best_convergence.py',
         'test_state_safety.py',
         'test_result_state.py',
+        'test_decide_gates.py',
+        'test_joint_fit.py',
         'test_rs_gate.py',
         'test_r_bound_gate.py',
         'test_v_q_bound.py',
@@ -43,6 +46,16 @@ SUITES = {
         'test_pool_parity_window_shadow.py',
         'test_cache.py',
         'test_route.py',
+        'test_coverage.py',
+        'test_model_registry.py',
+        'test_fit_sched.py',
+        'test_sched_eval.py',
+        'test_sched_route.py',
+        'test_sched_route_pilot.py',
+        'test_c4_prune.py',
+        'test_c4_holdout_probe.py',
+        'test_shadow_scoreboard.py',
+        'test_adopt_ref_classify.py',
         'test_complexity.py',
         'test_auto_real.py',
         'test_d7_v2.py',
@@ -91,6 +104,12 @@ def main(argv=None):
                     help='Edge 无头前端回归（需 node + Edge）')
     ap.add_argument('--all', action='store_true', help='全部套件')
     args = ap.parse_args(argv)
+
+    # 测试隔离（task 5）：磁盘拟合缓存默认开启后，同一进程/多次测试运行之间
+    # 复用缓存会让「真实拟合次数」「首次必须 miss」这类断言随上一次运行结果
+    # 漂移。测试套件统一关闭磁盘缓存；需要验证默认开启行为的用例在子进程里
+    # 显式去掉该 env 并用临时 BMDRT_FIT_HOME（见 test_cache.py）。
+    os.environ.setdefault('BMDRT_FIT_CACHE_DIR', '')
 
     suites = ['core']
     if args.all or args.api:

@@ -20,6 +20,7 @@ import numpy as np
 import spectrum_io
 from circuit_builder import build_circuit
 from fit_engine import fit_spectrum, MODELS
+from fit_core import source_commit, build_id, _rule_meta
 from panel_state import (WS, STATE, LOCK, _save_warn, _slim_sig_list,
                          _spec_stats, _bump_data_rev)
 from panel_meta import (_infer_cond_pot, _infer_current, _derive_ranking)
@@ -42,6 +43,81 @@ def _round_sig(x, sig=6):
 
 def _safe_name(s):
     return bool(SAFE.match(s or '')) and '..' not in (s or '')
+
+
+def _fin_num(v, sig=4):
+    """有限数的 sig 位有效数字；None/inf/nan/非数 → None（JSON 安全）。"""
+    if isinstance(v, bool) or not isinstance(v, (int, float, np.floating)):
+        return None
+    try:
+        if not np.isfinite(float(v)):
+            return None
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return _round_sig(float(v), sig)
+
+
+def _diag_row(r):
+    """把 fit_one 算出的参数可信度诊断压成可落盘的 diag 块（task 1）。
+
+    以前这些量只活在拟合期的内存对象里：结果表只留 rel_se 与 corr_top，
+    cond_number / 逐参数 identifiable / 95% CI / frac_best / q_bound /
+    arc_at_lo 全部丢弃。结果落盘后再也回答不了「Rwp 很好，但 Q1 能不能
+    定量用」。这里逐项挑选、按有效数字取整，保证 JSON 可序列化且体积小。
+    """
+    dg = {}
+    cnd = _fin_num(r.get('cond_number'))
+    if cnd is not None:
+        dg['cond'] = cnd
+    fb = r.get('frac_best')
+    if isinstance(fb, (int, float)) and not isinstance(fb, bool) \
+            and np.isfinite(fb):
+        dg['frac_best'] = round(float(fb), 3)
+    dg['q_bound'] = bool(r.get('q_bound'))
+    dg['rs_at_lo'] = bool(r.get('rs_at_lo'))
+    arc = [str(x) for x in (r.get('arc_at_lo') or [])]
+    if arc:
+        dg['arc_at_lo'] = arc
+    # 逐参数量按 fitness 结果的参数顺序（rel_se 的键序）对齐：
+    # identifiable / ci95 / ci_outside 都与优化向量 p 同序（见 _diag_from_p）。
+    rel = r.get('rel_se') or {}
+    names = list(rel.keys())
+    ident = r.get('identifiable')
+    if names and isinstance(ident, (list, tuple)) and len(ident) == len(names):
+        dg['identifiable'] = {nm: bool(ident[i])
+                              for i, nm in enumerate(names)}
+    ci = r.get('ci95')
+    if names and isinstance(ci, (list, tuple)) and len(ci) == len(names):
+        cis = {}
+        for i, nm in enumerate(names):
+            pair = ci[i]
+            if not (isinstance(pair, (list, tuple)) and len(pair) == 2):
+                continue
+            # 区间边界用 6 位有效数字（与 params 同精度）：4 位会把很窄但
+            # 有意义的置信区间压成 [x, x]，看不出宽度。
+            a, b = _fin_num(pair[0], 6), _fin_num(pair[1], 6)
+            if a is not None and b is not None:
+                cis[nm] = [a, b]
+        if cis:
+            dg['ci95'] = cis
+        outc = r.get('ci_outside')
+        if isinstance(outc, (list, tuple)) and len(outc) == len(names):
+            bad = [nm for i, nm in enumerate(names) if outc[i]]
+            if bad:
+                dg['ci_outside'] = bad
+    pairs = r.get('corr_pairs')
+    if isinstance(pairs, (list, tuple)) and pairs:
+        cp = []
+        for it in pairs[:3]:
+            try:
+                a_, b_, v_ = it[0], it[1], float(it[2])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if np.isfinite(v_):
+                cp.append([str(a_), str(b_), round(v_, 4)])
+        if cp:
+            dg['corr'] = cp
+    return dg
 
 
 def _parse_upload(payload: dict) -> dict:
@@ -151,14 +227,9 @@ def _parse_upload(payload: dict) -> dict:
         except Exception: pass
 
 
-def _run_fit(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
-             allow_extrapolate=False, custom=None):
-    if custom and engine == 'bayes':
-        # 贝叶斯走 bm_top.fit_topo，直接吃电路串，不需要往 MODELS 里注册；
-        # 注册了反而会和 CUSTOM_LOCK 抢同一把锁。
-        _run_fit_inner(job_id, ids, models, n_starts, auto, engine, bayes,
-                       allow_extrapolate, custom_spec=custom['spec'])
-        return
+def _run_fit(job_id, ids, models, n_starts, auto, allow_extrapolate=False,
+             custom=None):
+    """后台拟合任务入口（LS-only 构建：仅加权复数最小二乘引擎）。"""
     if custom:
         # 自定义电路：临时注册成 MODELS['CUSTOM']，整轮拟合持锁，结束后删除。
         with CUSTOM_LOCK:
@@ -167,17 +238,16 @@ def _run_fit(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                 n_max=float(custom.get('n_max', 1.0)),
                 neg_r=bool(custom.get('neg_r', False)))
             try:
-                _run_fit_inner(job_id, ids, models, n_starts, auto, engine,
-                               bayes, allow_extrapolate,
+                _run_fit_inner(job_id, ids, models, n_starts, auto,
+                               allow_extrapolate,
                                custom_spec=custom['spec'])
             finally:
                 MODELS.pop('CUSTOM', None)
         return
-    _run_fit_inner(job_id, ids, models, n_starts, auto, engine, bayes,
-                   allow_extrapolate)
+    _run_fit_inner(job_id, ids, models, n_starts, auto, allow_extrapolate)
 
 
-def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
+def _run_fit_inner(job_id, ids, models, n_starts, auto,
                    allow_extrapolate=False, custom_spec=None):
     cancelled = False
     # 谱内子进度回调：拟合线程每跑完一个起点就调一次，直接写进 job。
@@ -240,7 +310,6 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                 out = fit_spectrum(np.array(rec['f']), np.array(rec['zre']),
                                    np.array(rec['zim']), models=models,
                                    n_starts=n_starts, auto=auto,
-                                   engine=engine, bayes=bayes,
                                    allow_extrapolate=allow_extrapolate,
                                    custom=custom_spec, mask=_mask,
                                    progress=_progress)
@@ -301,30 +370,24 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                                corr_top=(list(r['corr_top'][:2])
                                          + [round(float(r['corr_top'][2]), 4)]
                                          if r.get('corr_top') else None),
-                               # T02：优化器状态（LS 候选才有）。未收敛候选在
+                               # 参数级可信度诊断（task 1）：条件数、逐参数可辨识、
+                               # 95% CI、贴界、frac_best、top-3 相关对。以前只在
+                               # 拟合期内存里，落盘就丢；现在随候选一起保存。
+                               diag=_diag_row(r),
+                               # T02：优化器状态（LS 候选）。未收敛候选在
                                # decide 里已判剔除，这里把 status/nfev/消息一并
                                # 落盘，界面、快照、导出都能看到终止原因。
+                               # task 4：原贝叶斯候选的 rhat_max/ess_min/
+                               # divergences/bayes_notes 四个恒为 None 的字段
+                               # 随贝叶斯引擎一起移除（按构建裁剪 schema）。
                                opt=(r['opt'] if isinstance(r.get('opt'), dict)
                                     else None),
-                               # T03：贝叶斯候选的采样诊断随结果行落盘
-                               # （ranking 里已有 sample_verdict，这里保留
-                               # 原始数值供导出与追溯）。
-                               rhat_max=(float(r['rhat_max'])
-                                         if isinstance(r.get('rhat_max'),
-                                                       (int, float))
-                                         and np.isfinite(r['rhat_max'])
-                                         else None),
-                               ess_min=(float(r['ess_min'])
-                                        if isinstance(r.get('ess_min'),
-                                                      (int, float))
-                                        and np.isfinite(r['ess_min'])
-                                        else None),
-                               divergences=(int(r['divergences'])
-                                            if isinstance(r.get('divergences'),
-                                                          (int, float))
-                                            else None),
-                               bayes_notes=(list(r.get('bayes_notes') or [])
-                                            or None))
+                               # 缓存溯源（task 5）：该候选是真实拟合还是命中
+                               # 进程内/磁盘缓存，键与来源随结果落盘。
+                               cache=(dict(r['result_meta']['cache'])
+                                      if isinstance(r.get('result_meta'), dict)
+                                      and isinstance(r['result_meta'].get('cache'), dict)
+                                      else None))
                     fit_rows.append(row)
                 cm = out['chosen']
                 zfit = (out['fits'][cm]['zmodel'] if cm else None)
@@ -349,6 +412,11 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                     if (_cur.get('data_hash') or '') != _dh0:
                         _stale = '谱数据在拟合期间被替换（快照加载/重新导入）'
                     _mask_now = list(_cur.get('mask') or [])
+                    try:
+                        from model_registry import universe_id as _univ_fn
+                        _univ0 = _univ_fn()
+                    except Exception:
+                        _univ0 = None
                     if not _stale and _mask_now != list(_mask):
                         _n = len(_mask_now)
                         _stale = (f'坏点在拟合期间已改为 {_n} 个'
@@ -390,9 +458,37 @@ def _run_fit_inner(job_id, ids, models, n_starts, auto, engine='ls', bayes=None,
                         # 指纹路由（AUTO 族）过程记录：首轮候选、flags、是否扩池
                         # 与扩池原因；普通手动选族时为 None。
                         route=(out['dec'].get('route') or None),
+                        # 覆盖记账（P0，规格 §5）：声明候选 / 评估 / 未评估 + claim。
+                        # AUTO 路径由 fit_route 产出；普通选族为 None。
+                        coverage=(out.get('coverage')
+                                  or (out['dec'].get('route') or {}).get(
+                                      'coverage') or None),
+                        # 结果溯源（task 2a）：一次拟合 = 数据哈希 + 输入假设 +
+                        # 软件版本（无 .git 时退回构建号）+ 决策/路由规则版本与
+                        # 阈值指纹 + 实际候选池。按内容寻址存盘后可按 _ref 引用。
+                        provenance=dict(
+                            engine='ls',
+                            software=dict(source_commit=source_commit(),
+                                          build=build_id()),
+                            rules=_rule_meta(),
+                            data_hash=_dh0,
+                            mask_n=len(_mask),
+                            n_starts=(n_starts if isinstance(
+                                n_starts, (int, str)) else None),
+                            universe_id=_univ0,
+                            models=sorted(str(m) for m in out['fits'].keys()),
+                            # 缓存记账（task 5）：实际拟合/缓存命中/复用/剪枝跳过
+                            cache=dict(out.get('fit_counts') or {}),
+                        ),
                         # 低频可靠性只读诊断（2026-12-09）：reliable/near_edge/
                         # extrapolated，不参与判型，仅提示参数是否靠外推。
                         low_f_reliability=out['dec'].get('low_f_reliability'),
+                        # 窗口证据 + 归因诊断（task 7）：纯数据频段诊断（-Im Z 峰值
+                        # 是否贴 f_min、tail_open_ratio、f 窗口范围）随结果落盘，
+                        # 多谱联合分析据此拒绝「用其他谱补一条谱没有的低频观测」。
+                        window_evidence=(out['dec'].get('window_evidence')
+                                         or None),
+                        diagnostics=(out['dec'].get('diagnostics') or None),
                         Rs_hf=round(out['Rs_hf'], 4),
                         Rpol=round(out['Rpol'], 4),
                         f_peak=round(out['f_peak'], 4),

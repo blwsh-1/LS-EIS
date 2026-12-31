@@ -47,6 +47,11 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PANEL))
 
 import spectrum_io
+import panel_store
+
+# 结果载荷（内容寻址）目录：workspace/results/<hash>.json（task 3）。
+# state.json 只存索引；详见 panel_store。
+panel_store.configure(WS / 'results')
 
 STATE = {'spectra': {}, 'jobs': {}, 'results': {}, 'trash': {},
          # 被上限挤掉的历史条数：累计值，用来在界面上说清「不是全都能放回」
@@ -57,6 +62,11 @@ STATE = {'spectra': {}, 'jobs': {}, 'results': {}, 'trash': {},
 # RLock：_save_state 内部要对 STATE 做快照（with LOCK），而 /api/session/load
 # 是在已持锁的情况下调 _save_warn 的——普通 Lock 会自锁死（2026-12-12 修）。
 LOCK = threading.RLock()
+#: 保存串行锁（task 3）：blob 写入 → state.json 替换 → 回收未引用 blob 必须
+#: 原子成串，否则并发保存时后一次刚写的 blob 可能被前一次的回收删掉。
+#: 只包住「快照拷贝之后」的段落，且在其内部不再取 LOCK，避免与调用方
+#: 持 LOCK 再调 _save_warn 的路径形成锁序反转。
+_SAVE_LOCK = threading.Lock()
 #: 回收站上限。界面文案必须与它一致：超过就先丢最老的（T11）。
 TRASH_MAX = 50
 
@@ -69,7 +79,10 @@ _STATE_FILE = WS / 'state.json'
 _BAK_FILE = WS / 'state.prev.json'
 # 状态文件格式版本：旧文件没有这个字段按 1 处理；后续结构迁移可据此分支。
 # 3：落盘去掉派生绘图曲线 zfits_plot（加载时按模型参数/插值重建）。
-_STATE_SCHEMA = 3
+# 4（task 3）：结果载荷移出 state.json，按内容哈希存到 workspace/results/
+#   <hash>.json；state.json 的 results 只保留索引 {id, _ref, name, chosen,
+#   state, stale}。schema<=3 的旧档仍按内联完整结果读入（向后兼容）。
+_STATE_SCHEMA = 4
 
 
 def _backup_state_file():
@@ -82,10 +95,39 @@ def _backup_state_file():
         print(f'[state] 备份上一版失败：{type(e).__name__}: {e}', flush=True)
 
 
+def _refs_in_state_file(path):
+    """读一个 state 文件里所有结果索引的 _ref（回收 blob 时保留上一版引用）。
+    旧格式内联结果没有 _ref，返回空集；文件缺失/损坏时同样返回空集。"""
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except Exception:
+        return set()
+    out = set()
+    rs = data.get('results') if isinstance(data, dict) else None
+    if isinstance(rs, dict):
+        for v in rs.values():
+            if isinstance(v, dict) and isinstance(v.get('_ref'), str):
+                out.add(v['_ref'])
+    return out
+
+
+def _result_index_row(sid, rec, ref):
+    """state.json 里的结果索引摘要（完整载荷在 blob 里，按 _ref 取）。"""
+    return {'_ref': ref, 'id': rec.get('id', sid),
+            'name': rec.get('name'), 'chosen': rec.get('chosen'),
+            'state': rec.get('state'), 'stale': rec.get('stale')}
+
+
 def _save_state():
     """落盘会话状态；T08：返回 (ok, err)，调用方必须把失败透出给前端，
-    不能内存改了就当成功。原子替换保证失败时旧档完整。"""
-    tmp = None
+    不能内存改了就当成功。原子替换保证失败时旧档完整。
+
+    task 3（schema 4）：先快照拷贝（持 LOCK），再在 _SAVE_LOCK 内把每条结果
+    载荷按内容哈希写入 workspace/results/<hash>.json，state.json 只写索引
+    （_ref + 摘要）。内容没变的结果哈希不变、不重复写盘，state.json 从
+    数百 KB–MB 级缩到索引量级；随后回收不再被当前/上一版引用的 blob。
+    """
+    tmp_ref = None
     try:
         # 2026-12-12：先在锁内做浅拷贝再序列化。json.dumps 会遍历字典，而本函数
         # 在作业线程（_save_warn）与 HTTP 线程里都会调，另一边可能正增删谱/结果
@@ -93,34 +135,59 @@ def _save_state():
         # 「状态持久化失败（重启后会丢）」：用户看到假告警，而这次改动确实没落盘。
         # 浅拷贝足够：所有写操作都是整体替换 dict 的条目，不在原 dict 上原地改。
         with LOCK:
+            spectra = dict(STATE['spectra'])
+            results = dict(STATE['results'])
+            trash = dict(STATE.get('trash') or {})
+            trash_dropped = int(STATE.get('trash_dropped') or 0)
+        with _SAVE_LOCK:
+            payloads = _strip_plot_curves(results)
+            index = {}
+            for sid, rec in payloads.items():
+                if not isinstance(rec, dict):
+                    continue
+                # 载荷单独做一次 _finite：blob 用 allow_nan=False 的规范化
+                # JSON 落盘，NaN/Inf 必须在这里就转成 None，否则整次保存失败。
+                h = panel_store.put(_finite(rec))
+                index[sid] = _result_index_row(sid, rec, h)
             data = {'schema': _STATE_SCHEMA,
-                    'spectra': dict(STATE['spectra']),
-                    'results': _strip_plot_curves(dict(STATE['results'])),
-                    'trash': dict(STATE.get('trash') or {}),
-                    'trash_dropped': int(STATE.get('trash_dropped') or 0)}
-        # 临时文件名必须每次唯一：以前固定叫 state.tmp，两个请求同时保存时
-        # 一个正在写、另一个已经 replace，直接 PermissionError（WinError 32），
-        # 界面就冒出「状态保存失败」的假告警。用 uuid 分开各写各的。
-        tmp = _STATE_FILE.with_name(f'state.{uuid.uuid4().hex[:8]}.tmp')
-        tmp.write_text(json.dumps(_finite(data), ensure_ascii=False),
-                       encoding='utf-8')
-        _backup_state_file()
-        # Windows 上 replace 目标被别的句柄占用（并发保存/杀软扫描）会失败，
-        # 短暂重试几次即可；失败也不影响旧档（原子替换）。
-        last = None
-        for i in range(5):
+                    'spectra': spectra,
+                    'results': index,
+                    'trash': trash,
+                    'trash_dropped': trash_dropped}
+            tmp = _STATE_FILE.with_name(f'state.{uuid.uuid4().hex[:8]}.tmp')
+            tmp_ref = tmp
+            tmp.write_text(json.dumps(_finite(data), ensure_ascii=False),
+                           encoding='utf-8')
+            _backup_state_file()
+            # Windows 上 replace 目标被别的句柄占用（并发保存/杀软扫描）会失败，
+            # 短暂重试几次即可；失败也不影响旧档（原子替换）。
+            last = None
+            for i in range(5):
+                try:
+                    os.replace(tmp, _STATE_FILE)
+                    tmp_ref = None
+                    last = None
+                    break
+                except OSError as e:
+                    last = e
+                    time.sleep(0.05 * (i + 1))
+            if last is not None:
+                raise last
+            # 回收：保留当前 state 与上一版 state.prev.json 引用的 blob，
+            # 回退到备份时结果仍可读回。回收失败不影响保存成功。
             try:
-                os.replace(tmp, _STATE_FILE)
-                return True, None
-            except OSError as e:
-                last = e
-                time.sleep(0.05 * (i + 1))
-        raise last
+                keep = {row['_ref'] for row in index.values() if row.get('_ref')}
+                keep |= _refs_in_state_file(_BAK_FILE)
+                panel_store.gc(keep)
+            except Exception as e:
+                print(f'[state] 结果载荷回收失败（不影响本次保存）：'
+                      f'{type(e).__name__}: {e}', flush=True)
+            return True, None
     except Exception as e:                # pragma: no cover
         print(f'[state] 保存失败：{type(e).__name__}: {e}', flush=True)
-        if tmp is not None:
+        if tmp_ref is not None:
             try:
-                tmp.unlink()
+                tmp_ref.unlink()
             except OSError:
                 pass
         return False, f'{type(e).__name__}: {e}'
@@ -213,6 +280,65 @@ def _spec_stats(rec):
         im_pos_frac=(round(float((zim > 0).mean()), 4) if f.size else 0.0),
         data_hash=_spec_hash(f, zre, zim),
     )
+    # task 7：所有写谱数据的入口都经过这里，顺手把结构化实验条件 meta /
+    # meta_src 补齐（旧记录在后加载时也由此获得默认结构，幂等）。
+    _ensure_spec_meta(rec)
+    return rec
+
+
+# ---------------------------------------------------------------------------
+# 结构化实验条件（task 7）：把「备注里的实验信息」升级成可机读字段，
+# 供多谱联合分析分组、筛选和防止把电极老化/加料顺序混进参数趋势。
+#
+#   meta     ：用户填写/待填的实验条件字段，缺省值为 None（不是空串）。
+#   meta_src ：每个字段的来源标记，同时覆盖谱记录上已有的推断字段：
+#                inferred = 从文件名/导入规则推断（如 potential_V）
+#                user     = 用户显式设置
+#                missing  = 没有值
+#   频率窗口/点数（fmin/fmax/n）、data_hash 是测量数据的直接统计，不重复存；
+#   电位/电流/条件名仍在 rec 顶层（potential_V / current_mA / condition），
+#   meta_src 里同时记录它们的来源。
+# ---------------------------------------------------------------------------
+SPEC_META_FIELDS = ('electrode', 'batch', 'electrolyte', 'temperature_C',
+                    'pH', 'reactant', 'reactant_conc', 'test_order',
+                    'tested_at')
+#: 数值型实验条件字段：写入时转 float（其余字段为 ≤80 字符字符串）
+SPEC_META_NUMERIC = ('temperature_C', 'pH', 'reactant_conc')
+#: 推断字段 + meta 字段（meta_src 的完整键集）
+SPEC_SRC_FIELDS = ('condition', 'potential_V', 'current_mA') + SPEC_META_FIELDS
+_META_SRC_VALUES = ('inferred', 'user', 'missing')
+
+
+def _ensure_spec_meta(rec):
+    """补齐 rec 的 meta / meta_src（task 7）。幂等；不改已有值/来源。"""
+    m = rec.get('meta')
+    m = m if isinstance(m, dict) else {}
+    m2 = {}
+    for k in SPEC_META_FIELDS:
+        v = m.get(k)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            v = None
+        m2[k] = v
+    src = rec.get('meta_src')
+    src = src if isinstance(src, dict) else {}
+    src2 = {}
+    for k in SPEC_SRC_FIELDS:
+        if k in m2:
+            v = m2.get(k)
+        else:
+            v = rec.get(k)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            src2[k] = 'missing'
+            if k in m2:
+                m2[k] = None
+            continue
+        sv = src.get(k)
+        if sv not in _META_SRC_VALUES or sv == 'missing':
+            # 旧记录没有来源标记：有值即视为推断/既有内容，不冒充用户填写
+            sv = 'inferred' if k in SPEC_SRC_FIELDS[:3] else 'user'
+        src2[k] = sv
+    rec['meta'] = m2
+    rec['meta_src'] = src2
     return rec
 
 
@@ -610,7 +736,33 @@ def _load_state():
             sp[_k] = _v
         with LOCK:
             STATE['spectra'].update(sp)
-            rs_nd = data.get('results') or {}
+            raw_rs = data.get('results') or {}
+            # task 3：schema 4 的 results 是索引（{_ref,...}），完整载荷在
+            # workspace/results/<hash>.json；schema<=3 的旧档是内联完整结果。
+            # 两种都在这里解析成「sid → 完整结果」再走后面的迁移。
+            rs_nd = {}
+            _n_ref = _n_miss = 0
+            for _sid, _ent in (raw_rs.items() if isinstance(raw_rs, dict) else ()):
+                if not isinstance(_ent, dict):
+                    continue
+                if '_ref' in _ent and 'fits' not in _ent:
+                    _obj = panel_store.get(_ent.get('_ref'))
+                    if isinstance(_obj, dict):
+                        _obj = dict(_obj)
+                        _obj.setdefault('id', _sid)
+                        rs_nd[_sid] = _obj
+                        _n_ref += 1
+                    else:
+                        _n_miss += 1
+                        print(f'[state] 结果载荷缺失/校验失败：{_sid} '
+                              f'(_ref={str(_ent.get("_ref"))[:12]}…)',
+                              flush=True)
+                else:
+                    rs_nd[_sid] = _ent
+            if _n_ref or _n_miss:
+                print(f'[state] 结果载荷按索引读回：{_n_ref} 条'
+                      + (f'，缺失 {_n_miss} 条' if _n_miss else ''),
+                      flush=True)
             _n = _normalize_diffusion_bmd(rs_nd)
             if _n:
                 print(f'[state] 旧扩散名归一化：{_n} 个候选 diffusion_bmd Ws→Winf',

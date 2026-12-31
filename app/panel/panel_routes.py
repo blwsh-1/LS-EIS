@@ -33,7 +33,7 @@ from panel_state import (
     _save_warn, _spectrum_arrays_ok, _spec_stats,
     _normalize_diffusion_bmd, _snap_check_spectra, _finite,
     _strip_plot_curves, _rebuild_plot_curves, _slim_plot_curves,
-    _data_rev,
+    _data_rev, SPEC_META_FIELDS, SPEC_META_NUMERIC, _ensure_spec_meta,
 )
 from panel_cache import PLOT_CACHE, CALC_CACHE
 from panel_meta import (
@@ -1041,11 +1041,6 @@ def _api_fit(h, u, q, body):
     # 有其它候选就降级成「跳过自定义 + 带串提醒」，只有它单独跑才报错。
     custom = None
     custom_warn = None
-    if spec and body.get('engine') == 'bmdrt_auto':
-        return h._json({'ok': False,
-                           'error': 'bmdrt 全自动只支持内置结构（V 族 K 扫描 / '
-                                    'T15–T17）；自定义电路请选「最小二乘」或'
-                                    '「贝叶斯 NUTS」'}, 400)
     if spec:
         adv = bool(body.get('custom_adv', False))
         try:
@@ -1098,21 +1093,13 @@ def _api_fit(h, u, q, body):
     if custom and (n_starts is None or n_starts < 16):
         n_starts = 16
     auto = bool(body.get('auto', True))
-    engine = body.get('engine') if body.get('engine') in (
-        'ls', 'bayes', 'bmdrt_auto') else 'ls'
-    bayes = body.get('bayes') if isinstance(body.get('bayes'), dict) else {}
-    # bmdrt 全自动：预算默认锁 bmdrt 原版 3000/1000/3（前端 autobox
-    # 的默认值）。此前把预算整个剥掉，是因为贝叶斯盒子的 1000/600
-    # 会让 K2/K3 门禁失败、候选曲线不可信；现在预算输入独立放在
-    # autobox，用户显式调低属于自主选择，reason 里会写门禁失败。
-    # V 支由 bm_real.KW.update 读取，n/a 支由 _aligned_na_cfg 读取，
-    # 两条路同口径。cfg 只保留这些键，避免把贝叶斯档的其它字段混进来。
-    if engine == 'bmdrt_auto':
-        bayes = {k: bayes[k] for k in
-                 ('seed', 'fast_k', 'family_route', 'family_route_margin',
-                  'n_warmup', 'n_samples', 'num_chains', 'budget_note',
-                  'grade1_override', 'dse_mult')
-                 if k in bayes}
+    # LS-only 构建（task 4）：贝叶斯 / bmdrt 全自动引擎已移除，只接受 'ls'
+    # （缺省视作 'ls'）。其它取值明确 400，不静默按最小二乘跑。
+    engine = body.get('engine')
+    if engine not in (None, '', 'ls'):
+        return h._json({'ok': False,
+                           'error': f'本构建只含加权复数最小二乘引擎，'
+                                    f'不支持 engine={engine!r}'}, 400)
     allow_extrapolate = bool(body.get('allow_extrapolate', False))
     if not ids:
         return h._json({'ok': False, 'error': '没有可拟合的谱'}, 400)
@@ -1129,8 +1116,7 @@ def _api_fit(h, u, q, body):
         _prune_jobs()
     th = threading.Thread(target=_run_fit,
                           args=(job_id, ids, models, n_starts, auto,
-                                engine, bayes, allow_extrapolate,
-                                custom), daemon=True)
+                                allow_extrapolate, custom), daemon=True)
     th.start()
     _resp = {'ok': True, 'id': job_id}
     if custom_warn:
@@ -1530,6 +1516,11 @@ def _api_set_condition(h, u, q, body):
             return h._json({'ok': False, 'error': '谱不存在'}, 404)
         rec2 = dict(rec)
         rec2['condition'] = cond_use
+        # task 7：条件名由用户显式设置 → 来源标 user（旧记录无 meta_src 时先补）
+        _ensure_spec_meta(rec2)
+        _src = dict(rec2.get('meta_src') or {})
+        _src['condition'] = 'user' if cond_use else 'missing'
+        rec2['meta_src'] = _src
         STATE['spectra'][sid] = rec2
         res = STATE['results'].get(sid)
         if isinstance(res, dict):
@@ -1538,7 +1529,92 @@ def _api_set_condition(h, u, q, body):
             STATE['results'][sid] = res2
     sw = _save_warn()
     return h._json({'ok': True, 'condition': cond_use,
+                       'meta_src': _src,
                        **({'persist_error': sw} if sw else {})})
+
+
+def _api_set_meta(h, u, q, body):
+    """结构化实验条件设置（task 7）：POST {id, meta: {字段: 值}}。
+
+    只接受 panel_state.SPEC_META_FIELDS 里的字段（电极/批次/电解液/温度/pH/
+    反应物/浓度/测试顺序/时间）；值为 null 或空串表示清空并把来源标 missing，
+    否则来源标 user。数值字段（temperature_C / pH / reactant_conc）接受数值
+    或可解析的数值字符串，其余为 ≤80 字符字符串；非标量（dict/list/bool）
+    一律 400。返回该谱更新后的 meta / meta_src。
+    """
+    raw = body
+    try:
+        body = json.loads(raw.decode('utf-8'))
+    except Exception as e:
+        return h._json({'ok': False, 'error': str(e)}, 400)
+    if not isinstance(body, dict):
+        return h._json({'ok': False,
+                        'error': '请求体必须是 JSON 对象'}, 400)
+    sid = body.get('id')
+    if not isinstance(sid, str) or not sid:
+        return h._json({'ok': False, 'error': '谱 ID 非法'}, 400)
+    upd = body.get('meta')
+    if not isinstance(upd, dict):
+        return h._json({'ok': False, 'error': 'meta 必须是对象'}, 400)
+    unknown = [str(k) for k in upd if k not in SPEC_META_FIELDS]
+    if unknown:
+        return h._json({'ok': False,
+                        'error': f'未知实验条件字段 {unknown}；'
+                                 f'可用字段：{list(SPEC_META_FIELDS)}'}, 400)
+    new_vals = {}
+    for k, v in upd.items():
+        if v is None:
+            new_vals[k] = None
+            continue
+        if isinstance(v, bool) or isinstance(v, (dict, list, tuple)):
+            return h._json({'ok': False,
+                            'error': f'{k} 必须是标量（字符串或数值）'}, 400)
+        if isinstance(v, str):
+            sv = v.strip()
+            if not sv:
+                new_vals[k] = None
+                continue
+            if k not in SPEC_META_NUMERIC:
+                new_vals[k] = sv[:80]
+                continue
+            try:
+                fv = float(sv)
+            except (TypeError, ValueError):
+                return h._json({'ok': False,
+                                'error': f'{k} 必须是数值'}, 400)
+            if not np.isfinite(fv):
+                return h._json({'ok': False,
+                                'error': f'{k} 必须是有限数值'}, 400)
+            new_vals[k] = fv
+        elif isinstance(v, (int, float, np.integer, np.floating)):
+            fv = float(v)
+            if k not in SPEC_META_NUMERIC:
+                new_vals[k] = str(v)[:80]
+            elif not np.isfinite(fv):
+                return h._json({'ok': False,
+                                'error': f'{k} 必须是有限数值'}, 400)
+            else:
+                new_vals[k] = fv
+        else:
+            return h._json({'ok': False,
+                            'error': f'{k} 类型不支持'}, 400)
+    with LOCK:
+        rec = STATE['spectra'].get(sid)
+        if rec is None:
+            return h._json({'ok': False, 'error': '谱不存在'}, 404)
+        rec2 = dict(rec)
+        _ensure_spec_meta(rec2)
+        m = dict(rec2.get('meta') or {})
+        src = dict(rec2.get('meta_src') or {})
+        for k, v in new_vals.items():
+            m[k] = v
+            src[k] = 'missing' if v is None else 'user'
+        rec2['meta'] = m
+        rec2['meta_src'] = src
+        STATE['spectra'][sid] = rec2
+    sw = _save_warn()
+    return h._json({'ok': True, 'id': sid, 'meta': m, 'meta_src': src,
+                    **({'persist_error': sw} if sw else {})})
 
 
 def _api_dedup(h, u, q, body):

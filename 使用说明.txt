@@ -19,6 +19,9 @@ LS 拟合绿色版（仅最小二乘）
     results\     拟合结果
     figures\     导出图片
     logs\        panel.log
+    cache\       拟合缓存（同谱同模型同配置复用结果，可随时整个删掉）
+  缓存默认开启，上限 4000 条 / 128 MB，超限按最久未用淘汰；
+  设环境变量 BMDRT_FIT_CACHE_DIR 为空串可关闭，或指向别的目录。
   会话快照（“保存快照”的 JSON）统一放安装目录的 app\results\：
     安装版 D:/LSFit/app/results/
     绿色版 <绿色版目录>/data/app/results/

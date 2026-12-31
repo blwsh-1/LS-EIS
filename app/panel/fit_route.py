@@ -1099,7 +1099,160 @@ def _scaled_progress(progress, lo, hi):
     return cb
 
 
+# ---------------------------------------------------------------------------
+# P3：调度器接入（规格 §9）——BMDRT_SCHED = off / shadow / on
+# ---------------------------------------------------------------------------
+def _pure_auto_request(tokens):
+    """恰好是 ['AUTO']（不含额外族令牌）→ on 模式才改走调度器。"""
+    return [str(t).strip().upper() for t in _tokens_of(tokens)] == [AUTO_TOKEN]
+
+
+def _sched_call_kwargs(kw, with_progress=False):
+    """fit_spectrum_auto 的 kw → fit_spectrum_sched 的形参子集（不含 engine）。
+
+    with_progress=False（shadow）：不把进度回调转给影子运行（影子是生产跑完后的
+    附加计算，不能改前端已完成的进度）；with_progress=True（on）：进度透传，
+    由 fit_spectrum_sched 按 L0 0–45% / L1 45–100% 分两段上报。
+    """
+    keys = ['n_starts', 'auto', 'zim_sign', 'f_phase_deg',
+            'allow_extrapolate', 'auto_L', 'custom', 'mask']
+    if with_progress:
+        keys.append('progress')
+    return {k: kw[k] for k in keys if k in kw}
+
+
+def _num_or_none(x, nd=4):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    if v != v or v in (float('inf'), float('-inf')):
+        return None
+    return round(v, nd)
+
+
+def sched_summary(res, prod=None):
+    """调度器结果的紧凑摘要（写 route['shadow_sched'] / on 模式 route['sched']）。
+
+    只放标量、名单与 claim，不放 fits/曲线；供真实流量对照 prod 与后续审计。
+    """
+    dec = res.get('dec') or {}
+    s = res.get('sched') or {}
+    cov = res.get('coverage') or {}
+    ch = res.get('chosen')
+    ft = (res.get('fits') or {}).get(ch) or {}
+    out = dict(
+        chosen=ch, state=dec.get('state'),
+        bic=_num_or_none(ft.get('bic'), 2), rwp_w=_num_or_none(ft.get('rwp_w')),
+        l1_pool=list(s.get('l1_pool') or []),
+        promoted=list(s.get('promoted') or []),
+        n_l0=s.get('n_l0'), n_l0_failed=s.get('n_l0_failed'),
+        n_l0_cache_hits=s.get('n_l0_cache_hits'),
+        truncated=bool(s.get('truncated')),
+        l0_elapsed_s=s.get('l0_elapsed_s'),
+        l1_elapsed_s=s.get('l1_elapsed_s'),
+        total_s=s.get('total_s'),
+        params=s.get('params'),
+        coverage=dict(stage=cov.get('stage'), claim=cov.get('claim'),
+                      search_complete=cov.get('search_complete'),
+                      families=cov.get('families')),
+    )
+    if prod is not None:
+        pdec = prod.get('dec') or {}
+        pch = prod.get('chosen')
+        pft = (prod.get('fits') or {}).get(pch) or {}
+        pb = _num_or_none(pft.get('bic'), 2)
+        out['prod'] = dict(chosen=pch, state=pdec.get('state'), bic=pb,
+                           rwp_w=_num_or_none(pft.get('rwp_w')))
+        out['same_chosen'] = bool(ch == pch)
+        out['bic_delta'] = (round(out['bic'] - pb, 2)
+                            if out['bic'] is not None and pb is not None
+                            else None)
+    return out
+
+
+def _attach_shadow(res, summary=None, error=None):
+    """只写 dec['route']['shadow_sched']；不碰 chosen/state/fits/ranking。"""
+    dec = res.get('dec')
+    if not isinstance(dec, dict):
+        return
+    rt = dec.get('route')
+    if not isinstance(rt, dict):
+        rt = {}
+        dec['route'] = rt
+    if summary is not None:
+        rt['shadow_sched'] = summary
+    else:
+        rt['shadow_sched'] = dict(mode='shadow', error=str(error or 'failed')[:400])
+
+
+def _sched_on_result(r):
+    """on 模式：给调度结果补最小 route 记录（panel_fitjob/前端按 route 读）。"""
+    import fit_sched as _fs
+    dec = r.get('dec')
+    if not isinstance(dec, dict):
+        dec = {}
+        r['dec'] = dec
+    cov = r.get('coverage') or {}
+    sm = sched_summary(r)
+    rt = dict(token=AUTO_TOKEN, policy='sched', sched_mode=_fs.sched_mode(),
+              sched=sm, coverage=cov, search_scope='sched',
+              search_complete=bool(cov.get('search_complete')),
+              selected_from='l1', final_selected=r.get('chosen'),
+              escalated=False, early_stop=False,
+              unrun_models=[e.get('model') for e in
+                            (cov.get('not_evaluated_models') or [])])
+    dec['route'] = rt
+    r['coverage'] = cov
+    if dec.get('reason'):
+        dec['reason'] = (
+            '调度路由：L0 全覆盖 %s 模型 → 晋级/指纹入 L1 %d 个 → 状态 %s'
+            '（L0 %.1f s + L1 %.1f s）。%s'
+            % (sm.get('n_l0'), len(sm.get('l1_pool') or []), sm.get('state'),
+               float(sm.get('l0_elapsed_s') or 0.0),
+               float(sm.get('l1_elapsed_s') or 0.0), dec['reason']))
+    return r
+
+
 def fit_spectrum_auto(f, zre, zim, tokens, **kw):
+    """fit_spectrum(models 含 'AUTO') 入口；P3 起按 BMDRT_SCHED 分派（规格 §9）。
+
+    - off（默认）：直接走原实现，与现状逐位一致（不跑调度器、不写新字段）。
+    - shadow：AUTO 照常跑完，再追加跑一次调度影子（同谱同参，覆盖 U0）；
+      只写 dec['route']['shadow_sched']，不改 chosen/state/fits/ranking。
+    - on：恰好 ['AUTO'] 的请求直接走调度器（fit_spectrum_sched），route 记
+      policy='sched'；带额外族令牌时仍走原指纹路由（避免丢调用方指定的族）。
+    影子/调度异常一律被吞掉（影子写 error 标记），绝不影响生产结果。
+    """
+    import fit_sched as _fs
+    mode = _fs.sched_mode()
+    engine = str(kw.get('engine') or 'ls').strip().lower()
+    if mode in ('on', 'shadow') and engine == 'ls':
+        if mode == 'on' and _pure_auto_request(tokens):
+            try:
+                r = _fs.fit_spectrum_sched(f, zre, zim,
+                                           **_sched_call_kwargs(
+                                               kw, with_progress=True))
+                return _sched_on_result(r)
+            except Exception:
+                # 调度失败退回原指纹路由（不让 on 模式把请求打挂）
+                pass
+        elif mode == 'shadow':
+            res = _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw)
+            try:
+                r2 = _fs.fit_spectrum_sched(f, zre, zim,
+                                            **_sched_call_kwargs(
+                                                kw, with_progress=False))
+                sh = sched_summary(r2, prod=res)
+                sh['mode'] = 'shadow'
+                _attach_shadow(res, sh)
+            except Exception as e:                   # pragma: no cover
+                _attach_shadow(res, None, error='%s: %s' % (type(e).__name__, e))
+            return res
+    return _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw)
+
+
+def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
     """fit_spectrum(models 含 'AUTO') 的实现（P9 调度，policy=p9_v1）。
 
     流程（任务书 §3.5）：
@@ -1207,6 +1360,18 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         route['search_scope'] = 'first_only'
         route['search_complete'] = False
         route['unrun_models'] = [m for m in _pl if m not in _ran0]
+        # 覆盖记账（P0 过渡口径，规格 §5）：未扩池 = 声明首轮 ∪ 二档池，未跑二档池
+        try:
+            from fit_coverage import build_legacy_coverage
+            route['coverage'] = build_legacy_coverage(
+                declared=list(sel) + list(_pl),
+                fits=(res.get('fits') or {}),
+                gates=(dec.get('gates') or {}),
+                unrun=route['unrun_models'], unrun_note='first_only',
+                search_scope='first_only', search_complete=False)
+            res['coverage'] = route['coverage']
+        except Exception:
+            pass
         # Stage D1：C 态归因结构化标记（只读元数据，不改判决与数值）
         route['diagnostics'] = dec.get('diagnostics')
         if dec.get('reason'):
@@ -1276,6 +1441,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     _fin = res_b1
     _fin_stage = 'batch1'
     _extra_cnt = dict(actual=0, cache=0)
+    _fc_b2 = {}
     if ok_stop:
         route['early_stop'] = True
         route['early_stop_reasons'] = [
@@ -1294,6 +1460,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                               prefit=res_b1.get('fits'), seed_basis=pool,
                               **kw3)
         fc_b2 = res_b2.get('fit_counts') or {}
+        _fc_b2 = fc_b2
         _extra_cnt = dict(actual=int(fc_b2.get('actual') or 0),
                           cache=int(fc_b2.get('cache') or 0))
         _fin, _fin_stage = res_b2, 'batch2'
@@ -1324,10 +1491,38 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     route['reuse_hits'] = sum(
         1 for _f in ((_fin.get('fits') or {}).values())
         if isinstance(_f, dict) and _f.get('prefit'))
+    # P0：把各批累计计数写回返回值 —— 此前 fit_counts 只含最后一批子流水线
+    # （MoO3 14 谱合计报 66 次实际拟合、真实 344 次），provenance.cache 因此低估。
+    try:
+        _fin['fit_counts'] = dict(
+            actual=route['actual_fits'], cache=route['cache_hits'],
+            reuse=route['reuse_hits'],
+            skipped=sum(int((x or {}).get('skipped') or 0)
+                        for x in (fc1, fc_b1, _fc_b2)),
+            secs=round(sum(float((x or {}).get('secs') or 0.0)
+                           for x in (fc1, fc_b1, _fc_b2)), 2),
+            pool_n=len(pool))
+    except Exception:
+        pass
     dec2 = _fin.get('dec') or {}
     route.update(esc_chosen=ch_fin, esc_state=dec2.get('state'))
     # Stage D1：C 态归因结构化标记（只读元数据，不改判决与数值）
     route['diagnostics'] = dec2.get('diagnostics')
+    # 覆盖记账（P0 过渡口径，规格 §5）：声明 = 二档池，未跑 = 早停/首轮未扩池
+    try:
+        from fit_coverage import build_legacy_coverage
+        _cov = build_legacy_coverage(
+            declared=list(pool), fits=(_fin.get('fits') or {}),
+            gates=(dec2.get('gates') or {}),
+            unrun=(route.get('unrun_models') or []),
+            unrun_note=('early_stop' if route.get('early_stop')
+                        else 'first_only'),
+            search_scope=route.get('search_scope'),
+            search_complete=route.get('search_complete'))
+        route['coverage'] = _cov
+        _fin['coverage'] = _cov
+    except Exception:
+        pass
     dec2['route'] = route
     if dec2.get('reason'):
         _b2txt = ('批一后早停（%s），未跑批二' % ('；'.join(stop_fail) or '-')

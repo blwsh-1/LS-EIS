@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import subprocess
@@ -41,11 +42,50 @@ DE_GLOBAL_CHECK = os.environ.get('BMDRT_FIT_DE_CHECK', '1') != '0'
 _SOURCE_COMMIT = None
 
 
+def build_id():
+    """本构建标识（task 2a）：无 .git 的安装/绿色包用它替代 commit。
+
+    优先级：环境变量 BMDRT_FIT_BUILD → build_info.BUILD_ID → 'unknown'。
+    与 source_commit() 分开保留：带 .git 的源码树里 commit 才是代码版本，
+    构建号只用于说明这是哪一次打包；两者都会写进 result_meta / provenance。
+    """
+    env = (os.environ.get('BMDRT_FIT_BUILD') or '').strip()
+    if env:
+        return env
+    try:
+        from build_info import BUILD_ID
+        return str(BUILD_ID or 'unknown')
+    except Exception:
+        return 'unknown'
+
+
+def model_seed(model):
+    """按模型身份定址的起点 seed（Q5，BMDRT_SEED_MODE=model 时使用）。
+
+    与池内位置无关：同一个模型在 prod 小池 / oracle 全集 / sched 晋级池里拿到
+    同一个 seed，拟合只由「数据 + 模型 + 起点预算」决定。命名空间 5000–13999
+    与旧的位置 seed（100+下标 / 900+parity）不重叠，避免同 seed 误撞旧缓存。
+    """
+    h = hashlib.sha1(str(model).encode('utf-8')).hexdigest()[:8]
+    return 5000 + int(h, 16) % 9000
+
+
+def seed_mode():
+    """起点 seed 口径：'position'（历史默认，按池内位置）或 'model'（按模型身份）。"""
+    v = (os.environ.get('BMDRT_SEED_MODE') or '').strip().lower()
+    return v if v in ('position', 'model') else 'model'
+
+
 def source_commit():
-    """当前代码版本；可用 BMDRT_FIT_COMMIT 覆盖，失败时返回 unknown。"""
+    """当前代码版本；可用 BMDRT_FIT_COMMIT 覆盖。
+
+    带 .git 的源码树用 `git rev-parse HEAD`；安装版/绿色包没有 .git，
+    退回 build_id()（构建号），不再落 'unknown'（除非连构建号也读不到）。
+    """
     global _SOURCE_COMMIT
     if _SOURCE_COMMIT is None:
-        _SOURCE_COMMIT = os.environ.get('BMDRT_FIT_COMMIT') or 'unknown'
+        _SOURCE_COMMIT = (os.environ.get('BMDRT_FIT_COMMIT') or '').strip() \
+            or 'unknown'
         if _SOURCE_COMMIT == 'unknown':
             try:
                 # 向上逐级找 .git，只在确实是源码仓库时才起 git 子进程。
@@ -72,6 +112,9 @@ def source_commit():
                     ).stdout.strip() or 'unknown'
             except Exception:                      # pragma: no cover
                 _SOURCE_COMMIT = 'unknown'
+        if _SOURCE_COMMIT == 'unknown':
+            # 无 .git（或 git 不可用）：退回构建号，保证溯源字段非空
+            _SOURCE_COMMIT = build_id()
     return _SOURCE_COMMIT
 
 
@@ -94,6 +137,27 @@ def _parameter_mapping(m):
                 special_arc=special, diffusion_params=diff)
 
 
+_RULE_META = None
+
+
+def _rule_meta():
+    """决策/路由规则版本 + 阈值指纹（task 2a）：惰性从 fit_decide 取并缓存。
+
+    放进 result_meta / 结果 provenance 后，一条结果 = 数据哈希 + 算法开关 +
+    代码版本 + 规则版本 + 阈值指纹，能回答「同一份谱为什么这次判型变了」。
+    fit_decide 依赖 fit_core，故此处函数内延迟导入，避免模块级循环。
+    """
+    global _RULE_META
+    if _RULE_META is None:
+        try:
+            from fit_decide import rule_fingerprint
+            _RULE_META = dict(rule_fingerprint())
+        except Exception:
+            _RULE_META = {'decide_version': 'unknown',
+                          'thresholds_sha1': None, 'route_policy': None}
+    return dict(_RULE_META)
+
+
 def _result_meta(model_name, m, n_starts=None, decision=None):
     """所有拟合结果共用的权威元数据；旧字段保留，增量添加本字段。"""
     mapping = _parameter_mapping(m)
@@ -106,6 +170,11 @@ def _result_meta(model_name, m, n_starts=None, decision=None):
                early_stop_tol=float(EARLY_STOP_TOL),
                early_min_starts=int(EARLY_MIN_STARTS),
                k_scan_max=int(K_SCAN_MAX))
+    try:
+        from model_registry import universe_id as _universe_id
+        _univ = _universe_id()
+    except Exception:                      # pragma: no cover
+        _univ = None
     return dict(canonical_model=str(model_name or m.get('name') or ''),
                 circuit_spec=str(m.get('circuit') or m.get('spec') or ''),
                 topology=m.get('topology'),
@@ -114,6 +183,9 @@ def _result_meta(model_name, m, n_starts=None, decision=None):
                 parameter_mapping=mapping,
                 convergence=None, decision=decision,
                 source_commit=source_commit(),
+                build_id=build_id(),
+                rule=_rule_meta(),
+                universe_id=_univ,
                 fitting_config=cfg)
 
 
@@ -145,6 +217,9 @@ def legacy_result_meta(model, params):
     # 当前转换程序版本另记在 meta_generated_by 字段，不与拟合来源混淆。
     _hist = (params or {}).get('source_commit') if isinstance(params, dict) else None
     meta['source_commit'] = str(_hist) if _hist else 'unknown'
+    # 同理：旧结果的判决出自历史规则，不能把当前运行的规则版本写给它。
+    meta['build_id'] = None
+    meta['rule'] = None
     meta['meta_generated_by'] = source_commit()
     return mapped, meta
 
@@ -338,8 +413,8 @@ def _diag_from_p(md, p, w, z, lo, hi, cost, n, k):
     lo = np.asarray(lo, float); hi = np.asarray(hi, float)
     pn = list(md.get('param_names') or [])
     wt = _weights_for_z(z)
-    d = dict(rel_se={}, corr_top=None, max_corr=np.nan, cond_number=np.inf,
-             q_bound=False, rs_at_lo=False, arc_at_lo=[],
+    d = dict(rel_se={}, corr_top=None, corr_pairs=[], max_corr=np.nan,
+             cond_number=np.inf, q_bound=False, rs_at_lo=False, arc_at_lo=[],
              identifiable=[True]*len(p), ci95=[None]*len(p),
              ci_outside=[False]*len(p))
     if len(p) == 0:
@@ -437,18 +512,32 @@ def _diag_from_p(md, p, w, z, lo, hi, cost, n, k):
         Rz = np.abs(R - np.eye(len(R)))
         ia, ib = np.unravel_index(int(np.argmax(Rz)), Rz.shape)
         d['corr_top'] = (pn[ia], pn[ib], float(Rz[ia, ib]))
+        # Top-3 相关对（task 1）：落盘后「哪两个参数高度相关」不再只剩
+        # 一个最大值，Q1↔n1 之外的 τ2↔τ3 类共线也能在结果里直接看到。
+        # 只存上三角（不重复），按 |ρ| 降序；不足 2 个参数时为空。
+        if len(pn) >= 2:
+            iu = np.triu_indices(len(pn), k=1)
+            vals = Rz[iu]
+            ordk = np.argsort(vals)[::-1][:3]
+            d['corr_pairs'] = [[pn[int(iu[0][k])], pn[int(iu[1][k])],
+                                float(vals[k])]
+                               for k in ordk
+                               if np.isfinite(vals[k]) and vals[k] > 0]
     except Exception:
         d['max_corr'] = np.nan
     return d
 
 
 def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
-            progress=None):
+            progress=None, tol=None, max_nfev=None):
     """单模型多起点拟合。
 
     `progress(k, kt)`：每跑完一个起点调一次（k 已完成数，kt 计划起点数）。
     面板用它把「这条谱跑到哪了」实时报给前端——此前前端只能拿到"完成几条"，
     单条谱要跑十几秒，进度条只能靠固定节拍的假爬升顶着，看着像卡死。
+
+    `tol` / `max_nfev`：仅 L0 低成本初筛（fit_sched）使用；缺省 None = 原口径
+    （1e-9 / 自适应 nfev_cap），默认调用逐位不变。
     """
     m = MODELS[model]
     # bounds 可以是静态列表，也可以是 callable(w, z)——V-K* 用它把每个弧的
@@ -534,6 +623,9 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
     # 收敛判据：1e-9 与 1e-11 的 Rwp 差 <1e-5 个百分点（实测），
     # 但 nfev 少一半以上。1e-11 已在双精度极限附近空转。
     nfev_cap = int(min(3000, max(800, 160*m['nparam'])))
+    if max_nfev is not None:
+        nfev_cap = int(max(10, int(max_nfev)))
+    _tol = 1e-9 if tol is None else float(tol)
     # 每个起点用的扰动尺度（0 = 结构化初值，算作精修）。frac_best 只用「精修」
     # 那批统计：P 族混了 1.8/2.6 的大尺度探索起点，它们到不了最优是正常的。
     sig_used = []
@@ -559,7 +651,7 @@ def fit_one(w, z, model, n_starts=None, seed=0, diag=True, p0_extra=None,
         try:
             sol = least_squares(resid, y0, bounds=(lo_e, hi_e),
                                 max_nfev=nfev_cap,
-                                xtol=1e-9, ftol=1e-9, gtol=1e-9,
+                                xtol=_tol, ftol=_tol, gtol=_tol,
                                 x_scale='jac',
                                 jac=(jac if EXPLICIT_JAC else '2-point'))
         except Exception:

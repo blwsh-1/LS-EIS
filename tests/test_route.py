@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
 """指纹路由（AUTO）、混合池 auto_L、并联 (L|R) 初值的单元测试。"""
 import math
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
+
+# task 5：磁盘拟合缓存默认开启；本文件断言「首次必须 miss / 命中计数」，
+# 独立运行时也不能读到上一轮留在 data/cache 的条目（run_all 已统一关闭）。
+os.environ.setdefault('BMDRT_FIT_CACHE_DIR', '')
 
 ROOT = Path(__file__).resolve().parents[1]
 for p in (ROOT / 'app' / 'panel', ROOT / 'app'):
@@ -462,6 +467,12 @@ def test_fit_cache_key_and_hits():
     b = fc.fit_one_cached(w, z, 'V-K1-ZARC', n_starts=4, seed=101)
     assert a.get('cache_hit') is False and b.get('cache_hit') is True
     assert a['bic'] == b['bic'] and np.allclose(a['p'], b['p'])
+    # task 5：缓存键/命中写进 result_meta，随结果可追溯
+    assert a['cache_source'] == 'fit' and b['cache_source'] == 'mem', (
+        a.get('cache_source'), b.get('cache_source'))
+    ca, cb = a['result_meta'].get('cache'), b['result_meta'].get('cache')
+    assert ca and cb and ca['key'] == cb['key'] == a.get('cache_key')
+    assert ca['hit'] is False and cb['hit'] is True, (ca, cb)
     a['p'][0] = -999.0
     assert b['p'][0] != -999.0, '命中必须返回深拷贝'
     st = fc.stats()

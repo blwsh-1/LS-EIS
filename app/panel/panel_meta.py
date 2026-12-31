@@ -421,6 +421,31 @@ def _cand_rows(rec):
                 continue
             if worst is None or float(v) > worst[1]:
                 worst = (nm, float(v))
+        # ---- 参数级可信度诊断（task 1）：优先读落盘 diag；旧结果按 rel_se
+        #      ≥50% / |ρ|≥0.995 的同口径回退（fit_core._diag_from_p 的定义）----
+        dg = d.get('diag') if isinstance(d.get('diag'), dict) else {}
+        ident_map = dg.get('identifiable') if isinstance(
+            dg.get('identifiable'), dict) else {}
+        ident_bad = [k for k, v in ident_map.items() if v is False]
+        if not ident_map:
+            ident_bad = [k for k, v in rel.items()
+                         if isinstance(v, (int, float)) and v > 0.5]
+            _ct = d.get('corr_top')
+            if (isinstance(_ct, (list, tuple)) and len(_ct) == 3
+                    and isinstance(_ct[2], (int, float))
+                    and _ct[2] >= 0.995):
+                for _nm in (_ct[0], _ct[1]):
+                    if _nm not in ident_bad:
+                        ident_bad.append(_nm)
+        cond_num = dg.get('cond') if dg else d.get('cond_number')
+        if isinstance(cond_num, (int, float)) and not np.isfinite(cond_num):
+            cond_num = None
+        frac_best = dg.get('frac_best') if dg else d.get('frac_best')
+        corr_pairs = dg.get('corr') if dg else None
+        if not corr_pairs and d.get('corr_top'):
+            _ct = d.get('corr_top')
+            if isinstance(_ct, (list, tuple)) and len(_ct) == 3:
+                corr_pairs = [list(_ct)]
         acf = d.get('acf')
         band = d.get('band') or None
         # 旧结果没有 band 字段：拿落盘的拟合曲线现算（不重跑拟合）。
@@ -455,6 +480,8 @@ def _cand_rows(rec):
         if (ct and len(ct) == 3 and isinstance(ct[2], (int, float, np.floating))
                 and np.isfinite(ct[2]) and ct[2] >= 0.99):
             notes.append('%s↔%s ρ=%.4f' % (ct[0], ct[1], ct[2]))
+        if ident_bad:
+            notes.append('不可辨识：' + '、'.join(str(x) for x in ident_bad[:4]))
         if acf is not None:
             notes.append('|r1|=%.2f' % float(acf))
         # T03：贝叶斯候选的采样可信度进候选页诊断列（与误差判定分列）。
@@ -543,6 +570,19 @@ def _cand_rows(rec):
             worst_se=None if not worst else dict(
                 name=worst[0], pct=round(worst[1] * 100, 1)),
             at_bound=at_bound,
+            # 参数级可信度摘要（task 1）：整行结论之外，逐参数是否可信、
+            # 条件数、多起点一致比例与 top-3 相关对；旧结果无 diag 时为 None。
+            ident_bad=ident_bad or None,
+            cond=(round(float(cond_num), 2)
+                  if isinstance(cond_num, (int, float))
+                  and np.isfinite(cond_num) else None),
+            frac_best=(round(float(frac_best), 3)
+                       if isinstance(frac_best, (int, float))
+                       and np.isfinite(frac_best) else None),
+            corr_pairs=corr_pairs or None,
+            diag=({k: dg[k] for k in ('ci95', 'ci_outside', 'q_bound',
+                                      'rs_at_lo', 'arc_at_lo') if k in dg}
+                  or None),
             verdict=verdict,
             note='；'.join(notes),
         ))

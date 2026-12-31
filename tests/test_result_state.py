@@ -148,11 +148,35 @@ def test_export_state_and_notes():
     i_s, i_n = shr.index('state'), shr.index('state_note')
     assert by['summary']['rows'][0][i_s] == 'A', by['summary']['rows'][0]
     assert '唯一可采纳' in by['summary']['rows'][0][i_n]
+    # P3：覆盖声明列（无 coverage 时为空串；有则取 claim）
+    assert 'coverage_claim' in shr, shr
+    i_c = shr.index('coverage_claim')
+    assert by['summary']['rows'][0][i_c] == ''
+    rec_c = dict(rec, coverage=dict(claim='声明全集共 76 个规范模型；本谱已评估 25 个'))
+    tabs_c = export_data.build_datasets([rec_c], {}, ['summary'],
+                                        models=fm.MODELS)
+    hc = tabs_c[0]['header']
+    assert '声明全集' in str(tabs_c[0]['rows'][0][hc.index('coverage_claim')])
     phr = by['params']['header']
     assert 'rel_se' in phr, phr
     i_r = phr.index('rel_se')
     assert 'R1:63%' in str(by['params']['rows'][0][i_r]), \
         by['params']['rows'][0][i_r]
+    # task 1/2a：params 表新增参数可信度四列；旧结果（无 diag）按 rel_se>0.5 回退
+    for col in ('cond_number', 'frac_best', 'non_identifiable', 'ci95'):
+        assert col in phr, phr
+    assert 'R1' in str(by['params']['rows'][0][phr.index('non_identifiable')])
+    rec_d = dict(rec, fits=[dict(rec['fits'][0], diag=dict(
+        cond=12.5, frac_best=0.75, identifiable={'Rs': True, 'R1': False},
+        ci95={'Rs': [4.9, 5.1]}))])
+    tabs_d = export_data.build_datasets([rec_d], {}, ['params'],
+                                        models=fm.MODELS)
+    hd = tabs_d[0]['header']
+    rd = tabs_d[0]['rows'][0]
+    assert rd[hd.index('cond_number')] == 12.5, rd[hd.index('cond_number')]
+    assert rd[hd.index('frac_best')] == 0.75
+    assert rd[hd.index('non_identifiable')] == 'R1'
+    assert 'Rs:' in str(rd[hd.index('ci95')])
     # zip README 带固定声明
     zb = export_data.to_zip(tabs, {'谱数': 1})
     rd = zipfile.ZipFile(io.BytesIO(zb)).read('README.txt').decode('utf-8-sig')
@@ -283,6 +307,53 @@ def test_diagnostics_mismatch_and_a_state():
     assert all(v is False for k, v in cd.items()
                if k not in ('window_note', 'window_evidence_source'))
     assert cd['window_note'] is None and cd['window_evidence_source'] is None
+
+
+def test_window_evidence_persisted_in_result_state():
+    """task 7：窗口证据（纯数据频段诊断）随 result_state 返回，可落盘。"""
+    import fit_decide as fd
+
+    f, z = _edge_spectrum()          # -Im Z 峰贴 f_min → 低频弧尾未闭合
+    ev = fd.window_evidence_from_data(f, z)
+    assert ev and ev['insufficient'] is True
+    assert ev['criterion'] == 'peak_at_f_min'
+    assert abs(ev['tail_open_ratio'] - 1.0) < 1e-9
+    dec = {'chosen': 'V-K1-ZARC',
+           'ranking': [{'model': 'V-K1-ZARC', 'value': -100.0, 'bic': -100.0,
+                        'verdict': '采纳'}]}
+    rs = fd.result_state(dec, f=f, z=z)
+    we = rs.get('window_evidence')
+    assert isinstance(we, dict), rs.keys()
+    assert we['insufficient'] is True and we['source'] == 'band'
+    assert we['n'] == 5 and we['f_min'] == 0.1 and we['f_max'] == 100.0
+    assert we['f_peak_hz'] == 0.1
+    assert (rs.get('diagnostics') or {}).get('window_insufficient') is True
+
+    f2, z2 = _closed_spectrum()      # 峰在窗内 → 非 insufficient
+    rs2 = fd.result_state(dec, f=f2, z=z2)
+    we2 = rs2.get('window_evidence')
+    assert isinstance(we2, dict) and we2['insufficient'] is False
+    assert we2['criterion'] == 'peak_inside_window'
+
+    # 外部注入 window_evidence 时优先保留（不被现算覆盖）
+    dec_ev = dict(dec, window_evidence={'insufficient': False,
+                                        'source': 'drt', 'note': 'x'})
+    rs3 = fd.result_state(dec_ev, f=f, z=z)
+    assert rs3['window_evidence'].get('source') == 'drt'
+
+
+def test_fit_spectrum_attaches_window_evidence():
+    """fit_spectrum 的 dec 附带 window_evidence（_attach_state 经 result_state）。"""
+    import fit_engine as fe
+
+    f, z = _edge_spectrum()
+    out = fe.fit_spectrum(f, z.real, z.imag, models=['V-K1-ZARC'],
+                          n_starts=1, auto=True)
+    we = (out.get('dec') or {}).get('window_evidence')
+    assert isinstance(we, dict) and we.get('insufficient') is True, we
+    dg = (out.get('dec') or {}).get('diagnostics') or {}
+    assert dg.get('window_insufficient') is True
+    assert dg.get('window_evidence_source') == 'band'
 
 
 def test_rc_arc_slow_tau():

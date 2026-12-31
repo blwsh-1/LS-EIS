@@ -1,0 +1,3202 @@
+{
+ "check": {
+  "rwp_match": 793,
+  "rwp_mismatch": 3
+ },
+ "summary": {
+  "n": 40,
+  "old_ref_cat_counts": {
+   "B": 14,
+   "A": 10,
+   "A+B": 15,
+   "none": 1
+  },
+  "old_ref_fine_counts": {
+   "other": 5,
+   "rsdev": 3,
+   "unstable": 5,
+   "bound": 22,
+   "se": 23,
+   "tail": 8,
+   "noconv": 1
+  },
+  "by_rule": {
+   "broad": {
+    "n_changed": 12,
+    "n_new_ref_is_chosen": 12,
+    "per_ds": {
+     "moo3": 2,
+     "real22": 6,
+     "stress": 4
+    },
+    "changed": [
+     {
+      "ds": "moo3",
+      "tag": "MoO3-OER-0.8V",
+      "state": "C",
+      "chosen": "V-K2-ZARC-Wo",
+      "chosen_rwp": 1.581,
+      "old_ref": "T18_bmdrt_nested3",
+      "old_rwp": 0.727,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "rsdev",
+       "unstable"
+      ],
+      "new_ref": "P-3branch",
+      "new_rwp": 1.489,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "moo3",
+      "tag": "MoO3-OER-0.9V",
+      "state": "C",
+      "chosen": "P-3branch",
+      "chosen_rwp": 1.462,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 0.356,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "P-3branch",
+      "new_rwp": 1.462,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z3633835:EIS_state_IV_35C02__first",
+      "state": "C",
+      "chosen": "V-K2-ZARC-Wo",
+      "chosen_rwp": 2.551,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.346,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se",
+       "tail"
+      ],
+      "new_ref": "V-K2-ZARC-L",
+      "new_rwp": 1.849,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.00229 Hz < f_min/2=0.01 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z15422339:ID01",
+      "state": "C",
+      "chosen": "V-K1-ZARC-L",
+      "chosen_rwp": 3.479,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 2.314,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "V-K1-ZARC-L",
+      "new_rwp": 3.479,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+      "state": "C",
+      "chosen": "V-K1-ZARC-Wo",
+      "chosen_rwp": 16.217,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.048,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se"
+      ],
+      "new_ref": "P-arcRL-mix",
+      "new_rwp": 15.01,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z15795175:ID1275",
+      "state": "C",
+      "chosen": "P-RW",
+      "chosen_rwp": 16.536,
+      "old_ref": "P-4branch",
+      "old_rwp": 7.931,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested1-Wo",
+      "new_rwp": 16.536,
+      "new_flags": [],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z15795175:ID0001",
+      "state": "C",
+      "chosen": "P-par2-W",
+      "chosen_rwp": 1.428,
+      "old_ref": "P-2arc-LR",
+      "old_rwp": 0.229,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "P-par2-W",
+      "new_rwp": 1.428,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+      "state": "C",
+      "chosen": "N-nested1-Wo",
+      "chosen_rwp": 9.85,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 4.821,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested2-Qb",
+      "new_rwp": 9.347,
+      "new_flags": [
+       "R2 标准误 ±96%（该电阻不可辨识）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "21700-ID01",
+      "state": "C",
+      "chosen": "V-K1-ZARC-L",
+      "chosen_rwp": 3.479,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 2.314,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "V-K1-ZARC-L",
+      "new_rwp": 3.479,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "bio-ID1275",
+      "state": "C",
+      "chosen": "P-RW",
+      "chosen_rwp": 16.536,
+      "old_ref": "P-4branch",
+      "old_rwp": 7.931,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested1-Wo",
+      "new_rwp": 16.536,
+      "new_flags": [],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "bio-ID0001",
+      "state": "C",
+      "chosen": "P-par2-W",
+      "chosen_rwp": 1.428,
+      "old_ref": "P-2arc-LR",
+      "old_rwp": 0.229,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "P-par2-W",
+      "new_rwp": 1.428,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "EDLC-0.30V",
+      "state": "C",
+      "chosen": "V-K1-ZARC-Wo",
+      "chosen_rwp": 16.217,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.048,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se"
+      ],
+      "new_ref": "P-arcRL-mix",
+      "new_rwp": 15.01,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     }
+    ]
+   },
+   "unstable_noconv": {
+    "n_changed": 1,
+    "n_new_ref_is_chosen": 1,
+    "per_ds": {
+     "moo3": 1,
+     "real22": 0,
+     "stress": 0
+    },
+    "changed": [
+     {
+      "ds": "moo3",
+      "tag": "MoO3-OER-0.8V",
+      "state": "C",
+      "chosen": "V-K2-ZARC-Wo",
+      "chosen_rwp": 1.581,
+      "old_ref": "T18_bmdrt_nested3",
+      "old_rwp": 0.727,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "rsdev",
+       "unstable"
+      ],
+      "new_ref": "P-3branch",
+      "new_rwp": 1.489,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     }
+    ]
+   },
+   "unstable_rsdev": {
+    "n_changed": 1,
+    "n_new_ref_is_chosen": 1,
+    "per_ds": {
+     "moo3": 1,
+     "real22": 0,
+     "stress": 0
+    },
+    "changed": [
+     {
+      "ds": "moo3",
+      "tag": "MoO3-OER-0.8V",
+      "state": "C",
+      "chosen": "V-K2-ZARC-Wo",
+      "chosen_rwp": 1.581,
+      "old_ref": "T18_bmdrt_nested3",
+      "old_rwp": 0.727,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "rsdev",
+       "unstable"
+      ],
+      "new_ref": "P-3branch",
+      "new_rwp": 1.489,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     }
+    ]
+   },
+   "bound": {
+    "n_changed": 9,
+    "n_new_ref_is_chosen": 9,
+    "per_ds": {
+     "moo3": 1,
+     "real22": 5,
+     "stress": 3
+    },
+    "changed": [
+     {
+      "ds": "moo3",
+      "tag": "MoO3-OER-0.9V",
+      "state": "C",
+      "chosen": "P-3branch",
+      "chosen_rwp": 1.462,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 0.356,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "P-3branch",
+      "new_rwp": 1.462,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z3633835:EIS_state_IV_35C02__first",
+      "state": "C",
+      "chosen": "V-K2-ZARC-Wo",
+      "chosen_rwp": 2.551,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.346,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se",
+       "tail"
+      ],
+      "new_ref": "V-K2-ZARC-L",
+      "new_rwp": 1.849,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.00229 Hz < f_min/2=0.01 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z15422339:ID01",
+      "state": "C",
+      "chosen": "V-K1-ZARC-L",
+      "chosen_rwp": 3.479,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 2.314,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "V-K1-ZARC-L",
+      "new_rwp": 3.479,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+      "state": "C",
+      "chosen": "V-K1-ZARC-Wo",
+      "chosen_rwp": 16.217,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.048,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se"
+      ],
+      "new_ref": "P-arcRL-mix",
+      "new_rwp": 15.01,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z15795175:ID1275",
+      "state": "C",
+      "chosen": "P-RW",
+      "chosen_rwp": 16.536,
+      "old_ref": "P-4branch",
+      "old_rwp": 7.931,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested1-Wo",
+      "new_rwp": 16.536,
+      "new_flags": [],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "real22",
+      "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+      "state": "C",
+      "chosen": "N-nested1-Wo",
+      "chosen_rwp": 9.85,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 4.821,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested2-Qb",
+      "new_rwp": 9.347,
+      "new_flags": [
+       "R2 标准误 ±96%（该电阻不可辨识）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "21700-ID01",
+      "state": "C",
+      "chosen": "V-K1-ZARC-L",
+      "chosen_rwp": 3.479,
+      "old_ref": "P-3arcRL",
+      "old_rwp": 2.314,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "V-K1-ZARC-L",
+      "new_rwp": 3.479,
+      "new_flags": [],
+      "new_is_chosen": true,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "bio-ID1275",
+      "state": "C",
+      "chosen": "P-RW",
+      "chosen_rwp": 16.536,
+      "old_ref": "P-4branch",
+      "old_rwp": 7.931,
+      "old_cats": [
+       "A"
+      ],
+      "old_fine": [
+       "bound"
+      ],
+      "new_ref": "N-nested1-Wo",
+      "new_rwp": 16.536,
+      "new_flags": [],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     },
+     {
+      "ds": "stress",
+      "tag": "EDLC-0.30V",
+      "state": "C",
+      "chosen": "V-K1-ZARC-Wo",
+      "chosen_rwp": 16.217,
+      "old_ref": "V-K3-ZARC-L",
+      "old_rwp": 1.048,
+      "old_cats": [
+       "A",
+       "B"
+      ],
+      "old_fine": [
+       "bound",
+       "se"
+      ],
+      "new_ref": "P-arcRL-mix",
+      "new_rwp": 15.01,
+      "new_flags": [
+       "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+      ],
+      "new_is_chosen": false,
+      "ok_old": false,
+      "ok_new": true
+     }
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-1.2V",
+   "state": "B",
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "chosen_rwp": 1.208,
+   "old_ref": "X-QSER-K3-ZARC-W",
+   "old_ref_rwp": 0.836,
+   "old_ref_flags": [
+    "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "other"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-QSER-K3-ZARC-W",
+     "new_ref_rwp": 0.836,
+     "new_ref_flags": [
+      "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "X-QSER-K3-ZARC-W",
+     "new_ref_rwp": 0.836,
+     "new_ref_flags": [
+      "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "X-QSER-K3-ZARC-W",
+     "new_ref_rwp": 0.836,
+     "new_ref_flags": [
+      "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-QSER-K3-ZARC-W",
+     "new_ref_rwp": 0.836,
+     "new_ref_flags": [
+      "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-0.8V",
+   "state": "C",
+   "chosen": "V-K2-ZARC-Wo",
+   "chosen_rwp": 1.581,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 0.727,
+   "old_ref_flags": [
+    "Rs 偏差 -100.0% >25%",
+    "多起点不稳（最优起点占比 0.25）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "rsdev",
+    "unstable"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3branch",
+     "new_ref_rwp": 1.489,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3branch",
+     "new_ref_rwp": 1.489,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3branch",
+     "new_ref_rwp": 1.489,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "bound": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 0.727,
+     "new_ref_flags": [
+      "Rs 偏差 -100.0% >25%",
+      "多起点不稳（最优起点占比 0.25）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-0.9V",
+   "state": "C",
+   "chosen": "P-3branch",
+   "chosen_rwp": 1.462,
+   "old_ref": "P-3arcRL",
+   "old_ref_rwp": 0.356,
+   "old_ref_flags": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3branch",
+     "new_ref_rwp": 1.462,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 0.356,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 0.356,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3branch",
+     "new_ref_rwp": 1.462,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-0.7V",
+   "state": "C",
+   "chosen": "T16_bmdrt_nested2",
+   "chosen_rwp": 1.875,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 1.154,
+   "old_ref_flags": [
+    "Rs 偏差 -53.8% >25%",
+    "多起点不稳（最优起点占比 0.25）",
+    "Rs 标准误 ±288%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "rsdev",
+    "se",
+    "unstable"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "T16_bmdrt_nested2",
+     "new_ref_rwp": 1.875,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-2arc-Win",
+     "new_ref_rwp": 1.786,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-2arc-Win",
+     "new_ref_rwp": 1.786,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 1.154,
+     "new_ref_flags": [
+      "Rs 偏差 -53.8% >25%",
+      "多起点不稳（最优起点占比 0.25）",
+      "Rs 标准误 ±288%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-1.0V",
+   "state": "A",
+   "chosen": "P-arcLpar",
+   "chosen_rwp": 2.733,
+   "old_ref": "V-K3-ZARC",
+   "old_ref_rwp": 1.854,
+   "old_ref_flags": [
+    "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "other"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 1.854,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 1.854,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 1.854,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 1.854,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-1.1V",
+   "state": "B",
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "chosen_rwp": 0.494,
+   "old_ref": "X-PALL-K4-ZARC-Ws",
+   "old_ref_rwp": 0.232,
+   "old_ref_flags": [
+    "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.995 已共线，K4 不再单独拟"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "other"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-PALL-K4-ZARC-Ws",
+     "new_ref_rwp": 0.232,
+     "new_ref_flags": [
+      "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.995 已共线，K4 不再单独拟"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "X-PALL-K4-ZARC-Ws",
+     "new_ref_rwp": 0.232,
+     "new_ref_flags": [
+      "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.995 已共线，K4 不再单独拟"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "X-PALL-K4-ZARC-Ws",
+     "new_ref_rwp": 0.232,
+     "new_ref_flags": [
+      "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.995 已共线，K4 不再单独拟"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-PALL-K4-ZARC-Ws",
+     "new_ref_rwp": 0.232,
+     "new_ref_flags": [
+      "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.995 已共线，K4 不再单独拟"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-OER-1.3V",
+   "state": "A",
+   "chosen": "N-nested1-Ws",
+   "chosen_rwp": 2.192,
+   "old_ref": "X-RSER-K2-ZARC-Ws",
+   "old_ref_rwp": 2.128,
+   "old_ref_flags": [
+    "Rs 标准误 ±2501%（该电阻不可辨识）",
+    "R1 标准误 ±2232%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.0247 Hz < f_min/2=0.05 Hz）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-RSER-K2-ZARC-Ws",
+     "new_ref_rwp": 2.128,
+     "new_ref_flags": [
+      "Rs 标准误 ±2501%（该电阻不可辨识）",
+      "R1 标准误 ±2232%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0247 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "X-RSER-K2-ZARC-Ws",
+     "new_ref_rwp": 2.128,
+     "new_ref_flags": [
+      "Rs 标准误 ±2501%（该电阻不可辨识）",
+      "R1 标准误 ±2232%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0247 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "X-RSER-K2-ZARC-Ws",
+     "new_ref_rwp": 2.128,
+     "new_ref_flags": [
+      "Rs 标准误 ±2501%（该电阻不可辨识）",
+      "R1 标准误 ±2232%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0247 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-RSER-K2-ZARC-Ws",
+     "new_ref_rwp": 2.128,
+     "new_ref_flags": [
+      "Rs 标准误 ±2501%（该电阻不可辨识）",
+      "R1 标准误 ±2232%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0247 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-0.7V",
+   "state": "C",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "chosen_rwp": 4.392,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 2.073,
+   "old_ref_flags": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "多起点不稳（最优起点占比 0.25）",
+    "R2 标准误 ±72%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "unstable"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-0.8V",
+   "state": "A",
+   "chosen": "V-K1-ZARC-Ws",
+   "chosen_rwp": 1.707,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 0.911,
+   "old_ref_flags": [
+    "优化未收敛（status=0 nfev=1920：The maximum number of function eval",
+    "Rs 偏差 -100.0% >25%"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "noconv",
+    "rsdev"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "P-arcRL",
+     "new_ref_rwp": 1.167,
+     "new_ref_flags": [
+      "R1 标准误 ±316%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-arcRL",
+     "new_ref_rwp": 1.167,
+     "new_ref_flags": [
+      "R1 标准误 ±316%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-arcRL",
+     "new_ref_rwp": 1.167,
+     "new_ref_flags": [
+      "R1 标准误 ±316%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 0.911,
+     "new_ref_flags": [
+      "优化未收敛（status=0 nfev=1920：The maximum number of function eval",
+      "Rs 偏差 -100.0% >25%"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-0.9V",
+   "state": "B",
+   "chosen": "V-K2-ZARC",
+   "chosen_rwp": 2.279,
+   "old_ref": "P-2arc-LR",
+   "old_ref_rwp": 2.255,
+   "old_ref_flags": [
+    "R3 标准误 ±66%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 2.255,
+     "new_ref_flags": [
+      "R3 标准误 ±66%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 2.255,
+     "new_ref_flags": [
+      "R3 标准误 ±66%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 2.255,
+     "new_ref_flags": [
+      "R3 标准误 ±66%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 2.255,
+     "new_ref_flags": [
+      "R3 标准误 ±66%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-1.1V",
+   "state": "A",
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "chosen_rwp": 0.922,
+   "old_ref": "V-K3-ZARC",
+   "old_ref_rwp": 0.803,
+   "old_ref_flags": [
+    "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "other"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 0.803,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 0.803,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 0.803,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 0.803,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-1.2V",
+   "state": "B",
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "chosen_rwp": 1.194,
+   "old_ref": "X-PALL-K3-ZARC-Wo",
+   "old_ref_rwp": 0.777,
+   "old_ref_flags": [
+    "Rs 标准误 ±85%（该电阻不可辨识）",
+    "R1 标准误 ±154%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-PALL-K3-ZARC-Wo",
+     "new_ref_rwp": 0.777,
+     "new_ref_flags": [
+      "Rs 标准误 ±85%（该电阻不可辨识）",
+      "R1 标准误 ±154%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "X-PALL-K3-ZARC-Wo",
+     "new_ref_rwp": 0.777,
+     "new_ref_flags": [
+      "Rs 标准误 ±85%（该电阻不可辨识）",
+      "R1 标准误 ±154%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "X-PALL-K3-ZARC-Wo",
+     "new_ref_rwp": 0.777,
+     "new_ref_flags": [
+      "Rs 标准误 ±85%（该电阻不可辨识）",
+      "R1 标准误 ±154%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-PALL-K3-ZARC-Wo",
+     "new_ref_rwp": 0.777,
+     "new_ref_flags": [
+      "Rs 标准误 ±85%（该电阻不可辨识）",
+      "R1 标准误 ±154%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-1V",
+   "state": "B",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "chosen_rwp": 3.296,
+   "old_ref": "V-K3-ZARC",
+   "old_ref_rwp": 2.347,
+   "old_ref_flags": [
+    "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "other"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 2.347,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 2.347,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 2.347,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC",
+     "new_ref_rwp": 2.347,
+     "new_ref_flags": [
+      "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.995 已共线，K3 不再单独拟合"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "moo3",
+   "tag": "MoO3-环氧化-1.3V",
+   "state": "B",
+   "chosen": "V-K1-ZARC-W",
+   "chosen_rwp": 1.78,
+   "old_ref": "V-K3-ZARC-Ws",
+   "old_ref_rwp": 1.505,
+   "old_ref_flags": [
+    "R2 标准误 ±95%（该电阻不可辨识）",
+    "R3 标准误 ±192%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.024 Hz < f_min/2=0.05 Hz）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC-Ws",
+     "new_ref_rwp": 1.505,
+     "new_ref_flags": [
+      "R2 标准误 ±95%（该电阻不可辨识）",
+      "R3 标准误 ±192%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.024 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-Ws",
+     "new_ref_rwp": 1.505,
+     "new_ref_flags": [
+      "R2 标准误 ±95%（该电阻不可辨识）",
+      "R3 标准误 ±192%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.024 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-Ws",
+     "new_ref_rwp": 1.505,
+     "new_ref_flags": [
+      "R2 标准误 ±95%（该电阻不可辨识）",
+      "R3 标准误 ±192%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.024 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC-Ws",
+     "new_ref_rwp": 1.505,
+     "new_ref_flags": [
+      "R2 标准误 ±95%（该电阻不可辨识）",
+      "R3 标准误 ±192%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.024 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_III_25C01__first",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "chosen_rwp": 9.954,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 7.35,
+   "old_ref_flags": [
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R2 标准误 ±376%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-RSER-K2-ZARC-Wo",
+     "new_ref_rwp": 7.575,
+     "new_ref_flags": [
+      "R2 标准误 ±67%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 7.35,
+     "new_ref_flags": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±376%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 7.35,
+     "new_ref_flags": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±376%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-RSER-K2-ZARC-Wo",
+     "new_ref_rwp": 7.575,
+     "new_ref_flags": [
+      "R2 标准误 ±67%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_IV_35C02__first",
+   "state": "C",
+   "chosen": "V-K2-ZARC-Wo",
+   "chosen_rwp": 2.551,
+   "old_ref": "V-K3-ZARC-L",
+   "old_ref_rwp": 1.346,
+   "old_ref_flags": [
+    "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R3 标准误 ±263%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.000137 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "tail"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 1.849,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.00229 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.346,
+     "new_ref_flags": [
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 标准误 ±263%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000137 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.346,
+     "new_ref_flags": [
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 标准误 ±263%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000137 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 1.849,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.00229 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_I_25C08__first",
+   "state": "A",
+   "chosen": "V-K4-ZARC-L",
+   "chosen_rwp": 0.264,
+   "old_ref": "V-K4-ZARC-L",
+   "old_ref_rwp": 0.264,
+   "old_ref_flags": [],
+   "old_ref_cats": [],
+   "old_ref_fine": [],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K4-ZARC-L",
+     "new_ref_rwp": 0.264,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K4-ZARC-L",
+     "new_ref_rwp": 0.264,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K4-ZARC-L",
+     "new_ref_rwp": 0.264,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K4-ZARC-L",
+     "new_ref_rwp": 0.264,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_V_25C02__first",
+   "state": "C",
+   "chosen": "V-K2-ZARC-W",
+   "chosen_rwp": 3.804,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 3.344,
+   "old_ref_flags": [
+    "R3 标准误 ±155%（该电阻不可辨识）",
+    "R_ad 标准误 ±700%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 3.344,
+     "new_ref_flags": [
+      "R3 标准误 ±155%（该电阻不可辨识）",
+      "R_ad 标准误 ±700%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 3.344,
+     "new_ref_flags": [
+      "R3 标准误 ±155%（该电阻不可辨识）",
+      "R_ad 标准误 ±700%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 3.344,
+     "new_ref_flags": [
+      "R3 标准误 ±155%（该电阻不可辨识）",
+      "R_ad 标准误 ±700%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 3.344,
+     "new_ref_flags": [
+      "R3 标准误 ±155%（该电阻不可辨识）",
+      "R_ad 标准误 ±700%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0034 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_III_45C02__first",
+   "state": "C",
+   "chosen": "V-K1-RC",
+   "chosen_rwp": 20.973,
+   "old_ref": "N-nested2-Qb",
+   "old_ref_rwp": 15.43,
+   "old_ref_flags": [
+    "R1 标准误 ±137%（该电阻不可辨识）",
+    "R2 标准误 ±89%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 15.43,
+     "new_ref_flags": [
+      "R1 标准误 ±137%（该电阻不可辨识）",
+      "R2 标准误 ±89%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 15.43,
+     "new_ref_flags": [
+      "R1 标准误 ±137%（该电阻不可辨识）",
+      "R2 标准误 ±89%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 15.43,
+     "new_ref_flags": [
+      "R1 标准误 ±137%（该电阻不可辨识）",
+      "R2 标准误 ±89%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 15.43,
+     "new_ref_flags": [
+      "R1 标准误 ±137%（该电阻不可辨识）",
+      "R2 标准误 ±89%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID01",
+   "state": "C",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.479,
+   "old_ref": "P-3arcRL",
+   "old_ref_rwp": 2.314,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.479,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.314,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.314,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.479,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_II_25C01__first",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "chosen_rwp": 11.529,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 8.57,
+   "old_ref_flags": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R3 标准误 ±26001%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.305,
+     "new_ref_flags": [
+      "R1 标准误 ±437%（该电阻不可辨识）",
+      "R2 标准误 ±113%（该电阻不可辨识）",
+      "R3 标准误 ±68%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 8.57,
+     "new_ref_flags": [
+      "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R3 标准误 ±26001%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "T18_bmdrt_nested3",
+     "new_ref_rwp": 8.57,
+     "new_ref_flags": [
+      "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R3 标准误 ±26001%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.305,
+     "new_ref_flags": [
+      "R1 标准误 ±437%（该电阻不可辨识）",
+      "R2 标准误 ±113%（该电阻不可辨识）",
+      "R3 标准误 ±68%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_IX_35C01__first",
+   "state": "C",
+   "chosen": "V-K2-ZARC-W",
+   "chosen_rwp": 3.435,
+   "old_ref": "V-K3-ZARC-L",
+   "old_ref_rwp": 0.564,
+   "old_ref_flags": [
+    "弧尾外推（最慢过程峰位 0.0056 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "tail"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 0.564,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.0056 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 0.564,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.0056 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 0.564,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.0056 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 0.564,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.0056 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID20",
+   "state": "A",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.456,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 2.57,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2 标准误 ±74%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.456,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.57,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±74%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.57,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±74%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.456,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID10",
+   "state": "A",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.387,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 2.446,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2 标准误 ±70%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.387,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.446,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±70%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.446,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±70%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.387,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_III_25C01__last",
+   "state": "B",
+   "chosen": "V-K2-ZARC-W",
+   "chosen_rwp": 10.022,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 8.329,
+   "old_ref_flags": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "多起点不稳（最优起点占比 0.25）",
+    "R3 标准误 ±17534%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "unstable"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.524,
+     "new_ref_flags": [
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R3 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.524,
+     "new_ref_flags": [
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R3 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.524,
+     "new_ref_flags": [
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R3 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 9.524,
+     "new_ref_flags": [
+      "R1 标准误 ±63%（该电阻不可辨识）",
+      "R3 标准误 ±58%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "state": "C",
+   "chosen": "V-K1-ZARC-Wo",
+   "chosen_rwp": 16.217,
+   "old_ref": "V-K3-ZARC-L",
+   "old_ref_rwp": 1.048,
+   "old_ref_flags": [
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R1 标准误 ±39480%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-arcRL-mix",
+     "new_ref_rwp": 15.01,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.048,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R1 标准误 ±39480%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.048,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R1 标准误 ±39480%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-arcRL-mix",
+     "new_ref_rwp": 15.01,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_VII_25C07__first",
+   "state": "C",
+   "chosen": "N-nested2-Qb",
+   "chosen_rwp": 9.155,
+   "old_ref": "V-K3-ZARC-L",
+   "old_ref_rwp": 8.524,
+   "old_ref_flags": [
+    "R2 标准误 ±94%（该电阻不可辨识）",
+    "R3 标准误 ±94%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.00471 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 8.524,
+     "new_ref_flags": [
+      "R2 标准误 ±94%（该电阻不可辨识）",
+      "R3 标准误 ±94%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00471 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 8.524,
+     "new_ref_flags": [
+      "R2 标准误 ±94%（该电阻不可辨识）",
+      "R3 标准误 ±94%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00471 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 8.524,
+     "new_ref_flags": [
+      "R2 标准误 ±94%（该电阻不可辨识）",
+      "R3 标准误 ±94%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00471 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 8.524,
+     "new_ref_flags": [
+      "R2 标准误 ±94%（该电阻不可辨识）",
+      "R3 标准误 ±94%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00471 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID30",
+   "state": "A",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.45,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 2.49,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±69%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.45,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.49,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±69%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.49,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±69%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.45,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z3633835:EIS_state_VI_25C42__first",
+   "state": "B",
+   "chosen": "V-K1-ZARC",
+   "chosen_rwp": 26.251,
+   "old_ref": "P-3arcRL",
+   "old_ref_rwp": 25.627,
+   "old_ref_flags": [
+    "R1 标准误 ±287%（该电阻不可辨识）",
+    "R2 标准误 ±164%（该电阻不可辨识）",
+    "R3 标准误 ±142%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "B"
+   ],
+   "old_ref_fine": [
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 25.627,
+     "new_ref_flags": [
+      "R1 标准误 ±287%（该电阻不可辨识）",
+      "R2 标准误 ±164%（该电阻不可辨识）",
+      "R3 标准误 ±142%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 25.627,
+     "new_ref_flags": [
+      "R1 标准误 ±287%（该电阻不可辨识）",
+      "R2 标准误 ±164%（该电阻不可辨识）",
+      "R3 标准误 ±142%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 25.627,
+     "new_ref_flags": [
+      "R1 标准误 ±287%（该电阻不可辨识）",
+      "R2 标准误 ±164%（该电阻不可辨识）",
+      "R3 标准误 ±142%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 25.627,
+     "new_ref_flags": [
+      "R1 标准误 ±287%（该电阻不可辨识）",
+      "R2 标准误 ±164%（该电阻不可辨识）",
+      "R3 标准误 ±142%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15795175:ID1275",
+   "state": "C",
+   "chosen": "P-RW",
+   "chosen_rwp": 16.536,
+   "old_ref": "P-4branch",
+   "old_ref_rwp": 7.931,
+   "old_ref_flags": [
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "N-nested1-Wo",
+     "new_ref_rwp": 16.536,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-4branch",
+     "new_ref_rwp": 7.931,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-4branch",
+     "new_ref_rwp": 7.931,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "N-nested1-Wo",
+     "new_ref_rwp": 16.536,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID40",
+   "state": "A",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.51,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 2.587,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1 标准误 ±76%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.51,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.587,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±76%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.587,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±76%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.51,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15795175:ID0001",
+   "state": "C",
+   "chosen": "P-par2-W",
+   "chosen_rwp": 1.428,
+   "old_ref": "P-2arc-LR",
+   "old_ref_rwp": 0.229,
+   "old_ref_flags": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-par2-W",
+     "new_ref_rwp": 1.428,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 0.229,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 0.229,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "T16_bmdrt_nested2",
+     "new_ref_rwp": 0.255,
+     "new_ref_flags": [
+      "Rs 偏差 -100.0% >25%"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z15422339:ID54",
+   "state": "A",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.565,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 2.529,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2 标准误 ±68%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.565,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.529,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±68%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 2.529,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "R2 标准误 ±68%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.565,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "real22",
+   "tag": "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+   "state": "C",
+   "chosen": "N-nested1-Wo",
+   "chosen_rwp": 9.85,
+   "old_ref": "P-3arcRL",
+   "old_ref_rwp": 4.821,
+   "old_ref_flags": [
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 9.347,
+     "new_ref_flags": [
+      "R2 标准误 ±96%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 4.821,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "R3 贴下界（该弧退化成短路，参数不被数据需要）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 4.821,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "R3 贴下界（该弧退化成短路，参数不被数据需要）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "N-nested2-Qb",
+     "new_ref_rwp": 9.347,
+     "new_ref_flags": [
+      "R2 标准误 ±96%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "epox-0.7",
+   "state": "C",
+   "chosen": "X-QSER-K1-ZARC-W",
+   "chosen_rwp": 4.392,
+   "old_ref": "T18_bmdrt_nested3",
+   "old_ref_rwp": 2.073,
+   "old_ref_flags": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "多起点不稳（最优起点占比 0.25）",
+    "R2 标准误 ±72%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "unstable"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.143,
+     "new_ref_flags": [
+      "R1 标准误 ±61%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0314 Hz < f_min/2=0.05 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "21700-ID01",
+   "state": "C",
+   "chosen": "V-K1-ZARC-L",
+   "chosen_rwp": 3.479,
+   "old_ref": "P-3arcRL",
+   "old_ref_rwp": 2.314,
+   "old_ref_flags": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.479,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.314,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-3arcRL",
+     "new_ref_rwp": 2.314,
+     "new_ref_flags": [
+      "CPE 指数贴界",
+      "Q 贴界（对数空间）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "V-K1-ZARC-L",
+     "new_ref_rwp": 3.479,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "state-III",
+   "state": "C",
+   "chosen": "V-K1-ZARC-W",
+   "chosen_rwp": 9.954,
+   "old_ref": "V-K2-ZARC-L",
+   "old_ref_rwp": 7.35,
+   "old_ref_flags": [
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R2 标准误 ±376%（该电阻不可辨识）",
+    "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se",
+    "tail"
+   ],
+   "ok_old": true,
+   "variants": {
+    "broad": {
+     "new_ref": "X-RSER-K2-ZARC-Wo",
+     "new_ref_rwp": 7.575,
+     "new_ref_flags": [
+      "R2 标准误 ±67%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 7.35,
+     "new_ref_flags": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±376%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K2-ZARC-L",
+     "new_ref_rwp": 7.35,
+     "new_ref_flags": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±376%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "X-RSER-K2-ZARC-Wo",
+     "new_ref_rwp": 7.575,
+     "new_ref_flags": [
+      "R2 标准误 ±67%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "bio-ID1275",
+   "state": "C",
+   "chosen": "P-RW",
+   "chosen_rwp": 16.536,
+   "old_ref": "P-4branch",
+   "old_ref_rwp": 7.931,
+   "old_ref_flags": [
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "N-nested1-Wo",
+     "new_ref_rwp": 16.536,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-4branch",
+     "new_ref_rwp": 7.931,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-4branch",
+     "new_ref_rwp": 7.931,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "N-nested1-Wo",
+     "new_ref_rwp": 16.536,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "bio-ID0001",
+   "state": "C",
+   "chosen": "P-par2-W",
+   "chosen_rwp": 1.428,
+   "old_ref": "P-2arc-LR",
+   "old_ref_rwp": 0.229,
+   "old_ref_flags": [
+    "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+   ],
+   "old_ref_cats": [
+    "A"
+   ],
+   "old_ref_fine": [
+    "bound"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-par2-W",
+     "new_ref_rwp": 1.428,
+     "new_ref_flags": [],
+     "new_ref_is_chosen": true,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 0.229,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "P-2arc-LR",
+     "new_ref_rwp": 0.229,
+     "new_ref_flags": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "T16_bmdrt_nested2",
+     "new_ref_rwp": 0.255,
+     "new_ref_flags": [
+      "Rs 偏差 -100.0% >25%"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    }
+   }
+  },
+  {
+   "ds": "stress",
+   "tag": "EDLC-0.30V",
+   "state": "C",
+   "chosen": "V-K1-ZARC-Wo",
+   "chosen_rwp": 16.217,
+   "old_ref": "V-K3-ZARC-L",
+   "old_ref_rwp": 1.048,
+   "old_ref_flags": [
+    "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+    "R1 标准误 ±39480%（该电阻不可辨识）"
+   ],
+   "old_ref_cats": [
+    "A",
+    "B"
+   ],
+   "old_ref_fine": [
+    "bound",
+    "se"
+   ],
+   "ok_old": false,
+   "variants": {
+    "broad": {
+     "new_ref": "P-arcRL-mix",
+     "new_ref_rwp": 15.01,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    },
+    "unstable_noconv": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.048,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R1 标准误 ±39480%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "unstable_rsdev": {
+     "new_ref": "V-K3-ZARC-L",
+     "new_ref_rwp": 1.048,
+     "new_ref_flags": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R1 标准误 ±39480%（该电阻不可辨识）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": false,
+     "changed": false
+    },
+    "bound": {
+     "new_ref": "P-arcRL-mix",
+     "new_ref_rwp": 15.01,
+     "new_ref_flags": [
+      "弧尾外推（最慢过程峰位 0.000545 Hz < f_min/2=0.0501 Hz）"
+     ],
+     "new_ref_is_chosen": false,
+     "ok_new": true,
+     "changed": true
+    }
+   }
+  }
+ ]
+}

@@ -203,3 +203,109 @@ print('KK_BUMP', k['n'])
             '_kk_analyze caches by (sid, data_rev) and returns same result', out)
     c.check('KK_BUMP 2' in out, 'data revision invalidates KK cache', out)
     c.finish()
+
+
+def test_fit_disk_cache_default_and_eviction():
+    """task 5：磁盘拟合缓存默认开启（<home>/cache）、跨进程命中、损坏自愈、
+    容量淘汰、以及 BMDRT_FIT_CACHE_DIR 关闭开关。"""
+    c = Checker('fit_disk_cache')
+    base = ("import sys, os; sys.path[:0] = [%r, %r]\n"
+            % (str(ROOT / 'app' / 'panel'), str(ROOT / 'app')))
+    fit_snip = base + r'''
+import numpy as np
+import fit_cache as fc
+f = np.logspace(-1, 4, 41)
+w = 2 * np.pi * f
+z = 10.0 + 80.0 / (1 + 1j * w * 0.02)
+out = fc.fit_one_cached(w, z, 'V-K1-ZARC', n_starts=2, seed=101)
+dd = fc.disk_dir()
+meta = (out.get('result_meta') or {}).get('cache') or {}
+print('SOURCE', out.get('cache_source'), out.get('cache_hit'),
+      meta.get('source'), meta.get('hit'),
+      meta.get('key') == out.get('cache_key'), len(out.get('cache_key') or ''))
+print('DIR', str(dd))
+print('FILES', len(list(dd.glob('*.pkl'))) if dd and dd.is_dir() else -1)
+print('KEY', out.get('cache_key'))
+'''
+    with TempHome('eis_t_fitdisk_') as home:
+        env = home.env()
+        env.pop('BMDRT_FIT_CACHE_DIR', None)         # 不显式设置 → 默认开启
+
+        def run(snippet, extra=None, e0=None):
+            e = dict(e0 if e0 is not None else env)
+            if extra:
+                e.update({k: str(v) for k, v in extra.items()})
+            r = subprocess.run([str(PY), '-c', snippet], env=e,
+                               capture_output=True, text=True,
+                               encoding='utf-8', errors='replace', timeout=120)
+            return r.returncode, r.stdout, r.stderr
+
+        # 1) 首次运行：真实拟合，写入 <home>/cache
+        rc, out, err = run(fit_snip)
+        c.check(rc == 0, 'default disk cache fit runs', err[-500:])
+        c.check('SOURCE fit False fit False True 40' in out,
+                'first call fits and records cache metadata', out)
+        c.check('DIR ' + str(Path(home.path) / 'cache') in out,
+                'default disk dir is <BMDRT_FIT_HOME>/cache', out)
+        c.check('FILES 1' in out, 'one payload written to disk cache', out)
+        key = ''
+        for ln in out.splitlines():
+            if ln.startswith('KEY '):
+                key = ln.split(' ', 1)[1].strip()
+        c.check(len(key) == 40, 'cache key is sha1 hex', key)
+
+        # 2) 损坏的缓存文件：读取失败即删除并重新拟合（不炸、不复用坏档）
+        cache_files = list((Path(home.path) / 'cache').glob('*.pkl'))
+        c.check(len(cache_files) == 1, 'cache dir holds one pkl', cache_files)
+        if cache_files:
+            cache_files[0].write_bytes(b'not a pickle')
+        rc, out, err = run(fit_snip)
+        c.check(rc == 0, 'corrupt disk entry does not crash', err[-500:])
+        c.check('SOURCE fit False fit False True 40' in out,
+                'corrupt entry falls back to real fit', out)
+        c.check('FILES 1' in out, 'recomputed payload rewritten to disk', out)
+        c.check(('KEY ' + key) in out, 'same inputs give same cache key', out)
+
+        # 3) 新进程：内存为空但盘上有 → disk 命中，且结果与首次一致
+        rc, out, err = run(fit_snip)
+        c.check(rc == 0, 'second process runs', err[-500:])
+        c.check('SOURCE disk True disk True True 40' in out,
+                'second process hits disk cache and marks source=disk', out)
+        c.check(('KEY ' + key) in out, 'disk hit uses same key', out)
+
+        # 4) 关闭开关：BMDRT_FIT_CACHE_DIR='' → 不读不写磁盘
+        rc, out, err = run(fit_snip, extra={'BMDRT_FIT_CACHE_DIR': ''})
+        c.check(rc == 0, 'disabled disk cache runs', err[-500:])
+        c.check('SOURCE fit False fit False True 40' in out,
+                'empty BMDRT_FIT_CACHE_DIR disables disk reuse', out)
+        c.check('FILES -1' in out and 'DIR None' in out,
+                'disabled disk dir is None', out)
+
+        # 5) 容量淘汰：max files=2，写 3 条后 prune 删最旧的，保留最新
+        evict_snip = base + r'''
+import os
+import fit_cache as fc
+d = fc.disk_dir()
+fc.reset(clear_disk=True)
+keys = []
+for i in range(3):
+    k = ('%02d' % i) + ('a' * 38)
+    fc.put(k, {'i': i})
+    p = fc._disk_path(k)
+    t = 1000000 + i * 10
+    os.utime(p, (t, t))
+    keys.append(k)
+res = fc.prune_disk()
+left = sorted(x.name for x in d.glob('*.pkl'))
+print('EVICT', res['removed'], len(left))
+print('KEEP', any(x.startswith('02') for x in left),
+      any(x.startswith('00') for x in left))
+print('ST', fc.disk_stats()['files'])
+'''
+        rc, out, err = run(evict_snip, extra={'BMDRT_FIT_CACHE_MAX_FILES': 2})
+        c.check(rc == 0, 'eviction snippet runs', err[-500:])
+        c.check('EVICT 2 1' in out, 'over-limit cache evicts oldest entries', out)
+        c.check('KEEP True False' in out,
+                'newest entry survives, oldest removed', out)
+        c.check('ST 1' in out, 'disk_stats reports remaining count', out)
+    c.finish()

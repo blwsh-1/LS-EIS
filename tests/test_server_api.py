@@ -80,6 +80,9 @@ def test_server_api():
             ('/api/fit', {'ids': ['x'], 'models': [[1]]}, 400),
             ('/api/fit', {'ids': ['x'], 'models': [None]}, 400),
             ('/api/fit', {'ids': 'x', 'models': ['V']}, 400),
+            # LS-only 构建（task 4）：贝叶斯 / bmdrt 引擎明确 400
+            ('/api/fit', {'ids': [sid], 'models': ['V'], 'engine': 'bayes'}, 400),
+            ('/api/fit', {'ids': [sid], 'models': ['V'], 'engine': 'bmdrt_auto'}, 400),
         ]:
             ck, jj, _ = reqj('POST', path, body)
             c.check(ck == want,
@@ -126,8 +129,64 @@ def test_server_api():
         ck, jj, _ = reqj('GET', '/api/results')
         c.check(ck == 200 and len(jj.get('results', [])) == 1,
                 'results contains 1')
+        res0 = (jj.get('results') or [{}])[0]
+        prov = res0.get('provenance') or {}
+        c.check(prov.get('engine') == 'ls'
+                and bool((prov.get('software') or {}).get('source_commit'))
+                and bool((prov.get('software') or {}).get('build'))
+                and prov.get('software', {}).get('build') != 'unknown'
+                and (prov.get('rules') or {}).get('decide_version')
+                and len(str((prov.get('rules') or {}).get('thresholds_sha1') or '')) == 12
+                and prov.get('data_hash')
+                and isinstance(prov.get('models'), list) and prov['models'],
+                'result carries provenance (software/rules/data/models)', prov)
         ck, jj, _ = reqj('GET', f'/api/candidates?id={sid}')
         c.check(ck == 200 and jj.get('ok'), 'candidates ok')
+        cr0 = (jj.get('rows') or [{}])[0]
+        c.check(all(k in cr0 for k in ('cond', 'frac_best', 'ident_bad',
+                                       'corr_pairs', 'diag')),
+                'candidate row exposes diag summary fields',
+                sorted(cr0.keys()))
+        # task 7：窗口证据 + 归因诊断随结果落盘（yashu 合成谱峰在窗内 → False）
+        we0 = res0.get('window_evidence')
+        c.check(isinstance(we0, dict) and 'criterion' in we0
+                and we0.get('n') == 31 and we0.get('source') == 'band',
+                'result carries window_evidence from data', we0)
+        c.check(isinstance(res0.get('diagnostics'), dict)
+                and 'window_insufficient' in res0['diagnostics'],
+                'result carries diagnostics flags',
+                sorted((res0.get('diagnostics') or {}).keys())[:6])
+
+        # task 7：结构化实验条件 /api/set_meta
+        ck, jj, _ = reqj('POST', '/api/set_meta',
+                         {'id': sid, 'meta': {'electrode': 'MoO3',
+                                              'temperature_C': '25',
+                                              'test_order': 1}})
+        c.check(ck == 200 and jj.get('ok')
+                and jj['meta'].get('electrode') == 'MoO3'
+                and jj['meta'].get('temperature_C') == 25.0
+                and jj['meta_src'].get('temperature_C') == 'user'
+                and jj['meta_src'].get('potential_V') in ('inferred', 'missing'),
+                'set_meta stores values + user source', jj)
+        ck, jj, _ = reqj('POST', '/api/set_meta',
+                         {'id': sid, 'meta': {'bogus': 1}})
+        c.check(ck == 400, 'set_meta rejects unknown field')
+        ck, jj, _ = reqj('POST', '/api/set_meta', {'id': sid, 'meta': 'x'})
+        c.check(ck == 400, 'set_meta rejects non-dict')
+        ck, jj, _ = reqj('POST', '/api/set_meta',
+                         {'id': sid, 'meta': {'temperature_C': 'hot'}})
+        c.check(ck == 400, 'set_meta rejects non-numeric temperature')
+        ck, jj, _ = reqj('POST', '/api/set_meta',
+                         {'id': sid, 'meta': {'electrode': None}})
+        c.check(ck == 200 and jj['meta'].get('electrode') is None
+                and jj['meta_src'].get('electrode') == 'missing',
+                'set_meta clears value and marks missing', jj)
+        ck, jj, _ = reqj('GET', '/api/spectra')
+        s0 = next((x for x in (jj.get('spectra') or [])
+                   if x.get('id') == sid), {})
+        c.check((s0.get('meta') or {}).get('temperature_C') == 25.0
+                and (s0.get('meta_src') or {}).get('temperature_C') == 'user',
+                'spectra list exposes meta/meta_src', s0.get('meta'))
 
         # 出图（含 DRT 脏参数净化）
         for qs in [

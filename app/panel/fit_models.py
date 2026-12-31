@@ -72,10 +72,11 @@ TEMPLATES = register_templates(MODELS)
 # ---------------------------------------------------------------------------
 K_SCAN_MAX = 4          # K 扫描上限（bmdrt 原生 K_MAX=5，面板默认 4）
 # C4 剪枝阈值：同一扩散档内某 K 的参数相关系数已达此值（解已病态、协方差
-# 近乎奇异），更大的 K 不再单独拟合。取 0.995——比硬剔除门 0.99 略高一档，
-# 与判据门留出数值余量（不受边界抖动影响）；设成 1.01 可关闭剪枝。
-# 实测 7 电位：省 27–49% 时间，chosen 全部不变。
-PRUNE_CORR = 0.995
+# 近乎奇异），更大的 K 不再单独拟合。0.9995（Q13，2026-12-31 落默认；原
+# 0.995 会把 state_IV 的 X-RSER-K3-ZARC-W 误剪）；剪枝条件同时改为严格更高
+# K（kk > 触发K），见 fit_pipeline._c4_skip_hit。设成 1.01 可关闭剪枝；
+# 回滚旧口径：BMDRT_PRUNE_CORR=0.995 BMDRT_PRUNE_STRICT=0。
+PRUNE_CORR = 0.9995
 ARC_TYPE = {'ZARC': 'ARC', 'RC': '(R|C)'}
 
 
@@ -871,8 +872,10 @@ def unsampled_families(models=None):
         _toks = ([models] if isinstance(models, str)
                  else list(models) if models is not None else ['V'])
         if any(str(t).strip().upper() == 'AUTO' for t in _toks):
-            # 指纹路由只在 V/NA/P 内选候选与扩池，X 族始终未采样
-            return [f for f in KNOWN_FAMILIES if f == 'X']
+            # AUTO 的实际候选池要到路由时才确定（X-QSER 已在二档池里），
+            # 无法静态断言哪个族未采样；如实覆盖交由结果里的 coverage
+            # （顶层 coverage / route['coverage']）声明，不再硬编码 ['X']。
+            return []
         base = expand_models(_toks)
     except Exception:
         return []

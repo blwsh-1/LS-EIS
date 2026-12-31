@@ -158,19 +158,40 @@ def test_corrupt_state_fallback_and_backup():
         with open(os.path.join(ws, 'state.json'), encoding='utf-8') as fh:
             saved_text = fh.read()
         saved = json.loads(saved_text)
-        c.check(saved.get('schema') == 3, 'saved state has schema marker',
+        c.check(saved.get('schema') == 4, 'saved state has schema marker',
                 saved.get('schema'))
-        c.check('zfits_plot' not in saved['results']['s1'],
-                'saved state strips derived plot curves',
-                sorted(saved['results']['s1'].keys()))
-        c.check(len(saved_text) < 4000, 'saved state is slim',
+        idx = saved['results']['s1']
+        c.check('_ref' in idx and 'zfits_plot' not in idx,
+                'saved state stores result index (no derived plot curves)',
+                sorted(idx.keys()))
+        c.check(len(saved_text) < 2000, 'saved state is slim (index only)',
                 len(saved_text))
+        # task 3：完整载荷在 workspace/results/<hash>.json，内容哈希可校验
+        blob = os.path.join(ws, 'results', idx['_ref'] + '.json')
+        c.check(os.path.exists(blob), 'result payload blob exists', blob)
+        if os.path.exists(blob):
+            with open(blob, encoding='utf-8') as fh:
+                body = json.load(fh)
+            c.check(body.get('id') == 's1' and 'fits' in body
+                    and 'zfits_plot' not in body,
+                    'blob holds full result payload without zfits_plot',
+                    sorted(body.keys())[:12])
         c.check(os.path.exists(os.path.join(ws, 'state.prev.json')),
                 'prev backup exists after save')
         # 第二次保存也成功
         rc, out, err = _run_import(
             home, "ok, e = server._save_state(); print('SAVE2', ok)\n")
         c.check('SAVE2 True' in out, 'second save ok', out + err[-200:])
+        # task 3 回读：清空内存后重新加载，结果应按索引从 blob 完整恢复
+        rc, out, err = _run_import(
+            home,
+            "import panel_state as ps\n"
+            "ps.STATE['results'].clear(); ps._load_state()\n"
+            "r = ps.STATE['results'].get('s1') or {}\n"
+            "print('RELOAD', len(ps.STATE['results']), 'fits' in r,\n"
+            "      (r.get('fits') or [{}])[0].get('model'))\n")
+        c.check('RELOAD 1 True V-K1-ZARC' in out,
+                'index + blob restores full result on reload', out + err[-300:])
     c.finish()
 
 
@@ -265,6 +286,44 @@ def test_launcher_detects_panel_and_drift():
     c.finish()
 
 
+def test_rule_version_and_build_id():
+    """task 2a：规则版本/阈值指纹、build id 兜底与 result_meta 携带。"""
+    c = Checker('rule_build_provenance')
+    with TempHome('eis_t_rule_') as home:
+        rc, out, err = _run_import(home, (
+            "import fit_core, fit_decide, fit_route, build_info\n"
+            "rp = fit_decide.rule_fingerprint()\n"
+            "print('RULE', rp.get('decide_version'),\n"
+            "      len(str(rp.get('thresholds_sha1') or '')),\n"
+            "      rp.get('route_policy'))\n"
+            "a = rp.get('thresholds_sha1')\n"
+            "fit_route.K_MULT = 9.9; fit_decide._RULE_FP = None\n"
+            "b = fit_decide.rule_fingerprint().get('thresholds_sha1')\n"
+            "print('FP_CHANGES', bool(a) and a != b)\n"
+            "print('BUILD', fit_core.build_id() == build_info.BUILD_ID,\n"
+            "      fit_core.build_id() != 'unknown',\n"
+            "      fit_core.source_commit() != 'unknown')\n"
+            "meta = fit_core._result_meta('V-K1-ZARC',\n"
+            "                             fit_core.MODELS['V-K1-ZARC'])\n"
+            "print('META', meta.get('build_id') == build_info.BUILD_ID,\n"
+            "      sorted(meta.get('rule') or {}) ==\n"
+            "      ['decide_version', 'route_policy', 'thresholds_sha1'],\n"
+            "      meta.get('source_commit') != 'unknown',\n"
+            "      str(meta.get('universe_id') or '').startswith('univ_v0:'))\n"
+        ))
+    c.check(rc == 0, 'rule/build snippet runs', err[-500:])
+    c.check('RULE p9_decide_v1 12 p9_v1' in out,
+            'rule fingerprint carries version, 12-hex hash, route policy', out)
+    c.check('FP_CHANGES True' in out,
+            'threshold change changes fingerprint', out)
+    c.check('BUILD True True True' in out,
+            'build id + source_commit fallback non-empty', out)
+    c.check('META True True True True' in out,
+            'result_meta carries build id + rule block + source_commit + universe',
+            out)
+    c.finish()
+
+
 def test_fit_engine_split_reexports():
     """P1-3 拆分回归：fit_engine 兼容入口保留名字，四模块共享同一 MODELS。"""
     c = Checker('fit_engine_split')
@@ -277,14 +336,19 @@ def test_fit_engine_split_reexports():
     needed = [
         'MODELS', 'MODEL_NAMES', 'MODEL_DESC', 'ALIAS', 'FAMILY_MODELS',
         'FAMILY_LABELS', 'FAMILY_VISIBLE', 'expand_models', 'n_free_params',
-        'fit_one', 'fit_spectrum', 'fit_spectrum_bayes',
-        'fit_spectrum_bmdrt_auto', 'decide', 'adopt_gate', 'adopt_note',
+        'fit_one', 'fit_spectrum', 'decide', 'adopt_gate', 'adopt_note',
         'detect_spectrum_family', 'least_squares', 'differential_evolution',
         '_k_of', '_diff_label', '_lookahead_stop', '_band_resid',
         '_weights_for_z', '_result_meta', '_apply_mask', '_CAND_META',
     ]
     missing = [n for n in needed if not hasattr(fe, n)]
     c.check(not missing, 'fit_engine re-exports all sampled old names', missing)
+    # task 4（LS-only 构建）：贝叶斯 / bmdrt 全自动入口不再导出
+    gone = [n for n in ('fit_spectrum_bayes', 'fit_spectrum_bmdrt_auto',
+                        '_bayes_na', '_bayes_voigt', '_bayes_topo')
+            if hasattr(fe, n)]
+    c.check(not gone, 'bayes/bmdrt entry points removed from LS-only build',
+            gone)
     c.check(fe.MODELS is fit_models.MODELS is fit_core.MODELS
             is fit_decide.MODELS is fit_pipeline.MODELS,
             'all split modules share the same MODELS dict')

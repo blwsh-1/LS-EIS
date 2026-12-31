@@ -5,7 +5,7 @@
   - fit_models.py    模型注册与元数据、族/候选辅助、公共常量与惰性数值函数
   - fit_core.py      数值稳健性配置、结果元数据、加权最小二乘与 fit_one
   - fit_decide.py    残差/诊断、采纳门与 decide
-  - fit_pipeline.py  fit_spectrum / 贝叶斯 NUTS / bmdrt 全自动入口
+  - fit_pipeline.py  fit_spectrum（LS-only 构建：贝叶斯/bmdrt 入口已移除）
 
 本模块保留拆分前全部顶层名字的 re-export（含下划线私有名），下游 import 不变。
 """
@@ -60,10 +60,5 @@ from fit_decide import (
 )
 
 from fit_pipeline import (
-    fit_spectrum, _ensure_bmd_root, _DIFF_TO_BMD, _DIFF_FROM_BMD, _to_bmd_diff,
-    _from_bmd_diff, _detect_L, _resolve_include_L, _rmse, _median_z, _dense_freq,
-    _parse_ks, _bayes_sample_keys, _diff_candidates, _bayes_na, _bayes_na_one,
-    _nutz_diag, _bayes_voigt, _bayes_topo, _bayes_context_notes, fit_spectrum_bayes,
-    _aligned_na_cfg, _route_family, _rank_diag, _merge_bmdrt_families,
-    _BMDRT_AUTO_LOCK, _capture_loo_note, _cap_loo_note, fit_spectrum_bmdrt_auto,
+    fit_spectrum, _detect_L, _resolve_include_L,
 )

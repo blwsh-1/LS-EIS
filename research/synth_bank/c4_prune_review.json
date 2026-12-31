@@ -1,0 +1,217 @@
+{
+ "moo3": {
+  "n_c4_skips": 332,
+  "n_admissible": 14,
+  "n_better": 0,
+  "better": [],
+  "n_non_monotonic": 15,
+  "corr_buckets": {
+   ">=0.9999": 221,
+   ">=0.9995": 16,
+   ">=0.9990": 8,
+   ">=0.9950": 85,
+   ">1": 2
+  },
+  "top_models": [
+   [
+    "V-K3-ZARC",
+    14
+   ],
+   [
+    "V-K4-ZARC",
+    14
+   ],
+   [
+    "V-K4-ZARC-Wo",
+    14
+   ],
+   [
+    "V-K2-RC",
+    14
+   ],
+   [
+    "X-PALL-K4-ZARC-Ws",
+    14
+   ],
+   [
+    "X-QSER-K4-ZARC-Ws",
+    14
+   ],
+   [
+    "X-QSER-K4-ZARC-Wo",
+    14
+   ],
+   [
+    "X-RSER-K4-ZARC-Ws",
+    14
+   ],
+   [
+    "X-RSER-K4-ZARC-Wo",
+    14
+   ],
+   [
+    "V-K3-ZARC-L",
+    14
+   ],
+   [
+    "V-K4-ZARC-L",
+    14
+   ],
+   [
+    "V-K4-ZARC-W",
+    13
+   ]
+  ],
+  "in_pool_released": {
+   "thr_0.9995": 2,
+   "strict_0.995": 10,
+   "thr_0.9995_strict": 11
+  }
+ },
+ "real22": {
+  "n_c4_skips": 483,
+  "n_admissible": 13,
+  "n_better": 1,
+  "better": [
+   {
+    "tag": "z3633835:EIS_state_IV_35C02__first",
+    "model": "X-RSER-K3-ZARC-W",
+    "trigger": "X-RSER-K2-ZARC-W",
+    "corr": 0.9991,
+    "ideal_bic": -946.7108,
+    "policy_best": -920.768
+   }
+  ],
+  "n_non_monotonic": 30,
+  "corr_buckets": {
+   ">=0.9999": 378,
+   ">1": 23,
+   ">=0.9950": 54,
+   ">=0.9990": 11,
+   ">=0.9995": 17
+  },
+  "top_models": [
+   [
+    "X-PALL-K4-ZARC-Ws",
+    22
+   ],
+   [
+    "X-QSER-K4-ZARC-Ws",
+    22
+   ],
+   [
+    "X-QSER-K4-ZARC-W",
+    21
+   ],
+   [
+    "X-PALL-K3-ZARC-Ws",
+    20
+   ],
+   [
+    "X-RSER-K4-ZARC-W",
+    20
+   ],
+   [
+    "V-K2-RC",
+    20
+   ],
+   [
+    "X-RSER-K4-ZARC-Wo",
+    20
+   ],
+   [
+    "V-K4-ZARC-Wo",
+    20
+   ],
+   [
+    "X-PALL-K4-ZARC-Wo",
+    19
+   ],
+   [
+    "X-RSER-K3-ZARC-W",
+    19
+   ],
+   [
+    "X-QSER-K4-ZARC-Wo",
+    19
+   ],
+   [
+    "V-K3-ZARC-Wo",
+    19
+   ]
+  ],
+  "in_pool_released": {
+   "thr_0.9995": 12,
+   "strict_0.995": 14,
+   "thr_0.9995_strict": 22
+  }
+ },
+ "stress": {
+  "n_c4_skips": 142,
+  "n_admissible": 2,
+  "n_better": 0,
+  "better": [],
+  "n_non_monotonic": 8,
+  "corr_buckets": {
+   ">=0.9999": 115,
+   ">=0.9995": 4,
+   ">=0.9950": 15,
+   ">1": 8
+  },
+  "top_models": [
+   [
+    "V-K4-ZARC-Ws",
+    6
+   ],
+   [
+    "X-PALL-K3-ZARC-Ws",
+    6
+   ],
+   [
+    "X-PALL-K4-ZARC-Ws",
+    6
+   ],
+   [
+    "X-PALL-K4-ZARC-Wo",
+    6
+   ],
+   [
+    "X-QSER-K4-ZARC-Ws",
+    6
+   ],
+   [
+    "X-RSER-K3-ZARC-W",
+    6
+   ],
+   [
+    "X-RSER-K4-ZARC-W",
+    6
+   ],
+   [
+    "V-K3-ZARC-Ws",
+    5
+   ],
+   [
+    "V-K3-ZARC-Wo",
+    5
+   ],
+   [
+    "V-K4-ZARC",
+    5
+   ],
+   [
+    "V-K4-ZARC-Wo",
+    5
+   ],
+   [
+    "V-K2-RC",
+    5
+   ]
+  ],
+  "in_pool_released": {
+   "thr_0.9995": 1,
+   "strict_0.995": 4,
+   "thr_0.9995_strict": 5
+  }
+ }
+}

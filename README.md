@@ -36,6 +36,7 @@ LS-EIS/
 │       ├── server.py             HTTP 服务入口与路由表
 │       ├── panel_routes.py       HTTP 端点、快照与回收站
 │       ├── panel_state.py        状态持久化/瘦身/启动恢复
+│       ├── panel_store.py        结果载荷内容寻址存储（workspace/results/<hash>.json）
 │       ├── panel_meta.py         结果元数据、候选与 adopt 判定
 │       ├── panel_plot.py         出图与样式辅助
 │       ├── panel_fitjob.py       上传解析与后台拟合任务
@@ -46,6 +47,12 @@ LS-EIS/
 │       ├── fit_decide.py         残差诊断、采纳门与 BIC 排名
 │       ├── fit_pipeline.py       拟合流水线与入口
 │       ├── fit_route.py          指纹路由（AUTO 族：短名单 + 扩池）
+│       ├── fit_cache.py          统一拟合缓存（内存 LRU + 默认开启的磁盘缓存）
+│       ├── fit_coverage.py       覆盖合同：声明/评估/未评估 + claim（AUTO 结果带）
+│       ├── model_registry.py     模型注册表：U0 声明全集/别名折叠/父子边与退化映射
+│       ├── fit_sched.py          候选调度器：L0 全覆盖初筛 → 宽松晋级 → L1 生产拟合
+│       ├── joint_fit.py          多谱联合分析：第一阶段共享拓扑/参数独立
+│       ├── build_info.py         构建号（无 .git 时的版本兜底）
 │       ├── circuit_builder.py    电路串 → 参数化模型
 │       ├── circuit_draw.py       电路示意图（ZView 风格）
 │       ├── na_family.py          n/a 族骨架注册

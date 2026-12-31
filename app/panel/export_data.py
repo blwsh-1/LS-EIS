@@ -113,7 +113,10 @@ REPORT_NOTES = [
     '逐点模量 k·|Z|）写在结果 reason 里。',
     '3) 参数不确定度：rel_se 列为相对标准误（如 R1:63% 表示 ±63%），由局部 '
     'Jacobian 协方差估计，不等于完整置信区间；CI 越界 / 强相关 / 贴界的参数'
-    '不可单独引用。',
+    '不可单独引用。params 表另给 cond_number（缩放 Jacobian 条件数）、'
+    'frac_best（精修起点落入最优 1% 的比例）、non_identifiable（不可单独定量'
+    '引用的参数名）与 ci95（95% 置信区间，局部线性化）四列；旧结果没有 diag '
+    '块时按 rel_se 与前两大相关对回退。',
     '4) 结果四态 state：A 唯一可采纳 / B 多个候选等价 / C 拟合最优但不可采纳 / '
     'D 模型库无法解释；adoptable=0 时 fit_model 自动改用 winner，参数不要引用。',
     '5) 物理解释：等效电路参数是给定模型、频率范围与测量条件下的有效描述参数；'
@@ -139,6 +142,42 @@ def _relse_text(rel):
         if fv is not None:
             out.append(f'{k}:{100 * fv:.0f}%')
     return ','.join(out)
+
+
+def _diag_texts(q):
+    """params 表的参数可信度列（task 1/2a）：(cond_number, frac_best,
+    non_identifiable, ci95_text)。
+
+    优先读落盘的 `diag` 块（fit_core._diag_from_p → panel_fitjob._diag_row）；
+    旧结果没有 diag 时按 rel_se>0.5 与 |ρ|≥0.995 的同口径回退，与
+    panel_meta._cand_rows 保持一致。
+    """
+    dg = q.get('diag') if isinstance(q.get('diag'), dict) else {}
+    rel = q.get('rel_se') if isinstance(q.get('rel_se'), dict) else {}
+    cond_v = dg.get('cond') if 'cond' in dg else q.get('cond_number')
+    cond = _f(cond_v)
+    fb_v = dg.get('frac_best') if 'frac_best' in dg else q.get('frac_best')
+    fb = _f(fb_v)
+    ident = dg.get('identifiable') if isinstance(dg.get('identifiable'), dict) else {}
+    if ident:
+        bad = [str(k) for k, v in ident.items() if v is False]
+    else:
+        bad = [str(k) for k, v in rel.items()
+               if isinstance(v, (int, float)) and v > 0.5]
+        ct = q.get('corr_top')
+        if (isinstance(ct, (list, tuple)) and len(ct) == 3
+                and isinstance(ct[2], (int, float)) and ct[2] >= 0.995):
+            for nm in (ct[0], ct[1]):
+                if str(nm) not in bad:
+                    bad.append(str(nm))
+    ci = dg.get('ci95') if isinstance(dg.get('ci95'), dict) else {}
+    bits = []
+    for k, v in ci.items():
+        if isinstance(v, (list, tuple)) and len(v) == 2:
+            a, b = _f(v[0]), _f(v[1])
+            if a is not None and b is not None:
+                bits.append('%s:%g~%g' % (k, a, b))
+    return cond, fb, ','.join(bad), ';'.join(bits)
 
 
 def _sample(rec):
@@ -176,6 +215,18 @@ def _unadoptable(rec):
                                for f in (rec.get('fits') or [])}) is not None
     except Exception:
         return False
+
+
+def _coverage_claim(rec):
+    """覆盖声明（P0/P3）：顶层 coverage.claim 或 route.coverage.claim，旧结果为空串。"""
+    cov = rec.get('coverage')
+    if not isinstance(cov, dict):
+        rt = rec.get('route')
+        cov = (rt.get('coverage') if isinstance(rt, dict) else None)
+    try:
+        return str((cov or {}).get('claim') or '')[:400]
+    except Exception:
+        return ''
 
 
 def _fit_model(rec, override=None):
@@ -507,7 +558,8 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                'n_points', 'n_masked', 'opt_status', 'Rs_ohm', 'Rpol_ohm',
                'f_peak_Hz',
                'Rwp_pct', 'Rwp_w_pct', 'rmse', 'BIC', 'ACF',
-               'n_candidates', 'reason', 'state', 'state_note'
+               'n_candidates', 'reason', 'state', 'state_note',
+               'coverage_claim'
                ] + list(META_FIELDS)
         rows = []
         for r in recs:
@@ -547,7 +599,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                 _f(q.get('rwp')), _f(q.get('rwp_w')), _f(q.get('rmse')),
                 _f(q.get('bic')), _f(q.get('acf')),
                 len(r.get('fits') or []), r.get('reason') or '',
-                _st, _stnote,
+                _st, _stnote, _coverage_claim(r),
             ] + [str(_meta.get(k) or '') for k in META_FIELDS])
         add('summary', '结果汇总', '结果汇总', hdr, rows)
 
@@ -555,7 +607,9 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
         hdr = ['sample', 'potential_V', 'model', 'family', 'is_chosen',
                'is_winner', 'is_fitline', 'gate', 'opt_status', 'opt_msg',
                'rmse', 'BIC', 'Rwp_pct',
-               'Rwp_w_pct', 'ACF', 'rel_se'] + list(META_FIELDS) + pnames
+               'Rwp_w_pct', 'ACF', 'rel_se',
+               'cond_number', 'frac_best', 'non_identifiable', 'ci95',
+               ] + list(META_FIELDS) + pnames
         rows = []
         for r in recs:
             ch = r.get('chosen')
@@ -574,6 +628,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                 mname = q.get('model')
                 _os = _opt_status(q)
                 _meta = _meta_of(q, mname) or _canonical_params(q)[1]
+                _cond, _fb, _nid, _ci = _diag_texts(q)
                 rows.append([
                     _sample(r), _pot(r), mname, _family(mname),
                     1 if mname == ch else 0,
@@ -583,6 +638,7 @@ def build_datasets(recs, specs, what, *, models=None, drt_kw=None,
                     _f(q.get('rmse')), _f(q.get('bic')),
                     _f(q.get('rwp')), _f(q.get('rwp_w')), _f(q.get('acf')),
                     _relse_text(q.get('rel_se')),
+                    _cond, _fb, _nid, _ci,
                 ] + [str(_meta.get(k) or '') for k in META_FIELDS] \
                   + [_f(pa.get(k)) for k in pnames])
         add('params', '拟合参数', '拟合参数', hdr, rows)

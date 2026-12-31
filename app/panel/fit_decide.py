@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 
@@ -33,6 +34,53 @@ from x_family import (
 #: 降级为告警做同池对比；默认值即历史阈值，行为不变。
 RS_DEV_HARD = 25.0
 RS_DEV_WARN = 10.0
+
+#: 决策规则版本（task 2a）：判据/门/四态的语义发生变化时手动升号，与阈值
+#: 指纹一起写进 result_meta 与结果 provenance（追溯「为什么这次判型变了」）。
+DECISION_VERSION = 'p9_decide_v1'
+
+_RULE_FP = None
+
+
+def rule_fingerprint():
+    """决策规则指纹：{decide_version, thresholds_sha1, route_policy}。
+
+    把判据/路由用到的**具名**阈值常量按「模块.名=repr(值)」排序后取 sha1
+    前 12 位；阈值一改指纹就变。只覆盖具名常量，不覆盖函数体里的内联字面量
+    ——内联阈值改动必须同时手动升 DECISION_VERSION 或路由 POLICY。
+    这是给追溯/对比用的轻量指纹，不是密码学承诺。
+    """
+    global _RULE_FP
+    if _RULE_FP is not None:
+        return dict(_RULE_FP)
+    parts = []
+    try:
+        import fit_models as _fm
+        for nm in ('ADOPT_RATIO', 'ADOPT_DELTA', 'MID_FLANK_MIN_RATIO',
+                   'MID_FLANK_MIN_GAP', 'FRONT_RWP_DELTA', 'PRUNE_CORR'):
+            parts.append('fit_models.%s=%r' % (nm, getattr(_fm, nm, None)))
+    except Exception:
+        pass
+    for nm in ('RS_DEV_HARD', 'RS_DEV_WARN', 'SIG_CLUSTER_RWP_TOL',
+               'SIG_CLUSTER_DIST', 'SIG_CLUSTER_MIN_SIZE', 'KAGGR_GAP',
+               'KAGGR_EPS', 'USURP_GAMMA', 'USURP_TAUDEC', 'STATE_EQUIV_DBIC',
+               'P_SURROGATE_FRAC', 'P_SURROGATE_DBIC', 'X_STATE_ADOPT_RATIO'):
+        parts.append('fit_decide.%s=%r' % (nm, globals().get(nm)))
+    policy = None
+    try:
+        import fit_route as _fr
+        policy = str(getattr(_fr, 'POLICY', 'unknown'))
+        for nm in ('K_MULT', 'VETO_ACF', 'VETO_BMR', 'VETO_TREND', 'VETO_RUN',
+                   'VETO_BMR_FLOOR', 'EARLY_STOP_RWP_MULT', 'EARLY_STOP_GAP',
+                   'HF_PHASE_TRIGGER', 'HF_PHASE_STRONG', 'HF_PHASE_GREY'):
+            parts.append('fit_route.%s=%r' % (nm, getattr(_fr, nm, None)))
+    except Exception:
+        policy = None
+    parts.sort()
+    sha = hashlib.sha1('\n'.join(parts).encode('utf-8')).hexdigest()[:12]
+    _RULE_FP = dict(decide_version=DECISION_VERSION,
+                    thresholds_sha1=sha, route_policy=policy)
+    return dict(_RULE_FP)
 
 
 def _acf_max(x, lags=(1, 2, 3, 4, 5)):
@@ -771,6 +819,39 @@ def _kaggr_decide(ok, fits, bic_w):
 
 
 
+# P6（S2，2026-12-31）：adopt「全池最优」参考池的可靠性过滤。
+# 参考候选若硬门含「多起点不稳 / 未收敛」，其低 Rwp 是优化不可信的结果、
+# 不能当作「缺结构」证据（P29 实测：40 条里只改 MoO3-OER-0.8V 一条，其余 39
+# 条不动；若把「贴界」等退化解也剔除会把 12/40 条 adopt 放成恒过、放行明显
+# 欠拟合结果）。env BMDRT_ADOPT_REF=legacy 可退回旧口径。
+ADOPT_REF_SKIP_FLAGS = ('多起点不稳', '未收敛')
+
+
+def adopt_ref_policy():
+    """adopt 参考口径：'stable'（默认，P6/S2）或 'legacy'（旧：含不稳解）。"""
+    v = (os.environ.get('BMDRT_ADOPT_REF') or '').strip().lower()
+    return 'legacy' if v in ('legacy', 'old', '0', 'off') else 'stable'
+
+
+def adopt_ref_ok(m, diag):
+    """候选能否进 adopt 参考池：排除硬门含「多起点不稳 / 未收敛」的不稳解。"""
+    for h in ((diag.get(m) or {}).get('hard') or []):
+        sh = str(h)
+        if any(k in sh for k in ADOPT_REF_SKIP_FLAGS):
+            return False
+    return True
+
+
+def adopt_ref_pool(order, fits, diag):
+    """decide 的 adopt 参考池：未收敛剔除后，按口径再剔不稳解；空则兜底回旧池。"""
+    base = [m for m in order
+            if not (fits[m].get('params') or {}).get('unconverged')]
+    if adopt_ref_policy() == 'legacy':
+        return base
+    pool = [m for m in base if adopt_ref_ok(m, diag)]
+    return pool or base
+
+
 def adopt_gate(chosen, rwp_by_model, band_by_model=None,
                min_mid_ratio=MID_FLANK_MIN_RATIO, min_gap=MID_FLANK_MIN_GAP):
     """采纳门槛：chosen 的加权 Rwp 是否比「全池最优」差到不能当结论用。
@@ -1256,6 +1337,15 @@ def result_state(dec, f=None, z=None):
         时才算独立证据，否则该标记为 False。
     """
     dec = dec or {}
+    # task 7：窗口证据（仅用测量数据的频段诊断）随结果一起返回/落盘。
+    # 优先用外部注入的 dec['window_evidence']（如 DRT 报告），否则由 f/z 现算
+    # （-Im Z 全局峰落在 f_min → 低频弧尾未闭合、窗口不足）。只读，不改判决。
+    _ev = dec.get('window_evidence')
+    if not isinstance(_ev, dict) and f is not None and z is not None:
+        try:
+            _ev = window_evidence_from_data(f, z)
+        except Exception:
+            _ev = None
     chosen = dec.get('chosen')
     if chosen in ('NONE', '', None):
         chosen = None
@@ -1425,7 +1515,8 @@ def result_state(dec, f=None, z=None):
                 state_note=note, admissible=admissible, equivalent=equivalent,
                 surrogate=surrogate, x_window_risk=bool(x_win),
                 x_state_cap=(list(x_cap) if x_cap else None),
-                diagnostics=_diagnostics(dec, state, f=f, z=z))
+                diagnostics=_diagnostics(dec, state, f=f, z=z),
+                window_evidence=(dict(_ev) if isinstance(_ev, dict) else None))
 
 
 def _effective_bounds(md, f, z):
@@ -1451,9 +1542,548 @@ def _effective_bounds(md, f, z):
     return b[0], b[1]
 
 
+# ---------------------------------------------------------------------------
+# 逐门纯函数（task 2b：decide 拆分为纯函数）
+#
+# 每个 gate_* 只读候选的拟合结果与上下文，返回 hard / warn 列表，不修改输入、
+# 不写全局。decide() 只做编排：按原顺序组合各门、按原阈值选模、组装 ranking。
+# 判据、文案、阈值与原 decide() 逐条一致；行为不变，便于单测与后续联合分析层
+# 在多谱证据上复用同一套门。
+# ---------------------------------------------------------------------------
+def _rs_ref_bad(z, f=None):
+    """高频感抗端判定：最高 3 点 Im Z>0 过半 → rs_hf 参考被 ωL 抬高。
+
+    此时 Rs 偏差门降级为告警，不硬剔（见 decide docstring 第 3 条）。
+    """
+    _zf = np.asarray(z)
+    if f is not None:
+        _zf = _zf[np.argsort(np.asarray(f, float))]
+    return bool(_zf.size >= 3 and int(np.sum(_zf[-3:].imag > 0)) >= 2)
+
+
+def _gate_skipped(dg):
+    """剪枝跳过（C4 / BIC 前瞻）的候选直接硬剔，理由沿用 skip_reason。"""
+    if dg.get('skipped', False):
+        return [dg.get('skip_reason') or 'C4 剪枝跳过']
+    return []
+
+
+def _gate_convergence(dg):
+    """优化器未收敛 → 硬剔；文案带 status/nfev/message 与未收敛起点数。"""
+    _op = dg.get('opt') or {}
+    if _op and _op.get('converged') is False:
+        return [f"优化未收敛（status={_op.get('status')} "
+                f"nfev={_op.get('nfev')}：{_op.get('message') or ''}"
+                f"）｜起点未收敛 {_op.get('n_unconv')}/{_op.get('n_starts')}"]
+    return []
+
+
+def _gate_rs_deviation(dg, p, md_, rs_hf, rs_ref_bad):
+    """Rs 偏差门：>RS_DEV_HARD 硬剔（高频感抗端降级告警），>RS_DEV_WARN 告警。
+
+    返回 (hard, warn, rs_dev)。自定义拓扑没有 Rs 参数名约定，用模型在最高频
+    处的实部作 Rs；其余取 params['Rs']。
+    """
+    if md_.get('custom'):
+        zm_ = dg.get('zmodel')
+        rs = (float(np.real(np.asarray(zm_)[-1]))
+              if zm_ is not None and len(zm_) else np.nan)
+    else:
+        rs = p.get('Rs', np.nan)
+    rs_dev = 100*(rs-rs_hf)/rs_hf if rs_hf else np.nan
+    hard, warn = [], []
+    if np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_HARD:
+        if rs_ref_bad:
+            warn.append(f'高频感抗端：Rs 偏差 {rs_dev:+.1f}%（rs_hf 参考可能'
+                        '被 ωL 抬高，降级为告警，不硬剔）')
+        else:
+            hard.append(f'Rs 偏差 {rs_dev:+.1f}% >{RS_DEV_HARD:g}%')
+    elif np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_WARN:
+        warn.append(f'Rs 偏差 {rs_dev:+.1f}%')
+    return hard, warn, rs_dev
+
+
+def _gate_r_upper(md_, p, f, z):
+    """电阻支路贴上界（R 退化为开路/纯电抗）→ 硬剔，参数不可辨识。"""
+    _pnb = md_.get('param_names') or []
+    _, _hib = _effective_bounds(md_, f, z)
+    hard = []
+    if _pnb and _hib is not None and len(_pnb) <= len(_hib):
+        for _nm, _h in zip(_pnb, _hib):
+            _v = p.get(_nm)
+            if _v is None:
+                continue
+            if not (re.fullmatch(r'R\d+', str(_nm)) or _nm == 'Rs'):
+                continue
+            if (_h is not None and float(_h) > 0
+                    and float(_v) >= float(_h)*(1 - 1e-3)):
+                hard.append(f'{_nm} 贴上界（电阻支路退化为开路/纯电抗，'
+                            f'参数不可辨识）')
+    return hard
+
+
+def _gate_custom_bounds(md_, dg):
+    """自定义拓扑：非电阻参数贴上界 / 任意参数贴下界 → 告警（最多 3 条）。"""
+    warn = []
+    if md_.get('custom') and dg.get('p') is not None:
+        pn2 = md_.get('param_names') or []
+        bnd = md_.get('bounds')
+        if (isinstance(bnd, (tuple, list)) and len(bnd) == 2
+                and len(bnd[0]) == len(pn2) == len(dg['p'])):
+            hits = []
+            for nm2, v2, h2, l2 in zip(pn2, dg['p'], bnd[1], bnd[0]):
+                _is_r = bool(re.fullmatch(r'R\d+', str(nm2))) or nm2 == 'Rs'
+                if h2 > 0 and v2 >= h2*(1 - 1e-3):
+                    if not _is_r:
+                        hits.append(f'{nm2} 贴上界 {h2:.3g}（该支路近乎开路/失效）')
+                elif l2 and (v2 <= l2*(1 + 1e-3) if l2 > 0
+                             else v2 <= l2*(1 - 1e-3)):
+                    hits.append(f'{nm2} 贴下界 {l2:.3g}（该元件退化成短路）')
+            if hits:
+                warn.extend(hits[:3])
+    return warn
+
+
+def _gate_cpe_index(p):
+    """CPE 指数门：≤0.32 或 >1.0 硬剔；≥0.98 告警（降维交给 ΔBIC/RWP）。"""
+    # 用 _cpe_index_name，别再用 len(kk)==2 的土判据：n_b 会被漏掉
+    ns = [v for kk, v in p.items() if _cpe_index_name(kk)]
+    hard, warn = [], []
+    if any(v <= 0.32 or v > 1.0 for v in ns):
+        hard.append('CPE 指数贴界')
+    elif any(v >= 0.98 for v in ns):
+        warn.append(f'CPE 指数接近理想电容（n={max(ns):.4f}≥0.98），'
+                    f'降维待 ΔBIC/RWP 证据判定')
+    return hard, warn
+
+
+def _gate_param_bounds(dg):
+    """Q 贴界 / Rs 贴下界 / 弧 R 贴下界 → 硬剔（弧退化成短路/纯电阻）。"""
+    hard = []
+    if dg.get('q_bound', False):
+        hard.append('Q 贴界（对数空间）')
+    if dg.get('rs_at_lo', False):
+        hard.append('Rs 贴下界（某弧退化成纯电阻抢走 Rs）')
+    # 弧退化：某弧的 R 贴上界（开路）或下界（短路）——判据是参数自己的
+    # bounds，不是相关系数（见原注释）。
+    _alo = dg.get('arc_at_lo') or []
+    if _alo:
+        hard.append(('/'.join(_alo) + ' 贴下界（该弧退化成短路，'
+                     '参数不被数据需要）'))
+    return hard
+
+
+def _gate_multistart(md_, dg):
+    """多起点稳定性：frac_best<0.5 对 NA 族硬剔；custom 拓扑只告警。"""
+    hard, warn = [], []
+    if dg.get('frac_best', 1.0) < 0.5:
+        if md_.get('custom'):
+            warn.append(f'多起点不一致（最优解占 {dg.get("frac_best", 0):.0%}，'
+                        '自定义拓扑初值不适用，建议换起点复核）')
+        else:
+            hard.append(f'多起点不稳（最优起点占比 {dg.get("frac_best", 0):.2f}）')
+    return hard, warn
+
+
+def _gate_rel_se(dg):
+    """电阻相对标准误门：>50% 硬剔（不可辨识），>20% 告警；Q/n/σ 不设门。"""
+    hard, warn = [], []
+    for nm3, v3 in (dg.get('rel_se') or {}).items():
+        if not nm3.startswith('R') or not np.isfinite(v3):
+            continue          # Rs / R1../ Rct / Rw1 / Rws1；Q、n、σ 不设门
+        if v3 > 0.5:
+            hard.append(f'{nm3} 标准误 ±{100*v3:.0f}%（该电阻不可辨识）')
+        elif v3 > 0.2:
+            warn.append(f'{nm3} 标准误 ±{100*v3:.0f}%')
+    return hard, warn
+
+
+def _gate_condition_ci_corr(dg, md_):
+    """条件数 / 95% CI 越界 / 跨元件强相关 → 只告警，不改判型。"""
+    warn = []
+    cnd = dg.get('cond_number')
+    if cnd is not None and np.isfinite(cnd) and cnd > 1e6:
+        warn.append(f'条件数 {cnd:.1e}（参数尺度病态，CI 可能偏窄）')
+    _cio = dg.get('ci_outside') or []
+    _pn3 = md_.get('param_names') or []
+    _bad_ci = [_pn3[i] for i, v in enumerate(_cio)
+               if v and i < len(_pn3)]
+    if _bad_ci:
+        warn.append('95% CI 越界：' + '/'.join(_bad_ci[:4]) + '（区间不可靠）')
+    if dg.get('max_corr', 0.0) >= 0.99:
+        ct = dg.get('corr_top')
+        # 同一弧的 Q↔n 天生共线，不弹告警；跨元件共线才提示。
+        _a, _b = (ct[0], ct[1]) if ct else ('', '')
+        _same_arc_qn = (len(_a) == 2 and len(_b) == 2
+                        and {_a[0], _b[0]} == {'Q', 'n'}
+                        and _a[1:] == _b[1:])
+        if not _same_arc_qn:
+            warn.append('参数强相关' + (f'（{_a}↔{_b} ρ={ct[2]:.4f}）'
+                                       if ct else ''))
+    return warn
+
+
+def _gate_tau_separation(p, m):
+    """多弧 τ 间距门（<0.5 dec 判重合退化 → 硬剔）。返回 (hard, tau_sep, ids, taus)。"""
+    ids, taus = _tau_list(p, m)
+    tau_sep = (max(np.log10(max(taus)/min(taus)), 0.0) if len(taus) >= 2
+               and min(taus) > 0 else np.nan)
+    hard = []
+    if len(taus) >= 2 and np.isfinite(tau_sep) and tau_sep < 0.5:
+        hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')
+    return hard, tau_sep, ids, taus
+
+
+def _gate_peak_out(ids, taus, f_lo, f_hi):
+    """峰位出窗只记录（不淘汰）：逐个 τ 的特征频率是否在测量窗外。"""
+    peak_out = []
+    if f_lo is not None and len(taus):
+        for i, t in zip(ids, taus):
+            f0 = 1.0/(2*np.pi*t)
+            if f0 < f_lo:
+                peak_out.append(f'R{i}/Q{i} 峰位 {f0:.3g} Hz < f_min')
+            elif f0 > f_hi:
+                peak_out.append(f'R{i}/Q{i} 峰位 {f0:.3g} Hz > f_max')
+    return peak_out
+
+
+def _gate_tail_extrapolation(p, m, arc_closed, allow_extrapolate, f_lo):
+    """弧未闭合时「最慢过程峰位 < f_min/2」→ 硬剔（纯外推）。"""
+    if not arc_closed and not allow_extrapolate:
+        _ts = _slow_tau(p, m)
+        if _ts and f_lo:
+            _fa = 1.0/(2*np.pi*_ts)
+            if _fa < f_lo/2.0:
+                return [f'弧尾外推（最慢过程峰位 {_fa:.3g} Hz < '
+                        f'f_min/2={f_lo/2:.3g} Hz）']
+    return []
+
+
+def _gate_x_features(m, p, md_, f, win_shadow):
+    """X 族特殊弧诊断：返回 (warn, x_features)，不适用 V 的 τ 间距门并写明。"""
+    warn = []
+    _xd = None
+    if md_.get('family') == 'X':
+        _xd = _x_feature_diag(m, p, 2*np.pi*np.asarray(f, float)
+                              if f is not None else None, md_)
+        if _xd.get('overlap_dec') is not None and _xd['overlap_dec'] < 1.0:
+            warn.append(_xd['note'])
+            if win_shadow:
+                warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）')
+        else:
+            if win_shadow:
+                warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：'
+                            '弧尾外推与 τ 间距门按 V 同口径执行')
+            else:
+                warn.append('X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；'
+                            'V 的弧间 τ 间距门对本拓扑不适用（已跳过）')
+    return warn, _xd
+
+
+def candidate_gate(m, dg, ctx):
+    """逐候选体检（纯函数，task 2b）。
+
+    输入：候选名 m、拟合结果 dg（只读）、上下文 ctx（rs_hf / rs_ref_bad /
+    usurp / f_lo / f_hi / f / z / arc_closed / allow_extrapolate / win_shadow /
+    f_peak 相关）。输出与旧 decide() 内联构建的 diag[m] 完全同构：
+    hard / warn / peak_out / tau_sep / rs_dev / signature / x_features /
+    frac_best（+ win_shadow 时的 candidate_window）。不修改 dg / ctx。
+    """
+    p = dg.get('params') or {}
+    md_ = MODELS.get(m) or {}
+    hard, warn = [], []
+    hard += _gate_skipped(dg)
+    hard += _gate_convergence(dg)
+    _h, _w, rs_dev = _gate_rs_deviation(
+        dg, p, md_, ctx['rs_hf'], ctx['rs_ref_bad'])
+    hard += _h
+    warn += _w
+    hard += _gate_r_upper(md_, p, ctx['f'], ctx['z'])
+    warn += _gate_custom_bounds(md_, dg)
+    _h, _w = _gate_cpe_index(p)
+    hard += _h
+    warn += _w
+    hard += _gate_param_bounds(dg)
+    if m in ctx['usurp']:
+        hard.append(ctx['usurp'][m])
+    _h, _w = _gate_multistart(md_, dg)
+    hard += _h
+    warn += _w
+    _h, _w = _gate_rel_se(dg)
+    hard += _h
+    warn += _w
+    warn += _gate_condition_ci_corr(dg, md_)
+    _h, tau_sep, ids, taus = _gate_tau_separation(p, m)
+    hard += _h
+    peak_out = _gate_peak_out(ids, taus, ctx['f_lo'], ctx['f_hi'])
+    hard += _gate_tail_extrapolation(
+        p, m, ctx['arc_closed'], ctx['allow_extrapolate'], ctx['f_lo'])
+    _w, _xd = _gate_x_features(m, p, md_, ctx['f'], ctx['win_shadow'])
+    warn += _w
+    # 多解诊断：纯告警，不剔除。见 _signature_diagnose 注释。
+    _sig = _signature_diagnose(dg, m)
+    if _sig:
+        warn.append(_sig)
+    try:
+        _fb = (float(dg['frac_best'])
+               if dg.get('frac_best') is not None
+               and np.isfinite(float(dg['frac_best'])) else None)
+    except (TypeError, ValueError):
+        _fb = None
+    _de = dict(hard=hard, warn=warn, peak_out=peak_out,
+               tau_sep=tau_sep, rs_dev=rs_dev,
+               signature=_sig, x_features=_xd, frac_best=_fb)
+    if ctx['win_shadow']:
+        _de['candidate_window'] = (
+            candidate_window_evidence(m, p, ctx['f'])
+            if ctx['f'] is not None else None)
+    return _de
+
+
+def _no_admissible_reason(order, fits, winner, diag):
+    """全部候选被硬门拦下时的 reason（不给假答案，winner 照常返回）。"""
+    _others = [m for m in order if m != winner][:2]
+    return (f'无候选通过可用门（共 {len(order)} 条）：BIC 最优 {winner} 被剔除：'
+            + '/'.join(diag[winner]['hard'])
+            + ('；' + '；'.join(f'{m}: {"/".join(diag[m]["hard"])}'
+                                for m in _others) if _others else '')
+            + '；建议换起点或放宽约束后复核')
+
+
+def _select_admissible(order, fits, ok, diag, winner):
+    """从通过硬门的候选里选模（纯函数）：BIC 近优带内简约优先 + 跨 K 聚合。
+
+    返回 (chosen, reason)。逻辑与阈值与旧 decide() 逐条一致：
+      - close = 可用候选中 BIC 在 bic_w + 6 以内的集合；
+      - 简约优先 simple_rank_key（K 小、无扩散、无 L）；
+      - 同族跨 K 聚合 _kaggr_decide 仅在「增 K 无实质收益」且 K 更小时采用；
+      - reason 汇总：简约优先说明、告警、BIC 最优/更优被硬门剔除点名、peak_out。
+    """
+    bic_w = min(fits[m]['bic'] for m in ok)
+    best_ok = min(ok, key=lambda m: fits[m]['bic'])
+    close = [m for m in ok if fits[m]['bic'] - bic_w < 6]
+    chosen = min(close, key=lambda m: simple_rank_key(m, fits))
+    w = diag[chosen]['warn']
+    reason = ('BIC 近优集合内简约优先'
+              if chosen != best_ok else 'BIC 最优且通过可用门')
+    if chosen != best_ok:
+        reason += (f'（{chosen} 与可用最优 {best_ok} ΔBIC='
+                   f'{fits[chosen]["bic"]-bic_w:.1f}<6）')
+    # ---- 同族跨 K 聚合（见 _kaggr_decide）----
+    _ka, _kn = _kaggr_decide(ok, fits, bic_w)
+    if _ka is not None and _k_of(_ka) is not None \
+            and _k_of(_ka) < (_k_of(chosen) or 99):
+        chosen = _ka
+        reason = 'BIC 近优集合内判「增 K 无实质收益」' + _kn
+        w = diag[chosen]['warn']
+    if w:
+        reason += '；告警：' + '；'.join(w)
+    if winner != chosen and diag.get(winner, {}).get('hard'):
+        reason += (f'；BIC 最优的 {winner} 被剔除：'
+                   + '/'.join(diag[winner]['hard']))
+    _rej = [m for m in order
+            if m != chosen and m != winner and diag[m]['hard']
+            and np.isfinite(fits[m]['bic'])
+            and fits[m]['bic'] < fits[chosen]['bic'] - 6]
+    if _rej:
+        _rej = sorted(_rej, key=lambda m: fits[m]['bic'])[:3]
+        reason += '；更优但被剔除：' + '；'.join(
+            f'{m}（' + '/'.join(diag[m]['hard']) + '）' for m in _rej)
+    if diag[chosen]['peak_out']:
+        reason += '；' + '；'.join(diag[chosen]['peak_out'])
+    return chosen, reason
+
+
+def _zarc_rc_name_downgrade(chosen, reason, diag, fits):
+    """ZARC→RC 名称降维：n 全 >0.97 且对应 RC 存在、ΔBIC<6 时改选 RC。"""
+    if chosen is not None and chosen.startswith('V-K') and 'ZARC' in chosen:
+        md_chosen = MODELS.get(chosen, {})
+        if not md_chosen.get('diffusion') and not md_chosen.get('with_L'):
+            p_chosen = fits[chosen].get('params', {})
+            ns = [v for kk, v in p_chosen.items() if _cpe_index_name(kk)]
+            if ns and all(n > 0.97 for n in ns):
+                K = _k_of(chosen)
+                rc_name = _vk_name(K, 'RC') if K else None
+                if rc_name and rc_name in fits:
+                    bic_rc = fits[rc_name].get('bic')
+                    bic_zarc = fits[chosen].get('bic')
+                    if (bic_rc is not None and bic_zarc is not None
+                            and np.isfinite(bic_rc) and np.isfinite(bic_zarc)
+                            and bic_rc - bic_zarc < 6):
+                        old_chosen = chosen
+                        chosen = rc_name
+                        reason = (f'ZARC→RC 降维（n={min(ns):.4f}>{0.97}，'
+                                  f'ΔBIC={bic_rc-bic_zarc:.1f}<6）；' + reason)
+                        if 'warn' not in diag[rc_name]:
+                            diag[rc_name]['warn'] = []
+                        diag[rc_name]['warn'].append(
+                            f'从 {old_chosen} 降维（n={min(ns):.4f}）')
+    return chosen, reason
+
+
+def _integrated_rc_reduction(chosen, reason, diag, fits, f, z):
+    """调用 zarc_rc_reduction_integration 做真重拟合降维（ZARC→RC）。
+
+    保持原 decide() 内联块的副作用与打印语义：接受时更新 chosen/reason 并把
+    降维记录写入 diag['zarc_rc_reduction']；异常只打印不中断主流程。
+    """
+    try:
+        from zarc_rc_reduction_integration import try_zarc_to_rc_reduction
+        reduction_result = try_zarc_to_rc_reduction(chosen, fits, f, z)
+        if reduction_result and reduction_result['accepted']:
+            old_chosen = chosen
+            chosen = reduction_result['target_model']
+            reason = (f'ZARC→RC 降维（{reduction_result["decision"]["reason"]}）；'
+                      + reason)
+            if 'zarc_rc_reduction' not in diag:
+                diag['zarc_rc_reduction'] = []
+            diag['zarc_rc_reduction'].append({
+                'original_model': old_chosen,
+                'target_model': chosen,
+                'arcs_to_reduce': reduction_result['arcs_to_reduce'],
+                'decision': reduction_result['decision'],
+            })
+            print(f'[ZARC→RC 简化] 接受：{old_chosen} → {chosen}')
+        elif reduction_result:
+            print(f'[ZARC→RC 简化] 拒绝：'
+                  f'{reduction_result["decision"]["reason"]}')
+    except Exception as e:
+        print(f'[ZARC→RC 简化] 跳过（异常: {e}）')
+        import traceback
+        traceback.print_exc()
+    return chosen, reason
+
+
+def _remerge_after_reduction(chosen, order, fits, winner, dbic, diag, rs_hf):
+    """降维若给 fits 新增了 chosen（混合 RC/ZARC），把池子/winner/diag 并回。"""
+    if chosen is not None and chosen in fits and chosen not in order:
+        order = sorted(fits, key=lambda m: fits[m]['bic'])
+        winner = order[0]
+        dbic = (fits[order[1]]['bic'] - fits[winner]['bic']
+                if len(order) > 1 else np.nan)
+        diag.setdefault(chosen, dict(hard=[], warn=[], peak_out=[],
+                                     tau_sep=np.nan, rs_dev=np.nan,
+                                     signature=None, x_features=None))
+        _dg = diag[chosen]
+        try:
+            _rs = float((fits[chosen].get('params') or {}).get('Rs', np.nan))
+            if np.isfinite(_rs) and rs_hf:
+                _dg['rs_dev'] = 100*(_rs - rs_hf)/rs_hf
+        except (TypeError, ValueError):
+            pass
+    return order, winner, dbic
+
+
+def _tail_recheck(chosen, reason, fits, arc_closed, allow_extrapolate, f_lo):
+    """弧尾复核：按 chosen 自己的最慢过程区分轻度超窗 / 真外推（NONE）。"""
+    if chosen is not None and not arc_closed:
+        _t = _slow_tau(fits[chosen].get('params') or {}, chosen)
+        _fa = (1.0/(2*np.pi*_t)) if _t else None
+        if allow_extrapolate:
+            reason = '弧尾超窗（已勾选允许外推，τ/Rct 谨慎引用）；' + reason
+        elif _fa is None or (f_lo and _fa >= f_lo):
+            reason = ('低频端未见弧闭合（-Z" 峰贴 f_min，尾部由扩散承担，'
+                      '不按弧尾判）；' + reason)
+        elif f_lo and _fa >= f_lo/2.0:
+            reason = (f'弧尾轻度超窗（最慢过程峰位 {_fa:.3g} Hz ≈ '
+                      f'f_min {f_lo:.3g} Hz 的 1/{f_lo/_fa:.1f}，'
+                      'R/τ 含外推）；' + reason)
+        else:
+            chosen = None
+            reason = ('弧尾超窗，τ/Rct 不可辨（最慢过程峰位 '
+                      + (f'{_fa:.3g} Hz' if _fa else '未知')
+                      + f'，f_min={f_lo:.3g} Hz）')
+    return chosen, reason
+
+
+def _build_ranking(order, fits, keep, chosen, winner, fallback, diag, adopt):
+    """候选排序表（纯函数）：含中段/告警/verdict 与表头口径说明。"""
+    _mids = sorted(((float((fits[m].get('band') or {}).get('mid') or np.inf), m)
+                    for m in order if fits[m].get('band')), key=lambda x: x[0])
+    _mid_set = {m for _, m in _mids[:3]}
+    _mid_ch = ((fits[chosen].get('band') or {}).get('mid')
+               if chosen in fits else None)
+    _mid_best = _mids[0][0] if _mids else np.inf
+
+    def _mid_tag(m):
+        mv = (fits[m].get('band') or {}).get('mid')
+        if mv is None:
+            return ''
+        if m == chosen:
+            return '' if (not _mid_ch or _mid_ch <= _mid_best*1.15) \
+                else (f'｜中段 {mv:.2f}% 为池内最优 {_mid_best:.2f}% 的 '
+                      f'{_mid_ch/_mid_best:.1f}×')
+        if m in _mid_set and _mid_ch:
+            if mv > 0 and _mid_ch/mv >= MID_FLANK_MIN_RATIO \
+                    and _mid_ch - mv >= MID_FLANK_MIN_GAP:
+                return (f'｜中段 {mv:.2f}%（采纳者 {_mid_ch:.2f}%，'
+                        f'差 {_mid_ch/mv:.1f}×）')
+        return ''
+
+    def _verdict(m):
+        if m == chosen:
+            _unc = bool((fits[m].get('params') or {}).get('unconverged'))
+            _base = '采纳（残差超门槛）' if adopt else '采纳'
+            return _base + ('（未收敛）' if _unc else '') + _mid_tag(m)
+        if m == fallback:
+            return '回退'
+        if diag[m]['hard']:
+            return '剔除：' + '/'.join(diag[m]['hard'])
+        d = fits[m]['bic'] - fits[winner]['bic']
+        if d < 2:
+            return '与最优难以区分' + _mid_tag(m)
+        if d < 6:
+            return '稍弱' + _mid_tag(m)
+        if d < 10:
+            return '明显更差' + _mid_tag(m)
+        return '基本无支持' + _mid_tag(m)
+
+    _metric_note = ('按加权 BIC 升序（采纳者置顶）：BIC 由模量加权残差 '
+                    'Σ|Zm−Z|²/|Z|² 计算，与 rwp_w 同源；rmse 列不加权，'
+                    '两者可能给出相反次序')
+    ranking = [dict(model=m, metric='BIC',
+                    value=(round(float(fits[m]['bic']), 2)
+                           if np.isfinite(fits[m]['bic']) else None),
+                    delta=(round(float(fits[m]['bic']-fits[winner]['bic']), 2)
+                           if np.isfinite(fits[m]['bic']) else None),
+                    rmse=round(float(fits[m]['rmse']), 5),
+                    rwp=(round(float(fits[m]['rwp']), 3)
+                         if np.isfinite(fits[m].get('rwp', np.nan)) else None),
+                    rwp_w=(round(float(fits[m]['rwp_w']), 3)
+                           if np.isfinite(fits[m].get('rwp_w', np.nan))
+                           else None),
+                    acf=(round(float(fits[m]['acf']), 3)
+                         if np.isfinite(fits[m].get('acf', np.nan)) else None),
+                    alarm=_acf_note(fits[m].get('acf')),
+                    K=_k_of(m),
+                    mid=((fits[m].get('band') or {}).get('mid')),
+                    verdict=_verdict(m)) for m in keep]
+    if ranking:
+        ranking[0]['metric_note'] = _metric_note
+        _bw = min((r['value'] for r in ranking if r['value'] is not None),
+                  default=None)
+        if _bw is not None:
+            ranking[0]['metric_best'] = _bw
+    return ranking
+
+
+def _low_f_reliability(chosen, fits, f_lo):
+    """低频可靠性只读指标：chosen 最慢过程峰位相对 f_min 的距离。"""
+    _lfr = 'unknown'
+    if f_lo is not None and chosen in fits:
+        _chosen_params = fits[chosen].get('params') or {}
+        _ts = _slow_tau(_chosen_params, chosen)
+        if _ts:
+            _fa = 1.0 / (2 * np.pi * _ts)
+            _ratio = _fa / f_lo
+            _lfr = ('reliable' if _ratio >= 1.0 else
+                    ('near_edge' if _ratio >= 0.5 else 'extrapolated'))
+    return _lfr
+
+
 def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
            allow_extrapolate=False, style='bmdrt', f=None):
-    """模型决策。
+    """模型决策（编排器；逐门判据见本文件上方 gate_* 纯函数）。
 
     style='bmdrt'（默认，与 bmdrt 选 K 口径对齐）：
       1) 硬剔除：多起点不稳（frac_best<0.5）、**电阻的相对标准误 >50%**、
@@ -1486,19 +2116,12 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
     fallback = fallback if fallback in fits else FALLBACK
     order = sorted(fits, key=lambda m: fits[m]['bic'])
     winner = order[0]
-    dbic = fits[order[1]]['bic']-fits[winner]['bic'] if len(order)>1 else np.nan
+    dbic = fits[order[1]]['bic']-fits[winner]['bic'] if len(order) > 1 else np.nan
     if rs_hf is None:
         rs_hf = float(np.median(z.real[-3:]))
     f_lo = float(np.min(f)) if f is not None else None
     f_hi = float(np.max(f)) if f is not None else None
-    # 高频感抗端 ⇒ rs_hf 参考不可靠：最高 3 点 Im Z>0 过半时，median(Re z[-3:])
-    # 被 ωL 抬高数倍（如 R+L+(Q|R) 在 1 MHz 的 Re z ≈ ωL），拿它当 Rs 基准会把
-    # 正确模型整池硬剔（V-K1-ZARC-L 也 >25%）。此时 Rs 偏差只告警不硬剔；
-    # 贴下界 / R 标准误等其它 Rs 相关硬门保持原样。
-    _zf = np.asarray(z)
-    if f is not None:
-        _zf = _zf[np.argsort(np.asarray(f, float))]
-    _rs_ref_bad = bool(_zf.size >= 3 and int(np.sum(_zf[-3:].imag > 0)) >= 2)
+    rs_ref_bad = _rs_ref_bad(z, f)
     # 弧尾是否闭合（数据自身的 -Z'' 峰位）。贴着最低频 = 弧没闭合，
     # 此时「最慢那个过程的峰位离窗口多远」决定 R/τ 是不是纯外推。
     arc_closed = (f_peak is None) or (f_peak > 0.15)
@@ -1506,421 +2129,37 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
     # 不适合放进逐候选循环）。判据说明见 _usurp_diagnose 的 docstring。
     _usurp = _usurp_diagnose(fits) if arc_closed else {}
 
+    ctx = dict(rs_hf=rs_hf, rs_ref_bad=rs_ref_bad, usurp=_usurp,
+               f_lo=f_lo, f_hi=f_hi, f=f, z=z, arc_closed=arc_closed,
+               allow_extrapolate=allow_extrapolate, win_shadow=_win_shadow)
     # ---- 逐候选体检：hard（剔除）/ warn（告警）/ peak_out（记录）----
-    diag = {}
-    for m in order:
-        p = fits[m]['params']; dg = fits[m]
-        hard, warn = [], []
-        if dg.get('skipped', False):
-            hard.append(dg.get('skip_reason') or 'C4 剪枝跳过')
-        _op = dg.get('opt') or {}
-        if _op and _op.get('converged') is False:
-            hard.append(f"优化未收敛（status={_op.get('status')} "
-                        f"nfev={_op.get('nfev')}：{_op.get('message') or ''}"
-                        f"）｜起点未收敛 {_op.get('n_unconv')}/{_op.get('n_starts')}")
-        md_ = MODELS.get(m) or {}
-        if md_.get('custom'):
-            # 任意拓扑里「第一个 R」不等于高频截距（中间可能还串着别的 R），
-            # 直接拿模型在最高频的实部比：那才是高频极限。
-            zm_ = dg.get('zmodel')
-            rs = (float(np.real(np.asarray(zm_)[-1]))
-                  if zm_ is not None and len(zm_) else np.nan)
-        else:
-            rs = p.get('Rs', np.nan)
-        rs_dev = 100*(rs-rs_hf)/rs_hf if rs_hf else np.nan
-        if np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_HARD:
-            if _rs_ref_bad:
-                warn.append(f'高频感抗端：Rs 偏差 {rs_dev:+.1f}%（rs_hf 参考可能'
-                            '被 ωL 抬高，降级为告警，不硬剔）')
-            else:
-                hard.append(f'Rs 偏差 {rs_dev:+.1f}% >{RS_DEV_HARD:g}%')
-        elif np.isfinite(rs_dev) and abs(rs_dev) > RS_DEV_WARN:
-            warn.append(f'Rs 偏差 {rs_dev:+.1f}%')
-        # R/Rs 贴有效上界：电阻支路退化为开路/纯电抗（并联时只剩 CPE/电感，
-        # 串联时支路断开），参数落在参数空间边界、不可辨识；与已硬剔的
-        # arc_at_lo / rs_at_lo（R 贴下界 = 退化短路）对称。覆盖全部模型
-        # （2026-12-25 门控普查：183 条谱 73 个 hard-empty R@hi 全在
-        # admissible，3 条谱 chosen 即边界解，其中 2 条 state A）。
-        _pnb = md_.get('param_names') or []
-        _, _hib = _effective_bounds(md_, f, z)
-        if _pnb and _hib is not None and len(_pnb) <= len(_hib):
-            for _nm, _h in zip(_pnb, _hib):
-                _v = p.get(_nm)
-                if _v is None:
-                    continue
-                if not (re.fullmatch(r'R\d+', str(_nm)) or _nm == 'Rs'):
-                    continue
-                if (_h is not None and float(_h) > 0
-                        and float(_v) >= float(_h)*(1 - 1e-3)):
-                    hard.append(f'{_nm} 贴上界（电阻支路退化为开路/纯电抗，'
-                                f'参数不可辨识）')
-        # 自定义拓扑：逐参数看是否贴上/下界（R/Rs 贴上界已由上一条硬门处理，
-        # 此处只保留非电阻参数贴界与贴下界的告警）。
-        if md_.get('custom') and dg.get('p') is not None:
-            pn2 = md_.get('param_names') or []
-            bnd = md_.get('bounds')
-            if (isinstance(bnd, (tuple, list)) and len(bnd) == 2
-                    and len(bnd[0]) == len(pn2) == len(dg['p'])):
-                hits = []
-                for nm2, v2, h2, l2 in zip(pn2, dg['p'], bnd[1], bnd[0]):
-                    _is_r = bool(re.fullmatch(r'R\d+', str(nm2))) or nm2 == 'Rs'
-                    if h2 > 0 and v2 >= h2*(1 - 1e-3):
-                        if not _is_r:
-                            hits.append(f'{nm2} 贴上界 {h2:.3g}（该支路近乎开路/失效）')
-                    elif l2 and (v2 <= l2*(1 + 1e-3) if l2 > 0
-                                 else v2 <= l2*(1 - 1e-3)):
-                        hits.append(f'{nm2} 贴下界 {l2:.3g}（该元件退化成短路）')
-                if hits:
-                    warn.extend(hits[:3])
-        # 用 _cpe_index_name，别再用 len(kk)==2 的土判据：n_b 会被漏掉
-        ns = [v for kk, v in p.items() if _cpe_index_name(kk)]
-        # 上界不再按数值剔除。n→1 时 ZARC 是否该降为 RC，属嵌套模型检验
-        # （ΔBIC / RWP），交给 decide 末尾的降维路径判定；硬删只会把统计上
-        # 显著更优的 ZARC 换成更差的 RC。
-        # 依据 tools/B325_n_boundary_probe.json：60 dB、同 seed/网格下，
-        # n=0.985 的 ZARC 比 RC 好 183.1 BIC，n=0.995 好 33.8；而 RC 在
-        # n=0.985/0.99 的 RWP 是预算的 2.3×/1.5×。上界仅在 n 越过拟合
-        # 上界（1.0，即模型边界失守）时仍判硬界。
-        if any(v <= 0.32 or v > 1.0 for v in ns):
-            hard.append('CPE 指数贴界')
-        elif any(v >= 0.98 for v in ns):
-            warn.append(f'CPE 指数接近理想电容（n={max(ns):.4f}≥0.98），'
-                        f'降维待 ΔBIC/RWP 证据判定')
-        if dg.get('q_bound', False):
-            hard.append('Q 贴界（对数空间）')
-        if dg.get('rs_at_lo', False):
-            hard.append('Rs 贴下界（某弧退化成纯电阻抢走 Rs）')
-        # 弧退化：某弧的 R 贴上界（该弧开路，等于白加一个参数）或下界
-        # （短路，该弧在模型里存在但数据不需要它）。判据是参数自己的 bounds，
-        # 不是相关系数——相关系数是「两个参数互相抵消」，这是「一个参数自己
-        # 就不该在模型里」。实测 42 条合成谱里 K=2/K3 有大量 R1/R2 压到
-        # 0.45–0.65 Ω（下界），旧版完全不报，高 K 因此永远赢。
-        _alo = dg.get('arc_at_lo') or []
-        if _alo:
-            hard.append(('/'.join(_alo) + ' 贴下界（该弧退化成短路，'
-                         '参数不被数据需要）'))
-        if m in _usurp:
-            hard.append(_usurp[m])
-        # 多起点稳定性：最优解至少被一半起点重复找到即可。bmdrt 不用这个门
-        # （它用 R̂/ESS/LOO）；对 LS 来说 K≥2 的多起点 landscape 天然更崎岖，
-        # 0.8 的旧阈值会把 bmdrt 合法选出的 K=2 也挡掉。
-        if dg.get('frac_best', 1.0) < 0.5:
-            # V-K* 由 build_circuit 生成、一律带 custom=True，于是这道门对
-            # 18 条 V + 3 条 P 静默失效。**试过收紧，结论是别动**：
-            # 把判据换成「有没有拿到结构化初值（opt.n_struct）」后，42 条基准
-            # 里 #41 的 V-K3-ZARC（rwp 0.433%、物理正确）因 frac_best<0.5 被
-            # 硬剔，算法退到 V-K2-ZARC-Wo（rwp 3.192%，差 7.4 倍）。K≥2 的
-            # LS landscape 天然崎岖，「不到半数起点落进最优盆地」在这一族里
-            # 是常态，不是「解错了」的可靠信号；拿它当硬门会挑出明显更差的解。
-            # 所以这里保持原样：custom 的拓扑提示、n_struct 的诊断值都留着，
-            # 但门只对 NA 族（custom=False）生效。
-            if md_.get('custom'):
-                # 自定义拓扑没有模板那套初值先验，landscape 天生更崎岖，
-                # 「半数起点收敛到同一解」用不上；只提示，不剔除。
-                warn.append(f'多起点不一致（最优解占 {dg.get("frac_best", 0):.0%}，'
-                            '自定义拓扑初值不适用，建议换起点复核）')
-            else:
-                hard.append(f'多起点不稳（最优起点占比 {dg.get("frac_best", 0):.2f}）')
-        # 参数可信度：看**相对标准误**，不看相关系数。
-        # 相关系数高是 RQ 元件的结构性问题（R、Q 通过 τ=(RQ)^(1/n) 互偿，
-        # 连单弧 K1 都有 ρ=0.96），单凭 0.99 判「不可辨识」会把
-        # 「相关但两个都准」和「相关且其中一个根本没定义」混为一谈。
-        # 实测同一批候选：K1 ρ=0.96/R1 ±1.1%（可用）vs K2-W ρ=0.9959/R2 ±81%
-        # （不可用）。所以硬门设在「电阻的 ± 值」上，ρ 降级为告警并点出是谁和谁。
-        rel = dg.get('rel_se') or {}
-        for nm3, v3 in rel.items():
-            if not nm3.startswith('R') or not np.isfinite(v3):
-                continue          # Rs / R1../ Rct / Rw1 / Rws1；Q、n、σ 不设门
-            if v3 > 0.5:
-                hard.append(f'{nm3} 标准误 ±{100*v3:.0f}%（该电阻不可辨识）')
-            elif v3 > 0.2:
-                warn.append(f'{nm3} 标准误 ±{100*v3:.0f}%')
-        # 2026-12-11：SVD 条件数与 95% CI 越界（只告警，不改判型）
-        cnd = dg.get('cond_number')
-        if cnd is not None and np.isfinite(cnd) and cnd > 1e6:
-            warn.append(f'条件数 {cnd:.1e}（参数尺度病态，CI 可能偏窄）')
-        _cio = dg.get('ci_outside') or []
-        _pn3 = md_.get('param_names') or []
-        _bad_ci = [_pn3[i] for i, v in enumerate(_cio)
-                   if v and i < len(_pn3)]
-        if _bad_ci:
-            warn.append('95% CI 越界：' + '/'.join(_bad_ci[:4]) + '（区间不可靠）')
-        if dg.get('max_corr', 0.0) >= 0.99:
-            ct = dg.get('corr_top')
-            # 同一弧的 Q↔n 天生共线：CPE 的这两个参数互相补偿，实测几乎每条谱
-            # 都报 ρ≈0.997。把它当告警天天弹，用户就对所有告警免疫了——而真正
-            # 要提防的是**跨元件**共线（老 L4 真值的 R2↔R3 ρ=0.999998，那才是
-            # 「数据分不出这两个电阻」，直接导致 R2 标准误 ±127%）。同弧 Q↔n
-            # 的实际后果是参数 CI 偏宽，上面那条「95% CI 越界」已经单独报过。
-            _a, _b = (ct[0], ct[1]) if ct else ('', '')
-            _same_arc_qn = (len(_a) == 2 and len(_b) == 2
-                            and {_a[0], _b[0]} == {'Q', 'n'}
-                            and _a[1:] == _b[1:])
-            if not _same_arc_qn:
-                warn.append('参数强相关' + (f'（{_a}↔{_b} ρ={ct[2]:.4f}）'
-                                           if ct else ''))
-        ids, taus = _tau_list(p, m)
-        tau_sep = (max(np.log10(max(taus)/min(taus)), 0.0) if len(taus) >= 2
-                   and min(taus) > 0 else np.nan)
-        if len(taus) >= 2 and np.isfinite(tau_sep) and tau_sep < 0.5:
-            hard.append(f'多弧 τ 间距 {tau_sep:.2f} dec 重合退化')
-        # 峰位出窗：只记录
-        peak_out = []
-        if f_lo is not None and len(taus):
-            for i, t in zip(ids, taus):
-                f0 = 1.0/(2*np.pi*t)
-                if f0 < f_lo:
-                    peak_out.append(f'R{i}/Q{i} 峰位 {f0:.3g} Hz < f_min')
-                elif f0 > f_hi:
-                    peak_out.append(f'R{i}/Q{i} 峰位 {f0:.3g} Hz > f_max')
-        # 弧没闭合时，「最慢过程的峰位」就是 R 的外推倍率：峰位在 f_min 的
-        # 一半以外（>2 倍）说明这个 R 基本靠外推，与 n 贴界同级的不可辨识。
-        # 1.2V 的 K2：τ=2.4 s → 0.066 Hz（f_min 的 1/1.5）→ 留；
-        # 0.7V 的 K1-W：τ=10 s → 0.016 Hz（1/6）→ 剔。
-        if not arc_closed and not allow_extrapolate:
-            _ts = _slow_tau(p, m)
-            if _ts and f_lo:
-                _fa = 1.0/(2*np.pi*_ts)
-                if _fa < f_lo/2.0:
-                    hard.append(f'弧尾外推（最慢过程峰位 {_fa:.3g} Hz < '
-                                f'f_min/2={f_lo/2:.3g} Hz）')
-        # X 族专属诊断：特殊弧没有物理 ZARC τ，单列形式峰与扩散特征频率的
-        # 重叠告警，并把「不适用 V 的 τ 间距硬门」明确记下来（不静默跳过）。
-        _xd = None
-        if md_.get('family') == 'X':
-            _xd = _x_feature_diag(m, p, 2*np.pi*np.asarray(f, float)
-                                  if f is not None else None, md_)
-            if _xd.get('overlap_dec') is not None and _xd['overlap_dec'] < 1.0:
-                warn.append(_xd['note'])
-                if _win_shadow:
-                    warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）')
-            else:
-                if _win_shadow:
-                    warn.append('X 特殊弧形式 τ 已纳入统一窗口/间距门（shadow）：'
-                                '弧尾外推与 τ 间距门按 V 同口径执行')
-                else:
-                    warn.append('X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；'
-                                'V 的弧间 τ 间距门对本拓扑不适用（已跳过）')
-        # 多解诊断：纯告警，不剔除。见 _signature_diagnose 注释。
-        _sig = _signature_diagnose(dg, m)
-        if _sig:
-            warn.append(_sig)
-        try:
-            _fb = (float(dg['frac_best'])
-                   if dg.get('frac_best') is not None
-                   and np.isfinite(float(dg['frac_best'])) else None)
-        except (TypeError, ValueError):
-            _fb = None
-        _de = dict(hard=hard, warn=warn, peak_out=peak_out,
-                   tau_sep=tau_sep, rs_dev=rs_dev,
-                   signature=_sig, x_features=_xd, frac_best=_fb)
-        if _win_shadow:
-            _de['candidate_window'] = (candidate_window_evidence(m, p, f)
-                                       if f is not None else None)
-        diag[m] = _de
+    diag = {m: candidate_gate(m, fits[m], ctx) for m in order}
 
-    # ---- 弧尾超窗（所有候选的主峰都在窗口外）----
-    # 不再一刀切 NONE：f_peak 贴在最低频，只说明「弧没闭合」，不说明「一定
-    # 外推了几十倍」。判据换成 chosen 自己最慢那个过程的峰位离窗口多远——
-    #   1.2V：τ_slow≈2.4 s → 0.066 Hz，只是 f_min(0.1 Hz) 的 1/1.5，弧其实
-    #         差一点就闭合了，R2 的 ± 只有 21%，另一款软件同样直接报 6.116 Ω；
-    #   0.7V：τ_slow≈10 s → 0.016 Hz，是 f_min 的 1/6，R1 被外推到 12 kΩ，
-    #         那种才该留白。
-    # 所以先照常选（弧尾不参与选择），选完再按 chosen 的 τ 决定「轻度超窗」
-    # （保留 + 标注）还是「真外推」（NONE）。
-    arc_closed = (f_peak is None) or (f_peak > 0.15)
+    # ---- 选模：通过硬门的候选里按 BIC 近优带 + 简约优先 ----
     ok = [m for m in order if not diag[m]['hard']
           and np.isfinite(fits[m].get('bic', np.nan))]
     if not ok:
-        # 全部候选都被硬门拦下：不给假答案。winner（BIC 最优）照常返回——
-        # 前端在「不可采纳」时本来就用 winner 画拟合线（模型下拉的
-        # 「自动（改用 winner）」、图例的「拟合线(winner)」），所以留空不丢信息。
-        # 早先这里塞的是 fallback='M3_arc_W'：那是手写遗留模型，**不在当前
-        # 候选池里**，chosen 于是指向一个从未拟合过的名字——前端按名字查不到
-        # 拟合结果，模型列只能显示一列「—」；而 arc_closed 为 False 时下面
-        # `fits[chosen]` 会直接 KeyError。两个都是假答案的代价。
         chosen = None
-        _others = [m for m in order if m != winner][:2]
-        reason = (f'无候选通过可用门（共 {len(order)} 条）：BIC 最优 {winner} 被剔除：'
-                  + '/'.join(diag[winner]['hard'])
-                  + ('；' + '；'.join(f'{m}: {"/".join(diag[m]["hard"])}'
-                                      for m in _others) if _others else '')
-                  + '；建议换起点或放宽约束后复核')
+        reason = _no_admissible_reason(order, fits, winner, diag)
     else:
-        bic_w = min(fits[m]['bic'] for m in ok)
-        best_ok = min(ok, key=lambda m: fits[m]['bic'])
-        close = [m for m in ok if fits[m]['bic'] - bic_w < 6]
-        # 简约优先：难以区分的候选里取 K 最小；同 K 取无扩散、无 L
-        # （X-* 的 K 不参与跨族比较，见 simple_rank_key 注释）
-        chosen = min(close, key=lambda m: simple_rank_key(m, fits))
-        w = diag[chosen]['warn']
-        reason = ('BIC 近优集合内简约优先'
-                  if chosen != best_ok else 'BIC 最优且通过可用门')
-        if chosen != best_ok:
-            reason += (f'（{chosen} 与可用最优 {best_ok} ΔBIC='
-                       f'{fits[chosen]["bic"]-bic_w:.1f}<6）')
-        # ---- 同族跨 K 聚合：ΔBIC<6 在这批谱上几乎不起作用（n=122 时 1 个
-        # 参数折成相对残差只有 1.4e-5），改用「每弧改善 vs 1/√k」判「该不该
-        # 再增一档」。只在未与 BIC 最优冲突时采用，见 _kaggr_decide。
-        _ka, _kn = _kaggr_decide(ok, fits, bic_w)
-        if _ka is not None and _k_of(_ka) is not None \
-                and _k_of(_ka) < (_k_of(chosen) or 99):
-            chosen = _ka
-            reason = 'BIC 近优集合内判「增 K 无实质收益」' + _kn
-            w = diag[chosen]['warn']
-        if w:
-            reason += '；告警：' + '；'.join(w)
-        # BIC 最优者若被硬门剔除，必须说明——否则用户看到「我的电路 BIC
-        # 明显更好却没被采纳」无从判断（例如 9 参数电路里有 3 个参数贴界，
-        # 残差是靠退化成更简电路挣来的）。
-        if winner != chosen and diag.get(winner, {}).get('hard'):
-            reason += (f'；BIC 最优的 {winner} 被剔除：'
-                       + '/'.join(diag[winner]['hard']))
-        # 其他「BIC 明显优于采纳者、却被硬门剔除」的候选也点名。
-        # 只报全局最优那一个时，用户看到采纳模型的残差差一大截、却不知道
-        # 更好的那个为什么没选上（典型：V-K2-ZARC-Wo 的 RMSE 好 40%，但
-        # max_corr=1.0、多起点只有 17% 收敛 —— 是数值病态，不是更优的
-        # 物理模型；NUTS 有先验正则，同拓扑反而能稳住，两边结论不同属正常）。
-        _rej = [m for m in order
-                if m != chosen and m != winner and diag[m]['hard']
-                and np.isfinite(fits[m]['bic'])
-                and fits[m]['bic'] < fits[chosen]['bic'] - 6]
-        if _rej:
-            _rej = sorted(_rej, key=lambda m: fits[m]['bic'])[:3]
-            reason += '；更优但被剔除：' + '；'.join(
-                f'{m}（' + '/'.join(diag[m]['hard']) + '）' for m in _rej)
-        if diag[chosen]['peak_out']:
-            reason += '；' + '；'.join(diag[chosen]['peak_out'])
+        chosen, reason = _select_admissible(order, fits, ok, diag, winner)
 
-    # ---- ZARC→RC 降维检查（2026-12-13 新增）----
-    # 当 chosen 是 ZARC 模型且 n 值接近上界时，尝试降维为 RC。
-    # 降维条件：
-    #   1. chosen 是 V-K*-ZARC* 模型（不含扩散/感抗）
-    #   2. 所有 CPE 指数 n > 0.97（接近理想电容）
-    #   3. 对应的 RC 模型在候选池中存在
-    #   4. RC 模型的 BIC 不差于 ZARC（ΔBIC < 6）
-    # 如果满足条件，用 RC 替代 ZARC，并在 reason 中说明。
-    if chosen is not None and chosen.startswith('V-K') and 'ZARC' in chosen:
-        # 检查是否是 ZARC 模型（不含扩散/感抗）
-        md_chosen = MODELS.get(chosen, {})
-        if not md_chosen.get('diffusion') and not md_chosen.get('with_L'):
-            # 提取 n 值
-            p_chosen = fits[chosen].get('params', {})
-            ns = [v for kk, v in p_chosen.items() if _cpe_index_name(kk)]
-            if ns and all(n > 0.97 for n in ns):
-                # 检查对应的 RC 模型是否存在
-                K = _k_of(chosen)
-                rc_name = _vk_name(K, 'RC') if K else None
-                if rc_name and rc_name in fits:
-                    # 比较 BIC
-                    bic_rc = fits[rc_name].get('bic')
-                    bic_zarc = fits[chosen].get('bic')
-                    if (bic_rc is not None and bic_zarc is not None
-                            and np.isfinite(bic_rc) and np.isfinite(bic_zarc)
-                            and bic_rc - bic_zarc < 6):
-                        # RC 模型的 BIC 不差于 ZARC，降维
-                        old_chosen = chosen
-                        chosen = rc_name
-                        reason = (f'ZARC→RC 降维（n={min(ns):.4f}>{0.97}，'
-                                  f'ΔBIC={bic_rc-bic_zarc:.1f}<6）；' + reason)
-                        # 更新 diag 中的 warn
-                        if 'warn' not in diag[rc_name]:
-                            diag[rc_name]['warn'] = []
-                        diag[rc_name]['warn'].append(
-                            f'从 {old_chosen} 降维（n={min(ns):.4f}）')
+    reason = reason or ''
+    # ---- ZARC→RC 名称降维（n 接近上界且 RC 候选不差于 ZARC）----
+    chosen, reason = _zarc_rc_name_downgrade(chosen, reason, diag, fits)
+    # ---- ZARC→RC 真重拟合降维（zarc_rc_reduction_integration，py 规则）----
+    chosen, reason = _integrated_rc_reduction(chosen, reason, diag, fits, f, z)
+    # 降维可能给 fits 插入新 chosen（混合 RC/ZARC），把池子/winner/diag 并回
+    order, winner, dbic = _remerge_after_reduction(
+        chosen, order, fits, winner, dbic, diag, rs_hf)
 
-    # ZARC→RC 简化：在 decide() 返回前调用
-    # 使用两层决策机制 + 真重拟合 + 支持 per-arc 简化
-    try:
-        from zarc_rc_reduction_integration import try_zarc_to_rc_reduction
-        
-        # 尝试降维
-        reduction_result = try_zarc_to_rc_reduction(chosen, fits, f, z)
-        
-        if reduction_result and reduction_result['accepted']:
-            # 降维被接受，更新 chosen 和 reason
-            old_chosen = chosen
-            chosen = reduction_result['target_model']
-            reason = (f'ZARC→RC 降维（{reduction_result["decision"]["reason"]}）；' + reason)
-            
-            # 记录降维信息到诊断
-            if 'zarc_rc_reduction' not in diag:
-                diag['zarc_rc_reduction'] = []
-            diag['zarc_rc_reduction'].append({
-                'original_model': old_chosen,
-                'target_model': chosen,
-                'arcs_to_reduce': reduction_result['arcs_to_reduce'],
-                'decision': reduction_result['decision'],
-            })
-            
-            print(f'[ZARC→RC 简化] 接受：{old_chosen} → {chosen}')
-        elif reduction_result:
-            # 降维被拒绝，记录原因
-            print(f'[ZARC→RC 简化] 拒绝：{reduction_result["decision"]["reason"]}')
-        else:
-            # 不适用降维（非 ZARC 模型等）
-            pass
-            
-    except Exception as e:
-        # 简化失败不影响主流程
-        print(f'[ZARC→RC 简化] 跳过（异常: {e}）')
-        import traceback
-        traceback.print_exc()
-
-    # 降维路径可能把 chosen 换成一个新插入 fits 的混合 RC/ZARC 候选
-    # （try_zarc_to_rc_reduction 里 fits[target] = final_raw）：它不在
-    # decide 开头算出的 order/diag 里。不补的话 winner/dbic 仍来自旧池、
-    # adopt_gate 的池子漏掉 chosen（Try float(None) 后直接当可采纳放行）、
-    # ranking 的 delta 基准也还是旧 winner。这里并回同一池子再继续判定。
-    if chosen is not None and chosen in fits and chosen not in order:
-        order = sorted(fits, key=lambda m: fits[m]['bic'])
-        winner = order[0]
-        dbic = (fits[order[1]]['bic'] - fits[winner]['bic']
-                if len(order) > 1 else np.nan)
-        diag.setdefault(chosen, dict(hard=[], warn=[], peak_out=[],
-                                     tau_sep=np.nan, rs_dev=np.nan,
-                                     signature=None, x_features=None))
-        _dg = diag[chosen]
-        try:
-            _rs = float((fits[chosen].get('params') or {}).get('Rs', np.nan))
-            if np.isfinite(_rs) and rs_hf:
-                _dg['rs_dev'] = 100*(_rs - rs_hf)/rs_hf
-        except (TypeError, ValueError):
-            pass
-
-    # ---- 弧尾复核：按 chosen 自己的最慢过程再判一次 ----    # 候选级门（弧尾外推）已经剔掉了「慢弧峰位 < f_min/2」的候选，这里兜住
-    # 两种情况：① 全部候选都不过门、只剩 fallback；② chosen 的慢弧刚好卡在
-    # 2 倍线上。另外要区分「弧没闭合」与「低频端本来就只有扩散尾」——
-    # 后者（如 1.3V 的 K1-W：慢弧 659 Hz，低频抬升来自 σ）不该按弧尾判。
-    if chosen is not None and not arc_closed:
-        _t = _slow_tau(fits[chosen].get('params') or {}, chosen)
-        _fa = (1.0/(2*np.pi*_t)) if _t else None
-        if allow_extrapolate:
-            reason = '弧尾超窗（已勾选允许外推，τ/Rct 谨慎引用）；' + reason
-        elif _fa is None or (f_lo and _fa >= f_lo):
-            reason = ('低频端未见弧闭合（-Z" 峰贴 f_min，尾部由扩散承担，'
-                      '不按弧尾判）；' + reason)
-        elif f_lo and _fa >= f_lo/2.0:
-            reason = (f'弧尾轻度超窗（最慢过程峰位 {_fa:.3g} Hz ≈ '
-                      f'f_min {f_lo:.3g} Hz 的 1/{f_lo/_fa:.1f}，'
-                      'R/τ 含外推）；' + reason)
-        else:
-            chosen = None
-            reason = ('弧尾超窗，τ/Rct 不可辨（最慢过程峰位 '
-                      + (f'{_fa:.3g} Hz' if _fa else '未知')
-                      + f'，f_min={f_lo:.3g} Hz）')
+    # ---- 弧尾复核：按 chosen 自己的最慢过程再判一次 ----
+    chosen, reason = _tail_recheck(
+        chosen, reason, fits, arc_closed, allow_extrapolate, f_lo)
 
     # ---- 采纳门槛：唯一幸存者 ≠ 能描述这条谱 ----
-    # chosen 是「过了数值门里最好的」，但若它比全池最优（含被剔除的）差一大截，
-    # 说明真正贴合这条谱的结构在数值上不可辨识（n 贴界 / max_corr≈1 / 多起点
-    # 只 25% 收敛）。这时不能把 K1 的 Rct、τ 当结论引用，必须显式标出来。
-    # 采纳门槛的"全池最优"只算**收敛候选**。新放行的 grade=0 对照曲线
-    # 虽然显示，但它的 Rwp 不能拉低基准——否则原本可采纳的 chosen 会被
-    # 一个未收敛链的假性小残差连累成"不可采纳"，那是改判据，不是放宽显示。
-    adopt_pool = [m for m in order
-                  if not (fits[m].get('params') or {}).get('unconverged')]
-    # 中段残差（结构证据）一并送进去：全谱 Rwp 打平时，中段仍可能被侧翼碾压，
-    # 那同样是「结构缺失」而不是「刚好够用」（见 adopt_gate docstring）。
+    # P6/S2：参考池剔除「多起点不稳 / 未收敛」的不稳解（BMDRT_ADOPT_REF=legacy 回旧）
+    adopt_pool = adopt_ref_pool(order, fits, diag)
     adopt = adopt_gate(chosen,
                        {m: fits[m].get('rwp_w') for m in adopt_pool},
                        band_by_model={m: fits[m].get('band')
@@ -1931,108 +2170,17 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
             reason = reason + '；中段对照：' + mid_flank_note(adopt['mid_flank'])
 
     # ---- 候选排序（多输出）----
-    # 中段（结构证据）基准：按中段残差升序取前 3 名。verdict 里给「中段比
-    # 采纳者好多少倍」一个出口——全谱 BIC 说话时，这一列常常是唯一能解释
-    # 「为什么高 K 的 BIC 更好却没被采纳」的信息（中段已经追平/更好）。
-    _mids = sorted(((float((fits[m].get('band') or {}).get('mid') or np.inf), m)
-                    for m in order if fits[m].get('band')), key=lambda x: x[0])
-    _mid_set = {m for _, m in _mids[:3]}
-    _mid_ch = ((fits[chosen].get('band') or {}).get('mid')
-               if chosen in fits else None)
-    _mid_best = _mids[0][0] if _mids else np.inf
-
-    def _mid_tag(m):
-        mv = (fits[m].get('band') or {}).get('mid')
-        if mv is None:
-            return ''
-        if m == chosen:
-            return '' if (not _mid_ch or _mid_ch <= _mid_best*1.15) \
-                else f'｜中段 {mv:.2f}% 为池内最优 {_mid_best:.2f}% 的 {_mid_ch/_mid_best:.1f}×'
-        if m in _mid_set and _mid_ch:
-            if mv > 0 and _mid_ch/mv >= MID_FLANK_MIN_RATIO \
-                    and _mid_ch - mv >= MID_FLANK_MIN_GAP:
-                return f'｜中段 {mv:.2f}%（采纳者 {_mid_ch:.2f}%，差 {_mid_ch/mv:.1f}×）'
-        return ''
-
-    def _verdict(m):
-        if m == chosen:
-            _unc = bool((fits[m].get('params') or {}).get('unconverged'))
-            _base = '采纳（残差超门槛）' if adopt else '采纳'
-            return _base + ('（未收敛）' if _unc else '') + _mid_tag(m)
-        if m == fallback:
-            return '回退'
-        if diag[m]['hard']:
-            return '剔除：' + '/'.join(diag[m]['hard'])
-        d = fits[m]['bic'] - fits[winner]['bic']
-        if d < 2:
-            return '与最优难以区分' + _mid_tag(m)
-        if d < 6:
-            return '稍弱' + _mid_tag(m)
-        if d < 10:
-            return '明显更差' + _mid_tag(m)
-        return '基本无支持' + _mid_tag(m)
-    # 门槛与拟合目标同源：一律用加权 Rwp（见 _resid_quality 的说明）。
-    # 不加权 Rwp 只作展示——用它当门槛会与 BIC 打架（加权更优、不加权更差
-    # 的模型会被误剔除）。
     # 候选排序：把**所有真跑过的**候选都列出来（含被硬门剔除的），采纳者置顶。
-    # 以前只留 chosen/回退/winner 加上「rwp 在最优 1.5 倍内」的少数几个，结果
-    # 中段被剔除的候选（K2-W、K2-Wo…）连行都没有：用户既看不到它的 Rwp/± 值，
-    # 也没法在「逐条样式 → 模型」里选它出图，只能反复问「为什么它不能输出」。
-    # 现在整池都在，verdict 里写明每一条为什么被剔。
     keep = ([chosen] if chosen else []) + [m for m in order
                                           if m != chosen
                                           and not fits[m].get('skipped', False)]
     keep = list(dict.fromkeys(keep))
-    # ---- 排序键说明（挂在 ranking 第 0 行上，前端表格标题直接引用）----
-    # 用户最容易踩的坑：表里 `rmse` 列不加权、`rwp_w` 列加权、排序却按 BIC
-    # （=加权残差 + 参数惩罚）。三者可以合法地给出相反的先后——实测
-    # MoO3-OER-0.9V 的 K1-W（rmse 1.82%，Rwp_w 3.42%）vs K1-Ws（rmse 3.51%，
-    # Rwp_w 2.22%）：不加权看 W 好一倍，加权看 Ws 好一档，BIC 跟加权站一起。
-    # 不是 bug，是两个量回答不同的问题（低频大弧 vs 全频段按比例）。所以
-    # 表里同时给 `bic`/`rwp_w`/`rmse` 三列，并在 metric_note 里写清口径。
-    _metric_note = ('按加权 BIC 升序（采纳者置顶）：BIC 由模量加权残差 '
-                    'Σ|Zm−Z|²/|Z|² 计算，与 rwp_w 同源；rmse 列不加权，'
-                    '两者可能给出相反次序')
-    ranking = [dict(model=m, metric='BIC',
-                    value=(round(float(fits[m]['bic']), 2)
-                           if np.isfinite(fits[m]['bic']) else None),
-                    delta=(round(float(fits[m]['bic']-fits[winner]['bic']), 2)
-                           if np.isfinite(fits[m]['bic']) else None),
-                    rmse=round(float(fits[m]['rmse']), 5),
-                    rwp=(round(float(fits[m]['rwp']), 3)
-                         if np.isfinite(fits[m].get('rwp', np.nan)) else None),
-                    rwp_w=(round(float(fits[m]['rwp_w']), 3)
-                           if np.isfinite(fits[m].get('rwp_w', np.nan)) else None),
-                    acf=(round(float(fits[m]['acf']), 3)
-                         if np.isfinite(fits[m].get('acf', np.nan)) else None),
-                   alarm=_acf_note(fits[m].get('acf')),
-                   K=_k_of(m),
-                   mid=((fits[m].get('band') or {}).get('mid')),
-                   verdict=_verdict(m)) for m in keep]
-    if ranking:
-        # 存在第一行（前端读 ranking[0].metric / metric_note 填表头与 tooltip）
-        ranking[0]['metric_note'] = _metric_note
-        _bw = min((r['value'] for r in ranking if r['value'] is not None),
-                  default=None)
-        if _bw is not None:
-            ranking[0]['metric_best'] = _bw
-    cd = diag.get(chosen) or diag.get(fallback) or dict(tau_sep=np.nan, rs_dev=np.nan)
+    ranking = _build_ranking(order, fits, keep, chosen, winner, fallback,
+                             diag, adopt)
+    cd = diag.get(chosen) or diag.get(fallback) or dict(tau_sep=np.nan,
+                                                        rs_dev=np.nan)
     pruned = [m for m in order if fits[m].get('skipped', False)]
-    # 返回里带 gates=diag（逐候选的 hard/warn/peak_out/tau_sep）：决策过程是
-    # 「哪道门拦了谁」，只给一句 reason 说不清 16 个候选的全貌；诊断脚本和以后
-    # 的候选明细面板都从这里取，不进 state（server 只挑固定字段落盘）。
-    # 低频可靠性记账（2026-12-09）：用 chosen 最慢过程的峰位相对 f_min 的
-    # 距离作只读指标，不做额外拟合。已完成的全谱窗口扫描见 ls_diagnostics/
-    # （14 谱验证：7 条从一开始低频不可信，与 DRT 边缘峰互证）。
-    _lfr = 'unknown'
-    if f_lo is not None and chosen in fits:
-        _chosen_params = fits[chosen].get('params') or {}
-        _ts = _slow_tau(_chosen_params, chosen)
-        if _ts:
-            _fa = 1.0 / (2 * np.pi * _ts)
-            _ratio = _fa / f_lo
-            _lfr = ('reliable' if _ratio >= 1.0 else
-                    ('near_edge' if _ratio >= 0.5 else 'extrapolated'))
+    _lfr = _low_f_reliability(chosen, fits, f_lo)
     dbic_chosen = (float(fits[chosen]['bic']-fits[winner]['bic'])
                    if chosen in fits else None)
     return dict(chosen=chosen, reason=reason, winner=winner, dbic=dbic,
