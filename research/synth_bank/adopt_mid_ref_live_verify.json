@@ -1,0 +1,758 @@
+{
+ "summary": {
+  "n": 63,
+  "wall_s": 28.0,
+  "chosen_diffs": [],
+  "state_diffs": [
+   [
+    "2emc:2EMC1-1_100mA",
+    "C->A",
+    "V-K1-ZARC-L"
+   ],
+   [
+    "2emc:2EMC1-1_200mA",
+    "C->A",
+    "V-K1-ZARC-L"
+   ],
+   [
+    "2emc:2EMC1-1_50mA",
+    "C->A",
+    "V-K1-ZARC-L"
+   ],
+   [
+    "real22:z3633835:EIS_state_VII_25C07__first",
+    "C->A",
+    "N-nested2-Qb"
+   ],
+   [
+    "real22:z3633835:EIS_state_VI_25C42__first",
+    "C->B",
+    "V-K1-ZARC"
+   ]
+  ],
+  "unchanged_adopt_exact_n": 58,
+  "legacy_spot_checks": {
+   "2emc:2EMC1-1_100mA": [
+    "C",
+    "mid",
+    "C",
+    {
+     "ok": false,
+     "model": "V-K1-ZARC-L",
+     "rwp_w": 6.581,
+     "best": 6.03,
+     "ratio": 1.09,
+     "mid_flank": {
+      "model": "V-K4-ZARC-L",
+      "mid": 1.118,
+      "mid_own": 2.085,
+      "mid_ratio": 1.86,
+      "rwp_w": 6.03,
+      "gap": 0.551
+     },
+     "gate": "mid"
+    }
+   ]
+  }
+ },
+ "live": {
+  "real22:z3633835:EIS_state_III_45C02__first": {
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-W",
+    "rwp_w": 19.661,
+    "best": 12.397,
+    "ratio": 1.59,
+    "mid_flank": {
+     "model": "P-2arc-LR",
+     "mid": 1.184,
+     "mid_own": 5.422,
+     "mid_ratio": 4.58,
+     "rwp_w": 12.397,
+     "gap": 7.264
+    },
+    "gate": "rwp"
+   },
+   "bic": -449.60302975290705
+  },
+  "real22:z3633835:EIS_state_V_25C02__first": {
+   "chosen": "V-K2-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K2-ZARC-W",
+    "rwp_w": 3.804,
+    "best": 0.209,
+    "ratio": 18.16,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.138,
+     "mid_own": 1.738,
+     "mid_ratio": 12.59,
+     "rwp_w": 0.209,
+     "gap": 3.594
+    },
+    "gate": "rwp"
+   },
+   "bic": -829.482969557644
+  },
+  "real22:z3633835:EIS_state_IV_35C02__first": {
+   "chosen": "X-RSER-K3-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "X-RSER-K3-ZARC-W",
+    "rwp_w": 2.198,
+    "best": 1.341,
+    "ratio": 1.64,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -946.7108234261395
+  },
+  "real22:z3633835:EIS_state_VI_25C42__first": {
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "adopt": null,
+   "bic": -385.0218919628809
+  },
+  "real22:z3633835:EIS_state_IX_35C01__first": {
+   "chosen": "V-K2-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K2-ZARC-W",
+    "rwp_w": 3.435,
+    "best": 0.438,
+    "ratio": 7.84,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.176,
+     "mid_own": 1.423,
+     "mid_ratio": 8.09,
+     "rwp_w": 0.438,
+     "gap": 2.997
+    },
+    "gate": "rwp"
+   },
+   "bic": -853.9500518640039
+  },
+  "real22:z3633835:EIS_state_I_25C08__first": {
+   "chosen": "V-K4-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -1440.961697442841
+  },
+  "real22:z3633835:EIS_state_III_25C01__first": {
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-W",
+    "rwp_w": 9.954,
+    "best": 7.221,
+    "ratio": 1.38,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.618,
+     "mid_own": 3.531,
+     "mid_ratio": 5.71,
+     "rwp_w": 7.221,
+     "gap": 2.734
+    },
+    "gate": "mid"
+   },
+   "bic": -612.9566223871318
+  },
+  "real22:z3633835:EIS_state_II_25C01__first": {
+   "chosen": "V-K1-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-W",
+    "rwp_w": 11.529,
+    "best": 9.305,
+    "ratio": 1.24,
+    "mid_flank": {
+     "model": "V-K3-ZARC",
+     "mid": 1.148,
+     "mid_own": 5.281,
+     "mid_ratio": 4.6,
+     "rwp_w": 9.309,
+     "gap": 2.221
+    },
+    "gate": "mid"
+   },
+   "bic": -577.7084105676024
+  },
+  "real22:z3633835:EIS_state_VII_25C07__first": {
+   "chosen": "N-nested2-Qb",
+   "state": "A",
+   "adopt": null,
+   "bic": -613.8862946543817
+  },
+  "real22:z15422339:ID01": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-L",
+    "rwp_w": 3.479,
+    "best": 2.314,
+    "ratio": 1.5,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -629.6845704189042
+  },
+  "real22:z15422339:ID10": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -634.4312733914717
+  },
+  "real22:z3633835:EIS_state_III_25C01__last": {
+   "chosen": "V-K2-ZARC-W",
+   "state": "B",
+   "adopt": null,
+   "bic": -596.9788404705661
+  },
+  "real22:z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965": {
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "N-nested1-Wo",
+    "rwp_w": 9.849,
+    "best": 0.917,
+    "ratio": 10.74,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.168,
+     "mid_own": 2.448,
+     "mid_ratio": 14.57,
+     "rwp_w": 0.917,
+     "gap": 8.933
+    },
+    "gate": "rwp"
+   },
+   "bic": -505.2336746828197
+  },
+  "real22:z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "N-nested1-Wo",
+    "rwp_w": 16.169,
+    "best": 1.018,
+    "ratio": 15.89,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.319,
+     "mid_own": 4.0,
+     "mid_ratio": 12.54,
+     "rwp_w": 1.018,
+     "gap": 15.151
+    },
+    "gate": "rwp"
+   },
+   "bic": -414.658578587053
+  },
+  "real22:z15422339:ID20": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -630.8586125977015
+  },
+  "real22:z15422339:ID30": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "B",
+   "adopt": null,
+   "bic": -631.1547683584297
+  },
+  "real22:z15795175:ID1275": {
+   "chosen": "P-RW",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "P-RW",
+    "rwp_w": 16.536,
+    "best": 7.931,
+    "ratio": 2.08,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -420.0318780233312
+  },
+  "real22:z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+   "chosen": null,
+   "state": "C",
+   "adopt": null,
+   "bic": null
+  },
+  "moo3:MoO3-OER-0.8V": {
+   "chosen": "N-nested2-R",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "N-nested2-R",
+    "rwp_w": 1.64,
+    "best": 1.024,
+    "ratio": 1.6,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.185,
+     "mid_own": 1.158,
+     "mid_ratio": 6.26,
+     "rwp_w": 1.024,
+     "gap": 0.616
+    },
+    "gate": "mid"
+   },
+   "bic": -1053.8652352717113
+  },
+  "real22:z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+   "chosen": null,
+   "state": "C",
+   "adopt": null,
+   "bic": null
+  },
+  "moo3:MoO3-OER-0.7V": {
+   "chosen": "T16_bmdrt_nested2",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "T16_bmdrt_nested2",
+    "rwp_w": 1.875,
+    "best": 1.187,
+    "ratio": 1.58,
+    "mid_flank": {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 0.445,
+     "mid_own": 1.255,
+     "mid_ratio": 2.82,
+     "rwp_w": 1.38,
+     "gap": 0.495
+    },
+    "gate": "mid"
+   },
+   "bic": -1011.629803775077
+  },
+  "real22:z15422339:ID40": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -628.129292500278
+  },
+  "real22:z15422339:ID54": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-L",
+    "rwp_w": 3.565,
+    "best": 2.354,
+    "ratio": 1.51,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -625.3989703204209
+  },
+  "moo3:MoO3-OER-0.9V": {
+   "chosen": "P-3branch",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "P-3branch",
+    "rwp_w": 1.463,
+    "best": 0.356,
+    "ratio": 4.1,
+    "mid_flank": {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 0.218,
+     "mid_own": 1.301,
+     "mid_ratio": 5.97,
+     "rwp_w": 1.03,
+     "gap": 0.432
+    },
+    "gate": "rwp"
+   },
+   "bic": -1072.2309568847727
+  },
+  "moo3:MoO3-OER-1.1V": {
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "state": "A",
+   "adopt": null,
+   "bic": -1337.2413624048672
+  },
+  "moo3:MoO3-环氧化-0.7V": {
+   "chosen": "X-QSER-K1-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "X-QSER-K1-ZARC-W",
+    "rwp_w": 4.392,
+    "best": 2.144,
+    "ratio": 2.05,
+    "mid_flank": {
+     "model": "P-2arc-LR",
+     "mid": 1.079,
+     "mid_own": 3.058,
+     "mid_ratio": 2.83,
+     "rwp_w": 2.386,
+     "gap": 2.006
+    },
+    "gate": "rwp"
+   },
+   "bic": -823.1219708758796
+  },
+  "moo3:MoO3-环氧化-1V": {
+   "chosen": "X-QSER-K1-ZARC-W",
+   "state": "B",
+   "adopt": null,
+   "bic": -893.2225669807226
+  },
+  "moo3:MoO3-环氧化-0.8V": {
+   "chosen": "V-K1-ZARC-Ws",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-Ws",
+    "rwp_w": 1.707,
+    "best": 0.539,
+    "ratio": 3.16,
+    "mid_flank": {
+     "model": "P-3arcRL",
+     "mid": 0.497,
+     "mid_own": 1.033,
+     "mid_ratio": 2.08,
+     "rwp_w": 0.539,
+     "gap": 1.167
+    },
+    "gate": "rwp"
+   },
+   "bic": -1048.9759137567567
+  },
+  "moo3:MoO3-OER-1.3V": {
+   "chosen": "N-nested1-Ws",
+   "state": "A",
+   "adopt": null,
+   "bic": -987.8880924549317
+  },
+  "moo3:MoO3-环氧化-0.9V": {
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "adopt": null,
+   "bic": -973.6358522538707
+  },
+  "moo3:MoO3-OER-1.0V": {
+   "chosen": "P-arcLpar",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "P-arcLpar",
+    "rwp_w": 2.734,
+    "best": 1.547,
+    "ratio": 1.77,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -934.0359101770462
+  },
+  "moo3:MoO3-环氧化-1.1V": {
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "state": "B",
+   "adopt": null,
+   "bic": -1184.8007424162345
+  },
+  "moo3:MoO3-OER-1.2V": {
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "state": "B",
+   "adopt": null,
+   "bic": -1118.9660132040026
+  },
+  "moo3:MoO3-环氧化-1.3V": {
+   "chosen": "V-K1-ZARC-W",
+   "state": "B",
+   "adopt": null,
+   "bic": -1043.5256835258724
+  },
+  "2emc:2EMC1-1_150mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -634.1291616417157
+  },
+  "2emc:2EMC1-1_200mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -605.1019170992606
+  },
+  "2emc:2EMC1-1_5mA": {
+   "chosen": "P-RW",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "P-RW",
+    "rwp_w": 30.113,
+    "best": 8.262,
+    "ratio": 3.64,
+    "mid_flank": {
+     "model": "V-K3-ZARC-L",
+     "mid": 0.85,
+     "mid_own": 2.413,
+     "mid_ratio": 2.84,
+     "rwp_w": 8.509,
+     "gap": 21.604
+    },
+    "gate": "rwp"
+   },
+   "bic": -337.04237230109436
+  },
+  "moo3:MoO3-环氧化-1.2V": {
+   "chosen": "X-QSER-K2-ZARC-Ws",
+   "state": "B",
+   "adopt": null,
+   "bic": -1121.7956222403582
+  },
+  "2emc:2EMC1-1_50mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -634.103489238184
+  },
+  "2emc:2EMC1-1_500mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -555.9543600370287
+  },
+  "2emc:2EMC1-1_350mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -608.5205394246716
+  },
+  "holdout:synth:S053_K1L_v2": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -1395.8459235325479
+  },
+  "holdout:synth:S061_arcRL_v0": {
+   "chosen": "P-arcRL",
+   "state": "A",
+   "adopt": null,
+   "bic": -894.6721652480749
+  },
+  "2emc:2EMC1-1_670mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -509.25772367599944
+  },
+  "2emc:2EMC1-1_750mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -444.58365173625964
+  },
+  "holdout:synth:S012_K2_v1": {
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "adopt": null,
+   "bic": -1412.8572397125954
+  },
+  "holdout:synth:S023_K3_v2": {
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "adopt": null,
+   "bic": -1369.803020326802
+  },
+  "holdout:synth:S051_K1L_v0": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -792.5484863833426
+  },
+  "holdout:synth:S063_arcRL_v2": {
+   "chosen": "P-arcRL",
+   "state": "A",
+   "adopt": null,
+   "bic": -1392.8769799115544
+  },
+  "holdout:synth:S103_p39_v2": {
+   "chosen": "P-arcLpar",
+   "state": "A",
+   "adopt": null,
+   "bic": -1396.318704742476
+  },
+  "holdout:real:zenodo_3633835:EIS_state_I_25C01__first": {
+   "chosen": "V-K2-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K2-ZARC-W",
+    "rwp_w": 2.721,
+    "best": 0.205,
+    "ratio": 13.26,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.138,
+     "mid_own": 0.909,
+     "mid_ratio": 6.59,
+     "rwp_w": 0.205,
+     "gap": 2.516
+    },
+    "gate": "rwp"
+   },
+   "bic": -909.8473668988944
+  },
+  "holdout:synth:S072_arc3RL_v1": {
+   "chosen": "P-3arcRL",
+   "state": "A",
+   "adopt": null,
+   "bic": -1381.6953163229234
+  },
+  "2emc:2EMC1-1_100mA": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -663.5239791368617,
+   "legacy_state": "C",
+   "legacy_adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-L",
+    "rwp_w": 6.581,
+    "best": 6.03,
+    "ratio": 1.09,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 1.118,
+     "mid_own": 2.085,
+     "mid_ratio": 1.86,
+     "rwp_w": 6.03,
+     "gap": 0.551
+    },
+    "gate": "mid"
+   }
+  },
+  "holdout:real:zenodo_3633835:EIS_state_III_25C02__last": {
+   "chosen": "V-K2-ZARC-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K2-ZARC-W",
+    "rwp_w": 6.94,
+    "best": 5.425,
+    "ratio": 1.28,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.399,
+     "mid_own": 1.363,
+     "mid_ratio": 3.42,
+     "rwp_w": 5.425,
+     "gap": 1.516
+    },
+    "gate": "mid"
+   },
+   "bic": -685.1498275222131
+  },
+  "real22:z15795175:ID0001": {
+   "chosen": "P-par2-W",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "P-par2-W",
+    "rwp_w": 1.428,
+    "best": 0.114,
+    "ratio": 12.52,
+    "mid_flank": {
+     "model": "P-3branch",
+     "mid": 0.079,
+     "mid_own": 1.238,
+     "mid_ratio": 15.67,
+     "rwp_w": 0.114,
+     "gap": 1.314
+    },
+    "gate": "rwp"
+   },
+   "bic": -4655.920965966723
+  },
+  "holdout:real:zenodo_24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_1V50_65C_4k4_964": {
+   "chosen": "N-nested1-Wo",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "N-nested1-Wo",
+    "rwp_w": 16.311,
+    "best": 1.094,
+    "ratio": 14.91,
+    "mid_flank": {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.238,
+     "mid_own": 3.52,
+     "mid_ratio": 14.79,
+     "rwp_w": 1.094,
+     "gap": 15.217
+    },
+    "gate": "rwp"
+   },
+   "bic": -412.866477784328
+  },
+  "holdout:synth:S084_nested1_v3": {
+   "chosen": "P-arcRL1",
+   "state": "B",
+   "adopt": null,
+   "bic": -1237.0118937632596
+  },
+  "holdout:real:zenodo_3633835:EIS_state_IV_45C01__last": {
+   "chosen": "X-RSER-K3-ZARC-W",
+   "state": "B",
+   "adopt": null,
+   "bic": -1079.6889579837311
+  },
+  "holdout:real:zenodo_15528138:RECIRCULATE_cell_01_cycle_370": {
+   "chosen": null,
+   "state": "C",
+   "adopt": null,
+   "bic": null
+  },
+  "holdout:real:zenodo_15422339:ID05": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -631.7530997725855
+  },
+  "holdout:real:zenodo_15422339:ID28": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "C",
+   "adopt": {
+    "ok": false,
+    "model": "V-K1-ZARC-L",
+    "rwp_w": 3.438,
+    "best": 2.284,
+    "ratio": 1.5,
+    "mid_flank": null,
+    "gate": "rwp"
+   },
+   "bic": -631.7957433510247
+  },
+  "holdout:real:zenodo_15422339:ID47": {
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "adopt": null,
+   "bic": -628.0763620614249
+  },
+  "holdout:real:zenodo_15795175:ID0500": {
+   "chosen": "N-nested1-Ws",
+   "state": "A",
+   "adopt": null,
+   "bic": -5918.084206798049
+  }
+ }
+}

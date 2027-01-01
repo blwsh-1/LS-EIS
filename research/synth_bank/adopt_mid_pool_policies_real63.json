@@ -1,0 +1,937 @@
+{
+ "summary": {
+  "baseline_mid_gate_n": 10,
+  "dbic_eq": 6.0
+ },
+ "policies": {
+  "current": {
+   "states": {
+    "A": 22,
+    "B": 10,
+    "C": 31,
+    "D": 0
+   },
+   "n_state_changed": 0,
+   "changes": [],
+   "mid_gate_n": 10
+  },
+  "admissible_only": {
+   "states": {
+    "A": 29,
+    "B": 12,
+    "C": 22,
+    "D": 0
+   },
+   "n_state_changed": 9,
+   "changes": [
+    {
+     "key": "real22:z3633835:EIS_state_III_25C01__first",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-W",
+     "gate": null
+    },
+    {
+     "key": "real22:z3633835:EIS_state_VI_25C42__first",
+     "old": "C",
+     "new": "B",
+     "chosen": "V-K1-ZARC",
+     "gate": null
+    },
+    {
+     "key": "real22:z3633835:EIS_state_VII_25C07__first",
+     "old": "C",
+     "new": "A",
+     "chosen": "N-nested2-Qb",
+     "gate": null
+    },
+    {
+     "key": "moo3:MoO3-OER-0.8V",
+     "old": "C",
+     "new": "A",
+     "chosen": "N-nested2-R",
+     "gate": null
+    },
+    {
+     "key": "moo3:MoO3-OER-0.7V",
+     "old": "C",
+     "new": "B",
+     "chosen": "T16_bmdrt_nested2",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_100mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_200mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_50mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "holdout:real:zenodo_3633835:EIS_state_III_25C02__last",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K2-ZARC-W",
+     "gate": null
+    }
+   ],
+   "mid_gate_n": 1
+  },
+  "bic_le_0": {
+   "states": {
+    "A": 26,
+    "B": 11,
+    "C": 26,
+    "D": 0
+   },
+   "n_state_changed": 5,
+   "changes": [
+    {
+     "key": "real22:z3633835:EIS_state_VI_25C42__first",
+     "old": "C",
+     "new": "B",
+     "chosen": "V-K1-ZARC",
+     "gate": null
+    },
+    {
+     "key": "real22:z3633835:EIS_state_VII_25C07__first",
+     "old": "C",
+     "new": "A",
+     "chosen": "N-nested2-Qb",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_100mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_200mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_50mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    }
+   ],
+   "mid_gate_n": 5
+  },
+  "bic_le_6": {
+   "states": {
+    "A": 26,
+    "B": 11,
+    "C": 26,
+    "D": 0
+   },
+   "n_state_changed": 5,
+   "changes": [
+    {
+     "key": "real22:z3633835:EIS_state_VI_25C42__first",
+     "old": "C",
+     "new": "B",
+     "chosen": "V-K1-ZARC",
+     "gate": null
+    },
+    {
+     "key": "real22:z3633835:EIS_state_VII_25C07__first",
+     "old": "C",
+     "new": "A",
+     "chosen": "N-nested2-Qb",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_100mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_200mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_50mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    }
+   ],
+   "mid_gate_n": 5
+  },
+  "bic_le_10": {
+   "states": {
+    "A": 24,
+    "B": 11,
+    "C": 28,
+    "D": 0
+   },
+   "n_state_changed": 3,
+   "changes": [
+    {
+     "key": "real22:z3633835:EIS_state_VI_25C42__first",
+     "old": "C",
+     "new": "B",
+     "chosen": "V-K1-ZARC",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_100mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_200mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    }
+   ],
+   "mid_gate_n": 7
+  },
+  "bic_le_20": {
+   "states": {
+    "A": 23,
+    "B": 11,
+    "C": 29,
+    "D": 0
+   },
+   "n_state_changed": 2,
+   "changes": [
+    {
+     "key": "real22:z3633835:EIS_state_VI_25C42__first",
+     "old": "C",
+     "new": "B",
+     "chosen": "V-K1-ZARC",
+     "gate": null
+    },
+    {
+     "key": "2emc:2EMC1-1_100mA",
+     "old": "C",
+     "new": "A",
+     "chosen": "V-K1-ZARC-L",
+     "gate": null
+    }
+   ],
+   "mid_gate_n": 8
+  }
+ },
+ "mid_cases": [
+  {
+   "key": "real22:z3633835:EIS_state_III_25C01__first",
+   "chosen": "V-K1-ZARC-W",
+   "ch_bic": -612.96,
+   "ch_rwp": 9.954437566660225,
+   "ch_mid": 3.531,
+   "st_ok": "A",
+   "oracle_best_bic": -612.9566,
+   "kept_mid_gate_under_bic_le_6": true,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.618,
+     "mid_ratio": 5.71,
+     "gap": 2.734,
+     "dbic": -33.97,
+     "rse_max_pct": 1147,
+     "n_R_gt100": 3,
+     "n_R": 4,
+     "hard": [
+      "R4 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "Rs 标准误 ±87%（该电阻不可辨识）",
+      "R1 标准误 ±1147%（该电阻不可辨识）",
+      "R2 标准误 ±376%（该电阻不可辨识）",
+      "R3 标准误 ±96%（该电阻不可辨识）",
+      "R4 标准误 ±561%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000923 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-3branch",
+     "mid": 1.246,
+     "mid_ratio": 2.83,
+     "gap": 2.143,
+     "dbic": -39.04,
+     "rse_max_pct": 209,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 标准误 ±209%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 1.76e-09 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 1.247,
+     "mid_ratio": 2.83,
+     "gap": 2.278,
+     "dbic": -33.64,
+     "rse_max_pct": 124,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±124%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "V-K3-ZARC",
+     "mid": 1.3,
+     "mid_ratio": 2.72,
+     "gap": 2.271,
+     "dbic": -38.2,
+     "rse_max_pct": 396,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R1 标准误 ±135%（该电阻不可辨识）",
+      "R3 标准误 ±396%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000891 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "X-QSER-K2-ZARC-Ws",
+     "mid": 1.318,
+     "mid_ratio": 2.68,
+     "gap": 2.209,
+     "dbic": -41.06,
+     "rse_max_pct": 388,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±388%（该电阻不可辨识）",
+      "Rws1 标准误 ±82%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "P-arcRL-mix",
+     "mid": 1.448,
+     "mid_ratio": 2.44,
+     "gap": 2.201,
+     "dbic": -40.83,
+     "rse_max_pct": 11733,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R3 标准误 ±11733%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 5.23e-12 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-arcRL",
+     "mid": 1.46,
+     "mid_ratio": 2.42,
+     "gap": 2.209,
+     "dbic": -45.85,
+     "rse_max_pct": 843,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R1 标准误 ±843%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000404 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "V-K2-ZARC-W",
+     "mid": 1.572,
+     "mid_ratio": 2.25,
+     "gap": 2.139,
+     "dbic": -43.71,
+     "rse_max_pct": 685,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±685%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000916 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "X-QSER-K2-ZARC-W",
+     "mid": 1.572,
+     "mid_ratio": 2.25,
+     "gap": 2.138,
+     "dbic": -43.68,
+     "rse_max_pct": 632,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±632%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "N-nested2-R",
+     "mid": 1.578,
+     "mid_ratio": 2.24,
+     "gap": 2.128,
+     "dbic": -48.14,
+     "rse_max_pct": 1672,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 标准误 ±1672%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000197 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-ads",
+     "mid": 1.578,
+     "mid_ratio": 2.24,
+     "gap": 2.128,
+     "dbic": -38.57,
+     "rse_max_pct": 1682,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R2 标准误 ±1682%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000198 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "V-K2-ZARC",
+     "mid": 1.586,
+     "mid_ratio": 2.23,
+     "gap": 2.136,
+     "dbic": -48.38,
+     "rse_max_pct": 384,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）",
+      "R2 标准误 ±384%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00095 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-2arc-Win",
+     "mid": 1.586,
+     "mid_ratio": 2.23,
+     "gap": 2.144,
+     "dbic": -39.06,
+     "rse_max_pct": 3367,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R1 标准误 ±3367%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000184 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-2arc-LR",
+     "mid": 1.619,
+     "mid_ratio": 2.18,
+     "gap": 2.221,
+     "dbic": -41.44,
+     "rse_max_pct": 1332,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±159356%（该电阻不可辨识）",
+      "R1 标准误 ±1332%（该电阻不可辨识）",
+      "R3 标准误 ±411%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000541 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "T16_bmdrt_nested2",
+     "mid": 1.657,
+     "mid_ratio": 2.13,
+     "gap": 2.494,
+     "dbic": -50.06,
+     "rse_max_pct": 54382,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R2 标准误 ±54382%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "P-3arcRL",
+     "mid": 1.676,
+     "mid_ratio": 2.11,
+     "gap": 2.643,
+     "dbic": -45.33,
+     "rse_max_pct": 578,
+     "n_R_gt100": 3,
+     "n_R": 3,
+     "hard": [
+      "CPE 指数贴界",
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±34024%（该电阻不可辨识）",
+      "R1 标准误 ±209%（该电阻不可辨识）",
+      "R2 标准误 ±578%（该电阻不可辨识）",
+      "R3 标准误 ±400%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000663 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "N-nested1-Wo",
+     "mid": 1.904,
+     "mid_ratio": 1.85,
+     "gap": 2.131,
+     "dbic": -53.03,
+     "rse_max_pct": 6,
+     "n_R_gt100": 0,
+     "n_R": 1,
+     "hard": [
+      "Rwo 标准误 ±54%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "real22:z3633835:EIS_state_II_25C01__first",
+   "chosen": "V-K1-ZARC-W",
+   "ch_bic": -577.71,
+   "ch_rwp": 11.529235048088182,
+   "ch_mid": 5.281,
+   "st_ok": "B",
+   "oracle_best_bic": -578.7685,
+   "kept_mid_gate_under_bic_le_6": true,
+   "cands": [
+    {
+     "model": "V-K3-ZARC",
+     "mid": 1.148,
+     "mid_ratio": 4.6,
+     "gap": 2.221,
+     "dbic": -27.41,
+     "rse_max_pct": 420,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R2 标准误 ±420%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00132 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 1.148,
+     "mid_ratio": 4.6,
+     "gap": 2.221,
+     "dbic": -22.62,
+     "rse_max_pct": 422,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R3 标准误 ±422%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "P-3arcRL",
+     "mid": 1.155,
+     "mid_ratio": 4.57,
+     "gap": 2.224,
+     "dbic": -22.7,
+     "rse_max_pct": 437,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "R1 标准误 ±437%（该电阻不可辨识）",
+      "R2 标准误 ±113%（该电阻不可辨识）",
+      "R3 标准误 ±68%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0013 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "X-QSER-K2-ZARC-Ws",
+     "mid": 1.335,
+     "mid_ratio": 3.96,
+     "gap": 2.169,
+     "dbic": -30.86,
+     "rse_max_pct": 300,
+     "n_R_gt100": 1,
+     "n_R": 2,
+     "hard": [
+      "R2 标准误 ±300%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "P-2arc-LR",
+     "mid": 2.047,
+     "mid_ratio": 2.58,
+     "gap": 2.081,
+     "dbic": -28.63,
+     "rse_max_pct": 712,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "Rs 标准误 ±347%（该电阻不可辨识）",
+      "R2 标准误 ±712%（该电阻不可辨识）",
+      "R3 标准误 ±56%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.000794 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "P-arcRL-mix",
+     "mid": 2.29,
+     "mid_ratio": 2.31,
+     "gap": 2.001,
+     "dbic": -26.6,
+     "rse_max_pct": 619,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R2 标准误 ±51%（该电阻不可辨识）",
+      "R3 标准误 ±619%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00242 Hz < f_min/2=0.01 Hz）"
+     ]
+    },
+    {
+     "model": "V-K2-ZARC-W",
+     "mid": 2.296,
+     "mid_ratio": 2.3,
+     "gap": 0.718,
+     "dbic": -1.06,
+     "rse_max_pct": 43,
+     "n_R_gt100": 0,
+     "n_R": 2,
+     "hard": []
+    }
+   ]
+  },
+  {
+   "key": "real22:z3633835:EIS_state_VI_25C42__first",
+   "chosen": "V-K1-ZARC",
+   "ch_bic": -385.02,
+   "ch_rwp": 26.25074485445915,
+   "ch_mid": 6.141,
+   "st_ok": "B",
+   "oracle_best_bic": -385.0219,
+   "kept_mid_gate_under_bic_le_6": false,
+   "cands": [
+    {
+     "model": "P-2arc-LR",
+     "mid": 3.114,
+     "mid_ratio": 1.97,
+     "gap": 0.361,
+     "dbic": 20.62,
+     "rse_max_pct": 437,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）",
+      "Rs 标准误 ±40935%（该电阻不可辨识）",
+      "R1 标准误 ±77%（该电阻不可辨识）",
+      "R2 标准误 ±437%（该电阻不可辨识）",
+      "R3 标准误 ±137%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "real22:z3633835:EIS_state_VII_25C07__first",
+   "chosen": "N-nested2-Qb",
+   "ch_bic": -613.89,
+   "ch_rwp": 9.155486113444194,
+   "ch_mid": 1.668,
+   "st_ok": "A",
+   "oracle_best_bic": -613.8863,
+   "kept_mid_gate_under_bic_le_6": false,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.835,
+     "mid_ratio": 2.0,
+     "gap": 0.635,
+     "dbic": 6.69,
+     "rse_max_pct": 2198,
+     "n_R_gt100": 3,
+     "n_R": 4,
+     "hard": [
+      "Rs 标准误 ±132%（该电阻不可辨识）",
+      "R1 标准误 ±73%（该电阻不可辨识）",
+      "R2 标准误 ±2198%（该电阻不可辨识）",
+      "R3 标准误 ±111%（该电阻不可辨识）",
+      "R4 标准误 ±152%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00459 Hz < f_min/2=0.01 Hz）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "moo3:MoO3-OER-0.8V",
+   "chosen": "N-nested2-R",
+   "ch_bic": -1053.87,
+   "ch_rwp": 1.6401762141348555,
+   "ch_mid": 1.158,
+   "st_ok": "A",
+   "oracle_best_bic": -1053.8652,
+   "kept_mid_gate_under_bic_le_6": true,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.185,
+     "mid_ratio": 6.26,
+     "gap": 0.616,
+     "dbic": -81.27,
+     "rse_max_pct": 637,
+     "n_R_gt100": 4,
+     "n_R": 4,
+     "hard": [
+      "CPE 指数贴界",
+      "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R1 标准误 ±109%（该电阻不可辨识）",
+      "R2 标准误 ±216%（该电阻不可辨识）",
+      "R3 标准误 ±637%（该电阻不可辨识）",
+      "R4 标准误 ±319%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.0429 Hz < f_min/2=0.05 Hz）"
+     ]
+    },
+    {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 0.202,
+     "mid_ratio": 5.73,
+     "gap": 0.607,
+     "dbic": -93.65,
+     "rse_max_pct": 1047,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "CPE 指数贴界",
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R1 标准误 ±1047%（该电阻不可辨识）",
+      "R3 标准误 ±112%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "moo3:MoO3-OER-0.7V",
+   "chosen": "T16_bmdrt_nested2",
+   "ch_bic": -1011.63,
+   "ch_rwp": 1.8748384444553707,
+   "ch_mid": 1.255,
+   "st_ok": "B",
+   "oracle_best_bic": -1011.6298,
+   "kept_mid_gate_under_bic_le_6": true,
+   "cands": [
+    {
+     "model": "X-RSER-K3-ZARC-W",
+     "mid": 0.445,
+     "mid_ratio": 2.82,
+     "gap": 0.495,
+     "dbic": -65.23,
+     "rse_max_pct": 1855,
+     "n_R_gt100": 2,
+     "n_R": 3,
+     "hard": [
+      "CPE 指数贴界",
+      "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R1 标准误 ±1855%（该电阻不可辨识）",
+      "R3 标准误 ±138%（该电阻不可辨识）",
+      "多弧 τ 间距 0.44 dec 重合退化"
+     ]
+    },
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.453,
+     "mid_ratio": 2.77,
+     "gap": 0.536,
+     "dbic": -58.05,
+     "rse_max_pct": 1224,
+     "n_R_gt100": 4,
+     "n_R": 4,
+     "hard": [
+      "CPE 指数贴界",
+      "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+      "R1 标准误 ±194%（该电阻不可辨识）",
+      "R2 标准误 ±1224%（该电阻不可辨识）",
+      "R3 标准误 ±233%（该电阻不可辨识）",
+      "R4 标准误 ±136%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "P-2arc-LR",
+     "mid": 0.596,
+     "mid_ratio": 2.11,
+     "gap": 0.687,
+     "dbic": -111.45,
+     "rse_max_pct": 10,
+     "n_R_gt100": 0,
+     "n_R": 3,
+     "hard": [
+      "Rs 贴下界（某弧退化成纯电阻抢走 Rs）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2emc:2EMC1-1_100mA",
+   "chosen": "V-K1-ZARC-L",
+   "ch_bic": -663.52,
+   "ch_rwp": 6.581479180892807,
+   "ch_mid": 2.085,
+   "st_ok": "A",
+   "oracle_best_bic": -663.524,
+   "kept_mid_gate_under_bic_le_6": false,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 1.118,
+     "mid_ratio": 1.86,
+     "gap": 0.551,
+     "dbic": 22.86,
+     "rse_max_pct": 707,
+     "n_R_gt100": 4,
+     "n_R": 4,
+     "hard": [
+      "R1 标准误 ±138%（该电阻不可辨识）",
+      "R2 标准误 ±707%（该电阻不可辨识）",
+      "R3 标准误 ±443%（该电阻不可辨识）",
+      "R4 标准误 ±383%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2emc:2EMC1-1_200mA",
+   "chosen": "V-K1-ZARC-L",
+   "ch_bic": -605.1,
+   "ch_rwp": 8.542658819772122,
+   "ch_mid": 2.441,
+   "st_ok": "A",
+   "oracle_best_bic": -605.1019,
+   "kept_mid_gate_under_bic_le_6": false,
+   "cands": [
+    {
+     "model": "V-K3-ZARC-L",
+     "mid": 1.205,
+     "mid_ratio": 2.03,
+     "gap": 0.387,
+     "dbic": 17.93,
+     "rse_max_pct": 675,
+     "n_R_gt100": 3,
+     "n_R": 3,
+     "hard": [
+      "R1 标准误 ±675%（该电阻不可辨识）",
+      "R2 标准误 ±260%（该电阻不可辨识）",
+      "R3 标准误 ±585%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 1.219,
+     "mid_ratio": 2.0,
+     "gap": 0.432,
+     "dbic": 30.85,
+     "rse_max_pct": 3072,
+     "n_R_gt100": 4,
+     "n_R": 4,
+     "hard": [
+      "Q 贴界（对数空间）",
+      "R1 标准误 ±775%（该电阻不可辨识）",
+      "R2 标准误 ±312%（该电阻不可辨识）",
+      "R3 标准误 ±771%（该电阻不可辨识）",
+      "R4 标准误 ±3072%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2emc:2EMC1-1_50mA",
+   "chosen": "V-K1-ZARC-L",
+   "ch_bic": -634.1,
+   "ch_rwp": 7.50523661595061,
+   "ch_mid": 2.646,
+   "st_ok": "A",
+   "oracle_best_bic": -634.1035,
+   "kept_mid_gate_under_bic_le_6": false,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 1.165,
+     "mid_ratio": 2.27,
+     "gap": 0.655,
+     "dbic": 22.0,
+     "rse_max_pct": 613,
+     "n_R_gt100": 4,
+     "n_R": 4,
+     "hard": [
+      "R1 标准误 ±613%（该电阻不可辨识）",
+      "R2 标准误 ±442%（该电阻不可辨识）",
+      "R3 标准误 ±110%（该电阻不可辨识）",
+      "R4 标准误 ±437%（该电阻不可辨识）"
+     ]
+    },
+    {
+     "model": "V-K3-ZARC-L",
+     "mid": 1.187,
+     "mid_ratio": 2.23,
+     "gap": 0.617,
+     "dbic": 9.1,
+     "rse_max_pct": 215,
+     "n_R_gt100": 1,
+     "n_R": 3,
+     "hard": [
+      "R1 标准误 ±215%（该电阻不可辨识）",
+      "R2 标准误 ±97%（该电阻不可辨识）"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "holdout:real:zenodo_3633835:EIS_state_III_25C02__last",
+   "chosen": "V-K2-ZARC-W",
+   "ch_bic": -685.15,
+   "ch_rwp": 6.940471905836511,
+   "ch_mid": 1.363,
+   "st_ok": "A",
+   "oracle_best_bic": -685.1498,
+   "kept_mid_gate_under_bic_le_6": true,
+   "cands": [
+    {
+     "model": "V-K4-ZARC-L",
+     "mid": 0.399,
+     "mid_ratio": 3.42,
+     "gap": 1.516,
+     "dbic": -30.4,
+     "rse_max_pct": 334,
+     "n_R_gt100": 1,
+     "n_R": 4,
+     "hard": [
+      "R1 标准误 ±334%（该电阻不可辨识）",
+      "R2 标准误 ±98%（该电阻不可辨识）",
+      "R3 标准误 ±55%（该电阻不可辨识）",
+      "R4 标准误 ±84%（该电阻不可辨识）",
+      "弧尾外推（最慢过程峰位 0.00883 Hz < f_min/2=0.01 Hz）"
+     ]
+    }
+   ]
+  }
+ ]
+}

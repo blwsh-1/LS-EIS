@@ -626,7 +626,7 @@ ADOPT_DELTA = 0.8     # 且至少差 0.8 个百分点（防 0.2% vs 0.3% 这种�
 # 但中段 2.44 vs 1.21 = 2.0×——两端都被扩散/感抗吸收，K1 只是「够用」。
 MID_FLANK_MIN_RATIO = 1.8   # 中段倍数
 MID_FLANK_MIN_GAP = 0.5     # 绝对差（百分点），防 0.4% vs 0.2% 这种小量级
-FRONT_RWP_DELTA = 0.3       # 侧翼全谱允许比 chosen 差多少（百分点）：太差的侧翼不算
+FRONT_RWP_DELTA = 0.3       # 侧翼全谱 rwp_w 至少比 chosen 好多少（百分点）（代码口径：cur-rw>=0.3）
 
 MODEL_NAMES = list(MODELS)
 MODEL_DESC = {n: MODELS[n].get('description', '') for n in MODELS}

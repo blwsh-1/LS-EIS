@@ -82,6 +82,8 @@ def rule_fingerprint():
         parts.append('fit_route.Q6_POOL_REVISION=%r:%s' % (
             getattr(_fr, 'Q6_POOL_REVISION', None),
             bool(_fr.q6_pool_enabled()) if hasattr(_fr, 'q6_pool_enabled') else None))
+        parts.append('fit_decide.ADOPT_MID_REF_REVISION=%r:%s' % (
+            ADOPT_MID_REF_REVISION, adopt_mid_ref_policy()))
     except Exception:
         policy = None
     parts.sort()
@@ -860,6 +862,58 @@ def adopt_ref_pool(order, fits, diag):
     return pool or base
 
 
+# Q16 / P40 后续评审（2027-01-01）：mid 中段侧翼参考子池口径。
+# 全谱 rwp 门参考池仍用上面的 adopt_ref_pool（stable，Q16 不扩大）；
+# 只给「中段结构证据」加一个 BIC 竞争带约束：被硬门剔除的侧翼，若其整体
+# BIC 比 chosen 还差超过 STATE_EQUIV_DBIC（6），则不配推翻一个已过门的 chosen。
+# 反例（P40 Q6 扩池 A→C）：2EMC1-1_100mA 上 K4-L 中段好 1.86×，但 BIC 比
+# chosen 差 +22.9 且 4 个 R 的 SE 全在 138–707%；正例保留：MoO3-OER-0.7V 的
+# P-2arc-LR 中段好 2.11×、BIC 好 111.4（R SE max 仅 10%），继续允许举证。
+ADOPT_MID_REF_REVISION = 'q16_mid_bic_v1'
+
+
+def adopt_mid_ref_policy():
+    """mid 侧翼参考口径：'q16_bic'（默认）或 'legacy'（与全谱参考池相同）。
+
+    env `BMDRT_ADOPT_MID_REF=legacy`（或 0/off/old）一键回滚旧口径。
+    """
+    v = (os.environ.get('BMDRT_ADOPT_MID_REF') or '').strip().lower()
+    return 'legacy' if v in ('legacy', 'old', '0', 'off') else 'q16_bic'
+
+
+def adopt_mid_ref_pool(chosen, fits, diag, base_pool):
+    """从全谱 adopt 参考池 `base_pool` 派生中段侧翼（band_by_model）参考子池。
+
+    q16_bic 规则：chosen 恒保留；无硬门候选保留；有硬门候选仅当
+    `bic_ref - bic_chosen <= STATE_EQUIV_DBIC`（即 BIC 上没有输给 chosen 超过
+    等价带宽）时保留。chosen 或参考 BIC 非有限值时保守退回 `base_pool`。
+    """
+    pool = list(base_pool or [])
+    if (adopt_mid_ref_policy() == 'legacy' or not chosen
+            or chosen not in (fits or {})):
+        return pool
+    try:
+        b_ch = float((fits.get(chosen) or {}).get('bic'))
+    except (TypeError, ValueError):
+        return pool
+    if not np.isfinite(b_ch):
+        return pool
+    out = []
+    for m in pool:
+        if m == chosen or not ((diag.get(m) or {}).get('hard')):
+            out.append(m)
+            continue
+        try:
+            bm = float((fits.get(m) or {}).get('bic'))
+        except (TypeError, ValueError):
+            continue
+        if np.isfinite(bm) and (bm - b_ch) <= STATE_EQUIV_DBIC:
+            out.append(m)
+    if chosen not in out and chosen in fits:
+        out.insert(0, chosen)
+    return out
+
+
 def adopt_gate(chosen, rwp_by_model, band_by_model=None,
                min_mid_ratio=MID_FLANK_MIN_RATIO, min_gap=MID_FLANK_MIN_GAP):
     """采纳门槛：chosen 的加权 Rwp 是否比「全池最优」差到不能当结论用。
@@ -876,8 +930,13 @@ def adopt_gate(chosen, rwp_by_model, band_by_model=None,
     V-K1-ZARC 4.354% vs 2.113%（2.06×，被拦）。而 2EMC1-1_0200mA 的
     V-K1-ZARC-L 全谱 8.543 vs 8.111 只差 5%，中段却是 2.441 vs 1.205
     = **2.03×** —— 同样「中段像 K1、两端靠扩散/感抗吸收」的结构。
-    所以判据加一条 AND：全谱比值也 ≥1.2× 且绝对差 ≥0.3 个百分点，才判
-    「侧翼中段拟合了真正的结构」。侧翼含被硬门剔除的候选（同第一道口径）。
+    现行代码判据（阈值均未改）：侧翼相对 chosen 的中段相对 RMS 差 ≥
+    min_mid_ratio（1.8）倍且绝对差 ≥ min_gap（0.5）个百分点，同时侧翼全谱
+    rwp_w 至少比 chosen 低 FRONT_RWP_DELTA（0.3）个百分点（侧翼全谱本身更优，
+    但全谱优势不到 0.3pp 以上 1.5× 全谱门）。
+    侧翼可含被硬门剔除的候选；默认经 `adopt_mid_ref_pool` 过滤（要求其在
+    BIC 上不输给 chosen 超过 STATE_EQUIV_DBIC），`BMDRT_ADOPT_MID_REF=legacy`
+    可回到与第一道完全相同的参考池。
 
     为什么用中段、不用高/低频：两端本来就有「窗口外扩散尾 / 感抗没吸收干净」
     这类正常失配（bm_kk 的 attribution 也这么归因），拿它们当结构证据会误伤。
@@ -2359,10 +2418,11 @@ def decide(fits, z, rs_hf=None, f_peak=None, fallback=None,
     # ---- 采纳门槛：唯一幸存者 ≠ 能描述这条谱 ----
     # P6/S2：参考池剔除「多起点不稳 / 未收敛」的不稳解（BMDRT_ADOPT_REF=legacy 回旧）
     adopt_pool = adopt_ref_pool(order, fits, diag)
+    adopt_mid_pool = adopt_mid_ref_pool(chosen, fits, diag, adopt_pool)
     adopt = adopt_gate(chosen,
                        {m: fits[m].get('rwp_w') for m in adopt_pool},
                        band_by_model={m: fits[m].get('band')
-                                      for m in adopt_pool})
+                                      for m in adopt_mid_pool})
     if adopt is not None:
         reason = adopt_note(adopt) + reason
         if adopt.get('mid_flank'):

@@ -3,31 +3,23 @@
   "dataset": "moo3",
   "tasks": [
    "prod",
-   "sched",
-   "oracle",
-   "oracle_policy"
+   "sched"
   ],
   "tags": [
    "MoO3-OER-0.7V",
    "MoO3-OER-0.8V",
    "MoO3-OER-0.9V",
    "MoO3-OER-1.0V",
-   "MoO3-OER-1.1V",
-   "MoO3-OER-1.2V",
-   "MoO3-OER-1.3V",
    "MoO3-环氧化-0.7V",
    "MoO3-环氧化-0.8V",
-   "MoO3-环氧化-0.9V",
-   "MoO3-环氧化-1V",
    "MoO3-环氧化-1.1V",
-   "MoO3-环氧化-1.2V",
-   "MoO3-环氧化-1.3V"
+   "MoO3-环氧化-1V"
   ],
   "n_workers": 6,
   "seed_mode": "model",
   "cache_dir": null,
-  "started": "2027-01-01 22:14:52",
-  "elapsed_s": 1046.2
+  "started": "2027-01-02 00:14:59",
+  "elapsed_s": 89.8
  },
  "results": {
   "MoO3-OER-1.2V": {
@@ -4047,7 +4039,7 @@
     },
     "rwp_w": 1.6402,
     "bic": -1053.8652,
-    "wall_s": 2.4,
+    "wall_s": 2.6,
     "n_fits": 29,
     "actual_fits": 0,
     "cache_hits": 29,
@@ -4062,7 +4054,7 @@
      "cache": 29,
      "reuse": 19,
      "skipped": 0,
-     "secs": 0.33,
+     "secs": 0.38,
      "pool_n": 29
     },
     "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K1-ZARC-W、P-RW）→ Rwp 2.660% > 0.500%、残差结构否决命中（bmr/acf/trend） → 二档筛选池 29 模型（批一 19 / 批二 10；批一未停（Rwp 1.640% > 0.500%；残差结构未清（bmr/trend））→ 补跑批二 10 个；实跑 0 次、缓存/复用命中 48）（仍为 C，不自动跑全族）。⚠ 不可采纳：N-nested2-R 的全谱加权 Rwp 1.64% 与池最优 1.02% 几乎持平（1.60×，未过 1.5× 全谱门），但**中段**（结构证据）1.158% vs V-K4-ZARC-L 0.185% 差 6.26× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通"
@@ -4194,7 +4186,7 @@
     },
     "rwp_w": 1.5809,
     "bic": -1053.2331,
-    "wall_s": 54.9,
+    "wall_s": 71.8,
     "n_fits": 20,
     "actual_fits": null,
     "cache_hits": null,
@@ -4209,12 +4201,12 @@
      "cache": 12,
      "reuse": 0,
      "skipped": 0,
-     "secs": 23.8,
+     "secs": 19.99,
      "pool_n": 20
     },
     "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 近优集合内简约优先（V-K2-ZARC-Wo 与可用最优 N-nested2-R ΔBIC=0.6<6）；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R1 标准误 ±40%；95% CI 越界：R1/n1（区间不可靠）；BIC 最优的 T18_bmdrt_nested3 被剔除：Rs 偏差 -100.0% >25%/多起点不稳（最优起点占比 0.25）；更优但被剔除：P-3branch（弧尾外推（最慢过程峰位 7.63e-06 Hz < f_min/2=0.05 Hz））",
-    "l0_elapsed_s": 31.0,
-    "l1_elapsed_s": 23.92,
+    "l0_elapsed_s": 51.73,
+    "l1_elapsed_s": 20.09,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -6151,7 +6143,7 @@
      "cache": 12,
      "reuse": 0,
      "skipped": 0,
-     "secs": 23.8,
+     "secs": 19.99,
      "pool_n": 20
     }
    },
@@ -8000,7 +7992,7 @@
     },
     "rwp_w": 1.4625,
     "bic": -1072.231,
-    "wall_s": 2.5,
+    "wall_s": 2.6,
     "n_fits": 31,
     "actual_fits": 0,
     "cache_hits": 31,
@@ -8015,7 +8007,7 @@
      "cache": 31,
      "reuse": 20,
      "skipped": 0,
-     "secs": 0.46,
+     "secs": 0.34,
      "pool_n": 31
     },
     "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 51）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-3branch 的加权 Rwp 1.46% 是全池最优 0.36% 的 4.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：R1 标准误 ±30%；95% CI 越界：Q1/n1（区间不可靠）；参数强相关（Q2↔Q1 ρ=0.9951）；BIC 最优的 P-3arcRL 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但被剔除：V-K3-ZARC（CPE 指数贴界/R3 贴"
@@ -8153,7 +8145,7 @@
     },
     "rwp_w": 1.4625,
     "bic": -1072.231,
-    "wall_s": 42.1,
+    "wall_s": 63.4,
     "n_fits": 21,
     "actual_fits": null,
     "cache_hits": null,
@@ -8168,12 +8160,12 @@
      "cache": 15,
      "reuse": 0,
      "skipped": 1,
-     "secs": 15.2,
+     "secs": 14.0,
      "pool_n": 21
     },
     "reason": "⚠ 不可采纳：P-3branch 的加权 Rwp 1.46% 是全池最优 0.36% 的 4.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：R1 标准误 ±30%；95% CI 越界：Q1/n1（区间不可靠）；参数强相关（Q2↔Q1 ρ=0.9951）；BIC 最优的 P-3arcRL 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但被剔除：P-2arc-LR（R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识））；V-K2-ZARC（R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R2 标准误 ±1679%（该电阻不可辨识））；V-K2-ZARC-L（R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R2 标准误 ±1686%（该电阻不可辨识））；中",
-    "l0_elapsed_s": 26.77,
-    "l1_elapsed_s": 15.32,
+    "l0_elapsed_s": 49.25,
+    "l1_elapsed_s": 14.12,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -10041,7 +10033,7 @@
      "cache": 15,
      "reuse": 0,
      "skipped": 1,
-     "secs": 15.2,
+     "secs": 14.0,
      "pool_n": 21
     }
    },
@@ -11803,7 +11795,7 @@
     },
     "rwp_w": 1.8748,
     "bic": -1011.6298,
-    "wall_s": 2.5,
+    "wall_s": 2.6,
     "n_fits": 29,
     "actual_fits": 0,
     "cache_hits": 29,
@@ -11818,7 +11810,7 @@
      "cache": 29,
      "reuse": 18,
      "skipped": 0,
-     "secs": 0.44,
+     "secs": 0.37,
      "pool_n": 29
     },
     "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ Rwp 3.274% > 0.500%、残差结构否决命中（bmr/trend/run） → 二档筛选池 29 模型（批一 18 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 47）（仍为 C，不自动跑全族）。⚠ 不可采纳：T16_bmdrt_nested2 的全谱加权 Rwp 1.88% 与池最优 1.19% 几乎持平（1.58×，未过 1.5× 全谱门），但**中段**（结构证据）1.255% vs X-RSER-K3-ZARC-W 0.445% 差 2.82× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：条件数 1.4e+11（参数尺度病态，CI 可能"
@@ -11950,7 +11942,7 @@
     },
     "rwp_w": 1.8748,
     "bic": -1011.6298,
-    "wall_s": 47.7,
+    "wall_s": 50.0,
     "n_fits": 20,
     "actual_fits": null,
     "cache_hits": null,
@@ -11965,12 +11957,12 @@
      "cache": 14,
      "reuse": 0,
      "skipped": 0,
-     "secs": 17.41,
+     "secs": 17.32,
      "pool_n": 20
     },
     "reason": "低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：条件数 1.4e+11（参数尺度病态，CI 可能偏窄）；95% CI 越界：tau_ad（区间不可靠）；参数强相关（R2↔tau_ad ρ=0.9994）；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；BIC 最优的 T18_bmdrt_nested3 被剔除：Rs 偏差 -53.8% >25%/多起点不稳（最优起点占比 0.25）/Rs 标准误 ±288%（该电阻不可辨识）/R1 标准误 ±217%（该电阻不可辨识）；更优但被剔除：P-2arc-Win（CPE 指数贴界/Rs 贴下界（某弧退化成纯电阻抢走 Rs））；P-3branch（R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/弧尾外推（最慢过程峰位 1.84e-05 Hz < f_min/2=0.",
-    "l0_elapsed_s": 30.21,
-    "l1_elapsed_s": 17.54,
+    "l0_elapsed_s": 32.47,
+    "l1_elapsed_s": 17.48,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -13881,7 +13873,7 @@
      "cache": 14,
      "reuse": 0,
      "skipped": 0,
-     "secs": 17.41,
+     "secs": 17.32,
      "pool_n": 20
     }
    },
@@ -15718,7 +15710,7 @@
     },
     "rwp_w": 2.7335,
     "bic": -934.0359,
-    "wall_s": 4.7,
+    "wall_s": 4.9,
     "n_fits": 31,
     "actual_fits": 0,
     "cache_hits": 31,
@@ -15733,7 +15725,7 @@
      "cache": 31,
      "reuse": 20,
      "skipped": 0,
-     "secs": 2.63,
+     "secs": 2.67,
      "pool_n": 31
     },
     "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 51）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-arcLpar 的加权 Rwp 2.73% 是全池最优 1.55% 的 1.8 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：R2 标准误 ±22%；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；BIC 最优的 P-3arcRL 被剔除：R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/CPE 指数贴界；更优但被剔除：V-K4-ZARC-L（R2 贴上界（"
@@ -15877,7 +15869,7 @@
     },
     "rwp_w": 2.7335,
     "bic": -934.0359,
-    "wall_s": 37.0,
+    "wall_s": 57.6,
     "n_fits": 22,
     "actual_fits": null,
     "cache_hits": null,
@@ -15892,12 +15884,12 @@
      "cache": 10,
      "reuse": 0,
      "skipped": 0,
-     "secs": 7.91,
+     "secs": 7.62,
      "pool_n": 22
     },
     "reason": "BIC 最优且通过可用门；告警：R2 标准误 ±22%；近优多解（2 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；BIC 最优的 V-K3-ZARC 被剔除：R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/CPE 指数贴界/R2 标准误 ±97%（该电阻不可辨识）/R3 标准误 ±5219%（该电阻不可辨识）；更优但被剔除：N-nested2-Qb（Rs 偏差 -100.0% >25%/多起点不稳（最优起点占比 0.25））；X-RSER-K2-ZARC-W（R2 标准误 ±70%（该电阻不可辨识））；V-K2-ZARC-W（R1 标准误 ±67%（该电阻不可辨识））；硬门复核（复核后仍未过 2 个候选的硬门（维持剔除））",
-    "l0_elapsed_s": 28.97,
-    "l1_elapsed_s": 8.03,
+    "l0_elapsed_s": 49.84,
+    "l1_elapsed_s": 7.74,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -17800,7 +17792,7 @@
      "cache": 10,
      "reuse": 0,
      "skipped": 0,
-     "secs": 7.91,
+     "secs": 7.62,
      "pool_n": 22
     }
    },
@@ -27367,10 +27359,10 @@
     },
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 76.3,
+    "wall_s": 2.6,
     "n_fits": 29,
-    "actual_fits": 29,
-    "cache_hits": 0,
+    "actual_fits": 0,
+    "cache_hits": 29,
     "reuse_hits": 18,
     "escalated": true,
     "early_stop": false,
@@ -27378,14 +27370,14 @@
     "search_complete": true,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 29,
-     "cache": 0,
+     "actual": 0,
+     "cache": 29,
      "reuse": 18,
      "skipped": 0,
-     "secs": 75.96,
+     "secs": 0.42,
      "pool_n": 29
     },
-    "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 29 模型（批一 18 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 29 次、缓存/复用命中 18）（仍为 C，不自动跑全族）。⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±62%（该电阻不可"
+    "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 29 模型（批一 18 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 47）（仍为 C，不自动跑全族）。⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±62%（该电阻不可辨"
    },
    "sched": {
     "chosen": "X-QSER-K1-ZARC-W",
@@ -27514,7 +27506,7 @@
     },
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 72.7,
+    "wall_s": 4.3,
     "n_fits": 20,
     "actual_fits": null,
     "cache_hits": null,
@@ -27525,16 +27517,16 @@
     "search_complete": null,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 9,
-     "cache": 10,
+     "actual": 0,
+     "cache": 19,
      "reuse": 0,
      "skipped": 1,
-     "secs": 49.17,
+     "secs": 1.95,
      "pool_n": 20
     },
     "reason": "⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 T18_bmdrt_nested3 被剔除：R3 贴下界（该弧退化成短路，参数不被数据需要）/多起点不稳（最优起点占比 0.25）/R2 标准误 ±72%（该电阻不可辨识）/R_ad 标准误 ±9158%（该电阻不可辨识）；更优但被剔除：P-3arcRL（R1 标准误 ±61%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.031",
-    "l0_elapsed_s": 23.45,
-    "l1_elapsed_s": 49.29,
+    "l0_elapsed_s": 2.19,
+    "l1_elapsed_s": 2.08,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -29485,11 +29477,11 @@
      "search_complete": false
     },
     "l1_counts": {
-     "actual": 9,
-     "cache": 10,
+     "actual": 0,
+     "cache": 19,
      "reuse": 0,
      "skipped": 1,
-     "secs": 49.17,
+     "secs": 1.95,
      "pool_n": 20
     }
    },
@@ -31382,10 +31374,10 @@
     },
     "rwp_w": 1.7066,
     "bic": -1048.9759,
-    "wall_s": 93.7,
+    "wall_s": 2.6,
     "n_fits": 31,
-    "actual_fits": 30,
-    "cache_hits": 0,
+    "actual_fits": 0,
+    "cache_hits": 30,
     "reuse_hits": 21,
     "escalated": true,
     "early_stop": false,
@@ -31393,14 +31385,14 @@
     "search_complete": true,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 30,
-     "cache": 0,
+     "actual": 0,
+     "cache": 30,
      "reuse": 21,
      "skipped": 1,
-     "secs": 93.37,
+     "secs": 0.42,
      "pool_n": 31
     },
-    "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 21 / 批二 10；批一未停（批一状态 C 不可采纳）→ 补跑批二 10 个；实跑 30 次、缓存/复用命中 21）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-Ws 的加权 Rwp 1.71% 是全池最优 0.54% 的 3.2 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；BIC 最优的 P-3arcRL 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但被剔除：P-2arc-LR（CPE 指数贴界/Rs 标"
+    "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 21 / 批二 10；批一未停（批一状态 C 不可采纳）→ 补跑批二 10 个；实跑 0 次、缓存/复用命中 51）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-Ws 的加权 Rwp 1.71% 是全池最优 0.54% 的 3.2 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；BIC 最优的 P-3arcRL 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但被剔除：P-2arc-LR（CPE 指数贴界/Rs 标准"
    },
    "sched": {
     "chosen": "V-K1-ZARC-Ws",
@@ -31547,7 +31539,7 @@
     },
     "rwp_w": 1.7066,
     "bic": -1048.9759,
-    "wall_s": 79.2,
+    "wall_s": 85.9,
     "n_fits": 23,
     "actual_fits": null,
     "cache_hits": null,
@@ -31562,12 +31554,12 @@
      "cache": 14,
      "reuse": 0,
      "skipped": 0,
-     "secs": 51.57,
+     "secs": 35.07,
      "pool_n": 23
     },
     "reason": "BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；BIC 最优的 T18_bmdrt_nested3 被剔除：优化未收敛（status=0 nfev=1920：The maximum number of function evaluations is exceeded.）｜起点未收敛 4/4/Rs 偏差 -100.0% >25%；更优但被剔除：P-arcRL（R1 标准误 ±316%（该电阻不可辨识））；X-RSER-K2-ZARC-Ws（CPE 指数贴界/R1/R2 贴下界（该弧退化成短路，参数不被数据需要）/R1 标准误 ±581%（该电阻不可辨识）/R2 标准误 ±50973%（该电阻不可辨识）/Rws1 标准误 ±452%（该电阻不可辨识））；X-RSER-K3-ZARC-W（CPE 指数贴界/R3 贴下界（该弧退化成短路，参数",
-    "l0_elapsed_s": 27.55,
-    "l1_elapsed_s": 51.7,
+    "l0_elapsed_s": 50.69,
+    "l1_elapsed_s": 35.19,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -31704,10 +31696,10 @@
      "X-QSER-K2-ZARC-Ws": [
       "soft_pending"
      ],
-     "V-K3-ZARC": [
+     "P-RW": [
       "fingerprint"
      ],
-     "P-RW": [
+     "V-K3-ZARC": [
       "fingerprint"
      ],
      "V-K2-ZARC": [
@@ -33450,7 +33442,7 @@
      "cache": 14,
      "reuse": 0,
      "skipped": 0,
-     "secs": 51.57,
+     "secs": 35.07,
      "pool_n": 23
     }
    },
@@ -39049,10 +39041,10 @@
     },
     "rwp_w": 0.922,
     "bic": -1184.8007,
-    "wall_s": 59.9,
+    "wall_s": 0.7,
     "n_fits": 31,
-    "actual_fits": 30,
-    "cache_hits": 0,
+    "actual_fits": 0,
+    "cache_hits": 30,
     "reuse_hits": 20,
     "escalated": true,
     "early_stop": false,
@@ -39060,14 +39052,14 @@
     "search_complete": true,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 30,
-     "cache": 0,
+     "actual": 0,
+     "cache": 30,
      "reuse": 20,
      "skipped": 1,
-     "secs": 59.51,
+     "secs": 0.28,
      "pool_n": 31
     },
-    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 30 次、缓存/复用命中 20）。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±27%；Rws1 标准误 ±35%；X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±109%（该电阻不可辨识）；更优但被剔除：X-RSER-K3-ZARC-W（Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±497%（该电阻不可辨识）/R2 标准误 ±202%（该电阻不可辨"
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 50）。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±27%；Rws1 标准误 ±35%；X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±109%（该电阻不可辨识）；更优但被剔除：X-RSER-K3-ZARC-W（Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±497%（该电阻不可辨识）/R2 标准误 ±202%（该电阻不可辨识"
    },
    "sched": {
     "chosen": "X-QSER-K2-ZARC-Ws",
@@ -39208,7 +39200,7 @@
     },
     "rwp_w": 0.922,
     "bic": -1184.8007,
-    "wall_s": 34.9,
+    "wall_s": 38.3,
     "n_fits": 22,
     "actual_fits": null,
     "cache_hits": null,
@@ -39223,12 +39215,12 @@
      "cache": 13,
      "reuse": 0,
      "skipped": 1,
-     "secs": 4.36,
+     "secs": 3.99,
      "pool_n": 22
     },
     "reason": "BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±27%；Rws1 标准误 ±35%；X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 V-K3-ZARC 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±504%（该电阻不可辨识）/R1 标准误 ±205%（该电阻不可辨识）/R3 标准误 ±50%（该电阻不可辨识）；更优但被剔除：V-K2-ZARC-W（Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±594%（该电阻不可辨识）/R1 标准误 ±236%（该电阻不可辨识））；P-2arc-Win（Rs 贴下界（某弧退化成纯电阻抢走 Rs））；X-RSER-K2-ZARC-Ws（Rs 贴下界（某弧退化成纯电阻抢走",
-    "l0_elapsed_s": 30.42,
-    "l1_elapsed_s": 4.49,
+    "l0_elapsed_s": 34.17,
+    "l1_elapsed_s": 4.12,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -39362,10 +39354,10 @@
      "X-QSER-K2-ZARC-Ws": [
       "soft_pending"
      ],
-     "V-K2-ZARC": [
+     "V-K3-ZARC": [
       "fingerprint"
      ],
-     "V-K3-ZARC": [
+     "V-K2-ZARC": [
       "fingerprint"
      ]
     },
@@ -41141,7 +41133,7 @@
      "cache": 13,
      "reuse": 0,
      "skipped": 1,
-     "secs": 4.36,
+     "secs": 3.99,
      "pool_n": 22
     }
    },
@@ -46794,10 +46786,10 @@
     },
     "rwp_w": 3.2955,
     "bic": -893.2226,
-    "wall_s": 76.9,
+    "wall_s": 0.6,
     "n_fits": 31,
-    "actual_fits": 31,
-    "cache_hits": 0,
+    "actual_fits": 0,
+    "cache_hits": 31,
     "reuse_hits": 20,
     "escalated": true,
     "early_stop": false,
@@ -46805,14 +46797,14 @@
     "search_complete": true,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 31,
-     "cache": 0,
+     "actual": 0,
+     "cache": 31,
      "reuse": 20,
      "skipped": 0,
-     "secs": 76.56,
+     "secs": 0.25,
      "pool_n": 31
     },
-    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 31 次、缓存/复用命中 20）。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.40 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警；BIC 最优的 P-3arcRL 被剔除：R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/CPE 指数贴界；更优但被剔除：X-RSER-K3-ZARC-W（Rs 贴下界（某弧退化成"
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 51）。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.40 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警；BIC 最优的 P-3arcRL 被剔除：R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/CPE 指数贴界；更优但被剔除：X-RSER-K3-ZARC-W（Rs 贴下界（某弧退化成纯"
    },
    "sched": {
     "chosen": "X-QSER-K1-ZARC-W",
@@ -46947,7 +46939,7 @@
     },
     "rwp_w": 3.2955,
     "bic": -893.2226,
-    "wall_s": 29.1,
+    "wall_s": 25.8,
     "n_fits": 21,
     "actual_fits": null,
     "cache_hits": null,
@@ -46962,12 +46954,12 @@
      "cache": 13,
      "reuse": 0,
      "skipped": 0,
-     "secs": 5.12,
+     "secs": 3.59,
      "pool_n": 21
     },
     "reason": "BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；95% CI 越界：n1（区间不可靠）；Q 与扩散串联后并入弧：R + (R|(Q+Wx))；X 特殊弧形式峰与扩散特征频率相差 0.40 dec（<1，重叠）；形式 τ 非物理 ZARC 时间常数，仅作可辨识性告警；BIC 最优的 V-K3-ZARC 被剔除：R3 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R1 标准误 ±97%（该电阻不可辨识）/R3 标准误 ±4921%（该电阻不可辨识）；更优但被剔除：X-QSER-K2-ZARC-Ws（R2 标准误 ±64%（该电阻不可辨识））；X-RSER-K2-ZARC-W（R2 标准误 ±83%（该电阻不可辨识））；V-K2-ZARC-W（R1 标准误 ±81%（该电阻不可辨识））；硬门复核（复核后仍未过 2 ",
-    "l0_elapsed_s": 23.85,
-    "l1_elapsed_s": 5.24,
+    "l0_elapsed_s": 22.11,
+    "l1_elapsed_s": 3.71,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -48843,7 +48835,7 @@
      "cache": 13,
      "reuse": 0,
      "skipped": 0,
-     "secs": 5.12,
+     "secs": 3.59,
      "pool_n": 21
     }
    },
@@ -54496,14 +54488,14 @@
     "l0_false_kill": {
      "n": 12,
      "models": [
-      "P-par2-W",
-      "X-QSER-K2-ZARC-W",
-      "T17_bmdrt_nested1",
-      "T15_bmdrt_adr",
-      "V-K1-RC",
-      "X-PALL-K2-ZARC-Wo",
       "X-PALL-K2-ZARC-W",
-      "P-4branch"
+      "V-K2-RC",
+      "X-QSER-K2-ZARC-W",
+      "V-K1-RC",
+      "P-3branch",
+      "P-ads",
+      "T17_bmdrt_nested1",
+      "V-K1-ZARC-L"
      ]
     },
     "l0_false_kill_band": {
@@ -54545,8 +54537,8 @@
     "l0_false_kill": {
      "n": 2,
      "models": [
-      "X-PALL-K1-ZARC-Wo",
-      "T17_bmdrt_nested1"
+      "T17_bmdrt_nested1",
+      "X-PALL-K1-ZARC-Wo"
      ]
     },
     "l0_false_kill_band": {
@@ -54588,14 +54580,14 @@
     "l0_false_kill": {
      "n": 10,
      "models": [
+      "X-QSER-K2-ZARC-W",
+      "V-K1-RC",
+      "V-K1-ZARC-L",
+      "T17_bmdrt_nested1",
       "X-PALL-K1-ZARC-Wo",
       "P-par2-W",
-      "X-QSER-K2-ZARC-W",
       "P-RW",
-      "X-PALL-K1-ZARC-W",
-      "T17_bmdrt_nested1",
-      "T15_bmdrt_adr",
-      "V-K1-RC"
+      "X-PALL-K1-ZARC-W"
      ]
     },
     "l0_false_kill_band": {
@@ -54679,8 +54671,8 @@
     "l0_false_kill": {
      "n": 4,
      "models": [
-      "P-par2-W",
       "V-K1-RC",
+      "P-par2-W",
       "P-arcRL",
       "P-4branch"
      ]
@@ -54724,14 +54716,14 @@
     "l0_false_kill": {
      "n": 11,
      "models": [
-      "P-par2-W",
-      "X-QSER-K2-ZARC-W",
-      "P-arcRL",
-      "X-QSER-K1-ZARC-W",
-      "T17_bmdrt_nested1",
       "N-nested1-Ws",
-      "T15_bmdrt_adr",
-      "V-K1-RC"
+      "V-K2-RC",
+      "X-QSER-K2-ZARC-W",
+      "V-K1-RC",
+      "V-K1-ZARC-L",
+      "T17_bmdrt_nested1",
+      "P-arcRL",
+      "P-par2-W"
      ]
     },
     "l0_false_kill_band": {
@@ -54855,8 +54847,8 @@
     "l0_false_kill": {
      "n": 3,
      "models": [
-      "X-PALL-K1-ZARC-Wo",
       "V-K1-RC",
+      "X-PALL-K1-ZARC-Wo",
       "P-4branch"
      ]
     },
@@ -54899,14 +54891,14 @@
     "l0_false_kill": {
      "n": 13,
      "models": [
-      "P-par2-W",
-      "X-PALL-K2-ZARC-Ws",
-      "P-RW",
-      "X-PALL-K1-ZARC-W",
-      "X-QSER-K1-ZARC-W",
+      "V-K2-RC",
+      "V-K1-RC",
+      "P-2arc-Win",
+      "V-K1-ZARC-L",
       "T17_bmdrt_nested1",
-      "T15_bmdrt_adr",
-      "V-K1-RC"
+      "X-PALL-K2-ZARC-Ws",
+      "P-par2-W",
+      "X-QSER-K1-ZARC-W"
      ]
     },
     "l0_false_kill_band": {
@@ -54990,13 +54982,13 @@
     "l0_false_kill": {
      "n": 7,
      "models": [
+      "V-K2-RC",
+      "V-K1-RC",
+      "P-3branch",
       "X-QSER-K1-ZARC-W",
       "T15_bmdrt_adr",
-      "V-K1-RC",
       "P-2arc-LR",
-      "P-4branch",
-      "V-K2-RC",
-      "P-3branch"
+      "P-4branch"
      ]
     },
     "l0_false_kill_band": {
@@ -55038,8 +55030,8 @@
     "l0_false_kill": {
      "n": 3,
      "models": [
-      "X-PALL-K1-ZARC-Wo",
       "V-K1-RC",
+      "X-PALL-K1-ZARC-Wo",
       "P-4branch"
      ]
     },
@@ -55123,31 +55115,31 @@
     "agree": true
    },
    "MoO3-OER-0.8V": {
-    "prod": 2.4,
-    "sched": 54.9,
-    "l0": 31.0,
-    "l1": 23.92,
+    "prod": 2.6,
+    "sched": 71.8,
+    "l0": 51.73,
+    "l1": 20.09,
     "agree": false
    },
    "MoO3-OER-0.9V": {
-    "prod": 2.5,
-    "sched": 42.1,
-    "l0": 26.77,
-    "l1": 15.32,
+    "prod": 2.6,
+    "sched": 63.4,
+    "l0": 49.25,
+    "l1": 14.12,
     "agree": true
    },
    "MoO3-OER-0.7V": {
-    "prod": 2.5,
-    "sched": 47.7,
-    "l0": 30.21,
-    "l1": 17.54,
+    "prod": 2.6,
+    "sched": 50.0,
+    "l0": 32.47,
+    "l1": 17.48,
     "agree": true
    },
    "MoO3-OER-1.0V": {
-    "prod": 4.7,
-    "sched": 37.0,
-    "l0": 28.97,
-    "l1": 8.03,
+    "prod": 4.9,
+    "sched": 57.6,
+    "l0": 49.84,
+    "l1": 7.74,
     "agree": true
    },
    "MoO3-OER-1.1V": {
@@ -55165,17 +55157,17 @@
     "agree": true
    },
    "MoO3-环氧化-0.7V": {
-    "prod": 76.3,
-    "sched": 72.7,
-    "l0": 23.45,
-    "l1": 49.29,
+    "prod": 2.6,
+    "sched": 4.3,
+    "l0": 2.19,
+    "l1": 2.08,
     "agree": true
    },
    "MoO3-环氧化-0.8V": {
-    "prod": 93.7,
-    "sched": 79.2,
-    "l0": 27.55,
-    "l1": 51.7,
+    "prod": 2.6,
+    "sched": 85.9,
+    "l0": 50.69,
+    "l1": 35.19,
     "agree": true
    },
    "MoO3-环氧化-0.9V": {
@@ -55186,10 +55178,10 @@
     "agree": true
    },
    "MoO3-环氧化-1.1V": {
-    "prod": 59.9,
-    "sched": 34.9,
-    "l0": 30.42,
-    "l1": 4.49,
+    "prod": 0.7,
+    "sched": 38.3,
+    "l0": 34.17,
+    "l1": 4.12,
     "agree": true
    },
    "MoO3-环氧化-1.2V": {
@@ -55200,10 +55192,10 @@
     "agree": true
    },
    "MoO3-环氧化-1V": {
-    "prod": 76.9,
-    "sched": 29.1,
-    "l0": 23.85,
-    "l1": 5.24,
+    "prod": 0.6,
+    "sched": 25.8,
+    "l0": 22.11,
+    "l1": 3.71,
     "agree": true
    },
    "MoO3-环氧化-1.3V": {
@@ -55241,20 +55233,20 @@
    }
   },
   "fits": {
-   "prod_mean": 17.4,
-   "sched_mean": 7.8,
-   "ratio": 0.45
+   "prod_mean": 8.8,
+   "sched_mean": 7.1,
+   "ratio": 0.81
   },
   "truncated_tags": [],
   "l0_failed_mean": 0.0,
   "l0_failed_max": 0,
   "wall": {
-   "prod_mean": 43.5,
-   "sched_mean": 50.6,
-   "ratio": 1.16,
+   "prod_mean": 22.1,
+   "sched_mean": 50.5,
+   "ratio": 2.29,
    "agree": 13,
    "n": 14
   },
-  "l0_wall_mean": 27.1
+  "l0_wall_mean": 32.11
  }
 }
