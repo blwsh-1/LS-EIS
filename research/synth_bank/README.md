@@ -83,3 +83,5 @@ runtime\python.exe research\tools\fingerprint_probe.py --route
 | `q5_firstround_probe.json` | Q5 首轮决策消融（140 合成旧扩 68 → 新扩 75，new-only 7） | `research/tools/q5_firstround_probe.py` |
 | `q7_full_search_probe.json` | Q7 彻底模式在 6 条池外干净胜出谱：6/6 找回，status 全 complete | `research/tools/q7_full_search_probe.py` |
 | `route_auto_synth140_20270101_q5.json` | Q5 新默认 140 全量（仅 S132 改判，wall 587.8 s） | `research/tools/route_prod_eval.py` |
+| `route_auto_synth140_20270101_q8.json` | Q8 硬门复核默认开 140 合成全量（oracle 容差 140/140） | `research/tools/route_prod_eval.py` |
+| `gate_review_probe_synth_diff.json` / `gate_review_probe_real36.json` | Q8 ON/OFF 配对探针：合成差异归因 + 真实 36 条（31/31 复核落回同解，1 条 rescue） | `research/tools/gate_review_probe.py` |

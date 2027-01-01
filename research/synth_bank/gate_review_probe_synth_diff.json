@@ -1,0 +1,215 @@
+{
+ "meta": {
+  "dataset": "synth_diff",
+  "tag": "synth_diff",
+  "n_items": 3,
+  "started": "2027-01-01 21:33:41",
+  "elapsed_s": 3.6
+ },
+ "rows": {
+  "S068_arcRL_v7": {
+   "on": {
+    "chosen": "V-K3-ZARC",
+    "state": "A",
+    "bic": -1235.665,
+    "rwp_w": 0.7339276431913819,
+    "wall_s": 1.85,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.7339%（噪声 0.63%、阈值 0.882%、残差否决未命中），无需扩池。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±32%；95% CI 越界：Q1/n1（区间不可靠）",
+    "gate_review": {
+     "policy": "gate_review_v1",
+     "best_fit": {
+      "model": "V-K3-ZARC",
+      "bic": -1235.665,
+      "rwp_w": 0.7339,
+      "hard": []
+     },
+     "best_admissible": {
+      "model": "V-K3-ZARC",
+      "bic": -1235.665,
+      "rwp_w": 0.7339,
+      "hard": []
+     },
+     "chosen": "V-K3-ZARC",
+     "review_candidate": null,
+     "n_reviewed": 0,
+     "n_rescued": 0,
+     "wall_s": 0.0,
+     "candidates": []
+    }
+   },
+   "off": {
+    "chosen": "V-K3-ZARC",
+    "state": "A",
+    "bic": -1235.665,
+    "rwp_w": 0.7339276431913819,
+    "wall_s": 1.87,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC），状态 A、Rwp 0.7339%（噪声 0.63%、阈值 0.882%、残差否决未命中），无需扩池。BIC 最优且通过可用门；告警：CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；R1 标准误 ±32%；95% CI 越界：Q1/n1（区间不可靠）",
+    "gate_review": null
+   }
+  },
+  "S076_arc3RL_v5": {
+   "on": {
+    "chosen": "P-3arcRL",
+    "state": "A",
+    "bic": -1341.94,
+    "rwp_w": 0.4655261720966487,
+    "wall_s": 0.56,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.615% > 0.500%、chosen 多起点不稳（frac_best=0.25<0.50） → 二档筛选池 25 模型（批一 20 / 批二 5；批一未停（chosen 多起点不稳（frac_best=0.25<0.50））→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 45）。BIC 最优且通过可用门；告警：多起点不一致（最优解占 25%，自定义拓扑初值不适用，建议换起点复核）；R2 标准误 ±45%",
+    "gate_review": {
+     "policy": "gate_review_v1",
+     "best_fit": {
+      "model": "P-3arcRL",
+      "bic": -1341.94,
+      "rwp_w": 0.4655,
+      "hard": []
+     },
+     "best_admissible": {
+      "model": "P-3arcRL",
+      "bic": -1341.94,
+      "rwp_w": 0.4655,
+      "hard": []
+     },
+     "chosen": "P-3arcRL",
+     "review_candidate": "P-3arcRL",
+     "n_reviewed": 1,
+     "n_rescued": 1,
+     "wall_s": 0.0,
+     "candidates": [
+      {
+       "model": "P-3arcRL",
+       "outcome": "rescued",
+       "triggers": [
+        "bic_gain",
+        "rwp_gain"
+       ],
+       "dbic_gain": 45.615,
+       "rwp_gain_pct": 21.81,
+       "n_starts": 4,
+       "cache_hit": true,
+       "wall_s": 0.017,
+       "before": {
+        "model": "P-3arcRL",
+        "bic": -1337.159,
+        "rwp_w": 0.4747,
+        "hard": [
+         "R1 标准误 ±57%（该电阻不可辨识）"
+        ]
+       },
+       "after_bic": -1341.94,
+       "after_rwp": 0.4655,
+       "after_hard": [],
+       "after_frac_best": 0.25,
+       "after_rel_se": {
+        "Rs": 0.0097,
+        "R1": 0.0305,
+        "R2": 0.4492,
+        "R3": 0.0425
+       }
+      }
+     ]
+    }
+   },
+   "off": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "bic": -1291.544,
+    "rwp_w": 0.6071516623210035,
+    "wall_s": 0.4,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ Rwp 0.615% > 0.500%、chosen 多起点不稳（frac_best=0.25<0.50） → 二档筛选池 25 模型（批一 20 / 批二 5；批一未停（Rwp 0.607% > 0.507%）→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 45）。BIC 最优且通过可用门；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±57%（该电阻不可辨识）",
+    "gate_review": null
+   }
+  },
+  "S069_arcRL_v8": {
+   "on": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "bic": -744.802,
+    "rwp_w": 1.2156867864946237,
+    "wall_s": 2.9,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 25 模型（批一 20 / 批二 5；批一后早停（-），未跑批二；实跑 0 次、缓存/复用命中 23）。BIC 最优且通过可用门；BIC 最优的 P-arcRL-mix 被剔除：R1 标准误 ±67%（该电阻不可辨识）/多弧 τ 间距 0.17 dec 重合退化；硬门复核（加起点复核后通过全部硬门：P-3arcRL）；争议谱已做 DE 全局复核",
+    "gate_review": {
+     "policy": "gate_review_v1",
+     "best_fit": {
+      "model": "P-arcRL-mix",
+      "bic": -745.586,
+      "rwp_w": 1.1778,
+      "hard": [
+       "R1 标准误 ±67%（该电阻不可辨识）",
+       "多弧 τ 间距 0.17 dec 重合退化"
+      ]
+     },
+     "best_admissible": {
+      "model": "P-arcRL",
+      "bic": -744.802,
+      "rwp_w": 1.2157,
+      "hard": []
+     },
+     "chosen": "P-arcRL",
+     "review_candidate": "P-3arcRL",
+     "n_reviewed": 1,
+     "n_rescued": 1,
+     "wall_s": 0.021,
+     "candidates": [
+      {
+       "model": "P-3arcRL",
+       "outcome": "rescued",
+       "triggers": [
+        "rwp_gain"
+       ],
+       "dbic_gain": -7.957,
+       "rwp_gain_pct": 3.16,
+       "n_starts": 4,
+       "cache_hit": true,
+       "wall_s": 0.016,
+       "before": {
+        "model": "P-3arcRL",
+        "bic": -736.845,
+        "rwp_w": 1.1773,
+        "hard": [
+         "R1 标准误 ±258%（该电阻不可辨识）",
+         "R3 标准误 ±151%（该电阻不可辨识）"
+        ]
+       },
+       "after_bic": -741.524,
+       "after_rwp": 1.1442,
+       "after_hard": [],
+       "after_frac_best": 0.25,
+       "after_rel_se": {
+        "Rs": 0.0243,
+        "R1": 0.0513,
+        "R2": 0.3911,
+        "R3": 0.0179
+       }
+      }
+     ]
+    }
+   },
+   "off": {
+    "chosen": "P-arcRL",
+    "state": "A",
+    "bic": -744.802,
+    "rwp_w": 1.2156867864946237,
+    "wall_s": 1.14,
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 25 模型（批一 20 / 批二 5；批一后早停（-），未跑批二；实跑 0 次、缓存/复用命中 23）。BIC 最优且通过可用门；BIC 最优的 P-arcRL-mix 被剔除：R1 标准误 ±67%（该电阻不可辨识）/多弧 τ 间距 0.17 dec 重合退化；争议谱已做 DE 全局复核",
+    "gate_review": null
+   }
+  }
+ },
+ "summary": {
+  "n": 3,
+  "n_spectra_reviewed": 2,
+  "n_spectra_rescued": 2,
+  "n_changed_on_vs_off": 2,
+  "changed_ids": [
+   "S069_arcRL_v8",
+   "S076_arc3RL_v5"
+  ],
+  "outcomes": {
+   "rescued": 2
+  },
+  "review_wall_s_sum": 0.0,
+  "n_review_candidates": 2,
+  "n_review_cache_hits": 2,
+  "mean_review_s_per_reviewed_spectrum": 0.02
+ }
+}

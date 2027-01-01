@@ -64,7 +64,11 @@ def rule_fingerprint():
     for nm in ('RS_DEV_HARD', 'RS_DEV_WARN', 'SIG_CLUSTER_RWP_TOL',
                'SIG_CLUSTER_DIST', 'SIG_CLUSTER_MIN_SIZE', 'KAGGR_GAP',
                'KAGGR_EPS', 'USURP_GAMMA', 'USURP_TAUDEC', 'STATE_EQUIV_DBIC',
-               'P_SURROGATE_FRAC', 'P_SURROGATE_DBIC', 'X_STATE_ADOPT_RATIO'):
+               'P_SURROGATE_FRAC', 'P_SURROGATE_DBIC', 'X_STATE_ADOPT_RATIO',
+               'GATE_REVIEW_DBIC_MIN', 'GATE_REVIEW_RWP_GAIN_MIN',
+               'GATE_REVIEW_MAX_MODELS', 'GATE_REVIEW_MAX_PER_SPECTRUM',
+               'GATE_REVIEW_MIN_STARTS',
+               'GATE_REVIEW_MAX_STARTS'):
         parts.append('fit_decide.%s=%r' % (nm, globals().get(nm)))
     policy = None
     try:
@@ -1838,6 +1842,197 @@ def candidate_gate(m, dg, ctx):
             candidate_window_evidence(m, p, ctx['f'])
             if ctx['f'] is not None else None)
     return _de
+
+
+# ---------------------------------------------------------------------------
+# Q8：review_required 硬门定向复核（纯判据部分；拟合执行在 fit_pipeline）
+# ---------------------------------------------------------------------------
+#: 复核策略版本；阈值改动需同步更新 rule_fingerprint（已纳入具名常量）
+GATE_REVIEW_POLICY = 'gate_review_v1'
+#: 触发“明显优于当前可采纳”的 BIC 改善下限（与 ΔBIC<6 竞争带同刻度）
+GATE_REVIEW_DBIC_MIN = 6.0
+#: 触发“明显优于当前可采纳”的加权 Rwp 相对改善下限（3%）
+GATE_REVIEW_RWP_GAIN_MIN = 0.03
+#: 单谱单次调用最多复核的候选数（按 BIC 升序取前 N）
+GATE_REVIEW_MAX_MODELS = 2
+#: 单条谱跨所有批次累计最多复核的候选数（防分批累计超限）
+GATE_REVIEW_MAX_PER_SPECTRUM = 3
+#: 复核起点数下限与上限（取 max(MIN, 2*原起点数)，封顶 MAX）
+GATE_REVIEW_MIN_STARTS = 16
+GATE_REVIEW_MAX_STARTS = 32
+
+#: 可复核硬门：与优化盆地/起点预算/局部参数辨识相关，加起点或局部精修
+#: 有可能给出不同结论。贴界（Q/CPE/R/Rs）、Rs 偏差、τ 间距退化、弧尾外推、
+#: 扩散顶替（usurp）、C4/前瞻跳过等结构性/物理性硬门**不进入复核**。
+_RE_REVIEWABLE_SE = re.compile(r'^R\w*\s+标准误\s+±')
+
+
+def gate_review_enabled():
+    """Q8 总开关：默认开；BMDRT_GATE_REVIEW=0/false/no/off 回滚（不复核、不写 gate_review）。"""
+    import os as _os
+    return str(_os.environ.get('BMDRT_GATE_REVIEW', '1')).strip().lower() not in (
+        '0', 'false', 'no', 'off')
+
+
+def reviewable_hard_split(hard):
+    """把 hard 列表拆成 (reviewable, blocking)。
+
+    blocking 非空表示该候选含有不能靠加起点洗掉的结构性硬门——不进入复核
+    （避免用更多起点去碰贴界/外推门，也避免复核后仍被其余硬门拦下而白跑）。
+    """
+    rev, blk = [], []
+    for h in (hard or []):
+        hs = str(h)
+        if (hs.startswith('多起点不稳') or hs.startswith('优化未收敛')
+                or _RE_REVIEWABLE_SE.search(hs)):
+            rev.append(hs)
+        else:
+            blk.append(hs)
+    return rev, blk
+
+
+def _brief_model(m, fits, gates):
+    r = fits.get(m) or {}
+    g = (gates or {}).get(m) or {}
+    bic = r.get('bic')
+    rwp = r.get('rwp_w')
+    return dict(
+        model=m,
+        bic=(round(float(bic), 3) if bic is not None and np.isfinite(bic) else None),
+        rwp_w=(round(float(rwp), 4) if rwp is not None and np.isfinite(rwp) else None),
+        hard=[str(x) for x in (g.get('hard') or [])],
+    )
+
+
+def gate_review_select(fits, dec, max_models=GATE_REVIEW_MAX_MODELS):
+    """纯函数：从当前 fits / dec 挑出需要 review_required 的候选并给三态快照。
+
+    触发条件（针对“有硬门、且全部硬门属于可复核类”的候选）：
+      - 有可采纳参考 best_adm（BIC 最小的过硬门候选）时：
+        候选 BIC 比 best_adm 好 ≥ GATE_REVIEW_DBIC_MIN（6），**或**
+        候选 rwp_w 比 best_adm 相对低 ≥ GATE_REVIEW_RWP_GAIN_MIN（3%）；
+      - 无可采纳候选时（ok 为空）：按 BIC 升序取满足可复核硬门的候选，
+        触发标签 'no_admissible'。
+    已在 fits[m]['gate_review'] 留有记录的模型不重复复核（跨批次 prefit 复用）。
+    返回 dict(best_fit=..., best_admissible=..., candidates=[...],
+              skipped_nonreviewable=[...])。
+    """
+    fits = fits or {}
+    gates = (dec or {}).get('gates') or {}
+    cand_fitted = [m for m, r in fits.items()
+                   if isinstance(r, dict) and not r.get('skipped')
+                   and not r.get('error') and r.get('p') is not None
+                   and r.get('bic') is not None and np.isfinite(r['bic'])]
+    cand_fitted.sort(key=lambda m: (float(fits[m]['bic']), m))
+    best_fit = _brief_model(cand_fitted[0], fits, gates) if cand_fitted else None
+
+    adm = [m for m in cand_fitted if not ((gates.get(m) or {}).get('hard'))]
+    if adm:
+        # best_adm 按 BIC 取最低（不用 chosen：chosen 带 ΔBIC<6 简约优先，
+        # 若拿 chosen 当参考，会把仅与 chosen 同带但输给 best_adm 的模型也拉来复核）
+        best_adm_m = min(adm, key=lambda m: (float(fits[m]['bic']), m))
+        best_adm = _brief_model(best_adm_m, fits, gates)
+        ref_bic = float(fits[best_adm_m]['bic'])
+        ref_rwp = fits[best_adm_m].get('rwp_w')
+        ref_rwp = (float(ref_rwp) if ref_rwp is not None
+                   and np.isfinite(ref_rwp) and ref_rwp > 0 else None)
+    else:
+        best_adm, best_adm_m, ref_bic, ref_rwp = None, None, None, None
+
+    picked, skipped_blk = [], []
+    for m in cand_fitted:
+        if m in adm:
+            continue
+        if isinstance(fits[m].get('gate_review'), dict):
+            continue                      # 已复核过（可能来自前一批次）
+        hard = (gates.get(m) or {}).get('hard') or []
+        if not hard:
+            continue
+        _rev, blk = reviewable_hard_split(hard)
+        if blk:
+            skipped_blk.append(m)
+            continue
+        r = fits[m]
+        dbic_gain = (float(ref_bic - r['bic']) if ref_bic is not None else None)
+        rwp = r.get('rwp_w')
+        rwp_gain_pct = (100.0 * (ref_rwp - float(rwp)) / ref_rwp
+                        if (ref_rwp is not None and rwp is not None
+                            and np.isfinite(rwp)) else None)
+        tags = []
+        if ref_bic is None:
+            tags.append('no_admissible')
+        else:
+            if dbic_gain is not None and dbic_gain >= GATE_REVIEW_DBIC_MIN:
+                tags.append('bic_gain')
+            if (rwp_gain_pct is not None
+                    and rwp_gain_pct >= 100.0 * GATE_REVIEW_RWP_GAIN_MIN):
+                tags.append('rwp_gain')
+        if not tags:
+            continue
+        picked.append(dict(
+            model=m, triggers=tags,
+            dbic_gain=(round(dbic_gain, 3) if dbic_gain is not None else None),
+            rwp_gain_pct=(round(rwp_gain_pct, 2)
+                          if rwp_gain_pct is not None else None),
+            before=_brief_model(m, fits, gates),
+            frac_best_before=r.get('frac_best'),
+        ))
+    picked.sort(key=lambda c: (float(fits[c['model']]['bic']), c['model']))
+    already = sum(1 for r in fits.values()
+                  if isinstance(r, dict)
+                  and isinstance(r.get('gate_review'), dict))
+    budget = max(0, min(int(max_models),
+                        GATE_REVIEW_MAX_PER_SPECTRUM - already))
+    return dict(
+        policy=GATE_REVIEW_POLICY,
+        best_fit=best_fit,
+        best_admissible=best_adm,
+        reference_model=best_adm_m,
+        candidates=picked[:budget],
+        n_triggered_total=len(picked),
+        already_reviewed=already,
+        skipped_nonreviewable=skipped_blk[:8],
+    )
+
+
+def build_gate_review_summary(fits, dec, wall_s=0.0, new_models=None):
+    """汇总三态诊断：best_fit / best_admissible / review_candidate（含跨批次累计记录）。"""
+    fits = fits or {}
+    gates = (dec or {}).get('gates') or {}
+    sel = gate_review_select(fits, dec, max_models=0)   # 只取三态快照
+    records = []
+    for m, r in fits.items():
+        if isinstance(r, dict) and isinstance(r.get('gate_review'), dict):
+            records.append(r['gate_review'])
+    def _rec_key(x):
+        b = (x.get('before') or {}).get('bic')
+        return (b if b is not None else float('inf'), x.get('model') or '')
+    records.sort(key=_rec_key)
+    reviewed_models = [x['model'] for x in records]
+    rescued = [x['model'] for x in records if x.get('outcome') == 'rescued']
+    out = dict(
+        policy=GATE_REVIEW_POLICY,
+        best_fit=sel['best_fit'],
+        best_admissible=sel['best_admissible'],
+        chosen=dec.get('chosen'),
+        review_candidate=(reviewed_models[0] if reviewed_models else None),
+        review_candidates=reviewed_models,
+        rescued_models=rescued,
+        n_reviewed=len(records),
+        n_rescued=len(rescued),
+        new_reviewed=list(new_models or []),
+        wall_s=round(float(wall_s), 3),
+        candidates=records,
+    )
+    # 同步到逐候选 gates，便于候选卡片/导出直接读
+    for x in records:
+        m = x.get('model')
+        if isinstance(gates.get(m), dict):
+            gates[m]['review'] = dict(
+                outcome=x.get('outcome'), triggers=x.get('triggers'),
+                after_hard=(x.get('after') or {}).get('hard'))
+    dec['gates'] = gates
+    return out
 
 
 def _no_admissible_reason(order, fits, winner, diag):

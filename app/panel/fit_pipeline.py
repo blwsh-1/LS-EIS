@@ -495,6 +495,14 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                  style=style) if auto else dict(
         chosen=models[0], reason='用户指定', winner=models[0], dbic=np.nan,
         keep=[models[0]], ranking=[], style=style)
+    # Q8：review_required 硬门定向复核与 best_fit/best_admissible/review_candidate 三态
+    if auto and _gate_review_enabled():
+        try:
+            fits, dec = _run_gate_review(
+                f, fits, w, z, dec, f_peak=f_peak, fallback=fb,
+                allow_extrapolate=allow_extrapolate, style=style)
+        except Exception:
+            pass                        # 复核异常不阻断主判决
     # 降维新插入的候选由 _validate_and_complete_rwp 补了 rwp/rwp_w/acf，
     # 但不含 band；在这里按同一口径补齐（已有 band 的不重算）。
     for r in fits.values():
@@ -581,6 +589,145 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                 Rs_hf=float(np.median(z.real[-3:])),
                 Rpol=float(z.real[0]-np.median(z.real[-3:])),
                 f_peak=float(f[np.argmax(-z.imag)]))
+
+
+def _gate_review_enabled():
+    try:
+        from fit_decide import gate_review_enabled
+        return bool(gate_review_enabled())
+    except Exception:
+        return False
+
+
+def _run_gate_review(f, fits, w, z, dec, f_peak=None, fallback=None,
+                     allow_extrapolate=False, style='bmdrt'):
+    """Q8：review_required 硬门定向复核（加起点 + 以原最优解作精修初值）。
+
+    原则（专家评审 Q8）：
+      · 只复核「可复核硬门」（多起点不稳 / 优化未收敛 / 电阻相对标准误超限）
+        且 BIC 比当前 BIC 最优可采纳模型好 ≥6（或 rwp_w 相对低 ≥3%）的候选；
+      · 结构性/物理硬门（贴界、Rs 偏差、τ 重合、弧尾外推、扩散顶替、剪枝跳过）
+        不参与复核，也绝不放宽任何硬门阈值；
+      · 复核后由 candidate_gate 按同一硬门重判：全部硬门通过才替换 fits[m]
+        （标记 gate_reviewed=True）并重跑 decide；仍未通过则保留原拟合与
+        原剔除结论，仅把复核证据写进 fits[m]['gate_review'] 与 dec['gate_review']；
+      · 已复核模型带 gate_review 记录，跨批次 prefit 复用时不会重复复核；
+      · 无论本轮有没有触发复核，都在 dec['gate_review'] 写出三态诊断：
+        best_fit（全池 BIC 最优，不论硬门）/ best_admissible（BIC 最优可采纳）/
+        review_candidate（首个复核对象，无则 None）+ chosen。
+    """
+    import time as _t
+    from fit_decide import (
+        GATE_REVIEW_MAX_STARTS, GATE_REVIEW_MIN_STARTS, GATE_REVIEW_POLICY,
+        _rs_ref_bad, _usurp_diagnose, build_gate_review_summary,
+        candidate_gate, decide as _decide, gate_review_select,
+        window_gate_shadow_enabled,
+    )
+    t_all = _t.time()
+    fits = dict(fits)
+    sel = gate_review_select(fits, dec)
+    cands = sel.get('candidates') or []
+    if not cands:
+        summary = build_gate_review_summary(fits, dec, wall_s=0.0, new_models=[])
+        dec['gate_review'] = summary
+        return fits, dec
+
+    f_lo = float(np.min(f)) if f is not None else None
+    f_hi = float(np.max(f)) if f is not None else None
+    rs_hf = float(np.median(z.real[-3:]))
+    arc_closed = (f_peak is None) or (f_peak > 0.15)
+    ctx = dict(rs_hf=rs_hf, rs_ref_bad=_rs_ref_bad(z, f),
+               usurp=(_usurp_diagnose(fits) if arc_closed else {}),
+               f_lo=f_lo, f_hi=f_hi, f=f, z=z, arc_closed=arc_closed,
+               allow_extrapolate=allow_extrapolate,
+               win_shadow=window_gate_shadow_enabled())
+
+    new_models, rescued_now, failed_now = [], [], []
+    for c in cands:
+        m = c['model']
+        r0 = fits.get(m) or {}
+        if r0.get('p') is None:
+            continue
+        new_models.append(m)
+        t0 = _t.time()
+        n0 = (r0.get('opt') or {}).get('n_starts') or (
+            r0.get('opt') or {}).get('n_starts_planned') or 8
+        try:
+            n0 = int(n0)
+        except (TypeError, ValueError):
+            n0 = 8
+        n_rev = int(min(GATE_REVIEW_MAX_STARTS,
+                        max(GATE_REVIEW_MIN_STARTS, 2 * max(n0, 1))))
+        try:
+            r2 = fit_one_cached(
+                w, z, m, n_starts=n_rev, seed=model_seed(m) + 200000,
+                diag=True, p0_extra=[list(np.asarray(r0['p'], float))])
+            zm2 = r2.get('zmodel')
+            if zm2 is not None:
+                r2['rwp'], r2['rwp_w'], r2['acf'] = _resid_quality(zm2, z)
+                r2['band'] = _band_resid(f, zm2, z)
+            if m == 'CUSTOM' and (r0.get('params') or {}).get('spec'):
+                r2.setdefault('params', {})['spec'] = r0['params']['spec']
+            g2 = candidate_gate(m, r2, ctx)
+            after = dict(
+                model=m,
+                bic=(round(float(r2['bic']), 3)
+                     if r2.get('bic') is not None and np.isfinite(r2['bic']) else None),
+                rwp_w=(round(float(r2['rwp_w']), 4)
+                       if r2.get('rwp_w') is not None and np.isfinite(r2['rwp_w']) else None),
+                hard=[str(x) for x in (g2.get('hard') or [])],
+                frac_best=r2.get('frac_best'),
+                rel_se={k: round(float(v), 4)
+                        for k, v in (r2.get('rel_se') or {}).items()
+                        if str(k).startswith('R') and v is not None
+                        and np.isfinite(v)},
+            )
+            ok = not g2.get('hard')
+            rec = dict(
+                model=m, policy=GATE_REVIEW_POLICY,
+                outcome=('rescued' if ok else 'still_rejected'),
+                triggers=list(c.get('triggers') or []),
+                dbic_gain=c.get('dbic_gain'), rwp_gain_pct=c.get('rwp_gain_pct'),
+                ref_model=sel.get('reference_model'),
+                before=c.get('before'), after=after,
+                n_starts=int((r2.get('opt') or {}).get('n_starts') or n_rev),
+                n_starts_planned=n_rev,
+                p0_refine=1, cache_hit=bool(r2.get('cache_hit')),
+                wall_s=round(_t.time() - t0, 3),
+            )
+            if ok:
+                r2['gate_reviewed'] = True
+                r2['gate_review'] = rec
+                fits[m] = r2
+                rescued_now.append(m)
+            else:
+                r0['gate_review'] = rec
+                fits[m] = r0
+                failed_now.append(m)
+        except Exception as e:
+            r0['gate_review'] = dict(
+                model=m, policy=GATE_REVIEW_POLICY, outcome='error',
+                error='%s: %s' % (type(e).__name__, str(e)[:120]),
+                before=c.get('before'), after=None,
+                wall_s=round(_t.time() - t0, 3))
+            fits[m] = r0
+            failed_now.append(m)
+
+    if rescued_now:
+        dec = _decide(fits, z, f_peak=f_peak, fallback=fallback, f=f,
+                      allow_extrapolate=allow_extrapolate, style=style)
+    summary = build_gate_review_summary(
+        fits, dec, wall_s=round(_t.time() - t_all, 3), new_models=new_models)
+    dec['gate_review'] = summary
+    if dec.get('reason'):
+        notes = []
+        if rescued_now:
+            notes.append('加起点复核后通过全部硬门：' + '、'.join(rescued_now[:3]))
+        if failed_now:
+            notes.append('复核后仍未过 %d 个候选的硬门（维持剔除）' % len(failed_now))
+        if notes:
+            dec['reason'] = dec['reason'] + '；硬门复核（' + '；'.join(notes) + '）'
+    return fits, dec
 
 
 def _p9_enabled_pipeline():
