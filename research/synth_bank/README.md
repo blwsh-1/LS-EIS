@@ -79,3 +79,4 @@ runtime\python.exe research\tools\fingerprint_probe.py --route
 | `universe_consistency.json` | universe 76 一致性检查（唯一告警 T17≡P-arcLpar） | `research/tools/universe_consistency.py` |
 | `l0_diag_ablation.json` | 50 谱全池 L0 diag=True/False 配对消融（diag 成本 +0.52 s/谱≈2–3%） | `research/tools/l0_diag_ablation.py` |
 | `real_fullpool_audit.json` | Q2 真实 63 条全池 competitive oracle 审计（clean winner 32/42，10 条 not_run 全在声明池外） | `research/tools/real_fullpool_audit.py` |
+| `sched_eval_{ds}_round{1..3}.json` + `c4_timing_retest_summary.json` | Q14 同机 3 轮无缓存 prod/sched 配对复测（A 1.120×、B 0.950×、D 1.000×；A 由 3 条 moo3 离群谱贡献） | `research/tools/c4_timing_retest.py` |

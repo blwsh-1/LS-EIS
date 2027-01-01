@@ -1,0 +1,941 @@
+{
+ "meta": {
+  "script": "research/tools/c4_timing_retest.py",
+  "rounds": 3,
+  "datasets": [
+   "moo3",
+   "real22",
+   "stress"
+  ],
+  "gates": {
+   "ratio_le": 1.1,
+   "sched_s_mean_le": 60.0
+  }
+ },
+ "by_dataset": {
+  "moo3": {
+   "rounds": [
+    {
+     "n": 14,
+     "prod_mean": 50.37,
+     "sched_mean": 54.19,
+     "ratio_of_means": 1.0757,
+     "ratio_median": 0.9419,
+     "ratio_p90": 1.8263,
+     "ratio_max": 2.1188,
+     "chosen_agree": 8,
+     "per_spectrum": {
+      "MoO3-OER-0.7V": {
+       "prod": 64.8,
+       "sched": 50.5,
+       "ratio": 0.7793
+      },
+      "MoO3-OER-0.8V": {
+       "prod": 73.7,
+       "sched": 69.2,
+       "ratio": 0.9389
+      },
+      "MoO3-OER-0.9V": {
+       "prod": 67.5,
+       "sched": 66.5,
+       "ratio": 0.9852
+      },
+      "MoO3-OER-1.0V": {
+       "prod": 44.6,
+       "sched": 41.7,
+       "ratio": 0.935
+      },
+      "MoO3-OER-1.1V": {
+       "prod": 52.2,
+       "sched": 110.6,
+       "ratio": 2.1188
+      },
+      "MoO3-OER-1.2V": {
+       "prod": 47.4,
+       "sched": 45.5,
+       "ratio": 0.9599
+      },
+      "MoO3-OER-1.3V": {
+       "prod": 39.9,
+       "sched": 35.7,
+       "ratio": 0.8947
+      },
+      "MoO3-环氧化-0.7V": {
+       "prod": 45.7,
+       "sched": 85.3,
+       "ratio": 1.8665
+      },
+      "MoO3-环氧化-0.8V": {
+       "prod": 72.8,
+       "sched": 61.3,
+       "ratio": 0.842
+      },
+      "MoO3-环氧化-0.9V": {
+       "prod": 55.6,
+       "sched": 40.5,
+       "ratio": 0.7284
+      },
+      "MoO3-环氧化-1.1V": {
+       "prod": 40.4,
+       "sched": 38.4,
+       "ratio": 0.9505
+      },
+      "MoO3-环氧化-1.2V": {
+       "prod": 27.3,
+       "sched": 47.3,
+       "ratio": 1.7326
+      },
+      "MoO3-环氧化-1.3V": {
+       "prod": 29.8,
+       "sched": 25.0,
+       "ratio": 0.8389
+      },
+      "MoO3-环氧化-1V": {
+       "prod": 43.5,
+       "sched": 41.1,
+       "ratio": 0.9448
+      }
+     },
+     "round": 1
+    },
+    {
+     "n": 14,
+     "prod_mean": 48.86,
+     "sched_mean": 54.72,
+     "ratio_of_means": 1.12,
+     "ratio_median": 0.995,
+     "ratio_p90": 1.7815,
+     "ratio_max": 2.3211,
+     "chosen_agree": 8,
+     "per_spectrum": {
+      "MoO3-OER-0.7V": {
+       "prod": 62.8,
+       "sched": 52.6,
+       "ratio": 0.8376
+      },
+      "MoO3-OER-0.8V": {
+       "prod": 70.2,
+       "sched": 70.4,
+       "ratio": 1.0028
+      },
+      "MoO3-OER-0.9V": {
+       "prod": 65.5,
+       "sched": 68.8,
+       "ratio": 1.0504
+      },
+      "MoO3-OER-1.0V": {
+       "prod": 40.9,
+       "sched": 43.4,
+       "ratio": 1.0611
+      },
+      "MoO3-OER-1.1V": {
+       "prod": 49.2,
+       "sched": 114.2,
+       "ratio": 2.3211
+      },
+      "MoO3-OER-1.2V": {
+       "prod": 44.1,
+       "sched": 47.3,
+       "ratio": 1.0726
+      },
+      "MoO3-OER-1.3V": {
+       "prod": 40.5,
+       "sched": 35.8,
+       "ratio": 0.884
+      },
+      "MoO3-环氧化-0.7V": {
+       "prod": 46.6,
+       "sched": 84.1,
+       "ratio": 1.8047
+      },
+      "MoO3-环氧化-0.8V": {
+       "prod": 71.5,
+       "sched": 60.8,
+       "ratio": 0.8503
+      },
+      "MoO3-环氧化-0.9V": {
+       "prod": 55.1,
+       "sched": 39.4,
+       "ratio": 0.7151
+      },
+      "MoO3-环氧化-1.1V": {
+       "prod": 39.0,
+       "sched": 38.5,
+       "ratio": 0.9872
+      },
+      "MoO3-环氧化-1.2V": {
+       "prod": 26.4,
+       "sched": 45.6,
+       "ratio": 1.7273
+      },
+      "MoO3-环氧化-1.3V": {
+       "prod": 29.3,
+       "sched": 24.7,
+       "ratio": 0.843
+      },
+      "MoO3-环氧化-1V": {
+       "prod": 42.9,
+       "sched": 40.5,
+       "ratio": 0.9441
+      }
+     },
+     "round": 2
+    },
+    {
+     "n": 14,
+     "prod_mean": 50.05,
+     "sched_mean": 56.43,
+     "ratio_of_means": 1.1274,
+     "ratio_median": 1.0152,
+     "ratio_p90": 1.8148,
+     "ratio_max": 2.357,
+     "chosen_agree": 8,
+     "per_spectrum": {
+      "MoO3-OER-0.7V": {
+       "prod": 62.5,
+       "sched": 53.3,
+       "ratio": 0.8528
+      },
+      "MoO3-OER-0.8V": {
+       "prod": 71.3,
+       "sched": 71.7,
+       "ratio": 1.0056
+      },
+      "MoO3-OER-0.9V": {
+       "prod": 64.7,
+       "sched": 69.6,
+       "ratio": 1.0757
+      },
+      "MoO3-OER-1.0V": {
+       "prod": 40.9,
+       "sched": 43.6,
+       "ratio": 1.066
+      },
+      "MoO3-OER-1.1V": {
+       "prod": 49.3,
+       "sched": 116.2,
+       "ratio": 2.357
+      },
+      "MoO3-OER-1.2V": {
+       "prod": 44.1,
+       "sched": 46.8,
+       "ratio": 1.0612
+      },
+      "MoO3-OER-1.3V": {
+       "prod": 41.5,
+       "sched": 37.3,
+       "ratio": 0.8988
+      },
+      "MoO3-环氧化-0.7V": {
+       "prod": 47.8,
+       "sched": 86.6,
+       "ratio": 1.8117
+      },
+      "MoO3-环氧化-0.8V": {
+       "prod": 74.5,
+       "sched": 66.9,
+       "ratio": 0.898
+      },
+      "MoO3-环氧化-0.9V": {
+       "prod": 56.6,
+       "sched": 41.4,
+       "ratio": 0.7314
+      },
+      "MoO3-环氧化-1.1V": {
+       "prod": 40.5,
+       "sched": 41.5,
+       "ratio": 1.0247
+      },
+      "MoO3-环氧化-1.2V": {
+       "prod": 27.2,
+       "sched": 49.4,
+       "ratio": 1.8162
+      },
+      "MoO3-环氧化-1.3V": {
+       "prod": 35.1,
+       "sched": 23.8,
+       "ratio": 0.6781
+      },
+      "MoO3-环氧化-1V": {
+       "prod": 44.7,
+       "sched": 41.9,
+       "ratio": 0.9374
+      }
+     },
+     "round": 3
+    }
+   ],
+   "aggregate": {
+    "n_rounds": 3,
+    "prod_mean_median": 50.05,
+    "prod_mean_min": 48.86,
+    "prod_mean_max": 50.37,
+    "sched_mean_median": 54.72,
+    "sched_mean_min": 54.19,
+    "sched_mean_max": 56.43,
+    "ratio_of_means_median": 1.12,
+    "ratio_of_means_min": 1.0757,
+    "ratio_of_means_max": 1.1274,
+    "ratio_median_median": 0.995,
+    "ratio_p90_median": 1.8148,
+    "per_spectrum_ratio_median": 0.9849,
+    "per_spectrum_ratio_p90": 1.807,
+    "per_spectrum_slowest": [
+     [
+      "MoO3-OER-1.1V",
+      2.265633333333333
+     ],
+     [
+      "MoO3-环氧化-0.7V",
+      1.8276333333333334
+     ],
+     [
+      "MoO3-环氧化-1.2V",
+      1.7587
+     ],
+     [
+      "MoO3-OER-0.9V",
+      1.0371000000000001
+     ],
+     [
+      "MoO3-OER-1.2V",
+      1.0312333333333332
+     ]
+    ],
+    "gate_ratio_pass": false,
+    "gate_sched_abs_pass": true,
+    "chosen_agree_per_round": [
+     8,
+     8,
+     8
+    ]
+   },
+   "baseline_uncached": {
+    "n": 14,
+    "prod_mean": 50.01,
+    "sched_mean": 56.26,
+    "ratio_of_means": 1.1248,
+    "ratio_median": 1.0024,
+    "ratio_p90": 1.814,
+    "ratio_max": 2.3669,
+    "chosen_agree": 8
+   }
+  },
+  "real22": {
+   "rounds": [
+    {
+     "n": 22,
+     "prod_mean": 48.41,
+     "sched_mean": 45.53,
+     "ratio_of_means": 0.9406,
+     "ratio_median": 0.9356,
+     "ratio_p90": 1.3505,
+     "ratio_max": 1.5847,
+     "chosen_agree": 14,
+     "per_spectrum": {
+      "z15422339:ID01": {
+       "prod": 34.4,
+       "sched": 42.6,
+       "ratio": 1.2384
+      },
+      "z15422339:ID10": {
+       "prod": 45.1,
+       "sched": 36.0,
+       "ratio": 0.7982
+      },
+      "z15422339:ID20": {
+       "prod": 39.8,
+       "sched": 32.3,
+       "ratio": 0.8116
+      },
+      "z15422339:ID30": {
+       "prod": 45.7,
+       "sched": 35.0,
+       "ratio": 0.7659
+      },
+      "z15422339:ID40": {
+       "prod": 37.7,
+       "sched": 35.4,
+       "ratio": 0.939
+      },
+      "z15422339:ID54": {
+       "prod": 34.9,
+       "sched": 34.6,
+       "ratio": 0.9914
+      },
+      "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+       "prod": 21.6,
+       "sched": 24.8,
+       "ratio": 1.1481
+      },
+      "z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+       "prod": 14.0,
+       "sched": 16.3,
+       "ratio": 1.1643
+      },
+      "z15795175:ID0001": {
+       "prod": 63.3,
+       "sched": 50.3,
+       "ratio": 0.7946
+      },
+      "z15795175:ID1275": {
+       "prod": 61.8,
+       "sched": 58.4,
+       "ratio": 0.945
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+       "prod": 42.5,
+       "sched": 35.8,
+       "ratio": 0.8424
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965": {
+       "prod": 26.1,
+       "sched": 40.0,
+       "ratio": 1.5326
+      },
+      "z3633835:EIS_state_III_25C01__first": {
+       "prod": 63.4,
+       "sched": 59.1,
+       "ratio": 0.9322
+      },
+      "z3633835:EIS_state_III_25C01__last": {
+       "prod": 71.0,
+       "sched": 78.5,
+       "ratio": 1.1056
+      },
+      "z3633835:EIS_state_III_45C02__first": {
+       "prod": 42.8,
+       "sched": 33.4,
+       "ratio": 0.7804
+      },
+      "z3633835:EIS_state_II_25C01__first": {
+       "prod": 57.7,
+       "sched": 51.6,
+       "ratio": 0.8943
+      },
+      "z3633835:EIS_state_IV_35C02__first": {
+       "prod": 30.1,
+       "sched": 47.7,
+       "ratio": 1.5847
+      },
+      "z3633835:EIS_state_IX_35C01__first": {
+       "prod": 83.0,
+       "sched": 50.1,
+       "ratio": 0.6036
+      },
+      "z3633835:EIS_state_I_25C08__first": {
+       "prod": 85.8,
+       "sched": 50.2,
+       "ratio": 0.5851
+      },
+      "z3633835:EIS_state_VII_25C07__first": {
+       "prod": 40.5,
+       "sched": 55.2,
+       "ratio": 1.363
+      },
+      "z3633835:EIS_state_VI_25C42__first": {
+       "prod": 43.0,
+       "sched": 38.2,
+       "ratio": 0.8884
+      },
+      "z3633835:EIS_state_V_25C02__first": {
+       "prod": 80.8,
+       "sched": 96.2,
+       "ratio": 1.1906
+      }
+     },
+     "round": 1
+    },
+    {
+     "n": 22,
+     "prod_mean": 50.65,
+     "sched_mean": 48.15,
+     "ratio_of_means": 0.9506,
+     "ratio_median": 0.9351,
+     "ratio_p90": 1.3119,
+     "ratio_max": 1.6212,
+     "chosen_agree": 14,
+     "per_spectrum": {
+      "z15422339:ID01": {
+       "prod": 35.1,
+       "sched": 43.8,
+       "ratio": 1.2479
+      },
+      "z15422339:ID10": {
+       "prod": 47.3,
+       "sched": 37.0,
+       "ratio": 0.7822
+      },
+      "z15422339:ID20": {
+       "prod": 40.6,
+       "sched": 33.1,
+       "ratio": 0.8153
+      },
+      "z15422339:ID30": {
+       "prod": 46.7,
+       "sched": 35.9,
+       "ratio": 0.7687
+      },
+      "z15422339:ID40": {
+       "prod": 38.4,
+       "sched": 36.1,
+       "ratio": 0.9401
+      },
+      "z15422339:ID54": {
+       "prod": 36.2,
+       "sched": 36.4,
+       "ratio": 1.0055
+      },
+      "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+       "prod": 22.0,
+       "sched": 25.7,
+       "ratio": 1.1682
+      },
+      "z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+       "prod": 14.8,
+       "sched": 19.1,
+       "ratio": 1.2905
+      },
+      "z15795175:ID0001": {
+       "prod": 74.1,
+       "sched": 61.7,
+       "ratio": 0.8327
+      },
+      "z15795175:ID1275": {
+       "prod": 73.9,
+       "sched": 65.4,
+       "ratio": 0.885
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+       "prod": 43.2,
+       "sched": 39.2,
+       "ratio": 0.9074
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965": {
+       "prod": 26.4,
+       "sched": 42.8,
+       "ratio": 1.6212
+      },
+      "z3633835:EIS_state_III_25C01__first": {
+       "prod": 64.0,
+       "sched": 62.8,
+       "ratio": 0.9812
+      },
+      "z3633835:EIS_state_III_25C01__last": {
+       "prod": 73.3,
+       "sched": 84.7,
+       "ratio": 1.1555
+      },
+      "z3633835:EIS_state_III_45C02__first": {
+       "prod": 43.5,
+       "sched": 34.3,
+       "ratio": 0.7885
+      },
+      "z3633835:EIS_state_II_25C01__first": {
+       "prod": 58.7,
+       "sched": 54.6,
+       "ratio": 0.9302
+      },
+      "z3633835:EIS_state_IV_35C02__first": {
+       "prod": 30.4,
+       "sched": 47.7,
+       "ratio": 1.5691
+      },
+      "z3633835:EIS_state_IX_35C01__first": {
+       "prod": 85.6,
+       "sched": 51.2,
+       "ratio": 0.5981
+      },
+      "z3633835:EIS_state_I_25C08__first": {
+       "prod": 86.8,
+       "sched": 54.0,
+       "ratio": 0.6221
+      },
+      "z3633835:EIS_state_VII_25C07__first": {
+       "prod": 43.6,
+       "sched": 57.3,
+       "ratio": 1.3142
+      },
+      "z3633835:EIS_state_VI_25C42__first": {
+       "prod": 44.6,
+       "sched": 38.8,
+       "ratio": 0.87
+      },
+      "z3633835:EIS_state_V_25C02__first": {
+       "prod": 85.1,
+       "sched": 97.7,
+       "ratio": 1.1481
+      }
+     },
+     "round": 2
+    },
+    {
+     "n": 22,
+     "prod_mean": 50.42,
+     "sched_mean": 47.92,
+     "ratio_of_means": 0.9503,
+     "ratio_median": 0.932,
+     "ratio_p90": 1.3018,
+     "ratio_max": 1.6077,
+     "chosen_agree": 14,
+     "per_spectrum": {
+      "z15422339:ID01": {
+       "prod": 35.5,
+       "sched": 43.8,
+       "ratio": 1.2338
+      },
+      "z15422339:ID10": {
+       "prod": 46.9,
+       "sched": 36.8,
+       "ratio": 0.7846
+      },
+      "z15422339:ID20": {
+       "prod": 41.5,
+       "sched": 33.1,
+       "ratio": 0.7976
+      },
+      "z15422339:ID30": {
+       "prod": 46.4,
+       "sched": 35.3,
+       "ratio": 0.7608
+      },
+      "z15422339:ID40": {
+       "prod": 38.2,
+       "sched": 35.9,
+       "ratio": 0.9398
+      },
+      "z15422339:ID54": {
+       "prod": 35.6,
+       "sched": 34.9,
+       "ratio": 0.9803
+      },
+      "z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+       "prod": 21.5,
+       "sched": 25.3,
+       "ratio": 1.1767
+      },
+      "z15528138:RECIRCULATE_cell_01_970_CYCLES": {
+       "prod": 14.2,
+       "sched": 18.1,
+       "ratio": 1.2746
+      },
+      "z15795175:ID0001": {
+       "prod": 70.6,
+       "sched": 62.7,
+       "ratio": 0.8881
+      },
+      "z15795175:ID1275": {
+       "prod": 72.6,
+       "sched": 67.1,
+       "ratio": 0.9242
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+       "prod": 43.2,
+       "sched": 39.0,
+       "ratio": 0.9028
+      },
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965": {
+       "prod": 26.0,
+       "sched": 41.8,
+       "ratio": 1.6077
+      },
+      "z3633835:EIS_state_III_25C01__first": {
+       "prod": 65.1,
+       "sched": 62.4,
+       "ratio": 0.9585
+      },
+      "z3633835:EIS_state_III_25C01__last": {
+       "prod": 72.7,
+       "sched": 83.0,
+       "ratio": 1.1417
+      },
+      "z3633835:EIS_state_III_45C02__first": {
+       "prod": 44.4,
+       "sched": 34.5,
+       "ratio": 0.777
+      },
+      "z3633835:EIS_state_II_25C01__first": {
+       "prod": 59.5,
+       "sched": 54.6,
+       "ratio": 0.9176
+      },
+      "z3633835:EIS_state_IV_35C02__first": {
+       "prod": 30.8,
+       "sched": 48.1,
+       "ratio": 1.5617
+      },
+      "z3633835:EIS_state_IX_35C01__first": {
+       "prod": 85.1,
+       "sched": 51.3,
+       "ratio": 0.6028
+      },
+      "z3633835:EIS_state_I_25C08__first": {
+       "prod": 87.8,
+       "sched": 53.4,
+       "ratio": 0.6082
+      },
+      "z3633835:EIS_state_VII_25C07__first": {
+       "prod": 43.3,
+       "sched": 56.5,
+       "ratio": 1.3048
+      },
+      "z3633835:EIS_state_VI_25C42__first": {
+       "prod": 44.1,
+       "sched": 39.0,
+       "ratio": 0.8844
+      },
+      "z3633835:EIS_state_V_25C02__first": {
+       "prod": 84.3,
+       "sched": 97.6,
+       "ratio": 1.1578
+      }
+     },
+     "round": 3
+    }
+   ],
+   "aggregate": {
+    "n_rounds": 3,
+    "prod_mean_median": 50.42,
+    "prod_mean_min": 48.41,
+    "prod_mean_max": 50.65,
+    "sched_mean_median": 47.92,
+    "sched_mean_min": 45.53,
+    "sched_mean_max": 48.15,
+    "ratio_of_means_median": 0.9503,
+    "ratio_of_means_min": 0.9406,
+    "ratio_of_means_max": 0.9506,
+    "ratio_median_median": 0.9351,
+    "ratio_p90_median": 1.3119,
+    "per_spectrum_ratio_median": 0.9288,
+    "per_spectrum_ratio_p90": 1.3189,
+    "per_spectrum_slowest": [
+     [
+      "z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_4k4_965",
+      1.5871666666666666
+     ],
+     [
+      "z3633835:EIS_state_IV_35C02__first",
+      1.5718333333333334
+     ],
+     [
+      "z3633835:EIS_state_VII_25C07__first",
+      1.3273333333333333
+     ],
+     [
+      "z15528138:RECIRCULATE_cell_01_970_CYCLES",
+      1.2431333333333332
+     ],
+     [
+      "z15422339:ID01",
+      1.2400333333333333
+     ]
+    ],
+    "gate_ratio_pass": true,
+    "gate_sched_abs_pass": true,
+    "chosen_agree_per_round": [
+     14,
+     14,
+     14
+    ]
+   },
+   "baseline_uncached": {
+    "n": 22,
+    "prod_mean": 50.07,
+    "sched_mean": 47.32,
+    "ratio_of_means": 0.9451,
+    "ratio_median": 0.9267,
+    "ratio_p90": 1.3708,
+    "ratio_max": 1.5763,
+    "chosen_agree": 14
+   }
+  },
+  "stress": {
+   "rounds": [
+    {
+     "n": 6,
+     "prod_mean": 61.1,
+     "sched_mean": 58.6,
+     "ratio_of_means": 0.9591,
+     "ratio_median": 0.8979,
+     "ratio_p90": 1.4091,
+     "ratio_max": 1.5856,
+     "chosen_agree": 5,
+     "per_spectrum": {
+      "21700-ID01": {
+       "prod": 36.1,
+       "sched": 44.5,
+       "ratio": 1.2327
+      },
+      "EDLC-0.30V": {
+       "prod": 43.6,
+       "sched": 41.6,
+       "ratio": 0.9541
+      },
+      "bio-ID0001": {
+       "prod": 84.0,
+       "sched": 63.2,
+       "ratio": 0.7524
+      },
+      "bio-ID1275": {
+       "prod": 90.0,
+       "sched": 71.2,
+       "ratio": 0.7911
+      },
+      "epox-0.7": {
+       "prod": 48.5,
+       "sched": 76.9,
+       "ratio": 1.5856
+      },
+      "state-III": {
+       "prod": 64.4,
+       "sched": 54.2,
+       "ratio": 0.8416
+      }
+     },
+     "round": 1
+    },
+    {
+     "n": 6,
+     "prod_mean": 61.07,
+     "sched_mean": 61.13,
+     "ratio_of_means": 1.0011,
+     "ratio_median": 0.9146,
+     "ratio_p90": 1.4502,
+     "ratio_max": 1.6785,
+     "chosen_agree": 5,
+     "per_spectrum": {
+      "21700-ID01": {
+       "prod": 35.6,
+       "sched": 43.5,
+       "ratio": 1.2219
+      },
+      "EDLC-0.30V": {
+       "prod": 43.7,
+       "sched": 41.2,
+       "ratio": 0.9428
+      },
+      "bio-ID0001": {
+       "prod": 83.1,
+       "sched": 69.5,
+       "ratio": 0.8363
+      },
+      "bio-ID1275": {
+       "prod": 91.8,
+       "sched": 75.2,
+       "ratio": 0.8192
+      },
+      "epox-0.7": {
+       "prod": 47.9,
+       "sched": 80.4,
+       "ratio": 1.6785
+      },
+      "state-III": {
+       "prod": 64.3,
+       "sched": 57.0,
+       "ratio": 0.8865
+      }
+     },
+     "round": 2
+    },
+    {
+     "n": 6,
+     "prod_mean": 60.75,
+     "sched_mean": 60.72,
+     "ratio_of_means": 0.9995,
+     "ratio_median": 0.9289,
+     "ratio_p90": 1.4637,
+     "ratio_max": 1.7046,
+     "chosen_agree": 5,
+     "per_spectrum": {
+      "21700-ID01": {
+       "prod": 35.9,
+       "sched": 43.9,
+       "ratio": 1.2228
+      },
+      "EDLC-0.30V": {
+       "prod": 43.0,
+       "sched": 41.5,
+       "ratio": 0.9651
+      },
+      "bio-ID0001": {
+       "prod": 83.1,
+       "sched": 67.6,
+       "ratio": 0.8135
+      },
+      "bio-ID1275": {
+       "prod": 90.8,
+       "sched": 73.1,
+       "ratio": 0.8051
+      },
+      "epox-0.7": {
+       "prod": 47.4,
+       "sched": 80.8,
+       "ratio": 1.7046
+      },
+      "state-III": {
+       "prod": 64.3,
+       "sched": 57.4,
+       "ratio": 0.8927
+      }
+     },
+     "round": 3
+    }
+   ],
+   "aggregate": {
+    "n_rounds": 3,
+    "prod_mean_median": 61.07,
+    "prod_mean_min": 60.75,
+    "prod_mean_max": 61.1,
+    "sched_mean_median": 60.72,
+    "sched_mean_min": 58.6,
+    "sched_mean_max": 61.13,
+    "ratio_of_means_median": 0.9995,
+    "ratio_of_means_min": 0.9591,
+    "ratio_of_means_max": 1.0011,
+    "ratio_median_median": 0.9146,
+    "ratio_p90_median": 1.4502,
+    "per_spectrum_ratio_median": 0.9138,
+    "per_spectrum_ratio_p90": 1.441,
+    "per_spectrum_slowest": [
+     [
+      "epox-0.7",
+      1.6562333333333332
+     ],
+     [
+      "21700-ID01",
+      1.2258
+     ],
+     [
+      "EDLC-0.30V",
+      0.954
+     ],
+     [
+      "state-III",
+      0.8736
+     ],
+     [
+      "bio-ID1275",
+      0.8051333333333334
+     ]
+    ],
+    "gate_ratio_pass": true,
+    "gate_sched_abs_pass": false,
+    "chosen_agree_per_round": [
+     5,
+     5,
+     5
+    ]
+   },
+   "baseline_uncached": {
+    "n": 6,
+    "prod_mean": 60.5,
+    "sched_mean": 60.08,
+    "ratio_of_means": 0.9931,
+    "ratio_median": 0.9162,
+    "ratio_p90": 1.4343,
+    "ratio_max": 1.6786,
+    "chosen_agree": 5
+   }
+  }
+ }
+}

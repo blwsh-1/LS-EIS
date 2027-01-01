@@ -69,3 +69,9 @@ runtime\\python.exe tests\\run_all.py
 runtime\\python.exe research\\tools\\sched_eval.py --dataset real22 --tasks prod,sched,oracle_policy --resume
 set BMDRT_FIT_CACHE_DIR=& runtime\\python.exe research\\tools\\sched_eval.py --dataset real22 --tasks prod,sched --out research\\synth_bank\\sched_eval_real22_uncached.json
 ```
+
+
+## 补记（2027-01-01，P37 三轮复测）
+
+前文「A 比值 1.12×、D 60.1 s 属单次测量噪声」的判断被三轮配对复测修正：A 比值 3 轮 1.076/1.120/1.127（中位 1.120）、D 60.7 s，均稳定复现；
+A 的超标由 moo3 3 条离群谱（sched L1 池更大）贡献，其中 2 条 sched 换来质量提升（`MoO3-OER-1.1V` C→B −241.7 BIC）。详见 `P37_Q14_C4_TIMING_RETEST_2027-01-01.md`。
