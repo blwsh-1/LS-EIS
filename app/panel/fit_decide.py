@@ -78,6 +78,10 @@ def rule_fingerprint():
                    'VETO_BMR_FLOOR', 'EARLY_STOP_RWP_MULT', 'EARLY_STOP_GAP',
                    'HF_PHASE_TRIGGER', 'HF_PHASE_STRONG', 'HF_PHASE_GREY'):
             parts.append('fit_route.%s=%r' % (nm, getattr(_fr, nm, None)))
+        # Q6 二档池修订与生效状态（env 开关状态也入指纹，回滚运行可追溯）
+        parts.append('fit_route.Q6_POOL_REVISION=%r:%s' % (
+            getattr(_fr, 'Q6_POOL_REVISION', None),
+            bool(_fr.q6_pool_enabled()) if hasattr(_fr, 'q6_pool_enabled') else None))
     except Exception:
         policy = None
     parts.sort()

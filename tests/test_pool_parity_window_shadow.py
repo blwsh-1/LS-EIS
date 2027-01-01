@@ -41,6 +41,7 @@ def _env(key, val):
 
 def test_stage_a_pool_parity_default_off_and_batch2():
     _p = _env('BMDRT_POOL_PARITY', None)
+    _q = _env('BMDRT_Q6_POOL', '0')
     try:
         assert not fr.pool_parity_enabled()
         pool_def, b1, b2 = fr.escalation_batches()
@@ -48,18 +49,27 @@ def test_stage_a_pool_parity_default_off_and_batch2():
         assert 'X-QSER-K2-ZARC-W' in b2 and 'X-QSER-K2-ZARC-W' not in b1
     finally:
         _env('BMDRT_POOL_PARITY', _p)
+        _env('BMDRT_Q6_POOL', _q)
 
+    # parity=1 且 Q6=0：V-K2-ZARC-W 由 parity 补入批二，池 +1
     _p = _env('BMDRT_POOL_PARITY', '1')
+    _q = _env('BMDRT_Q6_POOL', '0')
     try:
         assert fr.pool_parity_enabled()
         pool, b1, b2 = fr.escalation_batches()
-        assert 'V-K2-ZARC-W' in pool
+        assert 'V-K2-ZARC-W' in pool and pool_def
         assert 'V-K2-ZARC-W' in b2 and 'V-K2-ZARC-W' not in b1
-        assert 'X-QSER-K2-ZARC-W' in b2
         assert len(pool) == len(pool_def) + 1
         assert sum(1 for m in pool if m.startswith('X-')) == 2
     finally:
         _env('BMDRT_POOL_PARITY', _p)
+        _env('BMDRT_Q6_POOL', _q)
+
+    # Q6 默认开：V-K2-ZARC-W 已在 Q6 批二证据池中（兼作 V 对等对照），
+    # parity 开关不再改变池集合与大小；X 模型共 4 个（原 2 + Q6 新增 2）。
+    pool_q6, b1q, b2q = fr.escalation_batches()
+    assert 'V-K2-ZARC-W' in pool_q6 and 'V-K2-ZARC-W' in b2q
+    assert sum(1 for m in pool_q6 if m.startswith('X-')) == 4
 
 
 def test_stage_a_parity_does_not_shift_existing_seeds():

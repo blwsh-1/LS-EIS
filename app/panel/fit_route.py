@@ -161,6 +161,31 @@ X_POOL_MODELS = ('X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W')
 #: 不改生产默认池；seed 稳定性由 fit_pipeline 排除本模型后编号保证。
 V_PARITY_POOL = ('V-K2-ZARC-W',)
 
+#: Q6 二档批二证据扩池（2027-01-01，Q2 真实 63 条全池审计 + Q7 彻底模式 +
+#: Q13 C4 专题多源证据；不进批一、不占批一早停窗口，不参与首轮指纹）：
+#:   · X-QSER-K2-ZARC-Ws：Q2 干净胜出 4 次（原池只有 X-QSER-K2-ZARC-W，缺短尾 Ws）；
+#:   · V-K2-ZARC-W：Q2 干净胜出 2 次，同时是批二已有 X-QSER-K2-ZARC-W 的 V 对等对照
+#:     （原需 BMDRT_POOL_PARITY=1 才入池；与 parity 开关叠加时按模型去重）；
+#:   · V-K1-ZARC-Ws：Q2 干净胜出 + Q7 在环氧化-0.8V 独立复核印证（−27.3 BIC）；
+#:   · N-nested2-Qb：Q2 干净胜出 1 次（嵌套 Qb 支路代表）；
+#:   · X-RSER-K3-ZARC-W：Q2 干净胜出 + Q13 C4 state_IV + Q7 彻底模式三源印证；
+#:   · V-K4-ZARC-L：Q2 干净胜出（I_25C08 ΔBIC +610）；注意该谱 hf_phase 为容抗、
+#:     按 L 证据门控反而会漏掉它，因此与既有 V-W 一致不做 L/扩散门控，放批二靠
+#:     C4/前瞻与批二早停约束成本。
+#: 原则（评审 Q6）：不由短期胜出频率替换核心，只增补证据模型；原 20 模型核心保留。
+Q6_POOL_REVISION = 'q6_evidence_v1'
+Q6_B2_MODELS = (
+    'V-K2-ZARC-W', 'V-K1-ZARC-Ws',
+    'X-QSER-K2-ZARC-Ws', 'N-nested2-Qb',
+    'X-RSER-K3-ZARC-W', 'V-K4-ZARC-L',
+)
+
+
+def q6_pool_enabled():
+    """Q6 批二证据池开关：默认开；BMDRT_Q6_POOL=0/false/no/off 回滚到 Q5 批二池。"""
+    s = str(os.environ.get('BMDRT_Q6_POOL', '1')).strip().lower()
+    return s not in ('0', 'false', 'no', 'off')
+
 
 def pool_parity_enabled():
     """Stage A 候选池对等 shadow 开关（默认关闭，不改生产默认行为）。"""
@@ -797,6 +822,7 @@ def escalation_batches(extra=None, ft=None):
         *SENTINEL_MODELS,
     ]
     b2_core = (list(X_POOL_MODELS)
+               + (list(Q6_B2_MODELS) if q6_pool_enabled() else [])
                + (list(V_PARITY_POOL) if pool_parity_enabled() else [])
                + list(LOW_PRIORITY_MODELS))
     w_models = {'P-RW', 'P-2arc-Win', 'P-par2-W'}
@@ -1506,7 +1532,9 @@ def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
     fc1 = res.get('fit_counts') or {}
     if _p9_enabled():
         route = dict(
-            token=AUTO_TOKEN, policy=policy, flags=flags,
+            token=AUTO_TOKEN, policy=policy,
+            pool_revision=(Q6_POOL_REVISION if q6_pool_enabled() else 'pre_q6'),
+            flags=flags,
             confidence=(flags.get('confidence') or {}),
             first_pool=list(sel), first_n=len(sel), why=why,
             noise_est=ft.get('noise_est'), noise_d2=ft.get('noise_d2'),

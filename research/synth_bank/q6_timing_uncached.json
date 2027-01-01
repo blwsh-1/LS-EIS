@@ -1,0 +1,631 @@
+{
+ "meta": {
+  "n_items": 18,
+  "workers": 6,
+  "started": "2027-01-01 22:08:00"
+ },
+ "rows": {
+  "real22:z3633835:EIS_state_III_45C02__first": {
+   "off": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 46.44,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 0,
+     "secs": 44.22,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 59.01,
+    "n_ran": 30,
+    "fit_counts": {
+     "actual": 33,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 1,
+     "secs": 56.83,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z3633835:EIS_state_III_25C01__first": {
+   "off": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 65.37,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 0,
+     "secs": 63.14,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 103.3,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 34,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 101.06,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z3633835:EIS_state_I_25C08__first": {
+   "off": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "wall_s": 90.09,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 87.91,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K4-ZARC-L",
+    "state": "A",
+    "wall_s": 102.8,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 31,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 100.59,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z15422339:ID01": {
+   "off": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "C",
+    "wall_s": 34.24,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 0,
+     "secs": 34.07,
+     "pool_n": 28
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "C",
+    "wall_s": 43.7,
+    "n_ran": 33,
+    "fit_counts": {
+     "actual": 33,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 1,
+     "secs": 43.48,
+     "pool_n": 34
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z3633835:EIS_state_IX_35C01__first": {
+   "off": {
+    "chosen": "N-nested2-R",
+    "state": "C",
+    "wall_s": 83.85,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 24,
+     "skipped": 0,
+     "secs": 83.49,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K2-ZARC-W",
+    "state": "C",
+    "wall_s": 109.92,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 34,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 109.58,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z3633835:EIS_state_V_25C02__first": {
+   "off": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 113.78,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 24,
+     "skipped": 0,
+     "secs": 113.43,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K2-ZARC-W",
+    "state": "C",
+    "wall_s": 151.01,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 34,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 150.66,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z15422339:ID20": {
+   "off": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "A",
+    "wall_s": 40.86,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 0,
+     "secs": 40.66,
+     "pool_n": 28
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "A",
+    "wall_s": 47.15,
+    "n_ran": 33,
+    "fit_counts": {
+     "actual": 33,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 1,
+     "secs": 46.98,
+     "pool_n": 34
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z15422339:ID40": {
+   "on": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "A",
+    "wall_s": 43.97,
+    "n_ran": 33,
+    "fit_counts": {
+     "actual": 33,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 1,
+     "secs": 43.78,
+     "pool_n": 34
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "off": {
+    "chosen": "V-K1-ZARC-L",
+    "state": "A",
+    "wall_s": 37.79,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 23,
+     "skipped": 0,
+     "secs": 37.61,
+     "pool_n": 28
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z15528138:RECIRCULATE_cell_01_2Arms_072_cycles": {
+   "on": {
+    "chosen": null,
+    "state": "C",
+    "wall_s": 23.44,
+    "n_ran": 30,
+    "fit_counts": {
+     "actual": 30,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 7,
+     "secs": 23.38,
+     "pool_n": 34
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "off": {
+    "chosen": null,
+    "state": "C",
+    "wall_s": 21.38,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 6,
+     "secs": 21.3,
+     "pool_n": 28
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963": {
+   "off": {
+    "chosen": "N-nested1-Wo",
+    "state": "C",
+    "wall_s": 42.52,
+    "n_ran": 28,
+    "fit_counts": {
+     "actual": 28,
+     "cache": 0,
+     "reuse": 24,
+     "skipped": 0,
+     "secs": 42.28,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "N-nested1-Wo",
+    "state": "C",
+    "wall_s": 80.84,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 34,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 80.61,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-OER-0.7V": {
+   "off": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "C",
+    "wall_s": 60.92,
+    "n_ran": 23,
+    "fit_counts": {
+     "actual": 23,
+     "cache": 0,
+     "reuse": 18,
+     "skipped": 0,
+     "secs": 60.54,
+     "pool_n": 23
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "C",
+    "wall_s": 73.64,
+    "n_ran": 29,
+    "fit_counts": {
+     "actual": 29,
+     "cache": 0,
+     "reuse": 18,
+     "skipped": 0,
+     "secs": 73.3,
+     "pool_n": 29
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-OER-0.9V": {
+   "off": {
+    "chosen": "P-3branch",
+    "state": "C",
+    "wall_s": 63.7,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 63.35,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "P-3branch",
+    "state": "C",
+    "wall_s": 76.8,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 31,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 76.44,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "real22:z15795175:ID0001": {
+   "off": {
+    "chosen": "P-par2-W",
+    "state": "C",
+    "wall_s": 88.42,
+    "n_ran": 24,
+    "fit_counts": {
+     "actual": 24,
+     "cache": 0,
+     "reuse": 19,
+     "skipped": 3,
+     "secs": 79.25,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "P-par2-W",
+    "state": "C",
+    "wall_s": 101.29,
+    "n_ran": 29,
+    "fit_counts": {
+     "actual": 29,
+     "cache": 0,
+     "reuse": 19,
+     "skipped": 4,
+     "secs": 91.44,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-OER-1.3V": {
+   "off": {
+    "chosen": "N-nested1-Ws",
+    "state": "A",
+    "wall_s": 40.58,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 40.25,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "N-nested1-Ws",
+    "state": "A",
+    "wall_s": 56.98,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 31,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 56.6,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-OER-1.1V": {
+   "off": {
+    "chosen": "P-3branch",
+    "state": "C",
+    "wall_s": 48.87,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 48.51,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "X-QSER-K2-ZARC-Ws",
+    "state": "A",
+    "wall_s": 55.49,
+    "n_ran": 30,
+    "fit_counts": {
+     "actual": 30,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 1,
+     "secs": 55.12,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-环氧化-1.1V": {
+   "off": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 43.61,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 0,
+     "secs": 43.26,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "X-QSER-K2-ZARC-Ws",
+    "state": "B",
+    "wall_s": 51.36,
+    "n_ran": 30,
+    "fit_counts": {
+     "actual": 30,
+     "cache": 0,
+     "reuse": 20,
+     "skipped": 1,
+     "secs": 50.99,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-环氧化-1.3V": {
+   "off": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "B",
+    "wall_s": 41.45,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 41.13,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "on": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "B",
+    "wall_s": 62.9,
+    "n_ran": 31,
+    "fit_counts": {
+     "actual": 31,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 62.52,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  },
+  "moo3:MoO3-环氧化-0.8V": {
+   "on": {
+    "chosen": "V-K1-ZARC-Ws",
+    "state": "C",
+    "wall_s": 87.06,
+    "n_ran": 30,
+    "fit_counts": {
+     "actual": 30,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 1,
+     "secs": 86.69,
+     "pool_n": 31
+    },
+    "early_stop": false,
+    "escalated": true
+   },
+   "off": {
+    "chosen": "X-QSER-K1-ZARC-W",
+    "state": "C",
+    "wall_s": 73.73,
+    "n_ran": 25,
+    "fit_counts": {
+     "actual": 25,
+     "cache": 0,
+     "reuse": 21,
+     "skipped": 0,
+     "secs": 73.4,
+     "pool_n": 25
+    },
+    "early_stop": false,
+    "escalated": true
+   }
+  }
+ },
+ "summary": {
+  "n_pairs": 18,
+  "off_wall_mean": 57.64,
+  "on_wall_mean": 73.93,
+  "ratio_of_means": 1.282,
+  "median_pair_ratio": 1.207,
+  "off_fits_mean": 26.17,
+  "on_fits_mean": 30.83,
+  "elapsed_s": 411.6
+ }
+}

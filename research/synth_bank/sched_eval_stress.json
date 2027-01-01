@@ -4,6 +4,7 @@
   "tasks": [
    "prod",
    "sched",
+   "oracle",
    "oracle_policy"
   ],
   "tags": [
@@ -17,8 +18,8 @@
   "n_workers": 6,
   "seed_mode": "model",
   "cache_dir": null,
-  "started": "2026-12-31 21:18:26",
-  "elapsed_s": 153.8
+  "started": "2027-01-01 23:15:21",
+  "elapsed_s": 221.7
  },
  "results": {
   "epox-0.7": {
@@ -29,6 +30,12 @@
      "V-K1-ZARC": {
       "bic": -790.1186,
       "rwp_w": 5.1284,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K4-ZARC-L": {
+      "bic": -947.6105,
+      "rwp_w": 2.2088,
       "passed": false,
       "skipped": false
      },
@@ -44,9 +51,39 @@
       "passed": true,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -907.6903,
+      "rwp_w": 2.9276,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -908.8736,
       "rwp_w": 2.9135,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -958.5524,
+      "rwp_w": 2.2404,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -817.2445,
+      "rwp_w": 4.4117,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -907.0642,
+      "rwp_w": 2.8779,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -937.2176,
+      "rwp_w": 2.5434,
       "passed": false,
       "skipped": false
      },
@@ -167,9 +204,9 @@
     },
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 35.7,
-    "n_fits": 23,
-    "actual_fits": 23,
+    "wall_s": 48.9,
+    "n_fits": 29,
+    "actual_fits": 29,
     "cache_hits": 0,
     "reuse_hits": 18,
     "escalated": true,
@@ -178,14 +215,14 @@
     "search_complete": true,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 23,
+     "actual": 29,
      "cache": 0,
      "reuse": 18,
      "skipped": 0,
-     "secs": 33.68,
-     "pool_n": 23
+     "secs": 46.92,
+     "pool_n": 29
     },
-    "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 23 模型（批一 18 / 批二 5；批一未停（批一状态 C 不可采纳）→ 补跑批二 5 个；实跑 23 次、缓存/复用命中 18）（仍为 C，不自动跑全族）。⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±62%（该电阻不可辨识"
+    "reason": "指纹路由：首轮 1 候选（V-K1-ZARC）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 29 模型（批一 18 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 29 次、缓存/复用命中 18）（仍为 C，不自动跑全族）。⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 P-3arcRL 被剔除：R1 标准误 ±62%（该电阻不可"
    },
    "sched": {
     "chosen": "X-QSER-K1-ZARC-W",
@@ -314,7 +351,7 @@
     },
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 44.1,
+    "wall_s": 37.2,
     "n_fits": 20,
     "actual_fits": null,
     "cache_hits": null,
@@ -325,16 +362,16 @@
     "search_complete": null,
     "n_unrun": 0,
     "fit_counts": {
-     "actual": 10,
-     "cache": 9,
+     "actual": 9,
+     "cache": 10,
      "reuse": 0,
      "skipped": 1,
-     "secs": 29.5,
+     "secs": 24.89,
      "pool_n": 20
     },
     "reason": "⚠ 不可采纳：X-QSER-K1-ZARC-W 的加权 Rwp 4.39% 是全池最优 2.14% 的 2.0 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：X 特殊弧 τ_form 仅形式对照，不作物理 ZARC 时间常数；V 的弧间 τ 间距门对本拓扑不适用（已跳过）；BIC 最优的 T18_bmdrt_nested3 被剔除：R3 贴下界（该弧退化成短路，参数不被数据需要）/多起点不稳（最优起点占比 0.25）/R2 标准误 ±72%（该电阻不可辨识）/R_ad 标准误 ±9158%（该电阻不可辨识）；更优但被剔除：P-3arcRL（R1 标准误 ±61%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.031",
-    "l0_elapsed_s": 14.54,
-    "l1_elapsed_s": 29.57,
+    "l0_elapsed_s": 12.22,
+    "l1_elapsed_s": 24.96,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -2285,11 +2322,11 @@
      "search_complete": false
     },
     "l1_counts": {
-     "actual": 10,
-     "cache": 9,
+     "actual": 9,
+     "cache": 10,
      "reuse": 0,
      "skipped": 1,
-     "secs": 29.5,
+     "secs": 24.89,
      "pool_n": 20
     }
    },
@@ -2298,7 +2335,7 @@
     "state": "C",
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 3.1,
+    "wall_s": 133.5,
     "n_pass": 7,
     "n_ok": 76,
     "best_admissible": {
@@ -3162,7 +3199,7 @@
     "state": "C",
     "rwp_w": 4.3923,
     "bic": -823.122,
-    "wall_s": 72.9,
+    "wall_s": 1.0,
     "n_pass": 7,
     "n_ok": 60,
     "best_admissible": {
@@ -3268,7 +3305,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3290,7 +3327,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3300,7 +3337,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=0.9995≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=0.9995≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3310,7 +3347,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3332,7 +3369,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3342,7 +3379,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=0.9995≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=0.9995≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3697,7 +3734,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K3-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K3-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3707,7 +3744,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K3-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K3-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3792,7 +3829,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3802,7 +3839,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3824,7 +3861,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3834,7 +3871,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3916,7 +3953,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K3-ZARC-W 的 max_corr=0.9995≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-RSER-K3-ZARC-W 的 max_corr=0.9995≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -3926,7 +3963,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K3-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K3-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -3970,7 +4007,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -3980,7 +4017,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-L 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -4029,6 +4066,12 @@
       "passed": false,
       "skipped": false
      },
+     "V-K4-ZARC-L": {
+      "bic": null,
+      "rwp_w": null,
+      "passed": false,
+      "skipped": true
+     },
      "V-K1-ZARC-W": {
       "bic": -447.03,
       "rwp_w": 9.8218,
@@ -4041,9 +4084,39 @@
       "passed": true,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -433.9056,
+      "rwp_w": 9.8046,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -428.0264,
       "rwp_w": 10.1377,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -420.3666,
+      "rwp_w": 9.8106,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -442.5527,
+      "rwp_w": 9.8218,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -417.1483,
+      "rwp_w": 10.5132,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -394.5577,
+      "rwp_w": 11.953,
       "passed": false,
       "skipped": false
      },
@@ -4165,9 +4238,9 @@
     "rwp_w": 3.4792,
     "bic": -629.6846,
     "wall_s": 4.7,
-    "n_fits": 28,
+    "n_fits": 34,
     "actual_fits": 0,
-    "cache_hits": 28,
+    "cache_hits": 33,
     "reuse_hits": 23,
     "escalated": true,
     "early_stop": false,
@@ -4176,13 +4249,13 @@
     "n_unrun": 0,
     "fit_counts": {
      "actual": 0,
-     "cache": 28,
+     "cache": 33,
      "reuse": 23,
-     "skipped": 0,
-     "secs": 2.84,
-     "pool_n": 28
+     "skipped": 1,
+     "secs": 2.76,
+     "pool_n": 34
     },
-    "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L）→ Rwp 3.479% > 0.500%、残差结构否决命中（bmr/acf/trend/run） → 二档筛选池 28 模型（批一 23 / 批二 5；批一未停（批一状态 C 不可采纳）→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 51）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-L 的加权 Rwp 3.48% 是全池最优 2.31% 的 1.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除："
+    "reason": "指纹路由：首轮 6 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L）→ Rwp 3.479% > 0.500%、残差结构否决命中（bmr/acf/trend/run） → 二档筛选池 34 模型（批一 23 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 56）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-L 的加权 Rwp 3.48% 是全池最优 2.31% 的 1.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔"
    },
    "sched": {
     "chosen": "V-K1-ZARC-L",
@@ -4348,8 +4421,8 @@
      "pool_n": 23
     },
     "reason": "⚠ 不可采纳：V-K1-ZARC-L 的加权 Rwp 3.48% 是全池最优 2.31% 的 1.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除：CPE 指数贴界/Q 贴界（对数空间）/R1 标准误 ±66%（该电阻不可辨识）；更优但被剔除：P-3arcRL（CPE 指数贴界/Q 贴界（对数空间）/Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±31659%（该电阻不可辨识）/R1 标准误 ±98%（该电阻不可辨识）/R2 标准误 ±104%（该电阻不可辨识）/R3 标准误 ±2554%（该电阻不可辨识））；V-K3-ZARC-L（CPE 指数贴界/Q 贴界（",
-    "l0_elapsed_s": 1.65,
-    "l1_elapsed_s": 1.15,
+    "l0_elapsed_s": 1.61,
+    "l1_elapsed_s": 1.16,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -4488,13 +4561,13 @@
      "X-PALL-K1-ZARC-Ws": [
       "soft_pending"
      ],
+     "V-K3-ZARC": [
+      "fingerprint"
+     ],
      "V-K2-ZARC": [
       "fingerprint"
      ],
      "V-K3-ZARC-L": [
-      "fingerprint"
-     ],
-     "V-K3-ZARC": [
       "fingerprint"
      ]
     },
@@ -6511,7 +6584,7 @@
     "state": "C",
     "rwp_w": 3.4792,
     "bic": -629.6846,
-    "wall_s": 259.6,
+    "wall_s": 2.0,
     "n_pass": 11,
     "n_ok": 76,
     "best_admissible": {
@@ -7383,7 +7456,7 @@
     "state": "C",
     "rwp_w": 3.4792,
     "bic": -629.6846,
-    "wall_s": 1.4,
+    "wall_s": 1.2,
     "n_pass": 11,
     "n_ok": 54,
     "best_admissible": {
@@ -7508,7 +7581,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7518,7 +7591,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7528,7 +7601,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K3-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K3-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7538,7 +7611,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K3-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K3-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7548,7 +7621,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7558,7 +7631,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -7895,7 +7968,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -7905,7 +7978,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -7927,7 +8000,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -7937,7 +8010,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8020,7 +8093,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8030,7 +8103,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8040,7 +8113,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K3-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-QSER-K3-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -8050,7 +8123,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8060,7 +8133,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8105,7 +8178,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -8115,7 +8188,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8125,7 +8198,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8135,7 +8208,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -8145,7 +8218,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8155,7 +8228,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -8197,7 +8270,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K3-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K3-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -8216,21 +8289,9 @@
       "passed": true,
       "skipped": false
      },
-     "V-K1-ZARC-L": {
-      "bic": -543.2212,
-      "rwp_w": 13.3109,
-      "passed": true,
-      "skipped": false
-     },
      "V-K2-ZARC": {
       "bic": -661.3386,
       "rwp_w": 7.8188,
-      "passed": false,
-      "skipped": false
-     },
-     "V-K2-ZARC-L": {
-      "bic": -671.3771,
-      "rwp_w": 7.3504,
       "passed": false,
       "skipped": false
      },
@@ -8240,9 +8301,9 @@
       "passed": false,
       "skipped": false
      },
-     "V-K3-ZARC-L": {
-      "bic": -661.0159,
-      "rwp_w": 7.2289,
+     "V-K4-ZARC-L": {
+      "bic": -646.9228,
+      "rwp_w": 7.2208,
       "passed": false,
       "skipped": false
      },
@@ -8258,9 +8319,39 @@
       "passed": false,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -656.6625,
+      "rwp_w": 7.8152,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -656.6327,
       "rwp_w": 7.8161,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -646.5939,
+      "rwp_w": 7.6766,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -611.7357,
+      "rwp_w": 9.8076,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -654.0174,
+      "rwp_w": 7.7457,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -657.5176,
+      "rwp_w": 7.6336,
       "passed": false,
       "skipped": false
      },
@@ -8381,11 +8472,11 @@
     },
     "rwp_w": 9.9544,
     "bic": -612.9566,
-    "wall_s": 4.2,
-    "n_fits": 28,
+    "wall_s": 5.0,
+    "n_fits": 31,
     "actual_fits": 0,
-    "cache_hits": 28,
-    "reuse_hits": 23,
+    "cache_hits": 34,
+    "reuse_hits": 20,
     "escalated": true,
     "early_stop": false,
     "search_scope": "full_pool",
@@ -8393,13 +8484,13 @@
     "n_unrun": 0,
     "fit_counts": {
      "actual": 0,
-     "cache": 28,
-     "reuse": 23,
+     "cache": 34,
+     "reuse": 20,
      "skipped": 0,
-     "secs": 2.09,
-     "pool_n": 25
+     "secs": 2.92,
+     "pool_n": 31
     },
-    "reason": "指纹路由：首轮 4 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、T16_bmdrt_nested2）→ 首轮状态 C 不可采纳 → 二档筛选池 25 模型（批一 20 / 批二 5；批一未停（批一状态 C 不可采纳）→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 51）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-W 的全谱加权 Rwp 9.95% 与池最优 7.23% 几乎持平（1.38×，未过 1.5× 全谱门），但**中段**（结构证据）3.531% vs V-K3-ZARC-L 0.823% 差 4.29× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除：R2 贴上界（电阻支"
+    "reason": "指纹路由：首轮 4 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、T16_bmdrt_nested2）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 54）（仍为 C，不自动跑全族）。⚠ 不可采纳：V-K1-ZARC-W 的全谱加权 Rwp 9.95% 与池最优 7.22% 几乎持平（1.38×，未过 1.5× 全谱门），但**中段**（结构证据）3.531% vs V-K4-ZARC-L 0.618% 差 5.71× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 N-nested1-Wo 被剔除：Rwo 标准误"
    },
    "sched": {
     "chosen": "V-K1-ZARC-W",
@@ -8534,7 +8625,7 @@
     },
     "rwp_w": 9.9544,
     "bic": -612.9566,
-    "wall_s": 2.6,
+    "wall_s": 2.7,
     "n_fits": 21,
     "actual_fits": null,
     "cache_hits": null,
@@ -8549,12 +8640,12 @@
      "cache": 21,
      "reuse": 0,
      "skipped": 0,
-     "secs": 0.76,
+     "secs": 0.98,
      "pool_n": 21
     },
     "reason": "⚠ 不可采纳：V-K1-ZARC-W 的全谱加权 Rwp 9.95% 与池最优 7.35% 几乎持平（1.35×，未过 1.5× 全谱门），但**中段**（结构证据）3.531% vs V-K2-ZARC-Wo 0.904% 差 3.91× → 两端差异被扩散尾/感抗吸收，中段结构仍缺，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；BIC 最优的 V-K2-ZARC-L 被剔除：R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R2 标准误 ±376%（该电阻不可辨识）/弧尾外推（最慢过程峰位 0.00094 Hz < f_min/2=0.01 Hz）；更优但被剔除：V-K1-ZARC-Wo（Rw1 标准误 ±55%（该电阻不可辨识））；N-nested1-Wo（Rwo 标准误 ±54%（该电阻不可辨识））",
-    "l0_elapsed_s": 1.72,
-    "l1_elapsed_s": 0.85,
+    "l0_elapsed_s": 1.61,
+    "l1_elapsed_s": 1.09,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -10483,7 +10574,7 @@
      "cache": 21,
      "reuse": 0,
      "skipped": 0,
-     "secs": 0.76,
+     "secs": 0.98,
      "pool_n": 21
     }
    },
@@ -10492,7 +10583,7 @@
     "state": "C",
     "rwp_w": 9.9544,
     "bic": -612.9566,
-    "wall_s": 285.4,
+    "wall_s": 1.6,
     "n_pass": 8,
     "n_ok": 76,
     "best_admissible": {
@@ -11355,7 +11446,7 @@
     "state": "C",
     "rwp_w": 9.9544,
     "bic": -612.9566,
-    "wall_s": 87.8,
+    "wall_s": 1.0,
     "n_pass": 8,
     "n_ok": 66,
     "best_admissible": {
@@ -11527,7 +11618,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K3-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K3-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -11857,7 +11948,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -11867,7 +11958,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -11877,7 +11968,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -11887,7 +11978,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -11897,7 +11988,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -11907,7 +11998,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -12030,7 +12121,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K3-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K3-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -12084,7 +12175,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.7888≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.7888≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -12118,7 +12209,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.7888≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.7888≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -12235,6 +12326,12 @@
       "passed": false,
       "skipped": true
      },
+     "V-K4-ZARC-L": {
+      "bic": null,
+      "rwp_w": null,
+      "passed": false,
+      "skipped": true
+     },
      "V-K1-ZARC-W": {
       "bic": -406.2164,
       "rwp_w": 16.5359,
@@ -12247,8 +12344,38 @@
       "passed": false,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -392.4009,
+      "rwp_w": 16.5359,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -392.4009,
+      "rwp_w": 16.5359,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -378.5853,
+      "rwp_w": 16.5359,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -401.6112,
+      "rwp_w": 16.5359,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -387.7957,
+      "rwp_w": 16.5359,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -387.7949,
       "rwp_w": 16.5359,
       "passed": false,
       "skipped": false
@@ -12371,9 +12498,9 @@
     "rwp_w": 16.5359,
     "bic": -420.0319,
     "wall_s": 2.4,
-    "n_fits": 28,
+    "n_fits": 34,
     "actual_fits": 0,
-    "cache_hits": 26,
+    "cache_hits": 31,
     "reuse_hits": 21,
     "escalated": true,
     "early_stop": false,
@@ -12382,13 +12509,13 @@
     "n_unrun": 0,
     "fit_counts": {
      "actual": 0,
-     "cache": 26,
+     "cache": 31,
      "reuse": 21,
-     "skipped": 6,
-     "secs": 0.42,
-     "pool_n": 28
+     "skipped": 7,
+     "secs": 0.46,
+     "pool_n": 34
     },
-    "reason": "指纹路由：首轮 10 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、P-3branch、P-ads、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 28 模型（批一 23 / 批二 5；批一未停（批一状态 C 不可采纳）→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 47）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-RW 的加权 Rwp 16.54% 是全池最优 7.93% 的 2.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：条件数 7.0e+300（参数尺度病态，CI 可能偏窄）；参数强相关（sigma1↔sigma1 ρ=1.0000"
+    "reason": "指纹路由：首轮 10 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-L、V-K2-ZARC-L、V-K3-ZARC-L、P-3branch、P-ads、P-arcRL、P-3arcRL）→ 首轮状态 C 不可采纳、首轮无可采纳候选 → 二档筛选池 34 模型（批一 23 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 52）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-RW 的加权 Rwp 16.54% 是全池最优 7.93% 的 2.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：条件数 7.0e+300（参数尺度病态，CI 可能偏窄）；参数强相关（sigma1↔sigma1 ρ=1.00"
    },
    "sched": {
     "chosen": "P-RW",
@@ -12529,7 +12656,7 @@
     },
     "rwp_w": 16.5359,
     "bic": -420.0319,
-    "wall_s": 2.0,
+    "wall_s": 1.9,
     "n_fits": 22,
     "actual_fits": null,
     "cache_hits": null,
@@ -12544,12 +12671,12 @@
      "cache": 20,
      "reuse": 0,
      "skipped": 2,
-     "secs": 0.17,
+     "secs": 0.14,
      "pool_n": 22
     },
     "reason": "⚠ 不可采纳：P-RW 的加权 Rwp 16.54% 是全池最优 7.93% 的 2.1 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：条件数 7.0e+300（参数尺度病态，CI 可能偏窄）；参数强相关（sigma1↔sigma1 ρ=1.0000）；近优多解（3 簇参数不同的解，参数不可信；仅供诊断，不影响采纳）；BIC 最优的 V-K1-ZARC-L 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±1208%（该电阻不可辨识）/R1 标准误 ±456%（该电阻不可辨识）；更优但被剔除：P-4branch（R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R2 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/Rs 贴下界（某弧退化成纯电阻抢走 Rs）/",
-    "l0_elapsed_s": 1.76,
-    "l1_elapsed_s": 0.24,
+    "l0_elapsed_s": 1.7,
+    "l1_elapsed_s": 0.21,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -12682,13 +12809,13 @@
      "V-K1-RC": [
       "soft_pending"
      ],
+     "V-K1-ZARC": [
+      "fingerprint"
+     ],
      "P-ads": [
       "fingerprint"
      ],
      "V-K3-ZARC": [
-      "fingerprint"
-     ],
-     "V-K1-ZARC": [
       "fingerprint"
      ],
      "V-K2-ZARC": [
@@ -14768,7 +14895,7 @@
      "cache": 20,
      "reuse": 0,
      "skipped": 2,
-     "secs": 0.17,
+     "secs": 0.14,
      "pool_n": 22
     }
    },
@@ -14777,7 +14904,7 @@
     "state": "C",
     "rwp_w": 16.5359,
     "bic": -420.0319,
-    "wall_s": 360.0,
+    "wall_s": 1.1,
     "n_pass": 3,
     "n_ok": 76,
     "best_admissible": {
@@ -15672,7 +15799,7 @@
     "state": "C",
     "rwp_w": 16.5359,
     "bic": -420.0319,
-    "wall_s": 0.6,
+    "wall_s": 0.2,
     "n_pass": 3,
     "n_ok": 48,
     "best_admissible": {
@@ -15779,7 +15906,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15789,7 +15916,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15799,7 +15926,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15809,7 +15936,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15819,7 +15946,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15829,7 +15956,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15839,7 +15966,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -15849,7 +15976,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -16187,7 +16314,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16197,7 +16324,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16207,7 +16334,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16217,7 +16344,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16227,7 +16354,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16237,7 +16364,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16315,7 +16442,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16325,7 +16452,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16335,7 +16462,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16345,7 +16472,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16355,7 +16482,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16365,7 +16492,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16408,7 +16535,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16418,7 +16545,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16428,7 +16555,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16438,7 +16565,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-RSER-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -16448,7 +16575,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16458,7 +16585,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -16492,7 +16619,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -16502,7 +16629,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -16533,6 +16660,12 @@
       "passed": false,
       "skipped": true
      },
+     "V-K4-ZARC-L": {
+      "bic": null,
+      "rwp_w": null,
+      "passed": false,
+      "skipped": true
+     },
      "V-K1-ZARC-W": {
       "bic": -4559.5591,
       "rwp_w": 1.5977,
@@ -16545,9 +16678,39 @@
       "passed": true,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -6294.2099,
+      "rwp_w": 0.2883,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -6299.3147,
       "rwp_w": 0.2869,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -6620.6964,
+      "rwp_w": 0.2058,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -4998.2571,
+      "rwp_w": 1.0347,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -6329.4062,
+      "rwp_w": 0.2769,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -4534.6058,
+      "rwp_w": 1.5977,
       "passed": false,
       "skipped": false
      },
@@ -16668,10 +16831,10 @@
     },
     "rwp_w": 1.4279,
     "bic": -4655.921,
-    "wall_s": 10.5,
-    "n_fits": 25,
+    "wall_s": 10.9,
+    "n_fits": 31,
     "actual_fits": 0,
-    "cache_hits": 24,
+    "cache_hits": 29,
     "reuse_hits": 19,
     "escalated": true,
     "early_stop": false,
@@ -16680,13 +16843,13 @@
     "n_unrun": 0,
     "fit_counts": {
      "actual": 0,
-     "cache": 24,
+     "cache": 29,
      "reuse": 19,
-     "skipped": 3,
-     "secs": 0.25,
-     "pool_n": 25
+     "skipped": 4,
+     "secs": 0.29,
+     "pool_n": 31
     },
-    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 25 模型（批一 20 / 批二 5；批一未停（批一状态 C 不可采纳）→ 补跑批二 5 个；实跑 0 次、缓存/复用命中 43）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-par2-W 的加权 Rwp 1.43% 是全池最优 0.11% 的 12.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 0%，自定义拓扑初值不适用，建议换起点复核）；条件数 2.1e+11（参数尺度病态，CI 可能偏窄）；参数强相关（C1↔C2 ρ=1.0000）；BIC 最优的 P-3branch 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但"
+    "reason": "指纹路由：首轮 3 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 20 / 批二 11；批一未停（批一状态 C 不可采纳）→ 补跑批二 11 个；实跑 0 次、缓存/复用命中 48）（仍为 C，不自动跑全族）。⚠ 不可采纳：P-par2-W 的加权 Rwp 1.43% 是全池最优 0.11% 的 12.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 0%，自定义拓扑初值不适用，建议换起点复核）；条件数 2.1e+11（参数尺度病态，CI 可能偏窄）；参数强相关（C1↔C2 ρ=1.0000）；BIC 最优的 P-3branch 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更"
    },
    "sched": {
     "chosen": "P-par2-W",
@@ -16815,7 +16978,7 @@
     },
     "rwp_w": 1.4279,
     "bic": -4655.921,
-    "wall_s": 6.1,
+    "wall_s": 6.4,
     "n_fits": 20,
     "actual_fits": null,
     "cache_hits": null,
@@ -16830,12 +16993,12 @@
      "cache": 19,
      "reuse": 0,
      "skipped": 1,
-     "secs": 0.18,
+     "secs": 0.16,
      "pool_n": 20
     },
     "reason": "⚠ 不可采纳：P-par2-W 的加权 Rwp 1.43% 是全池最优 0.23% 的 6.2 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。BIC 最优且通过可用门；告警：多起点不一致（最优解占 0%，自定义拓扑初值不适用，建议换起点复核）；条件数 2.1e+11（参数尺度病态，CI 可能偏窄）；参数强相关（C1↔C2 ρ=1.0000）；BIC 最优的 P-2arc-LR 被剔除：Rs 贴下界（某弧退化成纯电阻抢走 Rs）；更优但被剔除：T16_bmdrt_nested2（Rs 偏差 -100.0% >25%）；P-arcRL-mix（Rs 贴下界（某弧退化成纯电阻抢走 Rs））；X-QSER-K2-ZARC-Ws（Rs 贴下界（某弧退化成纯电阻抢走 Rs）/Rs 标准误 ±70%（该电阻不可辨识））；中段对照：中",
-    "l0_elapsed_s": 3.62,
-    "l1_elapsed_s": 2.44,
+    "l0_elapsed_s": 3.66,
+    "l1_elapsed_s": 2.76,
     "n_l0": 76,
     "n_l0_converged": 75,
     "n_l0_failed": 1,
@@ -18763,7 +18926,7 @@
      "cache": 19,
      "reuse": 0,
      "skipped": 1,
-     "secs": 0.18,
+     "secs": 0.16,
      "pool_n": 20
     }
    },
@@ -18772,7 +18935,7 @@
     "state": "C",
     "rwp_w": 1.4279,
     "bic": -4655.921,
-    "wall_s": 377.0,
+    "wall_s": 2.9,
     "n_pass": 17,
     "n_ok": 72,
     "best_admissible": {
@@ -19574,7 +19737,7 @@
     "state": "C",
     "rwp_w": 1.4279,
     "bic": -4655.921,
-    "wall_s": 2.6,
+    "wall_s": 2.7,
     "n_pass": 17,
     "n_ok": 48,
     "best_admissible": {
@@ -19670,7 +19833,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19680,7 +19843,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19690,7 +19853,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19700,7 +19863,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19710,7 +19873,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19720,7 +19883,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19730,7 +19893,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -19740,7 +19903,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -20024,7 +20187,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -20034,7 +20197,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20044,7 +20207,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20054,7 +20217,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -20064,7 +20227,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20074,7 +20237,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20144,7 +20307,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=0.9998≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=0.9998≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -20154,7 +20317,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20164,7 +20327,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20174,7 +20337,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=0.9998≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-QSER-K2-ZARC-W 的 max_corr=0.9998≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -20184,7 +20347,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20194,7 +20357,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20247,7 +20410,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20277,7 +20440,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -20316,7 +20479,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -20326,7 +20489,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -20345,21 +20508,9 @@
       "passed": true,
       "skipped": false
      },
-     "V-K1-ZARC-L": {
-      "bic": -257.2421,
-      "rwp_w": 35.7802,
-      "passed": false,
-      "skipped": false
-     },
      "V-K2-ZARC": {
       "bic": -413.2709,
       "rwp_w": 15.9141,
-      "passed": false,
-      "skipped": false
-     },
-     "V-K2-ZARC-L": {
-      "bic": -730.0561,
-      "rwp_w": 3.2926,
       "passed": false,
       "skipped": false
      },
@@ -20369,9 +20520,9 @@
       "passed": false,
       "skipped": false
      },
-     "V-K3-ZARC-L": {
-      "bic": -949.6327,
-      "rwp_w": 1.0484,
+     "V-K4-ZARC-L": {
+      "bic": -941.7979,
+      "rwp_w": 1.0178,
       "passed": false,
       "skipped": false
      },
@@ -20387,9 +20538,39 @@
       "passed": true,
       "skipped": false
      },
+     "V-K2-ZARC-W": {
+      "bic": -412.7154,
+      "rwp_w": 15.5998,
+      "passed": false,
+      "skipped": false
+     },
      "X-QSER-K2-ZARC-W": {
       "bic": -412.3913,
       "rwp_w": 15.6246,
+      "passed": false,
+      "skipped": false
+     },
+     "X-RSER-K3-ZARC-W": {
+      "bic": -400.2702,
+      "rwp_w": 15.4908,
+      "passed": false,
+      "skipped": false
+     },
+     "V-K1-ZARC-Ws": {
+      "bic": -331.3036,
+      "rwp_w": 24.3292,
+      "passed": false,
+      "skipped": false
+     },
+     "X-QSER-K2-ZARC-Ws": {
+      "bic": -407.7664,
+      "rwp_w": 15.6246,
+      "passed": false,
+      "skipped": false
+     },
+     "N-nested2-Qb": {
+      "bic": -409.5535,
+      "rwp_w": 15.4883,
       "passed": false,
       "skipped": false
      },
@@ -20510,11 +20691,11 @@
     },
     "rwp_w": 16.1687,
     "bic": -414.6586,
-    "wall_s": 2.4,
-    "n_fits": 28,
+    "wall_s": 2.5,
+    "n_fits": 31,
     "actual_fits": 0,
-    "cache_hits": 28,
-    "reuse_hits": 24,
+    "cache_hits": 34,
+    "reuse_hits": 21,
     "escalated": true,
     "early_stop": false,
     "search_scope": "full_pool",
@@ -20522,13 +20703,13 @@
     "n_unrun": 0,
     "fit_counts": {
      "actual": 0,
-     "cache": 28,
-     "reuse": 24,
+     "cache": 34,
+     "reuse": 21,
      "skipped": 0,
-     "secs": 0.4,
-     "pool_n": 25
+     "secs": 0.52,
+     "pool_n": 31
     },
-    "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ 首轮状态 C 不可采纳 → 二档筛选池 25 模型（批一 21 / 批二 4；批一未停（批一状态 C 不可采纳）→ 补跑批二 4 个；实跑 0 次、缓存/复用命中 52）（仍为 C，不自动跑全族）。⚠ 不可采纳：N-nested1-Wo 的加权 Rwp 16.17% 是全池最优 1.05% 的 15.4 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：Rs 偏差 +12.7%；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；Rwo 标准误 ±23%；9"
+    "reason": "指纹路由：首轮 5 候选（V-K1-ZARC、V-K2-ZARC、V-K3-ZARC、V-K1-ZARC-W、P-RW）→ 首轮状态 C 不可采纳 → 二档筛选池 31 模型（批一 21 / 批二 10；批一未停（批一状态 C 不可采纳）→ 补跑批二 10 个；实跑 0 次、缓存/复用命中 55）（仍为 C，不自动跑全族）。⚠ 不可采纳：N-nested1-Wo 的加权 Rwp 16.17% 是全池最优 1.02% 的 15.9 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 最优且通过可用门；告警：Rs 偏差 +12.7%；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；Rwo 标准误 ±23%"
    },
    "sched": {
     "chosen": "V-K1-ZARC-Wo",
@@ -20696,12 +20877,12 @@
      "cache": 24,
      "reuse": 0,
      "skipped": 0,
-     "secs": 0.24,
+     "secs": 0.21,
      "pool_n": 24
     },
     "reason": "⚠ 不可采纳：V-K1-ZARC-Wo 的加权 Rwp 16.22% 是全池最优 1.05% 的 15.5 倍（门槛 1.5× 且 ≥+0.8 个百分点）；它只是唯一过了数值门的候选，欠拟合来自结构缺失，Rct/τ 不要引用。低频端未见弧闭合（-Z\" 峰贴 f_min，尾部由扩散承担，不按弧尾判）；BIC 近优集合内简约优先（V-K1-ZARC-Wo 与可用最优 N-nested1-Wo ΔBIC=0.6<6）；告警：Rs 偏差 +14.7%；CPE 指数接近理想电容（n=1.0000≥0.98），降维待 ΔBIC/RWP 证据判定；多起点不一致（最优解占 10%，自定义拓扑初值不适用，建议换起点复核）；Rw1 标准误 ±22%；95% CI 越界：Q1/n1（区间不可靠）；BIC 最优的 V-K3-ZARC-L 被剔除：R1 贴上界（电阻支路退化为开路/纯电抗，参数不可辨识）/R3 贴上",
-    "l0_elapsed_s": 1.73,
-    "l1_elapsed_s": 0.31,
+    "l0_elapsed_s": 1.74,
+    "l1_elapsed_s": 0.28,
     "n_l0": 76,
     "n_l0_converged": 76,
     "n_l0_failed": 0,
@@ -22675,7 +22856,7 @@
      "cache": 24,
      "reuse": 0,
      "skipped": 0,
-     "secs": 0.24,
+     "secs": 0.21,
      "pool_n": 24
     }
    },
@@ -22684,7 +22865,7 @@
     "state": "C",
     "rwp_w": 16.2169,
     "bic": -414.0504,
-    "wall_s": 608.5,
+    "wall_s": 0.9,
     "n_pass": 10,
     "n_ok": 74,
     "best_admissible": {
@@ -23537,7 +23718,7 @@
     "state": "C",
     "rwp_w": 16.2169,
     "bic": -414.0504,
-    "wall_s": 0.7,
+    "wall_s": 0.2,
     "n_pass": 10,
     "n_ok": 56,
     "best_admissible": {
@@ -23660,7 +23841,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -23670,7 +23851,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -23704,7 +23885,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -23714,7 +23895,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：V-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟合"
       ],
       "skipped": true,
       "converged": false
@@ -24027,7 +24208,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥1.000 已共线，K3 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥0.9995 已共线，K3 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -24037,7 +24218,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24059,7 +24240,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-PALL-K2-ZARC-W 的 max_corr=0.9999≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -24069,7 +24250,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24079,7 +24260,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-PALL-K3-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-PALL-K3-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24164,7 +24345,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24174,7 +24355,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24184,7 +24365,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K3-ZARC-W 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟合"
+       "C4 剪枝：X-QSER-K3-ZARC-W 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独拟"
       ],
       "skipped": true,
       "converged": false
@@ -24194,7 +24375,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24204,7 +24385,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-QSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24256,7 +24437,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24266,7 +24447,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K3 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K3 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24286,7 +24467,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Ws 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24296,7 +24477,7 @@
       "rwp_w": null,
       "passed": false,
       "hard": [
-       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥1.000 已共线，K4 不再单独拟"
+       "C4 剪枝：X-RSER-K2-ZARC-Wo 的 max_corr=1.0000≥0.9995 已共线，K4 不再单独"
       ],
       "skipped": true,
       "converged": false
@@ -24541,14 +24722,14 @@
     "l0_false_kill": {
      "n": 8,
      "models": [
-      "P-4branch",
-      "X-PALL-K1-ZARC-W",
+      "V-K1-ZARC-W",
       "V-K2-RC",
-      "V-K1-ZARC-Wo",
       "V-K1-RC",
       "P-RW",
-      "V-K1-ZARC-W",
-      "P-3arcRL"
+      "P-3arcRL",
+      "P-4branch",
+      "X-PALL-K1-ZARC-W",
+      "V-K1-ZARC-Wo"
      ]
     },
     "l0_false_kill_band": {
@@ -24624,45 +24805,45 @@
   },
   "times": {
    "epox-0.7": {
-    "prod": 35.7,
-    "sched": 44.1,
-    "l0": 14.54,
-    "l1": 29.57,
+    "prod": 48.9,
+    "sched": 37.2,
+    "l0": 12.22,
+    "l1": 24.96,
     "agree": true
    },
    "21700-ID01": {
     "prod": 4.7,
     "sched": 2.8,
-    "l0": 1.65,
-    "l1": 1.15,
+    "l0": 1.61,
+    "l1": 1.16,
     "agree": true
    },
    "state-III": {
-    "prod": 4.2,
-    "sched": 2.6,
-    "l0": 1.72,
-    "l1": 0.85,
+    "prod": 5.0,
+    "sched": 2.7,
+    "l0": 1.61,
+    "l1": 1.09,
     "agree": true
    },
    "bio-ID1275": {
     "prod": 2.4,
-    "sched": 2.0,
-    "l0": 1.76,
-    "l1": 0.24,
+    "sched": 1.9,
+    "l0": 1.7,
+    "l1": 0.21,
     "agree": true
    },
    "bio-ID0001": {
-    "prod": 10.5,
-    "sched": 6.1,
-    "l0": 3.62,
-    "l1": 2.44,
+    "prod": 10.9,
+    "sched": 6.4,
+    "l0": 3.66,
+    "l1": 2.76,
     "agree": true
    },
    "EDLC-0.30V": {
-    "prod": 2.4,
+    "prod": 2.5,
     "sched": 2.0,
-    "l0": 1.73,
-    "l1": 0.31,
+    "l0": 1.74,
+    "l1": 0.28,
     "agree": false
    }
   },
@@ -24693,20 +24874,20 @@
    }
   },
   "fits": {
-   "prod_mean": 3.8,
-   "sched_mean": 1.7,
-   "ratio": 0.43
+   "prod_mean": 4.8,
+   "sched_mean": 1.5,
+   "ratio": 0.31
   },
   "truncated_tags": [],
   "l0_failed_mean": 0.17,
   "l0_failed_max": 1,
   "wall": {
-   "prod_mean": 10.0,
-   "sched_mean": 9.9,
-   "ratio": 0.99,
+   "prod_mean": 12.4,
+   "sched_mean": 8.8,
+   "ratio": 0.71,
    "agree": 5,
    "n": 6
   },
-  "l0_wall_mean": 4.17
+  "l0_wall_mean": 3.76
  }
 }

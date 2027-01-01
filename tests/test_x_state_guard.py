@@ -12,6 +12,7 @@
    不触发时仍 A；P 族 chosen 不受影响。
 """
 from __future__ import annotations
+import os
 
 import sys
 from pathlib import Path
@@ -104,9 +105,19 @@ def test_x_models_in_auto_batch2_pool():
     for m in fr.X_POOL_MODELS:
         assert m in pool and m in b2 and m not in b1, (m, pool, b1, b2)
     assert ('X-QSER-K1-ZARC-W', 'X-QSER-K2-ZARC-W') == tuple(fr.X_POOL_MODELS)
-    # 只进两条，不把整个 X 族带进池
+    # X 均只进批二，不进批一；Q6 默认再加入 2 条有真实证据的 X（Ws 与 RSER-K3-W），共 4 条
     assert all(not m.startswith('X-') for m in b1)
-    assert sum(1 for m in pool if m.startswith('X-')) == 2
+    _q = os.environ.get('BMDRT_Q6_POOL')
+    os.environ['BMDRT_Q6_POOL'] = '0'
+    try:
+        _p0, _, _ = fr.escalation_batches()
+        assert sum(1 for m in _p0 if m.startswith('X-')) == 2
+    finally:
+        if _q is None:
+            os.environ.pop('BMDRT_Q6_POOL', None)
+        else:
+            os.environ['BMDRT_Q6_POOL'] = _q
+    assert sum(1 for m in pool if m.startswith('X-')) == 4
 
 
 def test_x_pool_does_not_shift_existing_model_seeds():

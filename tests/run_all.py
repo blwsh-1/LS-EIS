@@ -58,6 +58,7 @@ SUITES = {
         'test_real_fullpool_audit.py',
         'test_q5_q7.py',
         'test_gate_review.py',
+        'test_q6_pool.py',
         'test_shadow_scoreboard.py',
         'test_adopt_ref_classify.py',
         'test_complexity.py',

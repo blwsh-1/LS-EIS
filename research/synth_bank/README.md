@@ -85,3 +85,6 @@ runtime\python.exe research\tools\fingerprint_probe.py --route
 | `route_auto_synth140_20270101_q5.json` | Q5 新默认 140 全量（仅 S132 改判，wall 587.8 s） | `research/tools/route_prod_eval.py` |
 | `route_auto_synth140_20270101_q8.json` | Q8 硬门复核默认开 140 合成全量（oracle 容差 140/140） | `research/tools/route_prod_eval.py` |
 | `gate_review_probe_synth_diff.json` / `gate_review_probe_real36.json` | Q8 ON/OFF 配对探针：合成差异归因 + 真实 36 条（31/31 复核落回同解，1 条 rescue） | `research/tools/gate_review_probe.py` |
+| `q6_pool_eval_real63.json` | Q6 批二扩池真实 63 条 ON/OFF 配对（10/10 漏判找回、竞争带 45/60→59/60） | `research/tools/q6_pool_eval.py` |
+| `q6_timing_uncached.json` | Q6 无缓存 18 对配对计时（57.64→73.93 s，1.28×） | `research/tools/q6_timing_uncached.py` |
+| `route_auto_synth140_20270101_q6.json` | Q6+Q8 默认 140 合成结果（oracle 容差 140/140） | `research/tools/route_prod_eval.py` |
