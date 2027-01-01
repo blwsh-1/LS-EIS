@@ -1,0 +1,1056 @@
+{
+ "universe_n": 76,
+ "real42": {
+  "moo3": {
+   "n": 14,
+   "wall_mean": {
+    "P": 66.721,
+    "S": 58.064,
+    "SO": 63.211
+   },
+   "wall_ratio_SO_over_S": 1.089,
+   "wall_ratio_S_over_P": 0.87,
+   "wall_ratio_SO_over_P": 0.947,
+   "l0_wall_mean": {
+    "S_p40": 21.524,
+    "SO": 23.521
+   },
+   "l1_wall_mean": {
+    "S_p40": 36.542,
+    "SO": 39.666
+   },
+   "l1_pool_n_mean": {
+    "S_p40": 21.0,
+    "SO": 19.571
+   },
+   "l1_pool_set_diff": {
+    "S_only_mean": 1.643,
+    "SO_only_mean": 0.214
+   },
+   "silent_total": {
+    "S_p40": 0,
+    "SO": 0
+   },
+   "recall": {
+    "S_p40": [
+     14,
+     14
+    ],
+    "SO": [
+     14,
+     14
+    ]
+   },
+   "regret_max": {
+    "S_p40": 4.36,
+    "SO": 4.36
+   },
+   "states": {
+    "P": {
+     "C": 6,
+     "B": 6,
+     "A": 2
+    },
+    "S_cur": {
+     "A": 4,
+     "B": 8,
+     "C": 2
+    },
+    "SO": {
+     "A": 4,
+     "B": 8,
+     "C": 2
+    }
+   },
+   "chosen_agree": {
+    "P_vs_S": 13,
+    "P_vs_SO": 13,
+    "S_vs_SO": 14
+   },
+   "l0_trunc_SO": 0,
+   "l0_cov_eval_n_SO": 76.0
+  },
+  "real22": {
+   "n": 22,
+   "wall_mean": {
+    "P": 70.9,
+    "S": 48.936,
+    "SO": 48.673
+   },
+   "wall_ratio_SO_over_S": 0.995,
+   "wall_ratio_S_over_P": 0.69,
+   "wall_ratio_SO_over_P": 0.687,
+   "l0_wall_mean": {
+    "S_p40": 19.591,
+    "SO": 20.154
+   },
+   "l1_wall_mean": {
+    "S_p40": 29.338,
+    "SO": 28.515
+   },
+   "l1_pool_n_mean": {
+    "S_p40": 21.636,
+    "SO": 18.864
+   },
+   "l1_pool_set_diff": {
+    "S_only_mean": 3.045,
+    "SO_only_mean": 0.273
+   },
+   "silent_total": {
+    "S_p40": 0,
+    "SO": 0
+   },
+   "recall": {
+    "S_p40": [
+     20,
+     20
+    ],
+    "SO": [
+     20,
+     20
+    ]
+   },
+   "regret_max": {
+    "S_p40": 5.93,
+    "SO": 5.93
+   },
+   "states": {
+    "P": {
+     "C": 16,
+     "A": 4,
+     "B": 2
+    },
+    "S_cur": {
+     "C": 14,
+     "A": 6,
+     "B": 2
+    },
+    "SO": {
+     "C": 14,
+     "A": 6,
+     "B": 2
+    }
+   },
+   "chosen_agree": {
+    "P_vs_S": 20,
+    "P_vs_SO": 20,
+    "S_vs_SO": 22
+   },
+   "l0_trunc_SO": 0,
+   "l0_cov_eval_n_SO": 76.0
+  },
+  "stress": {
+   "n": 6,
+   "wall_mean": {
+    "P": 81.883,
+    "S": 63.183,
+    "SO": 63.147
+   },
+   "wall_ratio_SO_over_S": 0.999,
+   "wall_ratio_S_over_P": 0.772,
+   "wall_ratio_SO_over_P": 0.771,
+   "l0_wall_mean": {
+    "S_p40": 20.45,
+    "SO": 21.882
+   },
+   "l1_wall_mean": {
+    "S_p40": 42.723,
+    "SO": 41.262
+   },
+   "l1_pool_n_mean": {
+    "S_p40": 21.167,
+    "SO": 19.333
+   },
+   "l1_pool_set_diff": {
+    "S_only_mean": 1.833,
+    "SO_only_mean": 0.0
+   },
+   "silent_total": {
+    "S_p40": 0,
+    "SO": 0
+   },
+   "recall": {
+    "S_p40": [
+     6,
+     6
+    ],
+    "SO": [
+     6,
+     6
+    ]
+   },
+   "regret_max": {
+    "S_p40": 0.61,
+    "SO": 0.61
+   },
+   "states": {
+    "P": {
+     "C": 6
+    },
+    "S_cur": {
+     "C": 6
+    },
+    "SO": {
+     "C": 6
+    }
+   },
+   "chosen_agree": {
+    "P_vs_S": 5,
+    "P_vs_SO": 5,
+    "S_vs_SO": 6
+   },
+   "l0_trunc_SO": 0,
+   "l0_cov_eval_n_SO": 76.0
+  },
+  "all42": {
+   "n": 42,
+   "wall_mean": {
+    "P": 71.076,
+    "S": 54.014,
+    "SO": 55.587
+   },
+   "wall_ratio_SO_over_S": 1.029,
+   "wall_ratio_S_over_P": 0.76,
+   "wall_ratio_SO_over_P": 0.782,
+   "l0_wall_mean": {
+    "S_p40": 20.358,
+    "SO": 21.523
+   },
+   "l1_wall_mean": {
+    "S_p40": 33.651,
+    "SO": 34.053
+   },
+   "l1_pool_n_mean": {
+    "S_p40": 21.357,
+    "SO": 19.167
+   },
+   "l1_pool_set_diff": {
+    "S_only_mean": 2.405,
+    "SO_only_mean": 0.214
+   },
+   "silent_total": {
+    "S_p40": 0,
+    "SO": 0
+   },
+   "recall": {
+    "S_p40": [
+     40,
+     40
+    ],
+    "SO": [
+     40,
+     40
+    ]
+   },
+   "regret_max": {
+    "S_p40": 5.93,
+    "SO": 5.93
+   },
+   "states": {
+    "P": {
+     "C": 28,
+     "B": 8,
+     "A": 6
+    },
+    "S_cur": {
+     "A": 10,
+     "B": 10,
+     "C": 22
+    },
+    "SO": {
+     "A": 10,
+     "B": 10,
+     "C": 22
+    }
+   },
+   "chosen_agree": {
+    "P_vs_S": 38,
+    "P_vs_SO": 38,
+    "S_vs_SO": 42
+   },
+   "l0_trunc_SO": 0,
+   "l0_cov_eval_n_SO": 76.0
+  }
+ },
+ "synth47": {
+  "clean_noesc": {
+   "n": 22,
+   "rows": {
+    "P": {
+     "wall_mean": 5.362,
+     "wall_med": 4.045,
+     "l0_wall_mean": null,
+     "l1_wall_mean": null,
+     "l1_pool_mean": 0.0,
+     "declared_n_mean": 30.864,
+     "evaluated_n_mean": 3.727,
+     "fits_total_mean": 3.727,
+     "states": {
+      "A": 22
+     },
+     "strict": "16/22",
+     "named": "16/22",
+     "oracle_tol": "22/22",
+     "oracle_tol_valid": "22/22"
+    },
+    "S": {
+     "wall_mean": 44.72,
+     "wall_med": 40.895,
+     "l0_wall_mean": 21.453,
+     "l1_wall_mean": 23.266,
+     "l1_pool_mean": 20.818,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 20.818,
+     "states": {
+      "B": 16,
+      "A": 6
+     },
+     "strict": "16/22",
+     "named": "16/22",
+     "oracle_tol": "22/22",
+     "oracle_tol_valid": "22/22"
+    },
+    "SO": {
+     "wall_mean": 42.798,
+     "wall_med": 39.71,
+     "l0_wall_mean": 21.174,
+     "l1_wall_mean": 21.622,
+     "l1_pool_mean": 19.091,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 19.091,
+     "states": {
+      "B": 16,
+      "A": 6
+     },
+     "strict": "15/22",
+     "named": "15/22",
+     "oracle_tol": "22/22",
+     "oracle_tol_valid": "22/22"
+    }
+   }
+  },
+  "escalated": {
+   "n": 25,
+   "rows": {
+    "P": {
+     "wall_mean": 59.888,
+     "wall_med": 60.37,
+     "l0_wall_mean": null,
+     "l1_wall_mean": null,
+     "l1_pool_mean": 0.0,
+     "declared_n_mean": 31.08,
+     "evaluated_n_mean": 27.12,
+     "fits_total_mean": 27.36,
+     "states": {
+      "B": 13,
+      "A": 12
+     },
+     "strict": "14/25",
+     "named": "13/25",
+     "oracle_tol": "25/25",
+     "oracle_tol_valid": "20/20"
+    },
+    "S": {
+     "wall_mean": 48.149,
+     "wall_med": 51.25,
+     "l0_wall_mean": 21.834,
+     "l1_wall_mean": 26.314,
+     "l1_pool_mean": 21.24,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 21.24,
+     "states": {
+      "B": 13,
+      "A": 12
+     },
+     "strict": "14/25",
+     "named": "13/25",
+     "oracle_tol": "25/25",
+     "oracle_tol_valid": "20/20"
+    },
+    "SO": {
+     "wall_mean": 45.6,
+     "wall_med": 46.56,
+     "l0_wall_mean": 21.643,
+     "l1_wall_mean": 23.954,
+     "l1_pool_mean": 19.44,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 19.44,
+     "states": {
+      "B": 13,
+      "A": 12
+     },
+     "strict": "14/25",
+     "named": "13/25",
+     "oracle_tol": "25/25",
+     "oracle_tol_valid": "20/20"
+    }
+   }
+  },
+  "all47": {
+   "n": 47,
+   "rows": {
+    "P": {
+     "wall_mean": 34.365,
+     "wall_med": 29.4,
+     "l0_wall_mean": null,
+     "l1_wall_mean": null,
+     "l1_pool_mean": 0.0,
+     "declared_n_mean": 30.979,
+     "evaluated_n_mean": 16.17,
+     "fits_total_mean": 16.298,
+     "states": {
+      "A": 34,
+      "B": 13
+     },
+     "strict": "30/47",
+     "named": "29/47",
+     "oracle_tol": "47/47",
+     "oracle_tol_valid": "42/42"
+    },
+    "S": {
+     "wall_mean": 46.544,
+     "wall_med": 43.53,
+     "l0_wall_mean": 21.656,
+     "l1_wall_mean": 24.887,
+     "l1_pool_mean": 21.043,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 21.043,
+     "states": {
+      "B": 29,
+      "A": 18
+     },
+     "strict": "30/47",
+     "named": "29/47",
+     "oracle_tol": "47/47",
+     "oracle_tol_valid": "42/42"
+    },
+    "SO": {
+     "wall_mean": 44.289,
+     "wall_med": 40.3,
+     "l0_wall_mean": 21.423,
+     "l1_wall_mean": 22.863,
+     "l1_pool_mean": 19.277,
+     "declared_n_mean": 76.0,
+     "evaluated_n_mean": 76.0,
+     "fits_total_mean": 19.277,
+     "states": {
+      "B": 29,
+      "A": 18
+     },
+     "strict": "29/47",
+     "named": "28/47",
+     "oracle_tol": "47/47",
+     "oracle_tol_valid": "42/42"
+    }
+   }
+  },
+  "l0_cov": {
+   "S_cov_evaluated_mean": 76.0,
+   "SO_cov_evaluated_mean": 76.0,
+   "S_not_eval_mean": 0.0,
+   "SO_not_eval_mean": 0.0,
+   "S_trunc": 0,
+   "SO_trunc": 0,
+   "universe_n": 76
+  },
+  "S_vs_SO_chosen_diffs": [
+   {
+    "sid": "S016_K2_v5",
+    "circuit": "K2",
+    "S_chosen": "V-K2-ZARC",
+    "SO_chosen": "V-K2-ZARC-W",
+    "S_bic": -1375.62,
+    "SO_bic": -1371.926,
+    "S_state": "B",
+    "SO_state": "B",
+    "S_strict": true,
+    "SO_strict": false,
+    "S_ot": true,
+    "SO_ot": true,
+    "S_l1_only_in_S": [
+     "V-K1-ZARC",
+     "V-K2-ZARC",
+     "V-K3-ZARC"
+    ],
+    "S_l1_only_in_SO": []
+   }
+  ]
+ },
+ "full_search": {
+  "n": 17,
+  "agree_with_P_S_SO": {
+   "P": 9,
+   "S": 17,
+   "SO": 16
+  },
+  "p40_uncached_s_vs_current_cached_s_chosen_agree": 42,
+  "mean_wall_F": 57.645,
+  "mean_wall_P_on_subset": 39.991,
+  "mean_wall_SO_on_subset": 53.086,
+  "all_status_complete": true,
+  "rows": [
+   {
+    "key": "moo3:MoO3-OER-0.7V",
+    "F_chosen": "T16_bmdrt_nested2",
+    "F_state": "B",
+    "F_bic": -1011.63,
+    "F_wall": 54.43,
+    "F_status": "complete",
+    "P_chosen": "T16_bmdrt_nested2",
+    "P_state": "C",
+    "P_bic": -1011.6298,
+    "P_wall": 72.3,
+    "SO_chosen": "T16_bmdrt_nested2",
+    "SO_state": "B",
+    "SO_bic": -1011.63,
+    "SO_wall": 57.59,
+    "prod_decl_n": 29,
+    "first_n": 1,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "moo3:MoO3-OER-0.8V",
+    "F_chosen": "V-K2-ZARC-Wo",
+    "F_state": "B",
+    "F_bic": -1053.233,
+    "F_wall": 72.55,
+    "F_status": "complete",
+    "P_chosen": "N-nested2-R",
+    "P_state": "C",
+    "P_bic": -1053.8652,
+    "P_wall": 77.2,
+    "SO_chosen": "V-K2-ZARC-Wo",
+    "SO_state": "B",
+    "SO_bic": -1053.233,
+    "SO_wall": 76.16,
+    "prod_decl_n": 29,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K2-ZARC-Wo 不在 AUTO 声明池（29 个）内，指纹短名单/二档从未声明；F BIC=-1053.233 vs P BIC=-1053.8652",
+     "info": {
+      "base_ch": "N-nested2-R",
+      "F_ch": "V-K2-ZARC-Wo",
+      "F_ch_bic_in_F": -1053.233,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -1053.8652,
+      "base_ch_bic_in_F": -1053.865,
+      "base_wall": 77.2,
+      "F_wall": 72.55
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "moo3:MoO3-OER-0.9V",
+    "F_chosen": "P-3branch",
+    "F_state": "C",
+    "F_bic": -1072.231,
+    "F_wall": 80.59,
+    "F_status": "complete",
+    "P_chosen": "P-3branch",
+    "P_state": "C",
+    "P_bic": -1072.231,
+    "P_wall": 76.9,
+    "SO_chosen": "P-3branch",
+    "SO_state": "C",
+    "SO_bic": -1072.231,
+    "SO_wall": 74.22,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "moo3:MoO3-OER-1.0V",
+    "F_chosen": "P-arcLpar",
+    "F_state": "A",
+    "F_bic": -934.036,
+    "F_wall": 49.66,
+    "F_status": "complete",
+    "P_chosen": "P-arcLpar",
+    "P_state": "C",
+    "P_bic": -934.0359,
+    "P_wall": 55.0,
+    "SO_chosen": "P-arcLpar",
+    "SO_state": "A",
+    "SO_bic": -934.036,
+    "SO_wall": 48.69,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "moo3:MoO3-OER-1.1V",
+    "F_chosen": "X-QSER-K2-ZARC-Ws",
+    "F_state": "B",
+    "F_bic": -1337.241,
+    "F_wall": 134.13,
+    "F_status": "complete",
+    "P_chosen": "X-QSER-K2-ZARC-Ws",
+    "P_state": "A",
+    "P_bic": -1337.2414,
+    "P_wall": 55.4,
+    "SO_chosen": "X-QSER-K2-ZARC-Ws",
+    "SO_state": "B",
+    "SO_bic": -1337.241,
+    "SO_wall": 119.84,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "real22:z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+    "F_chosen": "V-K1-ZARC-Wo",
+    "F_state": "C",
+    "F_bic": -414.05,
+    "F_wall": 45.32,
+    "F_status": "complete",
+    "P_chosen": "N-nested1-Wo",
+    "P_state": "C",
+    "P_bic": -414.6586,
+    "P_wall": 82.1,
+    "SO_chosen": "V-K1-ZARC-Wo",
+    "SO_state": "C",
+    "SO_bic": -414.05,
+    "SO_wall": 42.38,
+    "prod_decl_n": 31,
+    "first_n": 5,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K1-ZARC-Wo 不在 AUTO 声明池（31 个）内，指纹短名单/二档从未声明；F BIC=-414.05 vs P BIC=-414.6586",
+     "info": {
+      "base_ch": "N-nested1-Wo",
+      "F_ch": "V-K1-ZARC-Wo",
+      "F_ch_bic_in_F": -414.05,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -414.6586,
+      "base_ch_bic_in_F": -414.659,
+      "base_wall": 82.1,
+      "F_wall": 45.32
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "real22:z3633835:EIS_state_III_45C02__first",
+    "F_chosen": "V-K1-RC",
+    "F_state": "C",
+    "F_bic": -443.677,
+    "F_wall": 39.45,
+    "F_status": "complete",
+    "P_chosen": "V-K1-ZARC-W",
+    "P_state": "C",
+    "P_bic": -449.603,
+    "P_wall": 58.2,
+    "SO_chosen": "V-K1-RC",
+    "SO_state": "C",
+    "SO_bic": -443.677,
+    "SO_wall": 37.5,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K1-RC 不在 AUTO 声明池（31 个）内，指纹短名单/二档从未声明；F BIC=-443.677 vs P BIC=-449.603",
+     "info": {
+      "base_ch": "V-K1-ZARC-W",
+      "F_ch": "V-K1-RC",
+      "F_ch_bic_in_F": -443.677,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -449.603,
+      "base_ch_bic_in_F": -449.603,
+      "base_wall": 58.2,
+      "F_wall": 39.45
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "stress:EDLC-0.30V",
+    "F_chosen": "V-K1-ZARC-Wo",
+    "F_state": "C",
+    "F_bic": -414.05,
+    "F_wall": 44.65,
+    "F_status": "complete",
+    "P_chosen": "N-nested1-Wo",
+    "P_state": "C",
+    "P_bic": -414.6586,
+    "P_wall": 80.6,
+    "SO_chosen": "V-K1-ZARC-Wo",
+    "SO_state": "C",
+    "SO_bic": -414.05,
+    "SO_wall": 42.68,
+    "prod_decl_n": 31,
+    "first_n": 5,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K1-ZARC-Wo 不在 AUTO 声明池（31 个）内，指纹短名单/二档从未声明；F BIC=-414.05 vs P BIC=-414.6586",
+     "info": {
+      "base_ch": "N-nested1-Wo",
+      "F_ch": "V-K1-ZARC-Wo",
+      "F_ch_bic_in_F": -414.05,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -414.6586,
+      "base_ch_bic_in_F": -414.659,
+      "base_wall": 80.6,
+      "F_wall": 44.65
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S001_K1_v0",
+    "F_chosen": "V-K1-ZARC",
+    "F_state": "B",
+    "F_bic": -966.121,
+    "F_wall": 31.31,
+    "F_status": "complete",
+    "P_chosen": "V-K1-ZARC",
+    "P_state": "A",
+    "P_bic": -966.121,
+    "P_wall": 8.39,
+    "SO_chosen": "V-K1-ZARC",
+    "SO_state": "B",
+    "SO_bic": -966.121,
+    "SO_wall": 25.13,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S004_K1_v3",
+    "F_chosen": "V-K1-ZARC",
+    "F_state": "B",
+    "F_bic": -1114.02,
+    "F_wall": 28.79,
+    "F_status": "complete",
+    "P_chosen": "V-K1-ZARC",
+    "P_state": "A",
+    "P_bic": -1114.02,
+    "P_wall": 8.72,
+    "SO_chosen": "V-K1-ZARC",
+    "SO_state": "B",
+    "SO_bic": -1114.02,
+    "SO_wall": 21.39,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S007_K1_v6",
+    "F_chosen": "V-K1-ZARC",
+    "F_state": "B",
+    "F_bic": -1405.7,
+    "F_wall": 43.0,
+    "F_status": "complete",
+    "P_chosen": "V-K1-ZARC",
+    "P_state": "A",
+    "P_bic": -1405.7,
+    "P_wall": 11.07,
+    "SO_chosen": "V-K1-ZARC",
+    "SO_state": "B",
+    "SO_bic": -1405.7,
+    "SO_wall": 33.13,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S013_K2_v2",
+    "F_chosen": "V-K2-ZARC",
+    "F_state": "B",
+    "F_bic": -1388.771,
+    "F_wall": 38.28,
+    "F_status": "complete",
+    "P_chosen": "V-K2-ZARC",
+    "P_state": "A",
+    "P_bic": -1388.771,
+    "P_wall": 9.37,
+    "SO_chosen": "V-K2-ZARC",
+    "SO_state": "B",
+    "SO_bic": -1388.771,
+    "SO_wall": 39.24,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S016_K2_v5",
+    "F_chosen": "V-K2-ZARC",
+    "F_state": "B",
+    "F_bic": -1375.62,
+    "F_wall": 56.75,
+    "F_status": "complete",
+    "P_chosen": "V-K2-ZARC",
+    "P_state": "A",
+    "P_bic": -1375.62,
+    "P_wall": 8.06,
+    "SO_chosen": "V-K2-ZARC-W",
+    "SO_state": "B",
+    "SO_bic": -1371.926,
+    "SO_wall": 54.7,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    },
+    "SO_vs_F": {
+     "code": "not_promoted_to_L1_in_base",
+     "text": "V-K2-ZARC 未晋级进 base 的 L1 池（base L1 池 20 个；L0 已覆盖 76 个）",
+     "info": {
+      "base_ch": "V-K2-ZARC-W",
+      "F_ch": "V-K2-ZARC",
+      "F_ch_bic_in_F": -1375.62,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -1371.926,
+      "base_ch_bic_in_F": -1371.926,
+      "base_wall": 54.7,
+      "F_wall": 56.75
+     }
+    }
+   },
+   {
+    "key": "synth:S022_K3_v1",
+    "F_chosen": "V-K2-ZARC-Ws",
+    "F_state": "B",
+    "F_bic": -1100.179,
+    "F_wall": 34.88,
+    "F_status": "complete",
+    "P_chosen": "T16_bmdrt_nested2",
+    "P_state": "A",
+    "P_bic": -1096.826,
+    "P_wall": 3.6,
+    "SO_chosen": "V-K2-ZARC-Ws",
+    "SO_state": "B",
+    "SO_bic": -1100.179,
+    "SO_wall": 30.17,
+    "prod_decl_n": 31,
+    "first_n": 4,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K2-ZARC-Ws 不在 AUTO 声明池（31 个）内，指纹短名单/二档从未声明；F BIC=-1100.179 vs P BIC=-1096.826",
+     "info": {
+      "base_ch": "T16_bmdrt_nested2",
+      "F_ch": "V-K2-ZARC-Ws",
+      "F_ch_bic_in_F": -1100.179,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -1096.826,
+      "base_ch_bic_in_F": -1096.826,
+      "base_wall": 3.6,
+      "F_wall": 34.88
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S115_p40_v4",
+    "F_chosen": "V-K1-ZARC-Ws",
+    "F_state": "B",
+    "F_bic": -712.845,
+    "F_wall": 74.83,
+    "F_status": "complete",
+    "P_chosen": "V-K2-ZARC",
+    "P_state": "A",
+    "P_bic": -712.879,
+    "P_wall": 3.95,
+    "SO_chosen": "V-K1-ZARC-Ws",
+    "SO_state": "B",
+    "SO_bic": -712.845,
+    "SO_wall": 70.74,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "not_run_early_stop_in_base",
+     "text": "V-K1-ZARC-Ws 在声明池内但 P 早停未拟合到（P 实拟合 3 个模型）；P 所选 V-K2-ZARC 的 BIC=-712.879 vs F 所选 V-K1-ZARC-Ws 的 BIC=-712.845（P 所选在 F 中 BIC=-712.879）",
+     "info": {
+      "base_ch": "V-K2-ZARC",
+      "F_ch": "V-K1-ZARC-Ws",
+      "F_ch_bic_in_F": -712.845,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -712.879,
+      "base_ch_bic_in_F": -712.879,
+      "base_wall": 3.95,
+      "F_wall": 74.83
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S118_p40_v7",
+    "F_chosen": "V-K2-ZARC-Ws",
+    "F_state": "B",
+    "F_bic": -1373.438,
+    "F_wall": 90.32,
+    "F_status": "complete",
+    "P_chosen": "V-K2-ZARC",
+    "P_state": "A",
+    "P_bic": -1307.84,
+    "P_wall": 2.33,
+    "SO_chosen": "V-K2-ZARC-Ws",
+    "SO_state": "B",
+    "SO_bic": -1373.438,
+    "SO_wall": 69.1,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "outside_declared_pool",
+     "text": "V-K2-ZARC-Ws 不在 AUTO 声明池（31 个）内，指纹短名单/二档从未声明；F BIC=-1373.438 vs P BIC=-1307.84",
+     "info": {
+      "base_ch": "V-K2-ZARC",
+      "F_ch": "V-K2-ZARC-Ws",
+      "F_ch_bic_in_F": -1373.438,
+      "F_ch_bic_in_base": null,
+      "base_ch_bic_in_base": -1307.84,
+      "base_ch_bic_in_F": -1307.84,
+      "base_wall": 2.33,
+      "F_wall": 90.32
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   },
+   {
+    "key": "synth:S121_p3branch_v0",
+    "F_chosen": "P-arcRL1",
+    "F_state": "A",
+    "F_bic": -900.993,
+    "F_wall": 61.02,
+    "F_status": "complete",
+    "P_chosen": "P-arcLpar",
+    "P_state": "A",
+    "P_bic": -925.316,
+    "P_wall": 66.65,
+    "SO_chosen": "P-arcRL1",
+    "SO_state": "A",
+    "SO_bic": -900.993,
+    "SO_wall": 59.81,
+    "prod_decl_n": 31,
+    "first_n": 3,
+    "P_vs_F": {
+     "code": "base_ch_not_in_F_L1",
+     "text": "P-arcLpar 在 P 内 BIC=-925.316 优于 P-arcRL1 的 base BIC=-900.993；但 P-arcLpar 未晋级进 FULL 的 L1 池（FULL 的 L1 无 cap 非 76 全拟合），故 F 取 P-arcRL1（F BIC=-900.993）",
+     "info": {
+      "base_ch": "P-arcLpar",
+      "F_ch": "P-arcRL1",
+      "F_ch_bic_in_F": -900.993,
+      "F_ch_bic_in_base": -900.993,
+      "base_ch_bic_in_base": -925.316,
+      "base_ch_bic_in_F": null,
+      "base_wall": 66.65,
+      "F_wall": 61.02
+     }
+    },
+    "SO_vs_F": {
+     "code": "same",
+     "text": "与 FULL 一致",
+     "info": {}
+    }
+   }
+  ]
+ }
+}

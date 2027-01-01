@@ -1306,6 +1306,25 @@ def _pure_auto_request(tokens):
     return [str(t).strip().upper() for t in _tokens_of(tokens)] == [AUTO_TOKEN]
 
 
+SCHED_L0_BUDGET_S_DEFAULT = 300.0
+
+
+def sched_l0_budget_s():
+    """线上 shadow/on 的 L0 墙钟预算秒数（Q15 修复：与离线主表 sched_eval 对齐）。
+
+    此前 fit_route 调 fit_spectrum_sched 未传 l0_budget_s，走了 fit_sched 的
+    25–80 s 默认预算闸（107 条真实谱回放实测 6.5% 触发 L0 超时截断，最多一条
+    48/76 模型 L0 未评估），而离线主表 sched_eval 传的是 l0_budget_s=300.0。
+    env `BMDRT_SCHED_L0_BUDGET_S` 可覆盖（<=0 表示回退 fit_sched 原生默认预算）。
+    """
+    try:
+        v = float(os.environ.get('BMDRT_SCHED_L0_BUDGET_S')
+                  or SCHED_L0_BUDGET_S_DEFAULT)
+    except (TypeError, ValueError):
+        v = SCHED_L0_BUDGET_S_DEFAULT
+    return (v if v > 0 else None)
+
+
 def _sched_call_kwargs(kw, with_progress=False):
     """fit_spectrum_auto 的 kw → fit_spectrum_sched 的形参子集（不含 engine）。
 
@@ -1349,6 +1368,7 @@ def sched_summary(res, prod=None):
         n_l0_cache_hits=s.get('n_l0_cache_hits'),
         truncated=bool(s.get('truncated')),
         l0_elapsed_s=s.get('l0_elapsed_s'),
+        l0_budget_s=_num_or_none(s.get('l0_budget_s'), 2),
         l1_elapsed_s=s.get('l1_elapsed_s'),
         total_s=s.get('total_s'),
         params=s.get('params'),
@@ -1421,6 +1441,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
       只写 dec['route']['shadow_sched']，不改 chosen/state/fits/ranking。
     - on：恰好 ['AUTO'] 的请求直接走调度器（fit_spectrum_sched），route 记
       policy='sched'；带额外族令牌时仍走原指纹路由（避免丢调用方指定的族）。
+    - 调度调用的 L0 预算由 sched_l0_budget_s() 提供（默认 300 s，与离线主表对齐）。
     影子/调度异常一律被吞掉（影子写 error 标记），绝不影响生产结果。
     """
     import fit_sched as _fs
@@ -1433,9 +1454,9 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     if mode in ('on', 'shadow') and engine == 'ls':
         if mode == 'on' and _pure_auto_request(toks_clean):
             try:
-                r = _fs.fit_spectrum_sched(f, zre, zim,
-                                           **_sched_call_kwargs(
-                                               kw, with_progress=True))
+                _skw = _sched_call_kwargs(kw, with_progress=True)
+                _skw.setdefault('l0_budget_s', sched_l0_budget_s())
+                r = _fs.fit_spectrum_sched(f, zre, zim, **_skw)
                 return _sched_on_result(r)
             except Exception:
                 # 调度失败退回原指纹路由（不让 on 模式把请求打挂）
@@ -1443,9 +1464,9 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         elif mode == 'shadow':
             res = _fit_spectrum_auto_impl(f, zre, zim, toks_clean, **kw)
             try:
-                r2 = _fs.fit_spectrum_sched(f, zre, zim,
-                                            **_sched_call_kwargs(
-                                                kw, with_progress=False))
+                _skw = _sched_call_kwargs(kw, with_progress=False)
+                _skw.setdefault('l0_budget_s', sched_l0_budget_s())
+                r2 = _fs.fit_spectrum_sched(f, zre, zim, **_skw)
                 sh = sched_summary(r2, prod=res)
                 sh['mode'] = 'shadow'
                 _attach_shadow(res, sh)
@@ -1456,9 +1477,9 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
         # Q7：AUTO_SHADOW 令牌（env=off 时也跑影子；只记 shadow_sched，不改判决）
         res = _fit_spectrum_auto_impl(f, zre, zim, toks_clean, **kw)
         try:
-            r2 = _fs.fit_spectrum_sched(f, zre, zim,
-                                        **_sched_call_kwargs(
-                                            kw, with_progress=False))
+            _skw = _sched_call_kwargs(kw, with_progress=False)
+            _skw.setdefault('l0_budget_s', sched_l0_budget_s())
+            r2 = _fs.fit_spectrum_sched(f, zre, zim, **_skw)
             sh = sched_summary(r2, prod=res)
             sh['mode'] = 'shadow'
             sh['token_forced'] = True

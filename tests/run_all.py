@@ -60,6 +60,8 @@ SUITES = {
         'test_gate_review.py',
         'test_q6_pool.py',
         'test_adopt_mid_ref.py',
+        'test_q4_fp_prior.py',
+        'test_q15_shadow_budget.py',
         'test_shadow_scoreboard.py',
         'test_adopt_ref_classify.py',
         'test_complexity.py',

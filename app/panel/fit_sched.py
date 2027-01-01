@@ -8,7 +8,8 @@
   * L0 结果不进 fits、不进 ranking、不做 chosen（I6）；只有 L1 的完整拟合参与判决。
   * L0 seed 按模型名定址（独立命名空间 70000+）；L1 走 fit_pipeline 的
     seed 口径（Q5 起默认 BMDRT_SEED_MODE=model，同样按模型身份定址）。
-  * L1 池 = 晋级池 ∪ 指纹首轮池 → 只增不减：最坏与现生产一致。
+  * L1 池默认 = 晋级池 ∪ 指纹首轮池 → 只增不减；Q4 `SCHED_FP_PRIOR=order_only`
+    时指纹只决定 L0 顺序/预算先后，L1 池纯按 L0 拟合与结构保底晋级。
   * 单谱墙钟闸：超时截断显式记 truncated / timeout，绝不记为「没通过」（I5）。
 
 本模块供 P2 影子评估直接调用；AUTO 默认路径不接线（BMDRT_SCHED 在 P3 再接）。
@@ -124,8 +125,19 @@ def _l0_starts_fam():
     return _env_fam('SCHED_L0_STARTS_FAM')
 
 
+def fp_prior_mode():
+    """指纹在调度器中的角色（Q4）：
+      'bonus_union'（默认，旧行为）：晋级打分减 fp_bonus，落选首轮池也并入 L1；
+      'order_only'：指纹只决定 L0 评估顺序/预算先后，晋级纯按 L0 拟合与结构保底。
+    env `SCHED_FP_PRIOR=order_only` 开启纯排序先验。
+    """
+    v = (os.environ.get('SCHED_FP_PRIOR') or 'bonus_union').strip().lower()
+    return v if v in ('bonus_union', 'order_only') else 'bonus_union'
+
+
 def params():
     """当前调度参数（env 覆盖）。"""
+    mode = fp_prior_mode()
     return dict(l0_starts=max(1, int(_env_num('SCHED_L0_STARTS', SCHED_L0_STARTS))),
                 l0_starts_fam=_l0_starts_fam(),
                 l0_tol=_env_num('SCHED_L0_TOL', SCHED_L0_TOL),
@@ -141,7 +153,9 @@ def params():
                                               SCHED_RESCUE_MAX_FLAGS)),
                 retry_per_fam=int(_env_num('SCHED_L0_RETRY_PER_FAM',
                                            SCHED_L0_RETRY_PER_FAM)),
-                fp_bonus=_env_num('SCHED_FP_BONUS', SCHED_FP_BONUS))
+                fp_prior=mode,
+                fp_bonus=(0.0 if mode == 'order_only'
+                          else _env_num('SCHED_FP_BONUS', SCHED_FP_BONUS)))
 
 
 def l0_seed(model):
@@ -479,9 +493,11 @@ def promote(l0_records, sel=(), p=None):
       截断到 CAP：优先级 within_slack > family_floor > cell_floor > top_bic
       > soft_pending > fill > parent_guard（within_slack 最先——真正有竞争力的
       是 ΔBIC≤SLACK 那批，配额只是补结构性覆盖，不能反过来挤掉它们）
-      并上指纹首轮池 sel（promoted_by += fingerprint）
+      默认并上指纹首轮池 sel（promoted_by += fingerprint）；
+      Q4 `fp_prior='order_only'` 时不给加分也不并落选首轮池，指纹只体现在 L0 顺序。
     """
     p = p or params()
+    order_only = (p.get('fp_prior') == 'order_only')
     recs = l0_records or {}
     sel_set = set(sel or ())
 
@@ -496,7 +512,8 @@ def promote(l0_records, sel=(), p=None):
             return None
         if not np.isfinite(b):
             return None
-        return b - (float(p['fp_bonus']) if m in sel_set else 0.0)
+        return b - (float(p.get('fp_bonus', 0.0)) if (m in sel_set and not order_only)
+                    else 0.0)
 
     scores = {m: _score(m) for m in recs}
     ok = [m for m in recs if scores.get(m) is not None]
@@ -512,6 +529,8 @@ def promote(l0_records, sel=(), p=None):
                    key=lambda m: (scores[m], m))
     ranked = clean + dirty
     if not ranked:
+        if order_only:
+            return dict(promoted=[], reasons={}, pool=[])
         return dict(promoted=list(dict.fromkeys(sel_set)),
                     reasons={m: ['fingerprint'] for m in sel_set},
                     pool=list(dict.fromkeys(sel_set)))
@@ -616,12 +635,15 @@ def promote(l0_records, sel=(), p=None):
         if m not in kept_set:
             buckets[m] = []
     reasons = {m: list(dict.fromkeys(w)) for m, w in buckets.items()}
-    # 指纹首轮池无条件并入（L1 池只增不减）
-    for m in sel_set:
-        reasons.setdefault(m, [])
-        if 'fingerprint' not in reasons[m]:
-            reasons[m].append('fingerprint')
-    pool = list(dict.fromkeys(kept + [m for m in sel or () if m in MODELS]))
+    # 默认：指纹首轮池无条件并入（L1 池只增不减）；
+    # order_only（Q4 纯排序先验）：不按指纹标签保送 L1 名额。
+    if not order_only:
+        for m in sel_set:
+            reasons.setdefault(m, [])
+            if 'fingerprint' not in reasons[m]:
+                reasons[m].append('fingerprint')
+    extra_fp = [] if order_only else [m for m in sel or () if m in MODELS]
+    pool = list(dict.fromkeys(kept + extra_fp))
     return dict(promoted=kept, reasons=reasons, pool=pool)
 
 
@@ -787,7 +809,8 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
         mode='sched',         params={k: p[k] for k in
                 ('l0_starts', 'l0_starts_fam', 'l0_tol', 'l0_max_nfev',
                  'slack_bic', 'top_n', 'family_min', 'cap',
-                 'cell_min', 'retry_per_fam', 'fp_bonus')},
+                 'cell_min', 'retry_per_fam', 'fp_prior', 'fp_bonus')},
+        l0_budget_s=scr.get('budget_s'),
         l0_elapsed_s=round(t_l0, 2), l1_elapsed_s=round(t_l1, 2),
         total_s=round(t_l0 + t_l1, 2),
         n_l0=len(scr['records']),
