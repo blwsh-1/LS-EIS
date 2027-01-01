@@ -77,3 +77,5 @@ runtime\python.exe research\tools\fingerprint_probe.py --route
 | `equiv_audit.json` | 108 模型结构同构（12 组）+ 14 真值电路匹配（唯一缺口 p40；nested1/p03=N-nested2-R） | `research/tools/equiv_audit.py` |
 | `synth_truth_labels.json` | 140 条真值分层（identifiable 94 / gate_rejected 26 / ambiguous 10 / no_library 10） | `research/tools/synth_truth_labels.py` |
 | `universe_consistency.json` | universe 76 一致性检查（唯一告警 T17≡P-arcLpar） | `research/tools/universe_consistency.py` |
+| `l0_diag_ablation.json` | 50 谱全池 L0 diag=True/False 配对消融（diag 成本 +0.52 s/谱≈2–3%） | `research/tools/l0_diag_ablation.py` |
+| `real_fullpool_audit.json` | Q2 真实 63 条全池 competitive oracle 审计（clean winner 32/42，10 条 not_run 全在声明池外） | `research/tools/real_fullpool_audit.py` |

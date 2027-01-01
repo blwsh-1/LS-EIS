@@ -195,7 +195,9 @@ def pre_gate(model, dg, ctx):
     阈值代理——旧版只查「参数边界 + Rs 偏差」，漏掉了 SE>50%、多起点不稳、
     τ 重合、弧尾外推这些真正决定可采纳性的门，导致「标记干净但 L1 被拒」
     的模型占满名额、而个别可采纳解被标脏（P2 实测召回 0.571）。L0 开
-    diag=True（k 次差分，耗时 <1%）才拿得到 rel_se / frac_best / 条件数。
+    diag=True 才拿得到 rel_se / frac_best / 条件数（实测成本 ≈2–3%：50 谱全池
+    L0 配对消融 +0.52 s/谱、中位 +0.24 s，P35 / `l0_diag_ablation.py`；结果字段
+    rwp/bic/status 逐位不变，所以不能把 diag 当作免费诊断任意关闭）。
     仍然只是排序先验：pre_hard 非空的模型照样可以晋级、可以在 L1 被采纳。
     返回 (hard_list, gate_dict)。
     """
