@@ -74,6 +74,36 @@ VETO_BMR_FLOOR = 1.0          # 残差幅度地板：band_max/噪声 < 1 时残�
                               # 形状指标（acf/trend/run）只是噪声的偶然形状，不否决
 EARLY_STOP_RWP_MULT = 1.50    # 二档分批早停的 Rwp 门槛（相对噪声估计）
 EARLY_STOP_GAP = 0.10         # 早停时 chosen 与批内 rwp 最优的最大相对差（辅助条件）
+
+# Q5（2027-01-01）早停判据重写：取消 `max(K·ne, 0.5)` 里 0.5 绝对底线的
+# 单独否决权——阈值一律按 K·ne；再用「结构覆盖 + 低噪声状态 + 多起点稳定」
+# 三维证据共同决定，不再由单一 Rwp/绝对数拍板：
+#   · 结构覆盖：指纹/特征暗示的结构类（串联 L、弧内回环、W 尾、阻塞尾、
+#     低频感抗、嵌套）在当前已评结果里必须有该类代表模型被实跑（未被剪枝）；
+#     缺任一类 → 不停（首轮 → 扩池；批一 → 跑批二）。
+#   · 低噪声区（ne < 0.5，旧绝对底线覆盖的区间）：候选不可区分的 B 态不足
+#     以停，必须 A 态；ne ≥ 0.5 仍允许 A/B 停。
+#   · 多起点稳定：chosen 的 frac_best < 0.50（与 candidate_gate 同阈值）→ 不停。
+# 三者分别对应评审 Q5 的「候选覆盖是否充分 / 首轮未覆盖结构家族 /
+# 当前模型稳定性 + 数据不确定性」；S132（pads）与 G14/G15 为永久反例测试。
+STOP_POLICY = 'q5_v1'
+LOW_NOISE_SPLIT = 0.5         # 旧绝对底线值；低于它按低噪声区更严口径
+STOP_FRAC_BEST_MIN = 0.50     # chosen 多起点稳定下限（= candidate_gate 口径）
+
+
+def _stop_q5_enabled():
+    """Q5 回滚开关：BMDRT_STOP_Q5=0 → 回到 P9 原判据（0.5 底线单独可停、
+    不查结构覆盖/低噪声状态/frac_best）。"""
+    return str(os.environ.get('BMDRT_STOP_Q5', '1')).strip().lower() not in (
+        '0', 'false', 'no', 'off')
+_STRUCT_LABEL = {
+    'series_L': '串联L(V-K*-ZARC-L)',
+    'loop': '弧内回环(P-arcRL族)',
+    'warb': 'Warburg/W(-W 或 P-RW)',
+    'blocked': '阻塞/电容尾(N 族)',
+    'lf_ind': '低频感抗(P 族)',
+    'nested': '多弧嵌套(T16/N-*)',
+}
 # ---------------------------------------------------------------------------
 # P3 串联 L 软证据（2026-12-23）：8° 仍是唯一的**候选触发阈值**（冻结，与
 # P9 一致）；6/8/10/12° 扫描证明 6–12° 间有效首轮池逐条不变（判据 1 符号
@@ -793,7 +823,89 @@ def escalation_batches(extra=None, ft=None):
     return pool, b1, b2
 
 
-def need_escalate(res, ft):
+def _implied_structures(ft, flags=None):
+    """Q5：由指纹/特征推出的「当前应被覆盖的结构类」（有序、去重）。
+
+    只用已有软证据（不新造特征/阈值）：series_L 软证据 strong/mid 或
+    flags['series_L']；flags 的 loop / warb / blocked / lf_ind / nested。
+    K 档、弧内 L、并联支路等不可辨识维度不入此表（指纹恒 low）。
+    """
+    fl = flags or {}
+    ft = ft or {}
+    se = (fl.get('soft') or {}).get('series_L')
+    if not isinstance(se, dict):
+        try:
+            se = series_l_evidence(ft)
+        except Exception:
+            se = {}
+    out = []
+    if fl.get('series_L') or str((se or {}).get('level') or '') in ('strong',
+                                                                    'mid'):
+        out.append('series_L')
+    for k in ('loop', 'warb', 'blocked', 'lf_ind', 'nested'):
+        if fl.get(k):
+            out.append(k)
+    return out
+
+
+def _structure_covered(cls, evaluated):
+    """该类结构是否已有代表模型被实跑（evaluated 为非 skipped 的模型名）。"""
+    ev = [str(m) for m in (evaluated or ())]
+    if not ev:
+        return False
+    if cls == 'series_L':
+        return any(m.endswith('-ZARC-L') or m == 'P-2arc-LR' for m in ev)
+    if cls == 'loop':
+        return any(m in ('P-arcRL', 'P-3arcRL', 'P-arcRL1',
+                         'T16_bmdrt_nested2') for m in ev)
+    if cls == 'warb':
+        return any(m.endswith(('-W', '-Ws', '-Wo'))
+                   or m in ('P-RW', 'P-2arc-Win', 'P-par2-W') for m in ev)
+    if cls == 'blocked':
+        try:
+            from fit_models import name_family
+            return any(name_family(m) == 'NA' for m in ev)
+        except Exception:
+            return any(m.startswith('N-') for m in ev)
+    if cls == 'lf_ind':
+        try:
+            from fit_models import name_family
+            return any(name_family(m) == 'P' for m in ev)
+        except Exception:
+            return any(m.startswith('P-') for m in ev)
+    if cls == 'nested':
+        return any(m.startswith('N-') or m == 'T16_bmdrt_nested2' for m in ev)
+    return True
+
+
+def missing_structures(ft, flags, fits):
+    """Q5：返回未覆盖的结构类清单（有证据但当前结果集里没有该类代表被实跑）。"""
+    ev = [m for m, d in (fits or {}).items()
+          if isinstance(d, dict) and not d.get('skipped')]
+    return [c for c in _implied_structures(ft, flags)
+            if not _structure_covered(c, ev)]
+
+
+def _chosen_frac_best(fits, ch):
+    """chosen 的 frac_best（多起点稳定性）；缺失/非法 → None（不参与判断）。"""
+    try:
+        v = ((fits or {}).get(ch) or {}).get('frac_best')
+    except Exception:
+        return None
+    if v is None:
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return v if np.isfinite(v) else None
+
+
+def _struct_missing_msg(miss):
+    return '未覆盖结构：%s' % '、'.join(_STRUCT_LABEL.get(c, c) for c in miss)
+
+
+def need_escalate(res, ft, flags=None):
     """首轮后是否扩到二档筛选池（P9 决策表，policy=p9_v1）。
 
     决策表（顺序判定，命中即扩；对应任务书 §3.2，回放验证见 §2.2）：
@@ -808,6 +920,15 @@ def need_escalate(res, ft):
     校准（1.45 起 S117 的 1.17→0.85 改善被丢；旧 0.95 与 d2 噪声估计叠加放
     过 G14/G15 是因为旧 d2 对光滑低噪谱高估 1.36–1.87×）。
     回滚：BMDRT_ROUTE_P9=0 → 旧口径 max(0.95·ne, 0.5)、无否决。
+
+    Q5（2027-01-01，STOP_POLICY=q5_v1）：
+      · 0.5 绝对底线不再单独拍板：阈值 max(K_MULT·ne, 0.5) 只回答「rwp 够不够低」，
+        还必须同时满足下面三项证据才允许停（任一不满足即扩，标签
+        coverage/uncertain/unstable）；S132 pads 首轮 Rwp 0.4825≤0.5 但低噪声 B 态
+        + 候选不可区分 → 扩池；
+        - 结构覆盖：missing_structures(ft, flags, fits) 非空 → coverage；
+        - 低噪声区（ne<0.5）状态 B（候选不可区分）→ uncertain；
+        - chosen frac_best<0.50（多起点不稳，有该字段时才判）→ unstable。
     """
     dec = res.get('dec') or {}
     fits = res.get('fits') or {}
@@ -826,7 +947,9 @@ def need_escalate(res, ft):
     else:
         k = 0.95
         use_veto = False
-    thr = max(k * ne, 0.5)
+    # Q5：0.5 绝对底线只作为 rwp 阈值的一部分保留（低噪声区仍在用），
+    # 不再能「单独拍板停」：还要过结构覆盖 / 低噪声状态 / 稳定三项证据。
+    thr = max(float(k) * ne, 0.5)
     # 残差结构（只对 chosen 候选；f/z/zmodel 缺失时全 None，否决自然不命中）
     rs = None
     if use_veto:
@@ -876,10 +999,32 @@ def need_escalate(res, ft):
         why.append('残差结构否决命中（%s）' % '/'.join(hit))
         if tag == 'stop':
             tag = 'veto'
+    # ---- Q5：结构覆盖 / 低噪声区状态 / 多起点稳定（任一命中即扩） ----
+    miss = []
+    fb = _chosen_frac_best(fits, ch)
+    if _stop_q5_enabled():
+        miss = missing_structures(ft, flags, fits)
+        if miss and tag != 'hard':
+            why.append(_struct_missing_msg(miss))
+            if tag == 'stop':
+                tag = 'coverage'
+        if ne < LOW_NOISE_SPLIT and st == 'B' and tag != 'hard':
+            why.append('低噪声区（噪声 %.3f<%.2f）状态 B（候选不可区分），不足以停'
+                       % (ne, LOW_NOISE_SPLIT))
+            if tag == 'stop':
+                tag = 'uncertain'
+        if fb is not None and fb < STOP_FRAC_BEST_MIN and tag != 'hard':
+            why.append('chosen 多起点不稳（frac_best=%.2f<%.2f）'
+                       % (fb, STOP_FRAC_BEST_MIN))
+            if tag == 'stop':
+                tag = 'unstable'
     return bool(why), why, dict(
         state=st, rwp=(round(rwp, 4) if rwp is not None else None),
         thr=round(thr, 3), k=round(k, 2), noise=round(ne, 3),
-        why=tag, veto=hit, resid=rs)
+        why=tag, veto=hit, resid=rs, policy=STOP_POLICY,
+        low_noise=bool(ne < LOW_NOISE_SPLIT),
+        structures_implied=_implied_structures(ft, flags),
+        structures_missing=miss, frac_best=fb)
 
 
 def _tokens_of(models):
@@ -890,8 +1035,14 @@ def _tokens_of(models):
     return list(models)
 
 
+#: Q7 影子模式令牌（models=['AUTO_SHADOW']）：AUTO + 调度影子记录，
+#: 不看 BMDRT_SCHED；不改 chosen/state（与 BMDRT_SCHED=shadow 同一产物）。
+SHADOW_TOKEN = 'AUTO_SHADOW'
+
+
 def has_auto_token(models):
-    return any(str(t).strip().upper() == AUTO_TOKEN for t in _tokens_of(models))
+    return any(str(t).strip().upper() in (AUTO_TOKEN, SHADOW_TOKEN)
+               for t in _tokens_of(models))
 
 
 def _first_rwp(res):
@@ -967,11 +1118,12 @@ def _competition_report(res, ch, rwp, ft, sentinels=None, ran=None):
         competitors=comp, unrun_sentinels=un)
 
 
-def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
-    """二档第一批跑完后的早停判定（P9 P1-2 + Stage B 竞争集合保护）。
+def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None,
+                     flags=None):
+    """二档第一批跑完后的早停判定（P9 P1-2 + Stage B 竞争集合保护 + Q5）。
 
     把「计算早停（compute stop）」与「搜索完成（search complete）」分开：
-      compute stop = 条件 1–5 满足，**可以停止继续花算力**；
+      compute stop = 条件 1–9 满足，**可以停止继续花算力**；
       competition covered = 必要竞争哨兵都跑过（未跑的竞争拓扑不得被宣称
       已排除）。两者由返回值 meta 的 `competition_ok` / `unrun_sentinels`
       如实报告；route 层再把「整池是否全跑完（search_complete）」与
@@ -981,15 +1133,20 @@ def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
       1. 判决状态 A/B 且 chosen 的加权 Rwp 有限；
       2. Rwp ≤ max(1.50·noise_est, 0.5)（已到噪声底附近，无大幅改善空间）；
          （1.50 由 140 合成实测校准：1.25 只覆盖 35/78；1.50 覆盖 51/78；
-         1.60 起会多停 3 条而收益仍为 0，但裕度变窄，取 1.50）
+         1.60 起会多停 3 条而收益仍为 0，但裕度变窄，取 1.50；
+         Q5：0.5 绝对底线不再单独拍板，须同时过 7–9 三项证据）
       3. chosen 的残差结构干净（否决未命中：无弧形/趋势/连续偏差）；
       4. chosen 的 Rwp 与批内可采纳候选的最优 Rwp 相差 ≤10%（不丢更优解释）；
       5. 若首轮已是 A 态且 chosen 仍是首轮模型：批一后 chosen 不变、Rwp 变化
          <5%（证据稳定，没有出现「换了个解释」的迹象）。
       6. Stage B：必要竞争哨兵（sentinels，默认 SENTINEL_MODELS）都已运行
          且未 skipped；未跑者在 meta['unrun_sentinels'] 列出。
+      7. Q5 结构覆盖：指纹/特征暗示的结构类（串联 L / 回环 / W / 阻塞 /
+         低频感抗 / 嵌套）都已有代表被实跑（missing_structures 为空）；
+      8. Q5 低噪声区（ne<0.5）：状态须为 A（B 候选不可区分不足以停）；
+      9. Q5 多起点稳定：chosen.frac_best ≥ 0.50（有该字段时）。
     返回 (bool, reasons, meta)。meta 含 state/rwp/thr/veto/resid/competition/
-    competition_ok/unrun_sentinels/stopped_by。
+    competition_ok/unrun_sentinels/stopped_by/policy。
     """
     res = res or {}
     dec = res.get('dec') or {}
@@ -998,7 +1155,8 @@ def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
     rwp = _first_rwp(res)
     ft = ft or {}
     ne = float(ft.get('noise_est') or 0.8)
-    thr = max(EARLY_STOP_RWP_MULT * ne, 0.5)
+    # Q5：阈值仍是 max(K·ne, 0.5)，但 0.5 不再单独决定停（见下方 7–9 证据项）
+    thr = max(float(EARLY_STOP_RWP_MULT) * ne, 0.5)
     fail = []
     if sentinels is None:
         sentinels = tuple(SENTINEL_MODELS)
@@ -1056,6 +1214,18 @@ def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
         if rwp > best * (1.0 + EARLY_STOP_GAP) + 1e-12:
             fail.append('chosen Rwp %.3f%% 劣于批内最优 %.3f%% 超过 %.0f%%'
                         % (rwp, best, EARLY_STOP_GAP * 100))
+    # ---- Q5（7–9）：结构覆盖 / 低噪声区状态 / 多起点稳定 ----
+    miss, fb_ = [], _chosen_frac_best(fits, ch)
+    if _stop_q5_enabled():
+        miss = missing_structures(ft, flags, fits)
+        if miss:
+            fail.append(_struct_missing_msg(miss))
+        if ne < LOW_NOISE_SPLIT and st == 'B':
+            fail.append('低噪声区（噪声 %.3f<%.2f）状态 B 不足以停'
+                        % (ne, LOW_NOISE_SPLIT))
+        if fb_ is not None and fb_ < STOP_FRAC_BEST_MIN:
+            fail.append('chosen 多起点不稳（frac_best=%.2f<%.2f）'
+                        % (fb_, STOP_FRAC_BEST_MIN))
     # 5) 首轮 A 态且 chosen 仍是首轮模型 → 证据须稳定
     if (first and first.get('state') == 'A'
             and first_pool and ch in set(first_pool)):
@@ -1082,7 +1252,10 @@ def early_stop_check(res, ft, first=None, first_pool=None, sentinels=None):
         unrun_sentinels=un,
         stopped_by=('none' if _nb == 0 else
                     ('competition' if un and _nb == 1 and not hit and
-                     rwp <= thr else 'conditions')))
+                     rwp <= thr else 'conditions')),
+        policy=STOP_POLICY, low_noise=bool(ne < LOW_NOISE_SPLIT),
+        structures_implied=_implied_structures(ft, flags),
+        structures_missing=miss, frac_best=fb_)
 
 
 def _scaled_progress(progress, lo, hi):
@@ -1227,8 +1400,12 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
     import fit_sched as _fs
     mode = _fs.sched_mode()
     engine = str(kw.get('engine') or 'ls').strip().lower()
+    toks = list(_tokens_of(tokens))
+    force_shadow = any(str(t).strip().upper() == SHADOW_TOKEN for t in toks)
+    toks_clean = [t for t in toks
+                  if str(t).strip().upper() != SHADOW_TOKEN]
     if mode in ('on', 'shadow') and engine == 'ls':
-        if mode == 'on' and _pure_auto_request(tokens):
+        if mode == 'on' and _pure_auto_request(toks_clean):
             try:
                 r = _fs.fit_spectrum_sched(f, zre, zim,
                                            **_sched_call_kwargs(
@@ -1238,7 +1415,7 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
                 # 调度失败退回原指纹路由（不让 on 模式把请求打挂）
                 pass
         elif mode == 'shadow':
-            res = _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw)
+            res = _fit_spectrum_auto_impl(f, zre, zim, toks_clean, **kw)
             try:
                 r2 = _fs.fit_spectrum_sched(f, zre, zim,
                                             **_sched_call_kwargs(
@@ -1249,7 +1426,21 @@ def fit_spectrum_auto(f, zre, zim, tokens, **kw):
             except Exception as e:                   # pragma: no cover
                 _attach_shadow(res, None, error='%s: %s' % (type(e).__name__, e))
             return res
-    return _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw)
+    if force_shadow and engine == 'ls':
+        # Q7：AUTO_SHADOW 令牌（env=off 时也跑影子；只记 shadow_sched，不改判决）
+        res = _fit_spectrum_auto_impl(f, zre, zim, toks_clean, **kw)
+        try:
+            r2 = _fs.fit_spectrum_sched(f, zre, zim,
+                                        **_sched_call_kwargs(
+                                            kw, with_progress=False))
+            sh = sched_summary(r2, prod=res)
+            sh['mode'] = 'shadow'
+            sh['token_forced'] = True
+            _attach_shadow(res, sh)
+        except Exception as e:                       # pragma: no cover
+            _attach_shadow(res, None, error='%s: %s' % (type(e).__name__, e))
+        return res
+    return _fit_spectrum_auto_impl(f, zre, zim, toks_clean, **kw)
 
 
 def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
@@ -1305,7 +1496,11 @@ def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
                        seed_basis=_sb0, **kw2)
     if _prog is not None:
         kw2['progress'] = _scaled_progress(_prog, 0.35, 0.75)
-    esc, esc_why, esc_meta = need_escalate(res, ft)
+    # Q5：传 flags（结构覆盖证据）；兼容旧 monkeypatch（只接 2 个参数）
+    try:
+        esc, esc_why, esc_meta = need_escalate(res, ft, flags=flags)
+    except TypeError:
+        esc, esc_why, esc_meta = need_escalate(res, ft)
     meta = esc_meta or {}
     policy = POLICY if _p9_enabled() else 'fingerprint_v3'
     fc1 = res.get('fit_counts') or {}
@@ -1327,6 +1522,7 @@ def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
             early_stop=False, early_stop_reasons=[],
             selected_from=('first' if not esc else None),
             final_selected=None,
+            stop_policy=STOP_POLICY,
         )
     else:
         # 回滚（BMDRT_ROUTE_P9=0）：route 字段集与 8400856 的 fingerprint_v3
@@ -1424,8 +1620,14 @@ def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
     # Stage B：哨兵只对「确实在池里」的模型要求（blocked 时 P-2arc-Win /
     # P-par2-W 被证据矛盾剔除，属已验证排除，不列未跑）；池里没有的哨兵不要求。
     _sent_here = tuple(m for m in SENTINEL_MODELS if m in set(pool))
-    ok_stop, stop_fail, stop_meta = early_stop_check(
-        res_b1, ft, first=first_info, first_pool=sel, sentinels=_sent_here)
+    try:
+        ok_stop, stop_fail, stop_meta = early_stop_check(
+            res_b1, ft, first=first_info, first_pool=sel,
+            sentinels=_sent_here, flags=flags)
+    except TypeError:                      # 兼容旧 monkeypatch
+        ok_stop, stop_fail, stop_meta = early_stop_check(
+            res_b1, ft, first=first_info, first_pool=sel,
+            sentinels=_sent_here)
     _comp = stop_meta.get('competition') or {}
     route['early_stop_detail'] = dict(
         state=stop_meta.get('state'), rwp=stop_meta.get('rwp'),
@@ -1434,7 +1636,11 @@ def _fit_spectrum_auto_impl(f, zre, zim, tokens, **kw):
         competition=_comp,
         competition_ok=bool(stop_meta.get('competition_ok', True)),
         unrun_sentinels=list(stop_meta.get('unrun_sentinels') or []),
-        stopped_by=stop_meta.get('stopped_by'))
+        stopped_by=stop_meta.get('stopped_by'),
+        policy=stop_meta.get('policy'),
+        low_noise=stop_meta.get('low_noise'),
+        structures_missing=stop_meta.get('structures_missing') or [],
+        frac_best=stop_meta.get('frac_best'))
     if not b2:
         ok_stop = False
         stop_fail = ['batch2 为空（无剩余二档模型）']

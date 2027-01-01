@@ -1,0 +1,4273 @@
+{
+ "meta": {
+  "generated": "2027-01-01",
+  "script": "research/tools/q5_firstround_probe.py",
+  "workers": 6,
+  "elapsed_s": 102.7
+ },
+ "summary": {
+  "n": 140,
+  "old_esc": 68,
+  "new_esc": 75,
+  "new_only": 7,
+  "old_only": 0,
+  "new_only_ids": [
+   "S083_nested1_v2",
+   "S091_p03_v0",
+   "S098_p03_v7",
+   "S100_p03_v9",
+   "S096_p03_v5",
+   "S127_p3branch_v6",
+   "S132_pads_v1"
+  ],
+  "new_only_tags": {
+   "uncertain": 6,
+   "unstable": 1
+  },
+  "new_only_circuits": {
+   "nested1": 1,
+   "p03": 4,
+   "p3branch": 1,
+   "pads": 1
+  },
+  "old_esc_circuits": {
+   "K1": 1,
+   "K2": 1,
+   "K3": 1,
+   "K1W": 1,
+   "RW": 5,
+   "K1L": 4,
+   "arcRL": 5,
+   "arc3RL": 10,
+   "nested1": 6,
+   "p03": 3,
+   "p39": 10,
+   "p40": 8,
+   "p3branch": 9,
+   "pads": 4
+  },
+  "new_only_wall_sum": 71.1,
+  "wall_sum_all": 594.8
+ },
+ "results": {
+  "S001_K1_v0": {
+   "id": "S001_K1_v0",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.177,
+   "rwp": 0.35108709685801615,
+   "wall_s": 2.11,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S004_K1_v3": {
+   "id": "S004_K1_v3",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 1.221,
+   "rwp": 1.359796593160024,
+   "wall_s": 2.55,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.709,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S005_K1_v4": {
+   "id": "S005_K1_v4",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.277,
+   "rwp": 0.402182801735655,
+   "wall_s": 2.74,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S002_K1_v1": {
+   "id": "S002_K1_v1",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 1.063,
+   "rwp": 1.4396375287653909,
+   "wall_s": 3.34,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.488,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S008_K1_v7": {
+   "id": "S008_K1_v7",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.239,
+   "rwp": 0.4340452755948789,
+   "wall_s": 1.42,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S003_K1_v2": {
+   "id": "S003_K1_v2",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.343,
+   "rwp": 0.3962986946604569,
+   "wall_s": 4.21,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S006_K1_v5": {
+   "id": "S006_K1_v5",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.303,
+   "rwp": 0.41262530166756684,
+   "wall_s": 6.51,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S007_K1_v6": {
+   "id": "S007_K1_v6",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.278,
+   "rwp": 0.4114473533503468,
+   "wall_s": 4.6,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S011_K2_v0": {
+   "id": "S011_K2_v0",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.287,
+   "rwp": 0.4801126762650392,
+   "wall_s": 3.11,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S010_K1_v9": {
+   "id": "S010_K1_v9",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.497,
+   "rwp": 0.7670894122148237,
+   "wall_s": 3.89,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.767% > 0.696%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.767% > 0.696%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.696,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S012_K2_v1": {
+   "id": "S012_K2_v1",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.212,
+   "rwp": 0.37663639628523826,
+   "wall_s": 3.98,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S015_K2_v4": {
+   "id": "S015_K2_v4",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.286,
+   "rwp": 0.40504840955239974,
+   "wall_s": 1.5,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S016_K2_v5": {
+   "id": "S016_K2_v5",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.261,
+   "rwp": 0.43873366882267667,
+   "wall_s": 2.01,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 0.5,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S013_K2_v2": {
+   "id": "S013_K2_v2",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.268,
+   "rwp": 0.41571223604397745,
+   "wall_s": 3.4,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S017_K2_v6": {
+   "id": "S017_K2_v6",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.471,
+   "rwp": 0.7564145667494198,
+   "wall_s": 2.8,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.756% > 0.659%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.756% > 0.659%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.659,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S021_K3_v0": {
+   "id": "S021_K3_v0",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.733,
+   "rwp": 0.8106518386417051,
+   "wall_s": 0.62,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.026,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S019_K2_v8": {
+   "id": "S019_K2_v8",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.21,
+   "rwp": 0.4246531439838509,
+   "wall_s": 4.08,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S023_K3_v2": {
+   "id": "S023_K3_v2",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.303,
+   "rwp": 0.4235477007074179,
+   "wall_s": 0.57,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S018_K2_v7": {
+   "id": "S018_K2_v7",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 1.042,
+   "rwp": 1.256538307783136,
+   "wall_s": 5.65,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.459,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S014_K2_v3": {
+   "id": "S014_K2_v3",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.433,
+   "rwp": 0.4330223544521524,
+   "wall_s": 7.62,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.606,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S022_K3_v1": {
+   "id": "S022_K3_v1",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "T16_bmdrt_nested2",
+   "state": "A",
+   "noise": 1.034,
+   "rwp": 1.3222776744444782,
+   "wall_s": 3.35,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.448,
+   "frac_best": 1.0,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S026_K3_v5": {
+   "id": "S026_K3_v5",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.357,
+   "rwp": 0.44190560164780984,
+   "wall_s": 1.38,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S027_K3_v6": {
+   "id": "S027_K3_v6",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.234,
+   "rwp": 0.3818940189808097,
+   "wall_s": 0.9,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S009_K1_v8": {
+   "id": "S009_K1_v8",
+   "circuit": "K1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.471,
+   "rwp": 0.48337978396284814,
+   "wall_s": 13.74,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.659,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S029_K3_v8": {
+   "id": "S029_K3_v8",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.341,
+   "rwp": 0.3546954363400319,
+   "wall_s": 0.87,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S028_K3_v7": {
+   "id": "S028_K3_v7",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.267,
+   "rwp": 0.4052332569442935,
+   "wall_s": 1.12,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S025_K3_v4": {
+   "id": "S025_K3_v4",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.756,
+   "rwp": 0.8441602523563952,
+   "wall_s": 2.71,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.058,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S024_K3_v3": {
+   "id": "S024_K3_v3",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 1.546,
+   "rwp": 1.4909428136229095,
+   "wall_s": 3.56,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 2.164,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S020_K2_v9": {
+   "id": "S020_K2_v9",
+   "circuit": "K2",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.254,
+   "rwp": 0.3779053682248951,
+   "wall_s": 7.55,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S033_K1W_v2": {
+   "id": "S033_K1W_v2",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.227,
+   "rwp": 0.37223703791252666,
+   "wall_s": 0.59,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S034_K1W_v3": {
+   "id": "S034_K1W_v3",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.332,
+   "rwp": 0.40361388993974573,
+   "wall_s": 0.38,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 0.75,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S036_K1W_v5": {
+   "id": "S036_K1W_v5",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.652,
+   "rwp": 0.854422127204959,
+   "wall_s": 0.35,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.913,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S037_K1W_v6": {
+   "id": "S037_K1W_v6",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.682,
+   "rwp": 0.8737287481459848,
+   "wall_s": 0.39,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.955,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S030_K3_v9": {
+   "id": "S030_K3_v9",
+   "circuit": "K3",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.867,
+   "rwp": 1.5661120055777227,
+   "wall_s": 1.77,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.566% > 1.214%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.566% > 1.214%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.214,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S031_K1W_v0": {
+   "id": "S031_K1W_v0",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.292,
+   "rwp": 0.440651831783179,
+   "wall_s": 1.51,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S041_RW_v0": {
+   "id": "S041_RW_v0",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.346,
+   "rwp": 0.44689173535644394,
+   "wall_s": 0.29,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S035_K1W_v4": {
+   "id": "S035_K1W_v4",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.311,
+   "rwp": 0.4515920324992365,
+   "wall_s": 1.89,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S032_K1W_v1": {
+   "id": "S032_K1W_v1",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "C",
+   "noise": 0.328,
+   "rwp": 4.102694227324963,
+   "wall_s": 2.9,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S042_RW_v1": {
+   "id": "S042_RW_v1",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.456,
+   "rwp": 0.8381199661594778,
+   "wall_s": 1.21,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.838% > 0.638%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.838% > 0.638%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.638,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S043_RW_v2": {
+   "id": "S043_RW_v2",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 1.372,
+   "rwp": 1.6024115762072058,
+   "wall_s": 0.96,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.921,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S039_K1W_v8": {
+   "id": "S039_K1W_v8",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.26,
+   "rwp": 0.37551855942644596,
+   "wall_s": 2.16,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S040_K1W_v9": {
+   "id": "S040_K1W_v9",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.629,
+   "rwp": 0.8718394344039492,
+   "wall_s": 2.12,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.881,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S045_RW_v4": {
+   "id": "S045_RW_v4",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.335,
+   "rwp": 0.40807437759512144,
+   "wall_s": 0.76,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S046_RW_v5": {
+   "id": "S046_RW_v5",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.846,
+   "rwp": 1.3259513042502569,
+   "wall_s": 0.37,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.326% > 1.184%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.326% > 1.184%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.184,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S048_RW_v7": {
+   "id": "S048_RW_v7",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.488,
+   "rwp": 0.8536991434253577,
+   "wall_s": 0.38,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.854% > 0.683%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.854% > 0.683%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.683,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S047_RW_v6": {
+   "id": "S047_RW_v6",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.356,
+   "rwp": 0.41354806029656155,
+   "wall_s": 0.56,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S050_RW_v9": {
+   "id": "S050_RW_v9",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.522,
+   "rwp": 0.8461106492467054,
+   "wall_s": 0.34,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.846% > 0.731%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.846% > 0.731%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.731,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S044_RW_v3": {
+   "id": "S044_RW_v3",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.187,
+   "rwp": 0.4030812604527279,
+   "wall_s": 1.46,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S049_RW_v8": {
+   "id": "S049_RW_v8",
+   "circuit": "RW",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 3,
+   "chosen": "P-RW",
+   "state": "A",
+   "noise": 0.427,
+   "rwp": 0.4648815323735069,
+   "wall_s": 0.78,
+   "old_esc": true,
+   "old_why": [
+    "残差结构否决命中（trend）"
+   ],
+   "old_tag": "veto",
+   "new_esc": true,
+   "new_why": [
+    "残差结构否决命中（trend）"
+   ],
+   "new_tag": "veto",
+   "thr": 0.598,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S051_K1L_v0": {
+   "id": "S051_K1L_v0",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.559,
+   "rwp": 0.9848950988168585,
+   "wall_s": 1.24,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.985% > 0.783%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.985% > 0.783%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.783,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S038_K1W_v7": {
+   "id": "S038_K1W_v7",
+   "circuit": "K1W",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.254,
+   "rwp": 0.38597457931213675,
+   "wall_s": 4.61,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S052_K1L_v1": {
+   "id": "S052_K1L_v1",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.559,
+   "rwp": 0.8373255845528462,
+   "wall_s": 1.87,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.837% > 0.783%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.837% > 0.783%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.783,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S053_K1L_v2": {
+   "id": "S053_K1L_v2",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.309,
+   "rwp": 0.4200509387146485,
+   "wall_s": 1.82,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S059_K1L_v8": {
+   "id": "S059_K1L_v8",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 1.146,
+   "rwp": 1.4698135765668907,
+   "wall_s": 1.48,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.604,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S057_K1L_v6": {
+   "id": "S057_K1L_v6",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.892,
+   "rwp": 1.337211010102923,
+   "wall_s": 2.46,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.337% > 1.249%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.337% > 1.249%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.249,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S058_K1L_v7": {
+   "id": "S058_K1L_v7",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.566,
+   "rwp": 0.9019306289961792,
+   "wall_s": 2.86,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.902% > 0.792%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.902% > 0.792%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.792,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S060_K1L_v9": {
+   "id": "S060_K1L_v9",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.722,
+   "rwp": 0.7661692209651931,
+   "wall_s": 1.36,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.011,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S056_K1L_v5": {
+   "id": "S056_K1L_v5",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.238,
+   "rwp": 0.4177209612094137,
+   "wall_s": 4.08,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S055_K1L_v4": {
+   "id": "S055_K1L_v4",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.3,
+   "rwp": 0.41478063339615073,
+   "wall_s": 5.94,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S065_arcRL_v4": {
+   "id": "S065_arcRL_v4",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.496,
+   "rwp": 0.9441852990260285,
+   "wall_s": 1.25,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.944% > 0.694%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.944% > 0.694%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.694,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S061_arcRL_v0": {
+   "id": "S061_arcRL_v0",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 6,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "noise": 0.503,
+   "rwp": 0.4874652763829014,
+   "wall_s": 3.98,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.704,
+   "frac_best": 0.75,
+   "implied": [
+    "loop",
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S054_K1L_v3": {
+   "id": "S054_K1L_v3",
+   "circuit": "K1L",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-L",
+    "V-K2-ZARC-L",
+    "V-K3-ZARC-L"
+   ],
+   "first_n": 6,
+   "chosen": "V-K1-ZARC-L",
+   "state": "A",
+   "noise": 0.301,
+   "rwp": 0.39596184559061015,
+   "wall_s": 7.87,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S068_arcRL_v7": {
+   "id": "S068_arcRL_v7",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.63,
+   "rwp": 0.7339276431913819,
+   "wall_s": 1.33,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.882,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S066_arcRL_v5": {
+   "id": "S066_arcRL_v5",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.876,
+   "rwp": 1.5636752600623316,
+   "wall_s": 1.91,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.564% > 1.226%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.564% > 1.226%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.226,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S069_arcRL_v8": {
+   "id": "S069_arcRL_v8",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "C",
+   "noise": 0.887,
+   "rwp": 2.0853010663030127,
+   "wall_s": 1.13,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 1.242,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S067_arcRL_v6": {
+   "id": "S067_arcRL_v6",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 1.017,
+   "rwp": 3.7820535488724305,
+   "wall_s": 3.43,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 3.782% > 1.424%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 3.782% > 1.424%",
+    "残差结构否决命中（bmr）"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.424,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S062_arcRL_v1": {
+   "id": "S062_arcRL_v1",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 6,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "noise": 0.362,
+   "rwp": 0.40995195684738067,
+   "wall_s": 7.33,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.507,
+   "frac_best": 1.0,
+   "implied": [
+    "loop",
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S071_arc3RL_v0": {
+   "id": "S071_arc3RL_v0",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.296,
+   "rwp": 0.6181610382260706,
+   "wall_s": 1.75,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.618% > 0.500%",
+    "残差结构否决命中（trend）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.618% > 0.500%",
+    "残差结构否决命中（trend）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S073_arc3RL_v2": {
+   "id": "S073_arc3RL_v2",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.193,
+   "rwp": 0.6488031745624756,
+   "wall_s": 1.54,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.649% > 0.500%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.649% > 0.500%",
+    "残差结构否决命中（bmr）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S074_arc3RL_v3": {
+   "id": "S074_arc3RL_v3",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-RC-ZARC-ZARC",
+   "state": "B",
+   "noise": 0.525,
+   "rwp": 1.3269434374008549,
+   "wall_s": 1.86,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.327% > 0.735%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.327% > 0.735%",
+    "残差结构否决命中（bmr）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.735,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S076_arc3RL_v5": {
+   "id": "S076_arc3RL_v5",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.338,
+   "rwp": 0.6147089980478695,
+   "wall_s": 1.24,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.615% > 0.500%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.615% > 0.500%",
+    "chosen 多起点不稳（frac_best=0.25<0.50）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 0.25,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S072_arc3RL_v1": {
+   "id": "S072_arc3RL_v1",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-RC-ZARC",
+   "state": "B",
+   "noise": 0.306,
+   "rwp": 3.65365188628836,
+   "wall_s": 4.64,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 3.654% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 3.654% > 0.500%",
+    "残差结构否决命中（bmr/acf）",
+    "低噪声区（噪声 0.306<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S078_arc3RL_v7": {
+   "id": "S078_arc3RL_v7",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.194,
+   "rwp": 0.4709392480098708,
+   "wall_s": 1.11,
+   "old_esc": true,
+   "old_why": [
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "veto",
+   "new_esc": true,
+   "new_why": [
+    "残差结构否决命中（bmr）"
+   ],
+   "new_tag": "veto",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S075_arc3RL_v4": {
+   "id": "S075_arc3RL_v4",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K2-RC-ZARC",
+   "state": "B",
+   "noise": 0.712,
+   "rwp": 13.171151830301344,
+   "wall_s": 5.21,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 13.171% > 0.997%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 13.171% > 0.997%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.997,
+   "frac_best": 1.0,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S077_arc3RL_v6": {
+   "id": "S077_arc3RL_v6",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K3-RC-ZARC-ZARC",
+   "state": "B",
+   "noise": 0.838,
+   "rwp": 2.692107731944678,
+   "wall_s": 4.84,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 2.692% > 1.173%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 2.692% > 1.173%",
+    "残差结构否决命中（bmr）",
+    "chosen 多起点不稳（frac_best=0.25<0.50）"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.173,
+   "frac_best": 0.25,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S070_arcRL_v9": {
+   "id": "S070_arcRL_v9",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 6,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "noise": 0.593,
+   "rwp": 0.7660769637075991,
+   "wall_s": 11.05,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.83,
+   "frac_best": 0.5,
+   "implied": [
+    "loop",
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S081_nested1_v0": {
+   "id": "S081_nested1_v0",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 1.071,
+   "rwp": 1.5286478044363658,
+   "wall_s": 0.53,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.529% > 1.499%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.529% > 1.499%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.499,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S080_arc3RL_v9": {
+   "id": "S080_arc3RL_v9",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.33,
+   "rwp": 3.2830831829024456,
+   "wall_s": 2.14,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 3.283% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 3.283% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 0.75,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S082_nested1_v1": {
+   "id": "S082_nested1_v1",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.93,
+   "rwp": 1.3299341163483671,
+   "wall_s": 1.3,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.330% > 1.302%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.330% > 1.302%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.302,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S079_arc3RL_v8": {
+   "id": "S079_arc3RL_v8",
+   "circuit": "arc3RL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-RC-ZARC-ZARC",
+   "state": "B",
+   "noise": 0.331,
+   "rwp": 1.0192918602094279,
+   "wall_s": 5.19,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.019% > 0.500%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.019% > 0.500%",
+    "残差结构否决命中（bmr）",
+    "低噪声区（噪声 0.331<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S063_arcRL_v2": {
+   "id": "S063_arcRL_v2",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.339,
+   "rwp": 10.315182401216813,
+   "wall_s": 17.79,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 10.315% > 0.500%",
+    "残差结构否决命中（bmr/acf/run）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 10.315% > 0.500%",
+    "残差结构否决命中（bmr/acf/run）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S084_nested1_v3": {
+   "id": "S084_nested1_v3",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.616,
+   "rwp": 0.9703175411869873,
+   "wall_s": 1.67,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.970% > 0.862%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.970% > 0.862%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.862,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S064_arcRL_v3": {
+   "id": "S064_arcRL_v3",
+   "circuit": "arcRL",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 5,
+   "chosen": "P-arcRL",
+   "state": "A",
+   "noise": 1.376,
+   "rwp": 1.270533409309162,
+   "wall_s": 17.76,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.926,
+   "frac_best": 0.75,
+   "implied": [
+    "loop"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S088_nested1_v7": {
+   "id": "S088_nested1_v7",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.58,
+   "rwp": 0.8290597982808229,
+   "wall_s": 1.61,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.829% > 0.812%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.829% > 0.812%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.812,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S087_nested1_v6": {
+   "id": "S087_nested1_v6",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.687,
+   "rwp": 1.3228324172749595,
+   "wall_s": 2.09,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.323% > 0.962%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.323% > 0.962%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.962,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S089_nested1_v8": {
+   "id": "S089_nested1_v8",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.331,
+   "rwp": 0.4748017570586616,
+   "wall_s": 1.79,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S092_p03_v1": {
+   "id": "S092_p03_v1",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.992,
+   "rwp": 1.3812138885522272,
+   "wall_s": 1.4,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.389,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S085_nested1_v4": {
+   "id": "S085_nested1_v4",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.526,
+   "rwp": 0.8364500465704835,
+   "wall_s": 4.58,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.836% > 0.736%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.836% > 0.736%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.736,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S083_nested1_v2": {
+   "id": "S083_nested1_v2",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.25,
+   "rwp": 0.43585010998593127,
+   "wall_s": 6.13,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.250<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S094_p03_v3": {
+   "id": "S094_p03_v3",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.679,
+   "rwp": 1.4574128725007742,
+   "wall_s": 1.08,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.457% > 0.951%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.457% > 0.951%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.951,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S093_p03_v2": {
+   "id": "S093_p03_v2",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.363,
+   "rwp": 0.5195469694107065,
+   "wall_s": 1.41,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.520% > 0.508%",
+    "残差结构否决命中（trend）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.520% > 0.508%",
+    "残差结构否决命中（trend）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.508,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S090_nested1_v9": {
+   "id": "S090_nested1_v9",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.712,
+   "rwp": 0.9197699377640948,
+   "wall_s": 3.65,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.997,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S091_p03_v0": {
+   "id": "S091_p03_v0",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.399,
+   "rwp": 0.38904656894283446,
+   "wall_s": 4.39,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.399<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.559,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S097_p03_v6": {
+   "id": "S097_p03_v6",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "C",
+   "noise": 0.336,
+   "rwp": 0.9459622190041854,
+   "wall_s": 2.49,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S086_nested1_v5": {
+   "id": "S086_nested1_v5",
+   "circuit": "nested1",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.233,
+   "rwp": 0.42852737936935703,
+   "wall_s": 7.8,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S095_p03_v4": {
+   "id": "S095_p03_v4",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.736,
+   "rwp": 0.8533387799359452,
+   "wall_s": 4.09,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.03,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S101_p39_v0": {
+   "id": "S101_p39_v0",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "noise": 0.702,
+   "rwp": 8.778978324958711,
+   "wall_s": 4.02,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 8.779% > 0.983%",
+    "残差结构否决命中（bmr/acf/run）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 8.779% > 0.983%",
+    "残差结构否决命中（bmr/acf/run）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.983,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S098_p03_v7": {
+   "id": "S098_p03_v7",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.33,
+   "rwp": 0.4351153883058687,
+   "wall_s": 7.01,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.330<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S099_p03_v8": {
+   "id": "S099_p03_v8",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.526,
+   "rwp": 0.47731097293571617,
+   "wall_s": 6.96,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.736,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S104_p39_v3": {
+   "id": "S104_p39_v3",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K2-RC-ZARC",
+   "state": "C",
+   "noise": 0.429,
+   "rwp": 3.1641626509047733,
+   "wall_s": 4.01,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.601,
+   "frac_best": 0.25,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S103_p39_v2": {
+   "id": "S103_p39_v2",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 5,
+   "chosen": "V-K2-ZARC",
+   "state": "C",
+   "noise": 0.272,
+   "rwp": 7.163749780670326,
+   "wall_s": 5.03,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 0.8,
+   "implied": [
+    "loop"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S105_p39_v4": {
+   "id": "S105_p39_v4",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "C",
+   "noise": 0.269,
+   "rwp": 13.308618873564573,
+   "wall_s": 3.55,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S100_p03_v9": {
+   "id": "S100_p03_v9",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.269,
+   "rwp": 0.3601909364838804,
+   "wall_s": 12.78,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.269<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S109_p39_v8": {
+   "id": "S109_p39_v8",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "noise": 0.389,
+   "rwp": 13.858808220204452,
+   "wall_s": 2.62,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 13.859% > 0.545%",
+    "残差结构否决命中（bmr/acf/trend/run）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 13.859% > 0.545%",
+    "残差结构否决命中（bmr/acf/trend/run）",
+    "低噪声区（噪声 0.389<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.545,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S102_p39_v1": {
+   "id": "S102_p39_v1",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "P-ads",
+   "state": "A",
+   "noise": 0.607,
+   "rwp": 0.8676936611809954,
+   "wall_s": 14.45,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.868% > 0.850%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.868% > 0.850%",
+    "chosen 多起点不稳（frac_best=0.25<0.50）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.85,
+   "frac_best": 0.25,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S111_p40_v0": {
+   "id": "S111_p40_v0",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.776,
+   "rwp": 1.4658754272038736,
+   "wall_s": 0.51,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.466% > 1.086%",
+    "残差结构否决命中（trend）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.466% > 1.086%",
+    "残差结构否决命中（trend）"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.086,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S106_p39_v5": {
+   "id": "S106_p39_v5",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.273,
+   "rwp": 9.032450242644515,
+   "wall_s": 7.31,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 9.032% > 0.500%",
+    "残差结构否决命中（bmr/acf/trend/run）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 9.032% > 0.500%",
+    "残差结构否决命中（bmr/acf/trend/run）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S112_p40_v1": {
+   "id": "S112_p40_v1",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.522,
+   "rwp": 2.856936350766446,
+   "wall_s": 1.42,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 2.857% > 0.731%",
+    "残差结构否决命中（bmr）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 2.857% > 0.731%",
+    "残差结构否决命中（bmr）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.731,
+   "frac_best": 0.75,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S108_p39_v7": {
+   "id": "S108_p39_v7",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-RC",
+   "state": "C",
+   "noise": 0.482,
+   "rwp": 16.53213381134189,
+   "wall_s": 8.96,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.675,
+   "frac_best": 1.0,
+   "implied": [
+    "loop"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S113_p40_v2": {
+   "id": "S113_p40_v2",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "C",
+   "noise": 0.344,
+   "rwp": 1.3792014878793173,
+   "wall_s": 3.76,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S114_p40_v3": {
+   "id": "S114_p40_v3",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "noise": 0.359,
+   "rwp": 6.533743141293511,
+   "wall_s": 3.28,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 6.534% > 0.503%",
+    "残差结构否决命中（bmr/acf/run）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 6.534% > 0.503%",
+    "残差结构否决命中（bmr/acf/run）",
+    "低噪声区（噪声 0.359<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.503,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S115_p40_v4": {
+   "id": "S115_p40_v4",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 1.768,
+   "rwp": 1.517144720364178,
+   "wall_s": 2.62,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 2.475,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S117_p40_v6": {
+   "id": "S117_p40_v6",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.826,
+   "rwp": 1.174107886050466,
+   "wall_s": 0.79,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.174% > 1.156%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.174% > 1.156%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.156,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S116_p40_v5": {
+   "id": "S116_p40_v5",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.485,
+   "rwp": 0.8437934107367348,
+   "wall_s": 2.56,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.844% > 0.679%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.844% > 0.679%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.679,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S118_p40_v7": {
+   "id": "S118_p40_v7",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.425,
+   "rwp": 0.5792181701456484,
+   "wall_s": 2.33,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.595,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S121_p3branch_v0": {
+   "id": "S121_p3branch_v0",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.452,
+   "rwp": 0.9163617217578114,
+   "wall_s": 0.4,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.916% > 0.633%",
+    "残差结构否决命中（acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.916% > 0.633%",
+    "残差结构否决命中（acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.633,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S096_p03_v5": {
+   "id": "S096_p03_v5",
+   "circuit": "p03",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.363,
+   "rwp": 0.4259408101971154,
+   "wall_s": 26.75,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.363<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.508,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S119_p40_v8": {
+   "id": "S119_p40_v8",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.447,
+   "rwp": 0.7158655521317189,
+   "wall_s": 3.45,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.716% > 0.626%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.716% > 0.626%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.626,
+   "frac_best": 0.75,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S122_p3branch_v1": {
+   "id": "S122_p3branch_v1",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "C",
+   "noise": 0.541,
+   "rwp": 2.7759689889017496,
+   "wall_s": 2.75,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.757,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S124_p3branch_v3": {
+   "id": "S124_p3branch_v3",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "P-arcRL",
+   "state": "C",
+   "noise": 0.453,
+   "rwp": 2.8449712296847443,
+   "wall_s": 9.22,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.634,
+   "frac_best": 1.0,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S120_p40_v9": {
+   "id": "S120_p40_v9",
+   "circuit": "p40",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "T16_bmdrt_nested2"
+   ],
+   "first_n": 4,
+   "chosen": "V-K2-RC-ZARC",
+   "state": "B",
+   "noise": 0.655,
+   "rwp": 8.760599510160691,
+   "wall_s": 12.49,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 8.761% > 0.917%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 8.761% > 0.917%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.917,
+   "frac_best": 1.0,
+   "implied": [
+    "nested"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S125_p3branch_v4": {
+   "id": "S125_p3branch_v4",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-RC",
+   "state": "C",
+   "noise": 0.976,
+   "rwp": 34.91146766847859,
+   "wall_s": 10.85,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 1.366,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S128_p3branch_v7": {
+   "id": "S128_p3branch_v7",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "noise": 1.041,
+   "rwp": 3.048874534561344,
+   "wall_s": 1.76,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 3.049% > 1.457%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 3.049% > 1.457%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.457,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S123_p3branch_v2": {
+   "id": "S123_p3branch_v2",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-RC",
+   "state": "C",
+   "noise": 0.323,
+   "rwp": 11.8974380558699,
+   "wall_s": 17.53,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S110_p39_v9": {
+   "id": "S110_p39_v9",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-RC",
+   "state": "C",
+   "noise": 0.285,
+   "rwp": 39.17085361287664,
+   "wall_s": 26.49,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S127_p3branch_v6": {
+   "id": "S127_p3branch_v6",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "P-3branch",
+   "state": "A",
+   "noise": 0.336,
+   "rwp": 0.3855499605702508,
+   "wall_s": 7.0,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "chosen 多起点不稳（frac_best=0.25<0.50）"
+   ],
+   "new_tag": "unstable",
+   "thr": 0.5,
+   "frac_best": 0.25,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S126_p3branch_v5": {
+   "id": "S126_p3branch_v5",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-RC",
+   "state": "B",
+   "noise": 0.323,
+   "rwp": 1.1146693506702867,
+   "wall_s": 8.72,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.115% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.115% > 0.500%",
+    "残差结构否决命中（bmr/acf）",
+    "低噪声区（噪声 0.323<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S131_pads_v0": {
+   "id": "S131_pads_v0",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC-W",
+   "state": "A",
+   "noise": 0.526,
+   "rwp": 0.791926165615339,
+   "wall_s": 2.16,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.792% > 0.736%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.792% > 0.736%"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.736,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L",
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S129_p3branch_v8": {
+   "id": "S129_p3branch_v8",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.299,
+   "rwp": 5.076917116945358,
+   "wall_s": 4.88,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 5.077% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 5.077% > 0.500%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 0.8,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S107_p39_v6": {
+   "id": "S107_p39_v6",
+   "circuit": "p39",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "P-3branch",
+    "P-ads",
+    "P-arcRL",
+    "P-3arcRL"
+   ],
+   "first_n": 7,
+   "chosen": "V-K1-RC",
+   "state": "C",
+   "noise": 0.389,
+   "rwp": 30.80804994022745,
+   "wall_s": 34.88,
+   "old_esc": true,
+   "old_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "old_tag": "hard",
+   "new_esc": true,
+   "new_why": [
+    "首轮状态 C 不可采纳"
+   ],
+   "new_tag": "hard",
+   "thr": 0.545,
+   "frac_best": 1.0,
+   "implied": [
+    "lf_ind"
+   ],
+   "missing": [],
+   "low_noise": true
+  },
+  "S133_pads_v2": {
+   "id": "S133_pads_v2",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-RC-ZARC",
+   "state": "B",
+   "noise": 0.256,
+   "rwp": 0.5157334220670018,
+   "wall_s": 2.0,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 0.516% > 0.500%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 0.516% > 0.500%",
+    "低噪声区（噪声 0.256<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S130_p3branch_v9": {
+   "id": "S130_p3branch_v9",
+   "circuit": "p3branch",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "B",
+   "noise": 0.519,
+   "rwp": 2.4558504922799114,
+   "wall_s": 3.26,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 2.456% > 0.727%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 2.456% > 0.727%",
+    "残差结构否决命中（bmr/acf）"
+   ],
+   "new_tag": "rwp",
+   "thr": 0.727,
+   "frac_best": 1.0,
+   "implied": [
+    "series_L"
+   ],
+   "missing": [],
+   "low_noise": false
+  },
+  "S134_pads_v3": {
+   "id": "S134_pads_v3",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K3-ZARC",
+   "state": "A",
+   "noise": 0.45,
+   "rwp": 0.4239127505222291,
+   "wall_s": 1.46,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.63,
+   "frac_best": 0.5,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S136_pads_v5": {
+   "id": "S136_pads_v5",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K2-ZARC",
+   "state": "A",
+   "noise": 0.396,
+   "rwp": 0.42837304218239164,
+   "wall_s": 2.55,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.554,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S138_pads_v7": {
+   "id": "S138_pads_v7",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 1.141,
+   "rwp": 1.4652621735381595,
+   "wall_s": 1.87,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.597,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S139_pads_v8": {
+   "id": "S139_pads_v8",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.235,
+   "rwp": 0.4714457402284424,
+   "wall_s": 2.33,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": true
+  },
+  "S137_pads_v6": {
+   "id": "S137_pads_v6",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.771,
+   "rwp": 0.9271571773747588,
+   "wall_s": 3.23,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": false,
+   "new_why": [],
+   "new_tag": "stop",
+   "thr": 1.079,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S140_pads_v9": {
+   "id": "S140_pads_v9",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.952,
+   "rwp": 1.8173426157628723,
+   "wall_s": 1.87,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.817% > 1.333%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.817% > 1.333%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.333,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S135_pads_v4": {
+   "id": "S135_pads_v4",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC"
+   ],
+   "first_n": 3,
+   "chosen": "V-K1-ZARC",
+   "state": "A",
+   "noise": 0.872,
+   "rwp": 1.5851503401644682,
+   "wall_s": 4.75,
+   "old_esc": true,
+   "old_why": [
+    "Rwp 1.585% > 1.221%"
+   ],
+   "old_tag": "rwp",
+   "new_esc": true,
+   "new_why": [
+    "Rwp 1.585% > 1.221%"
+   ],
+   "new_tag": "rwp",
+   "thr": 1.221,
+   "frac_best": 1.0,
+   "implied": [],
+   "missing": [],
+   "low_noise": false
+  },
+  "S132_pads_v1": {
+   "id": "S132_pads_v1",
+   "circuit": "pads",
+   "sel": [
+    "V-K1-ZARC",
+    "V-K2-ZARC",
+    "V-K3-ZARC",
+    "V-K1-ZARC-W",
+    "P-RW"
+   ],
+   "first_n": 5,
+   "chosen": "V-K1-ZARC",
+   "state": "B",
+   "noise": 0.26,
+   "rwp": 0.4825187323155152,
+   "wall_s": 7.0,
+   "old_esc": false,
+   "old_why": [],
+   "old_tag": "stop",
+   "new_esc": true,
+   "new_why": [
+    "低噪声区（噪声 0.260<0.50）状态 B（候选不可区分），不足以停"
+   ],
+   "new_tag": "uncertain",
+   "thr": 0.5,
+   "frac_best": 1.0,
+   "implied": [
+    "warb"
+   ],
+   "missing": [],
+   "low_noise": true
+  }
+ }
+}

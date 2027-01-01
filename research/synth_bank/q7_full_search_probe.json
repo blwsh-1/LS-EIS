@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "generated": "2027-01-01",
+  "script": "research/tools/q7_full_search_probe.py",
+  "workers": 6,
+  "elapsed_s": 144.4
+ },
+ "n": 6,
+ "rows": {
+  "real22:z3633835:EIS_state_IV_35C02__first": {
+   "key": "real22:z3633835:EIS_state_IV_35C02__first",
+   "expect": "X-RSER-K3-ZARC-W",
+   "auto": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "bic": -883.3728168929472,
+    "rwp": 3.2261332845232973,
+    "wall_s": 31.5
+   },
+   "full": {
+    "chosen": "X-RSER-K3-ZARC-W",
+    "state": "C",
+    "bic": -946.7108234261395,
+    "rwp": 2.198309466041689,
+    "wall_s": 41.6,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 22.07
+    },
+    "l1": {
+     "pool_n": 22,
+     "ran_n": 22,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 19.55
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  },
+  "holdout:real:zenodo_3633835:EIS_state_III_25C02__last": {
+   "key": "holdout:real:zenodo_3633835:EIS_state_III_25C02__last",
+   "expect": "V-K2-ZARC-W",
+   "auto": {
+    "chosen": "V-K1-ZARC-W",
+    "state": "C",
+    "bic": -662.2509714184342,
+    "rwp": 8.106168518821889,
+    "wall_s": 52.1
+   },
+   "full": {
+    "chosen": "V-K2-ZARC-W",
+    "state": "A",
+    "bic": -685.1498275222131,
+    "rwp": 6.940471905836511,
+    "wall_s": 44.2,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 26.11
+    },
+    "l1": {
+     "pool_n": 23,
+     "ran_n": 23,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 18.1
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  },
+  "real22:z3633835:EIS_state_IX_35C01__first": {
+   "key": "real22:z3633835:EIS_state_IX_35C01__first",
+   "expect": "V-K2-ZARC-W",
+   "auto": {
+    "chosen": "T16_bmdrt_nested2",
+    "state": "C",
+    "bic": -801.8690115976732,
+    "rwp": 4.183264632466088,
+    "wall_s": 85.0
+   },
+   "full": {
+    "chosen": "V-K2-ZARC-W",
+    "state": "C",
+    "bic": -853.9500518640039,
+    "rwp": 3.4350638105301186,
+    "wall_s": 35.9,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 23.28
+    },
+    "l1": {
+     "pool_n": 22,
+     "ran_n": 22,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 12.58
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  },
+  "real22:z3633835:EIS_state_I_25C08__first": {
+   "key": "real22:z3633835:EIS_state_I_25C08__first",
+   "expect": "V-K4-ZARC-L",
+   "auto": {
+    "chosen": "P-arcRL",
+    "state": "B",
+    "bic": -830.917231370698,
+    "rwp": 3.7810645140719434,
+    "wall_s": 87.5
+   },
+   "full": {
+    "chosen": "V-K4-ZARC-L",
+    "state": "A",
+    "bic": -1440.961697442841,
+    "rwp": 0.2640719571341701,
+    "wall_s": 45.4,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 23.43
+    },
+    "l1": {
+     "pool_n": 27,
+     "ran_n": 27,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 21.92
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  },
+  "moo3:MoO3-环氧化-0.8V": {
+   "key": "moo3:MoO3-环氧化-0.8V",
+   "expect": "V-K1-ZARC-Ws",
+   "auto": {
+    "chosen": "X-QSER-K1-ZARC-W",
+    "state": "C",
+    "bic": -1021.6614640903807,
+    "rwp": 1.9467543971026273,
+    "wall_s": 75.6
+   },
+   "full": {
+    "chosen": "V-K1-ZARC-Ws",
+    "state": "A",
+    "bic": -1048.9759137567567,
+    "rwp": 1.7066467791548214,
+    "wall_s": 59.9,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 22.02
+    },
+    "l1": {
+     "pool_n": 23,
+     "ran_n": 23,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 37.9
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  },
+  "moo3:MoO3-OER-1.1V": {
+   "key": "moo3:MoO3-OER-1.1V",
+   "expect": "X-QSER-K2-ZARC-Ws",
+   "auto": {
+    "chosen": "P-3branch",
+    "state": "C",
+    "bic": -1095.5020432152837,
+    "rwp": 1.3294745733186004,
+    "wall_s": 50.0
+   },
+   "full": {
+    "chosen": "X-QSER-K2-ZARC-Ws",
+    "state": "B",
+    "bic": -1337.2413624048672,
+    "rwp": 0.49363884696117505,
+    "wall_s": 93.5,
+    "status": "complete",
+    "l0": {
+     "declared_n": 76,
+     "evaluated_n": 76,
+     "truncated": false,
+     "timeout_n": 0,
+     "complete": true,
+     "elapsed_s": 25.01
+    },
+    "l1": {
+     "pool_n": 21,
+     "ran_n": 21,
+     "skipped_n": 0,
+     "failed": [],
+     "complete": true,
+     "elapsed_s": 68.46
+    },
+    "stages_complete": true,
+    "expect_in_pool": true
+   },
+   "expect_hit_auto": false,
+   "expect_hit_full": true
+  }
+ },
+ "summary": {
+  "expect_hit_auto": 0,
+  "expect_hit_full": 6,
+  "full_status": {
+   "complete": 6
+  },
+  "auto_wall_mean": 63.6,
+  "full_wall_mean": 53.4
+ }
+}

@@ -56,6 +56,7 @@ SUITES = {
         'test_c4_holdout_probe.py',
         'test_equiv_audit.py',
         'test_real_fullpool_audit.py',
+        'test_q5_q7.py',
         'test_shadow_scoreboard.py',
         'test_adopt_ref_classify.py',
         'test_complexity.py',

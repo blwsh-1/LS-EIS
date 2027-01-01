@@ -78,8 +78,13 @@ def test_need_escalate_policy():
     esc, why, meta = fr.need_escalate(dict(r, dec={'state': 'A'}),
                                       {'noise_est': 0.4})
     assert not esc, (esc, why)
+    # Q5（q5_v1）：低噪声区（ne<0.5）的 B 态（候选不可区分）不再单独允许停
+    esc, why, meta = fr.need_escalate(dict(r, dec={'state': 'B'}),
+                                      {'noise_est': 0.4})
+    assert esc and meta['why'] == 'uncertain', (esc, why, meta)
+    # ne>=0.5 时 B 态仍可按 rwp 停
     esc, why, _ = fr.need_escalate(dict(r, dec={'state': 'B'}),
-                                   {'noise_est': 0.4})
+                                   {'noise_est': 0.6})
     assert not esc, 'B 态但残差远低于阈值不应扩池'
     esc, why, _ = fr.need_escalate(dict(chosen='m', fits={'m': {'rwp_w': 1.2}},
                                         dec={'state': 'B'}),

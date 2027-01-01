@@ -56,6 +56,10 @@ _SOFT_FLAGS = ('标准误', 'Rs 偏差', '多起点不稳', '弧尾外推', 'τ 
 
 
 SCHED_TOKEN = 'AUTO_SCHED'
+#: Q7 彻底模式令牌（2027-01-01）：L0 全覆盖（不设预算）→ L1 晋级池（不设 cap，
+#: 关 C4 剪枝与 BIC 前瞻）；结果写 res['search_stages']（L0/L1 完成度与状态）。
+FULL_SEARCH_TOKEN = 'AUTO_FULL_SEARCH'
+FULL_SEARCH_POLICY = 'full_search_v1'
 
 
 def sched_mode():
@@ -78,6 +82,11 @@ def _tokens_of(models):
 def has_auto_sched_token(models):
     """models 里带 'AUTO_SCHED' 令牌 → 研究入口直走调度（不看 BMDRT_SCHED）。"""
     return any(t.strip().upper() == SCHED_TOKEN for t in _tokens_of(models))
+
+
+def has_auto_full_search_token(models):
+    """models 里带 'AUTO_FULL_SEARCH' 令牌 → Q7 彻底模式（全池 L0 + 不设 cap L1）。"""
+    return any(t.strip().upper() == FULL_SEARCH_TOKEN for t in _tokens_of(models))
 
 
 def _env_num(name, default, cast=float):
@@ -728,7 +737,7 @@ def _progress_scaled(progress, lo, hi):
 def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
                        f_phase_deg=False, allow_extrapolate=False,
                        auto_L=True, custom=None, mask=None, progress=None,
-                       l0_models=None, l0_budget_s=None):
+                       l0_models=None, l0_budget_s=None, promote_cap=None):
     """调度入口（P2 影子/评估用）：返回 fit_spectrum 结果 + coverage + sched 记录。
 
     L1 调用与生产完全同参（fit_spectrum(..., models=L1_pool, seed_basis=L1_pool)），
@@ -747,6 +756,8 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
     o = np.argsort(f2)
     f2, z2 = np.asarray(f2, float)[o], np.asarray(z2, complex)[o]
     p = params()
+    if promote_cap is not None:
+        p = dict(p, cap=max(1, int(promote_cap)))      # Q7：彻底模式不截断晋级池
     # P3（进度 2）：L0 0–45% / L1 45–100%，沿用 fit_spectrum 的 progress(frac, model, k, kt)
     _l0_cb = _l1_cb = None
     if progress is not None:
@@ -795,4 +806,113 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
         l1_pool=list(l1_pool),
         l0={m: _d9(r) for m, r in scr['records'].items()},
     )
+    return res
+
+
+# ---------------------------------------------------------------------------
+# Q7：彻底模式（AUTO_FULL_SEARCH）
+# ---------------------------------------------------------------------------
+def _full_search_stages(cov, sched, fits, universe_n):
+    """Q7 阶段完整性报告（纯函数，便于单测）。
+
+    输出区分「L0 完成 / L1 完成 / 预算或异常未完」：
+      · l0.complete：L0 覆盖了声明全集（evaluated_n ≥ universe_n）且未截断、
+        无 timeout 记录；
+      · l1.complete：L1 晋级池每个模型都在 fits 且无 error；
+      · status：complete / incomplete_l0 / incomplete_l1。
+    """
+    sched = sched or {}
+    cov = cov if isinstance(cov, dict) else {}
+    l0 = sched.get('l0') or {}
+    n_l0 = len(l0)
+    truncated = bool(sched.get('truncated'))
+    l0_timeout = sum(1 for v in l0.values()
+                     if isinstance(v, dict) and v.get('status') == 'timeout')
+    l0_complete = (not truncated) and l0_timeout == 0 and n_l0 >= int(universe_n)
+    pool = list(sched.get('l1_pool') or [])
+    fits = fits or {}
+    missing = [m for m in pool if m not in fits]
+    failed = [m for m in pool
+              if isinstance(fits.get(m), dict) and fits[m].get('error')]
+    skipped = [m for m in pool
+               if isinstance(fits.get(m), dict) and fits[m].get('skipped')]
+    ran = [m for m in pool
+           if isinstance(fits.get(m), dict) and not fits[m].get('skipped')
+           and not fits[m].get('error')]
+    l1_complete = (not missing) and (not failed)
+    status = ('complete' if (l0_complete and l1_complete)
+              else 'incomplete_l0' if not l0_complete
+              else 'incomplete_l1')
+    return dict(
+        mode='full_search', policy=FULL_SEARCH_POLICY,
+        l0=dict(declared_n=int(universe_n), evaluated_n=n_l0,
+                truncated=truncated, timeout_n=l0_timeout,
+                complete=bool(l0_complete),
+                elapsed_s=sched.get('l0_elapsed_s')),
+        l1=dict(pool_n=len(pool), ran_n=len(ran), skipped_n=len(skipped),
+                missing=missing, failed=failed, complete=bool(l1_complete),
+                elapsed_s=sched.get('l1_elapsed_s')),
+        heuristics=dict(c4_prune=False, bic_lookahead=False),
+        complete=bool(l0_complete and l1_complete),
+        status=status,
+        coverage_stage=cov.get('stage'),
+        coverage_search_complete=cov.get('search_complete'),
+    )
+
+
+def fit_spectrum_full_search(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
+                             f_phase_deg=False, allow_extrapolate=False,
+                             auto_L=True, custom=None, mask=None, progress=None,
+                             l0_models=None):
+    """Q7 彻底模式：L0 全覆盖（不设预算截断）→ L1 晋级池（不设 cap，关 C4 与 BIC 前瞻）。
+
+    与默认 AUTO 的差别：不依赖指纹短名单准入（L0 遍历声明全集 U0），
+    晋级不设 cap，L1 不用 C4 共线剪枝与 BIC 前瞻跳过模型；仍遵守数学等价
+    去重与生产硬门。结果附 `search_stages`（L0/L1 完成度）与 route 记录，
+    供发表、关键谱审查、争议拓扑比较。
+    """
+    import fit_pipeline as _fp
+    import fit_route as _fr
+    U = list(mr.universe())
+    o_prune, o_look = _fp._prune_corr, _fp._lookahead_stop
+    _fp._prune_corr = lambda: 10.0                 # 关 C4（阈值远大于 1）
+    _fp._lookahead_stop = lambda *a, **k: (None, '')   # 关 BIC 前瞻
+    try:
+        res = fit_spectrum_sched(
+            f, zre, zim, n_starts=n_starts, auto=auto, zim_sign=zim_sign,
+            f_phase_deg=f_phase_deg, allow_extrapolate=allow_extrapolate,
+            auto_L=auto_L, custom=custom, mask=mask, progress=progress,
+            l0_models=U, l0_budget_s=0.0, promote_cap=len(U))
+    finally:
+        _fp._prune_corr, _fp._lookahead_stop = o_prune, o_look
+    cov = res.get('coverage') or {}
+    sched = res.get('sched') or {}
+    stages = _full_search_stages(cov, sched, res.get('fits') or {}, len(U))
+    res['search_stages'] = stages
+    dec = res.get('dec')
+    if not isinstance(dec, dict):
+        dec = {}
+        res['dec'] = dec
+    sm = _fr.sched_summary(res)
+    dec['route'] = dict(
+        token=FULL_SEARCH_TOKEN, policy=FULL_SEARCH_POLICY,
+        sched_mode='full_search', sched=sm, coverage=cov,
+        search_scope='full_search',
+        search_complete=bool(stages['complete']),
+        selected_from='l1', final_selected=res.get('chosen'),
+        escalated=False, early_stop=False,
+        unrun_models=[e.get('model')
+                      for e in (cov.get('not_evaluated_models') or [])],
+        search_stages=stages,
+    )
+    res['coverage'] = cov
+    if dec.get('reason'):
+        dec['reason'] = (
+            '彻底模式（AUTO_FULL_SEARCH）：L0 全覆盖 %d 模型（%s）→ L1 晋级池 %d 个'
+            '（%s）；已关 C4 剪枝与 BIC 前瞻；阶段 %s。%s'
+            % (stages['l0']['evaluated_n'],
+               '完成' if stages['l0']['complete'] else '未完',
+               stages['l1']['pool_n'],
+               '完成' if stages['l1']['complete'] else '未完',
+               stages['status'], dec['reason']))
     return res

@@ -124,6 +124,21 @@ def fit_spectrum(f, zre, zim, models=None, n_starts=None, auto=True,
                 zim_sign=zim_sign, f_phase_deg=f_phase_deg,
                 allow_extrapolate=allow_extrapolate,
                 auto_L=auto_L, custom=custom, mask=mask, progress=progress)
+    # 彻底模式（Q7）：models 里带 'AUTO_FULL_SEARCH' 令牌 → 全池 L0 + 不设 cap L1，
+    # 关 C4/前瞻，附 search_stages（L0 完成 / L1 完成 / 未完原因）。
+    if models is not None:
+        try:
+            from fit_sched import (has_auto_full_search_token,
+                                   fit_spectrum_full_search)
+        except Exception:
+            has_auto_full_search_token = None
+        if (has_auto_full_search_token is not None
+                and has_auto_full_search_token(models)):
+            return fit_spectrum_full_search(
+                f, zre, zim, n_starts=n_starts, auto=auto,
+                zim_sign=zim_sign, f_phase_deg=f_phase_deg,
+                allow_extrapolate=allow_extrapolate,
+                auto_L=auto_L, custom=custom, mask=mask, progress=progress)
     # 调度器研究入口（P3）：models 里带 'AUTO_SCHED' 令牌 → 直走 fit_sched
     # （任何 BMDRT_SCHED 下都走；生产 AUTO 的 shadow/on 由 fit_route 包装器处理）。
     if models is not None:
