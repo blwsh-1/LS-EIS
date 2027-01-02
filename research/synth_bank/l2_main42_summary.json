@@ -1,0 +1,97 @@
+{
+ "moo3": {
+  "n": 14,
+  "wall_old_mean": 58.06,
+  "wall_new_mean": 63.63,
+  "l2_mean": 3.09,
+  "l2_max": 5.77,
+  "spectra_with_new_prom": 5,
+  "l2_truncated": 0,
+  "pool_extra_mean": 0.36,
+  "changes": [],
+  "metrics_old": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 4.36,
+   "l0_false_kill_band_total": 0
+  },
+  "metrics_new": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 4.36,
+   "l0_false_kill_band_total": 0
+  }
+ },
+ "real22": {
+  "n": 22,
+  "wall_old_mean": 48.94,
+  "wall_new_mean": 53.31,
+  "l2_mean": 2.03,
+  "l2_max": 4.11,
+  "spectra_with_new_prom": 13,
+  "l2_truncated": 0,
+  "pool_extra_mean": 0.77,
+  "changes": [],
+  "metrics_old": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 5.93,
+   "l0_false_kill_band_total": 1
+  },
+  "metrics_new": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 5.93,
+   "l0_false_kill_band_total": 1
+  }
+ },
+ "stress": {
+  "n": 6,
+  "wall_old_mean": 63.18,
+  "wall_new_mean": 68.82,
+  "l2_mean": 1.75,
+  "l2_max": 3.34,
+  "spectra_with_new_prom": 4,
+  "l2_truncated": 0,
+  "pool_extra_mean": 0.83,
+  "changes": [],
+  "metrics_old": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 0.61,
+   "l0_false_kill_band_total": 0
+  },
+  "metrics_new": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 0.61,
+   "l0_false_kill_band_total": 0
+  }
+ },
+ "all42": {
+  "wall_old_mean": 54.01,
+  "wall_new_mean": 58.96,
+  "l2_mean": 2.35,
+  "l2_max": 5.77,
+  "metrics_old": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 5.93,
+   "l0_false_kill_band_total": 1
+  },
+  "metrics_new": {
+   "silent_miss_total": 0,
+   "admissible_recall_mean": 1.0,
+   "regret_bic_median": 0.0,
+   "regret_bic_max": 5.93,
+   "l0_false_kill_band_total": 1
+  }
+ }
+}

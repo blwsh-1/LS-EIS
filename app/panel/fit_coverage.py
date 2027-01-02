@@ -13,7 +13,7 @@ STAGES = ('legacy_auto', 'l0_only', 'l0+l1', 'l0+l1+l2', 'universe')
 L0_STATUS = ('converged', 'converged_bound', 'max_nfev', 'nonfinite',
              'timeout', 'error', 'not_run')
 PROMOTED_BY = ('within_slack', 'top_bic', 'family_floor', 'parent_guard',
-               'fingerprint', 'neighbor')
+               'fingerprint', 'neighbor', 'l2_probe')
 NOT_EVALUATED_REASONS = ('budget', 'timeout', 'error', 'policy_stop',
                          'not_in_pool', 'not_promoted_cap')
 _REASON_LABEL = {'budget': '预算', 'timeout': '超时', 'error': '错误',

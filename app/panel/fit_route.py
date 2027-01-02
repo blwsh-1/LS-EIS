@@ -1368,10 +1368,17 @@ def sched_summary(res, prod=None):
         n_l0_cache_hits=s.get('n_l0_cache_hits'),
         truncated=bool(s.get('truncated')),
         l0_elapsed_s=s.get('l0_elapsed_s'),
+        l2_elapsed_s=s.get('l2_elapsed_s'),
         l0_budget_s=_num_or_none(s.get('l0_budget_s'), 2),
         l1_elapsed_s=s.get('l1_elapsed_s'),
         total_s=s.get('total_s'),
         params=s.get('params'),
+        l2=({k: (s.get('l2') or {}).get(k) for k in
+             ('policy', 'probed', 'probed_models', 'improved',
+              'promoted_new', 'starts_used', 'extra_starts_cap',
+              'time_budget_s', 'probe_max_nfev', 'elapsed_s', 'truncated',
+              'remaining', 'pool_n_before', 'pool_n_after', 'error')}
+            if isinstance(s.get('l2'), dict) else None),
         coverage=dict(stage=cov.get('stage'), claim=cov.get('claim'),
                       search_complete=cov.get('search_complete'),
                       families=cov.get('families')),

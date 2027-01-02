@@ -1,0 +1,324 @@
+{
+ "meta": {
+  "subset": "primary",
+  "tag": "",
+  "workers": 4,
+  "started": "2027-01-02 18:01:39",
+  "script": "research/tools/l2_probe_eval.py",
+  "cache_dir": null,
+  "elapsed_s": 36.4
+ },
+ "rows": {
+  "manifest:zenodo_15795175:ID0875": {
+   "chosen": "P-ads",
+   "state": "B",
+   "bic": -6712.805,
+   "rwp_w": 0.19041319068603793,
+   "wall_s": 10.07,
+   "l1_pool": [
+    "V-K2-ZARC-W",
+    "X-PALL-K2-ZARC-Wo",
+    "V-K2-ZARC",
+    "X-RSER-K2-ZARC-W",
+    "N-nested1-Ws",
+    "P-arcLpar",
+    "N-nested1-Wo",
+    "T15_bmdrt_adr",
+    "V-K1-ZARC-Ws",
+    "X-QSER-K1-ZARC-W",
+    "X-RSER-K2-ZARC-Wo",
+    "V-K2-ZARC-L",
+    "X-RSER-K2-ZARC-Ws",
+    "X-QSER-K2-ZARC-Wo",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-PALL-K2-ZARC-W",
+    "X-QSER-K2-ZARC-W",
+    "T16_bmdrt_nested2",
+    "N-nested2-R",
+    "V-K3-ZARC",
+    "P-ads"
+   ],
+   "promoted_new": [
+    "P-ads"
+   ],
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 11,
+    "improved": [
+     "P-2arc-LR",
+     "P-ads",
+     "P-arcRL1"
+    ],
+    "promoted_new": [
+     "P-ads"
+    ],
+    "starts_used": 11,
+    "elapsed_s": 0.063,
+    "truncated": false
+   },
+   "l0_elapsed_s": 5.02,
+   "l2_elapsed_s": 0.06,
+   "l1_elapsed_s": 4.93,
+   "stage": "l0+l1+l2",
+   "l2_truncated": false,
+   "reasons": {
+    "P-ads": [
+     "family_floor",
+     "cell_floor",
+     "within_slack",
+     "top_bic",
+     "l2_probe"
+    ]
+   },
+   "prod": {
+    "chosen": "P-ads",
+    "state": "B",
+    "bic": -6712.805
+   },
+   "old_shadow": {
+    "chosen": "X-QSER-K2-ZARC-W",
+    "state": "B",
+    "bic": -6668.16
+   }
+  },
+  "manifest:zenodo_15795175:ID0350": {
+   "chosen": "P-2arc-LR",
+   "state": "A",
+   "bic": -6376.197,
+   "rwp_w": 0.26451951314668587,
+   "wall_s": 11.79,
+   "l1_pool": [
+    "X-RSER-K2-ZARC-W",
+    "V-K2-ZARC-W",
+    "T18_bmdrt_nested3",
+    "P-arcRL1",
+    "V-K2-ZARC-L",
+    "N-nested2-R",
+    "P-par2-W",
+    "X-RSER-K2-ZARC-Wo",
+    "X-QSER-K1-ZARC-W",
+    "V-K1-RC",
+    "X-RSER-K2-ZARC-Ws",
+    "V-K2-ZARC",
+    "X-QSER-K2-ZARC-W",
+    "X-PALL-K2-ZARC-Ws",
+    "X-PALL-K1-ZARC-W",
+    "X-QSER-K1-ZARC-Ws",
+    "X-PALL-K1-ZARC-Wo",
+    "P-2arc-Win",
+    "X-QSER-K4-ZARC-W",
+    "V-K3-ZARC-L",
+    "V-K1-ZARC",
+    "P-2arc-LR"
+   ],
+   "promoted_new": [
+    "P-2arc-LR"
+   ],
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 10,
+    "improved": [
+     "P-2arc-LR",
+     "P-arcRL-mix",
+     "T15_bmdrt_adr",
+     "P-arcRL",
+     "P-ads",
+     "P-3branch"
+    ],
+    "promoted_new": [
+     "P-2arc-LR"
+    ],
+    "starts_used": 10,
+    "elapsed_s": 0.056,
+    "truncated": false
+   },
+   "l0_elapsed_s": 5.28,
+   "l2_elapsed_s": 0.06,
+   "l1_elapsed_s": 6.39,
+   "stage": "l0+l1+l2",
+   "l2_truncated": false,
+   "reasons": {
+    "P-2arc-LR": [
+     "family_floor",
+     "cell_floor",
+     "top_bic",
+     "l2_probe"
+    ]
+   },
+   "prod": {
+    "chosen": "P-2arc-LR",
+    "state": "A",
+    "bic": -6376.197
+   },
+   "old_shadow": {
+    "chosen": "P-arcRL1",
+    "state": "A",
+    "bic": -6112.3
+   }
+  },
+  "manifest:zenodo_15795175:ID0991": {
+   "chosen": "P-ads",
+   "state": "B",
+   "bic": -6515.869,
+   "rwp_w": 0.23079188379628432,
+   "wall_s": 12.17,
+   "l1_pool": [
+    "X-RSER-K2-ZARC-W",
+    "X-RSER-K2-ZARC-Wo",
+    "V-K2-ZARC-W",
+    "N-nested1-Ws",
+    "P-arcLpar",
+    "V-K2-ZARC-L",
+    "N-nested1-W",
+    "P-par2-W",
+    "V-K1-ZARC-L",
+    "X-PALL-K1-ZARC-W",
+    "V-K2-ZARC",
+    "X-QSER-K2-ZARC-W",
+    "V-K2-ZARC-Ws",
+    "X-PALL-K1-ZARC-Wo",
+    "X-QSER-K2-ZARC-Wo",
+    "V-K3-ZARC-L",
+    "V-K3-ZARC-W",
+    "X-PALL-K2-ZARC-W",
+    "V-K3-ZARC",
+    "X-QSER-K3-ZARC-W",
+    "V-K1-ZARC",
+    "P-ads",
+    "P-arcRL-mix",
+    "P-arcRL1"
+   ],
+   "promoted_new": [
+    "P-ads",
+    "P-arcRL-mix",
+    "P-arcRL1"
+   ],
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 11,
+    "improved": [
+     "P-2arc-LR",
+     "P-3arcRL",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "P-arcRL-mix",
+     "P-ads"
+    ],
+    "promoted_new": [
+     "P-ads",
+     "P-arcRL-mix",
+     "P-arcRL1"
+    ],
+    "starts_used": 11,
+    "elapsed_s": 0.06,
+    "truncated": false
+   },
+   "l0_elapsed_s": 5.14,
+   "l2_elapsed_s": 0.06,
+   "l1_elapsed_s": 6.93,
+   "stage": "l0+l1+l2",
+   "l2_truncated": false,
+   "reasons": {
+    "P-ads": [
+     "family_floor",
+     "cell_floor",
+     "within_slack",
+     "top_bic",
+     "l2_probe"
+    ],
+    "P-arcRL-mix": [
+     "family_floor",
+     "top_bic",
+     "l2_probe"
+    ],
+    "P-arcRL1": [
+     "top_bic",
+     "l2_probe"
+    ]
+   },
+   "prod": {
+    "chosen": "P-3branch",
+    "state": "B",
+    "bic": -6516.679
+   },
+   "old_shadow": {
+    "chosen": "X-RSER-K2-ZARC-W",
+    "state": "B",
+    "bic": -6479.48
+   }
+  },
+  "manifest:zenodo_15795175:ID0059": {
+   "chosen": "P-2arc-Win",
+   "state": "A",
+   "bic": -6714.145,
+   "rwp_w": 0.19016413135250768,
+   "wall_s": 35.66,
+   "l1_pool": [
+    "V-K2-ZARC-W",
+    "X-RSER-K2-ZARC-Ws",
+    "T18_bmdrt_nested3",
+    "P-arcRL1",
+    "V-K2-ZARC-L",
+    "N-nested2-R",
+    "P-par2-W",
+    "X-QSER-K2-ZARC-W",
+    "V-K1-ZARC-Ws",
+    "X-QSER-K1-ZARC-Wo",
+    "X-RSER-K2-ZARC-Wo",
+    "V-K1-ZARC",
+    "V-K1-ZARC-L",
+    "X-QSER-K1-ZARC-W",
+    "X-PALL-K1-ZARC-Ws",
+    "X-PALL-K1-ZARC-Wo",
+    "P-2arc-LR",
+    "X-RSER-K3-ZARC-W",
+    "P-arcRL",
+    "V-K3-ZARC-W",
+    "P-2arc-Win"
+   ],
+   "promoted_new": [
+    "P-2arc-Win"
+   ],
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 9,
+    "improved": [
+     "P-2arc-Win",
+     "P-arcLpar",
+     "T15_bmdrt_adr",
+     "P-ads",
+     "P-3branch",
+     "P-4branch"
+    ],
+    "promoted_new": [
+     "P-2arc-Win"
+    ],
+    "starts_used": 9,
+    "elapsed_s": 3.464,
+    "truncated": false
+   },
+   "l0_elapsed_s": 28.42,
+   "l2_elapsed_s": 3.46,
+   "l1_elapsed_s": 3.72,
+   "stage": "l0+l1+l2",
+   "l2_truncated": false,
+   "reasons": {
+    "P-2arc-Win": [
+     "soft_pending",
+     "l2_probe"
+    ]
+   },
+   "prod": {
+    "chosen": "P-2arc-Win",
+    "state": "A",
+    "bic": -6714.145
+   },
+   "old_shadow": {
+    "chosen": "P-arcRL1",
+    "state": "A",
+    "bic": -6341.17
+   }
+  }
+ }
+}

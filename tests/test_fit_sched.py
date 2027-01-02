@@ -122,7 +122,8 @@ def test_sched_end_to_end_contract():
     s = res.get('sched') or {}
     cov = res.get('coverage') or {}
     assert s.get('n_l0') == 76
-    assert cov.get('stage') == 'l0+l1'
+    _l2_probed = (s.get('l2') or {}).get('probed') or 0
+    assert cov.get('stage') == ('l0+l1+l2' if _l2_probed else 'l0+l1')
     assert cov.get('universe_n') == 76
     assert 'universe_id' in cov and str(cov['universe_id']).startswith('univ_v0:')
     assert (len(cov['evaluated_models']) + len(cov['not_evaluated_models'])

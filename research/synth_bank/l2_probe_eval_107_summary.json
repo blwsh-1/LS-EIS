@@ -1,0 +1,168 @@
+{
+ "n": 107,
+ "changed_vs_old_shadow": [
+  {
+   "tag": "manifest:zenodo_15795175:ID0059",
+   "old_chosen": "P-arcRL1",
+   "new_chosen": "P-2arc-Win",
+   "old_bic": -6341.17,
+   "new_bic": -6714.145,
+   "old_state": "A",
+   "new_state": "A",
+   "prod_chosen": "P-2arc-Win",
+   "prod_state": "A",
+   "prod_bic": -6714.145,
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 9,
+    "improved": [
+     "P-2arc-Win",
+     "P-arcLpar",
+     "T15_bmdrt_adr",
+     "P-ads",
+     "P-3branch",
+     "P-4branch"
+    ],
+    "promoted_new": [
+     "P-2arc-Win"
+    ],
+    "starts_used": 9,
+    "elapsed_s": 0.079,
+    "truncated": false
+   }
+  },
+  {
+   "tag": "manifest:zenodo_15795175:ID0350",
+   "old_chosen": "P-arcRL1",
+   "new_chosen": "P-2arc-LR",
+   "old_bic": -6112.3,
+   "new_bic": -6376.197,
+   "old_state": "A",
+   "new_state": "A",
+   "prod_chosen": "P-2arc-LR",
+   "prod_state": "A",
+   "prod_bic": -6376.197,
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 10,
+    "improved": [
+     "P-2arc-LR",
+     "P-arcRL-mix",
+     "T15_bmdrt_adr",
+     "P-arcRL",
+     "P-ads",
+     "P-3branch"
+    ],
+    "promoted_new": [
+     "P-2arc-LR"
+    ],
+    "starts_used": 10,
+    "elapsed_s": 0.043,
+    "truncated": false
+   }
+  },
+  {
+   "tag": "manifest:zenodo_15795175:ID0875",
+   "old_chosen": "X-QSER-K2-ZARC-W",
+   "new_chosen": "P-ads",
+   "old_bic": -6668.16,
+   "new_bic": -6712.805,
+   "old_state": "B",
+   "new_state": "B",
+   "prod_chosen": "P-ads",
+   "prod_state": "B",
+   "prod_bic": -6712.805,
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 11,
+    "improved": [
+     "P-2arc-LR",
+     "P-ads",
+     "P-arcRL1"
+    ],
+    "promoted_new": [
+     "P-ads"
+    ],
+    "starts_used": 11,
+    "elapsed_s": 0.04,
+    "truncated": false
+   }
+  },
+  {
+   "tag": "manifest:zenodo_15795175:ID0991",
+   "old_chosen": "X-RSER-K2-ZARC-W",
+   "new_chosen": "P-ads",
+   "old_bic": -6479.48,
+   "new_bic": -6515.869,
+   "old_state": "B",
+   "new_state": "B",
+   "prod_chosen": "P-3branch",
+   "prod_state": "B",
+   "prod_bic": -6516.679,
+   "l2": {
+    "policy": "l2_probe_v1",
+    "probed": 11,
+    "improved": [
+     "P-2arc-LR",
+     "P-3arcRL",
+     "P-arcRL1",
+     "T15_bmdrt_adr",
+     "P-arcRL-mix",
+     "P-ads"
+    ],
+    "promoted_new": [
+     "P-ads",
+     "P-arcRL-mix",
+     "P-arcRL1"
+    ],
+    "starts_used": 11,
+    "elapsed_s": 0.042,
+    "truncated": false
+   }
+  }
+ ],
+ "new_vs_prod_worse": [
+  {
+   "tag": "manifest:zenodo_3633835:EIS_state_IX_25C05__first",
+   "prod": "N-nested2-Qb",
+   "new": "V-K2-ZARC-W",
+   "delta": 6.02
+  },
+  {
+   "tag": "real22:z3633835:EIS_state_III_45C02__first",
+   "prod": "V-K1-ZARC-W",
+   "new": "V-K1-RC",
+   "delta": 5.93
+  },
+  {
+   "tag": "manifest:zenodo_15795175:ID0991",
+   "prod": "P-3branch",
+   "new": "P-ads",
+   "delta": 0.81
+  },
+  {
+   "tag": "moo3:MoO3-OER-0.8V",
+   "prod": "N-nested2-R",
+   "new": "V-K2-ZARC-Wo",
+   "delta": 0.63
+  },
+  {
+   "tag": "real22:z24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_4k4_963",
+   "prod": "N-nested1-Wo",
+   "new": "V-K1-ZARC-Wo",
+   "delta": 0.61
+  },
+  {
+   "tag": "holdout:real:zenodo_24564758:20260522_1520_INRIM_Brand1_10F_3_EIS_pot_1V50_65C_4k4_964",
+   "prod": "N-nested1-Wo",
+   "new": "V-K1-ZARC-Wo",
+   "delta": 0.37
+  }
+ ],
+ "new_vs_prod_better_n": 18,
+ "l2_elapsed_mean": 2.91,
+ "l2_elapsed_max": 8.867,
+ "l2_truncated_n": 0,
+ "spectra_with_improved": 106,
+ "spectra_with_new_promotion": 60
+}

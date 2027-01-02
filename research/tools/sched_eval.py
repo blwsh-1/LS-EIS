@@ -204,7 +204,9 @@ def _worker(dataset, tag, tasks):
             cov = r.get('coverage') or {}
             d.update(
                 l0_elapsed_s=s.get('l0_elapsed_s'),
+                l2_elapsed_s=s.get('l2_elapsed_s'),
                 l1_elapsed_s=s.get('l1_elapsed_s'),
+                l2=s.get('l2'),
                 n_l0=s.get('n_l0'),
                 n_l0_converged=s.get('n_l0_converged'),
                 n_l0_failed=s.get('n_l0_failed'),

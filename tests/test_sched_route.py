@@ -87,7 +87,9 @@ def test_sched_route_off_shadow_on():
         assert rt1.get(k) == rt0.get(k), k
     assert sh.get('same_chosen') == (sh.get('chosen') == r0['chosen'])
     assert sh.get('l1_pool')
-    assert (sh.get('coverage') or {}).get('stage') == 'l0+l1'
+    _exp = ('l0+l1+l2' if ((sh.get('l2') or {}).get('probed'))
+            else 'l0+l1')
+    assert (sh.get('coverage') or {}).get('stage') == _exp
     assert (sh.get('coverage') or {}).get('claim')
 
     # on：恰好 ['AUTO'] → 直走调度器；route 标 policy='sched'
@@ -99,7 +101,9 @@ def test_sched_route_off_shadow_on():
         os.environ.pop('BMDRT_SCHED', None)
     rt2 = r2['dec'].get('route') or {}
     assert rt2.get('policy') == 'sched' and rt2.get('sched_mode') == 'on'
-    assert (r2.get('coverage') or {}).get('stage') == 'l0+l1'
+    _exp2 = ('l0+l1+l2' if (((rt2.get('sched') or {}).get('l2') or {})
+                             .get('probed')) else 'l0+l1')
+    assert (r2.get('coverage') or {}).get('stage') == _exp2
     assert r2['chosen'] in set(rt2['sched']['l1_pool'])
     assert rt2.get('final_selected') == r2['chosen']
     assert '调度路由' in (r2['dec'].get('reason') or '')

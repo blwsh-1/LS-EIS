@@ -9,7 +9,9 @@
   * L0 seed 按模型名定址（独立命名空间 70000+）；L1 走 fit_pipeline 的
     seed 口径（Q5 起默认 BMDRT_SEED_MODE=model，同样按模型身份定址）。
   * L1 池默认 = 晋级池 ∪ 指纹首轮池 → 只增不减；Q4 `SCHED_FP_PRIOR=order_only`
-    时指纹只决定 L0 顺序/预算先后，L1 池纯按 L0 拟合与结构保底晋级。
+    时指纹只决定 L0 顺序/预算先后，L1 池纯按 L0 拟合与结构保底晋级；
+    L2（P44，默认开，`BMDRT_SCHED_L2=0` 回滚）对未晋级的 P 族候选做独立初值
+    全质量单起点探针，只给晋级排序补证据，并按「只增不减」追加进 L1 池。
   * 单谱墙钟闸：超时截断显式记 truncated / timeout，绝不记为「没通过」（I5）。
 
 本模块供 P2 影子评估直接调用；AUTO 默认路径不接线（BMDRT_SCHED 在 P3 再接）。
@@ -54,6 +56,22 @@ SCHED_RESCUE_MAX_FLAGS = 2
 SCHED_FP_BONUS = 5.0
 # 软门（依赖 L0 粗收敛解，误报率高）：R 标准误 / Rs 偏差 / 多起点不稳 / 弧尾外推 / τ 间距 / 未收敛
 _SOFT_FLAGS = ('标准误', 'Rs 偏差', '多起点不稳', '弧尾外推', 'τ 间距', '未收敛')
+
+# ---- L2 定向补算（2027-01-02，P44）----
+# 规格 §8：先做「定向补起点/探测」，不先上完整 DE。
+# Q15 实测靶标（ID0059/ID0350/ID0875/ID0991）：P 族 9 参多盆地模型在 L0
+# （tol=1e-3 / nfev=80）第 4 个起点同盆地就早停，L0 BIC 被严重低估 →
+# promote 漏掉，而它们在全质量 L1 拟合下几乎都能回到可采纳好盆地。
+# P 族无 DRT 结构化初值、无注册表邻接边（规则 3 不适用），故 L2 用
+# 「独立初值 + 全质量单起点」探针对未晋级 P 候选做一次定向复核；探针结果
+# 只参与晋级排序（不直接进 fits/判决），仍由 L1 正式多起点拟合与硬门定夺。
+SCHED_L2_ENABLED = True
+SCHED_L2_EXTRA_STARTS_CAP = 16
+SCHED_L2_TIME_S = 15.0
+SCHED_L2_PROBE_MAX_NFEV = 300
+SCHED_L2_PROBE_FAMILIES = ('P',)
+SCHED_L2_SEED_OFFSET = 50037
+SCHED_L2_POLICY = 'l2_probe_v1'
 
 
 SCHED_TOKEN = 'AUTO_SCHED'
@@ -155,7 +173,46 @@ def params():
                                            SCHED_L0_RETRY_PER_FAM)),
                 fp_prior=mode,
                 fp_bonus=(0.0 if mode == 'order_only'
-                          else _env_num('SCHED_FP_BONUS', SCHED_FP_BONUS)))
+                          else _env_num('SCHED_FP_BONUS', SCHED_FP_BONUS)),
+                l2_policy=(SCHED_L2_POLICY if l2_enabled() else 'off'))
+
+
+def l2_enabled():
+    """L2 定向补算开关：默认开；`BMDRT_SCHED_L2=0`/`SCHED_L2=0` 或 policy=off 关闭。"""
+    v = (os.environ.get('BMDRT_SCHED_L2')
+         or os.environ.get('SCHED_L2') or '1').strip().lower()
+    if v in ('0', 'off', 'false', 'no', 'none'):
+        return False
+    return True
+
+
+def l2_cfg():
+    """L2 配置（env 可调）：额外起点帽 / 时间帽 / 探针族。"""
+    fams = os.environ.get('SCHED_L2_PROBE_FAMILIES')
+    if fams is None:
+        fam_list = tuple(SCHED_L2_PROBE_FAMILIES)
+    else:
+        fam_list = tuple(x.strip() for x in fams.split(',') if x.strip())
+    return dict(extra_starts_cap=max(0, int(_env_num(
+                    'SCHED_L2_EXTRA_STARTS_CAP',
+                    SCHED_L2_EXTRA_STARTS_CAP))),
+                time_s=max(0.0, float(_env_num('SCHED_L2_TIME_S',
+                                               SCHED_L2_TIME_S))),
+                probe_max_nfev=max(10, int(_env_num(
+                    'SCHED_L2_PROBE_MAX_NFEV',
+                    SCHED_L2_PROBE_MAX_NFEV))),
+                families=fam_list,
+                probe_starts=1)
+
+
+def l2_probe_seed(model):
+    """L2 探针独立 seed（与 L0 / L1 命名空间不重叠）。"""
+    try:
+        from fit_core import model_seed
+        return int(model_seed(model) + SCHED_L2_SEED_OFFSET)
+    except Exception:
+        h = hashlib.sha1(str(model).encode('utf-8')).hexdigest()[:8]
+        return int(60000 + int(h, 16) % 9000)
 
 
 def l0_seed(model):
@@ -433,6 +490,207 @@ def l0_screen(f, z, models=None, p=None, budget_s=None, progress=None,
                              'spent_s': round(elapsed, 2)} if truncated
                             else None),
                 elapsed_s=round(elapsed, 2), budget_s=round(budget, 2))
+
+
+def _l2_rec_better(new, old):
+    """L2 探针记录是否优于 L0 记录：clean 优先，同级取 BIC 更低。"""
+    if not isinstance(new, dict) or new.get('bic') is None:
+        return False
+    try:
+        nb = float(new['bic'])
+    except (TypeError, ValueError):
+        return False
+    if not np.isfinite(nb):
+        return False
+    nc = len(new.get('pre_hard') or []) == 0
+    oc = len((old or {}).get('pre_hard') or []) == 0
+    if nc != oc:
+        return nc
+    ob = (old or {}).get('bic')
+    if ob is None:
+        return True
+    try:
+        ob = float(ob)
+    except (TypeError, ValueError):
+        return True
+    return (not np.isfinite(ob)) or nb < ob - 1e-9
+
+
+def l2_probe_one(f, z, model, ctx=None, max_nfev=None):
+    """L2 定向补起点探针：独立初值 + 全质量（默认容差）单起点拟合。
+
+    与 L0 的区别：不做 tol=1e-3 的松收敛，也不吃 L0 的早停锁盆地；只作
+    晋级前证据，不写入 fits / ranking / chosen。max_nfev 默认 300（实测与
+    无上限同解，但把 P-3branch/P-arcRL-mix 等重候选探针成本压到 ~1/4）。
+    """
+    from fit_cache import fit_one_cached
+    t0 = time.perf_counter()
+    w = 2.0 * np.pi * np.asarray(f, float)
+    fa = np.asarray(f, float)
+    za = np.asarray(z, complex)
+    md = MODELS.get(model) or {}
+    if max_nfev is None:
+        max_nfev = int(l2_cfg().get('probe_max_nfev')
+                       or SCHED_L2_PROBE_MAX_NFEV)
+    try:
+        out = fit_one_cached(w, za, model, n_starts=1,
+                             seed=l2_probe_seed(model), diag=True,
+                             max_nfev=max_nfev)
+    except Exception as e:
+        rec = _blank(model, 'error', f'{type(e).__name__}: {str(e)[:100]}')
+        rec['elapsed_s'] = round(time.perf_counter() - t0, 3)
+        rec['l2_probe'] = True
+        return rec
+    opt = out.get('opt') or {}
+    conv = bool(opt.get('converged'))
+    at, pre_hard = [], []
+    try:
+        b = md['bounds'](w, za) if callable(md.get('bounds')) else md.get('bounds')
+        lo, hi = np.asarray(b[0], float), np.asarray(b[1], float)
+        pp = np.asarray(out.get('p'), float)
+        pn = list(md.get('param_names') or [])
+        for i in range(min(pp.size, lo.size, hi.size)):
+            span = max(abs(float(hi[i] - lo[i])), 1e-30)
+            if (pp[i] - lo[i]) <= 1e-9 * span + 1e-15 or \
+                    (hi[i] - pp[i]) <= 1e-9 * span + 1e-15:
+                at.append(pn[i] if i < len(pn) else str(i))
+    except Exception:
+        at = []
+    if ctx is None:
+        try:
+            ctx = gate_ctx(fa, za)
+        except Exception:
+            ctx = None
+    if ctx is not None:
+        pre_hard, _g = pre_gate(model, out, ctx)
+    status = ('converged_bound' if at else 'converged') if conv else 'max_nfev'
+    bic = out.get('bic')
+    try:
+        bic = float(bic) if bic is not None and np.isfinite(float(bic)) else None
+    except (TypeError, ValueError):
+        bic = None
+    rwp_w = None
+    if out.get('rmse_w') is not None:
+        try:
+            rwp_w = float(out['rmse_w']) * 100.0
+        except (TypeError, ValueError):
+            rwp_w = None
+    try:
+        fb = out.get('frac_best')
+        fb = (float(fb) if fb is not None and np.isfinite(float(fb)) else None)
+    except (TypeError, ValueError):
+        fb = None
+    max_rse = None
+    for _kn, _kv in (out.get('rel_se') or {}).items():
+        if not str(_kn).startswith('R'):
+            continue
+        try:
+            _v = float(_kv)
+        except (TypeError, ValueError):
+            continue
+        if np.isfinite(_v):
+            max_rse = max(max_rse or 0.0, _v)
+    try:
+        cnd = out.get('cond_number')
+        cnd = (float(cnd) if cnd is not None and np.isfinite(float(cnd))
+               else None)
+    except (TypeError, ValueError):
+        cnd = None
+    return dict(model=model, status=status, starts=1, start_src=['init'],
+                cost=(float(out['rss_w']) / 2.0
+                      if out.get('rss_w') is not None else None),
+                rwp_w=rwp_w, bic=bic, k=int(md.get('nparam') or 0),
+                at_bound=at, pre_hard=pre_hard, frac_best=fb,
+                max_R_se=max_rse, cond=cnd,
+                elapsed_s=round(time.perf_counter() - t0, 3), err=None,
+                l2_probe=True)
+
+
+def l2_rescue(f, z, l0_records, pool, p=None, ctx=None):
+    """L2 晋级前定向补起点探针（P44，默认开）。
+
+    针对未进初始 L1 池、且属于探针族（默认 P：无 DRT 初值/无注册表邻边/
+    9 参多盆地，L0 松收敛会系统性低估）的候选，按 L0 BIC 升序各给一个
+    独立初值的全质量单起点探针。探针只更新「晋级排序用记录」（clean 优先，
+    同级取低 BIC），仍由 promote 规则与 L1 正式拟合/硬门定夺。
+    受 extra_starts_cap 与 time_s 限制；超限写 truncated + remaining。
+    """
+    cfg = l2_cfg()
+    recs0 = l0_records or {}
+    pool_set = set(pool or ())
+    cap = int(cfg['extra_starts_cap'])
+    time_s = float(cfg['time_s'])
+    fams = set(cfg['families'])
+    info = dict(policy=SCHED_L2_POLICY, enabled=True,
+                families=sorted(fams), extra_starts_cap=cap,
+                time_budget_s=time_s,
+                probe_max_nfev=int(cfg.get('probe_max_nfev') or 0),
+                probed=0, probed_models=[],
+                improved=[], promoted_new=[], starts_used=0,
+                elapsed_s=0.0, truncated=False, remaining=[])
+    recs = {m: dict(r) for m, r in recs0.items()}
+    if not cap or time_s <= 0 or not fams:
+        return dict(records=recs, probes={}, info=info)
+
+    def _key(m):
+        r = recs0.get(m) or {}
+        b = r.get('bic')
+        try:
+            b = float(b) if b is not None else None
+        except (TypeError, ValueError):
+            b = None
+        if b is None or not np.isfinite(b):
+            b = 1e30
+        return (b, m)
+
+    cands = [m for m in recs0
+             if m in MODELS and m not in pool_set
+             and name_family(m) in fams
+             and (recs0.get(m) or {}).get('status')
+             not in ('timeout', 'error', 'not_run')]
+    cands.sort(key=_key)
+    probes = {}
+    t0 = time.perf_counter()
+    for i, m in enumerate(cands):
+        elapsed = time.perf_counter() - t0
+        if info['starts_used'] >= cap or elapsed >= time_s:
+            info['truncated'] = True
+            info['remaining'] = cands[i:]
+            break
+        pr = l2_probe_one(f, z, m, ctx=ctx,
+                          max_nfev=cfg.get('probe_max_nfev'))
+        probes[m] = pr
+        info['probed'] += 1
+        info['probed_models'].append(m)
+        info['starts_used'] += 1
+        old = recs.get(m) or {}
+        note = dict(bic=pr.get('bic'), rwp_w=pr.get('rwp_w'),
+                    pre_hard=list(pr.get('pre_hard') or []),
+                    elapsed_s=pr.get('elapsed_s'))
+        if _l2_rec_better(pr, old):
+            rec = dict(old)
+            for k in ('status', 'starts', 'start_src', 'cost', 'rwp_w',
+                      'bic', 'k', 'at_bound', 'pre_hard', 'frac_best',
+                      'max_R_se', 'cond', 'elapsed_s', 'err'):
+                if k in pr:
+                    rec[k] = pr[k]
+            rec['l2_probe'] = True
+            rec['l2_probe_bic'] = note['bic']
+            rec['l2_probe_rwp_w'] = note['rwp_w']
+            rec['l2_probe_pre_hard'] = note['pre_hard']
+            rec['l2_probe_elapsed_s'] = note['elapsed_s']
+            recs[m] = rec
+            info['improved'].append(m)
+        else:
+            rec = dict(old)
+            rec['l2_probe'] = False
+            rec['l2_probe_bic'] = note['bic']
+            rec['l2_probe_rwp_w'] = note['rwp_w']
+            rec['l2_probe_pre_hard'] = note['pre_hard']
+            rec['l2_probe_elapsed_s'] = note['elapsed_s']
+            recs[m] = rec
+    info['elapsed_s'] = round(time.perf_counter() - t0, 3)
+    return dict(records=recs, probes=probes, info=info)
 
 
 # ---------------------------------------------------------------------------
@@ -788,8 +1046,54 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
     t0 = time.perf_counter()
     scr = l0_screen(f2, z2, models=l0_models, p=p, budget_s=l0_budget_s,
                     progress=_l0_cb)
-    prom = promote(scr['records'], sel=scr['sel'], p=p)
     t_l0 = time.perf_counter() - t0
+    prom0 = promote(scr['records'], sel=scr['sel'], p=p)
+    prom = prom0
+    l2_info = None
+    t_l2 = 0.0
+    if l2_enabled():
+        try:
+            _ctx_l2 = gate_ctx(f2, z2, allow_extrapolate=allow_extrapolate)
+        except Exception:
+            _ctx_l2 = None
+        t_l2a = time.perf_counter()
+        try:
+            l2_res = l2_rescue(f2, z2, scr['records'], prom0['pool'],
+                               p=p, ctx=_ctx_l2)
+            l2_info = l2_res['info']
+            if l2_info.get('probed', 0) > 0:
+                # L2 只增不减：保留原晋级池全部成员，仅把探针改判后
+                # 新晋级的候选追加进 L1 池（不因 re-promote 重排挤出原池成员，
+                # A/B 反例：ID0117 若重排会挤掉 P-2arc-LR 造成 +65 BIC 回归）。
+                prom2 = promote(l2_res['records'], sel=scr['sel'], p=p)
+                old_pool = list(prom0['pool'])
+                old_set = set(old_pool)
+                improved = set(l2_info.get('improved') or [])
+                new_pool = [m for m in prom2['pool']
+                            if m not in old_set and m in improved]
+                merged_pool = list(dict.fromkeys(old_pool + new_pool))
+                merged_reasons = {m: list(v) for m, v
+                                  in (prom0.get('reasons') or {}).items()}
+                for m in new_pool:
+                    rs = list((prom2.get('reasons') or {}).get(m) or [])
+                    if 'l2_probe' not in rs:
+                        rs.append('l2_probe')
+                    merged_reasons[m] = rs
+                merged_promoted = list(prom0.get('promoted') or [])
+                for m in new_pool:
+                    if m not in merged_promoted:
+                        merged_promoted.append(m)
+                prom = dict(promoted=merged_promoted,
+                            reasons=merged_reasons, pool=merged_pool)
+                l2_info['promoted_new'] = new_pool
+                l2_info['pool_n_before'] = len(old_pool)
+                l2_info['pool_n_after'] = len(merged_pool)
+        except Exception as e:
+            l2_info = dict(policy=SCHED_L2_POLICY, enabled=True, probed=0,
+                           improved=[], promoted_new=[], starts_used=0,
+                           elapsed_s=0.0, truncated=False,
+                           error='%s: %s' % (type(e).__name__, str(e)[:120]))
+        t_l2 = time.perf_counter() - t_l2a
     l1_pool = prom['pool'] or ['V-K1-ZARC']
     t1 = time.perf_counter()
     res = fit_spectrum(f_a, np.asarray(zre, float), np.asarray(zim, float),
@@ -800,19 +1104,29 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
                        seed_basis=l1_pool)
     t_l1 = time.perf_counter() - t1
     dec = res.get('dec') or {}
+    _l2_ran = bool(l2_info and l2_info.get('probed', 0) > 0)
     cov = build_coverage(
         scr['records'], prom['reasons'], l1_pool,
         res.get('fits') or {}, dec.get('gates') or {},
-        truncated=scr['truncated'], truncation=scr['truncation'])
+        truncated=scr['truncated'], truncation=scr['truncation'],
+        stage=('l0+l1+l2' if _l2_ran else 'l0+l1'))
+    if l2_info is not None:
+        cov['l2_policy'] = l2_info.get('policy')
+        cov['l2_truncated'] = bool(l2_info.get('truncated'))
+        cov['l2_truncated_models'] = list(l2_info.get('remaining') or [])
+        cov['l2_probed_models'] = list(l2_info.get('probed_models') or [])
+        cov['l2_promoted'] = list(l2_info.get('promoted_new') or [])
     res['coverage'] = cov
     res['sched'] = dict(
         mode='sched',         params={k: p[k] for k in
                 ('l0_starts', 'l0_starts_fam', 'l0_tol', 'l0_max_nfev',
                  'slack_bic', 'top_n', 'family_min', 'cap',
-                 'cell_min', 'retry_per_fam', 'fp_prior', 'fp_bonus')},
+                 'cell_min', 'retry_per_fam', 'fp_prior', 'fp_bonus',
+                 'l2_policy')},
         l0_budget_s=scr.get('budget_s'),
-        l0_elapsed_s=round(t_l0, 2), l1_elapsed_s=round(t_l1, 2),
-        total_s=round(t_l0 + t_l1, 2),
+        l0_elapsed_s=round(t_l0, 2), l2_elapsed_s=round(t_l2, 2),
+        l1_elapsed_s=round(t_l1, 2),
+        total_s=round(t_l0 + t_l2 + t_l1, 2),
         n_l0=len(scr['records']),
         n_l0_converged=sum(1 for r in scr['records'].values()
                            if r.get('status') in ('converged',
@@ -828,6 +1142,9 @@ def fit_spectrum_sched(f, zre, zim, n_starts=None, auto=True, zim_sign=1,
         reasons=prom['reasons'],
         l1_pool=list(l1_pool),
         l0={m: _d9(r) for m, r in scr['records'].items()},
+        l2=(l2_info if l2_info is not None
+            else dict(policy='off', probed=0, improved=[],
+                      promoted_new=[], starts_used=0, truncated=False)),
     )
     return res
 
