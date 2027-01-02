@@ -1,0 +1,21 @@
+{
+ "total": 776,
+ "by_kt_rel": {
+  "2|same_family_diff_struct": 42,
+  "2|same": 620,
+  "3|same": 107,
+  "3|same_family_diff_struct": 7
+ },
+ "trig_passed": 27,
+ "trig_hard_pos": 749,
+ "k2_total": 662,
+ "k2_trig_passed": 26,
+ "k2_ideal_adm": 3,
+ "k2_ideal_better": 0,
+ "cross_struct": 49,
+ "cross_struct_ideal_adm": 0,
+ "ideal_adm_total": 4,
+ "ideal_better_total": 0,
+ "in_l1_pool": 38,
+ "in_l1_cross": 19
+}

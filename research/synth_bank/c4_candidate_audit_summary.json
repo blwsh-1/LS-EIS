@@ -1,0 +1,943 @@
+{
+ "threshold": 0.9995,
+ "groups": {
+  "extra_real": {
+   "spectra": 19,
+   "c4_skips": 11,
+   "own_ge": 10,
+   "own_lt": 1,
+   "own_missing": 0,
+   "k2_total": 8,
+   "k2_ge": 8,
+   "k2_lt": 0,
+   "rel_same": 4,
+   "rel_diffstruct": 7,
+   "released": 1,
+   "released_passed": 0,
+   "released_lower_bic": 1,
+   "released_chosen": 0,
+   "default_off_chosen_changed": 0,
+   "default_off_state_changed": 0
+  },
+  "holdout_synth": {
+   "spectra": 9,
+   "c4_skips": 7,
+   "own_ge": 1,
+   "own_lt": 6,
+   "own_missing": 0,
+   "k2_total": 7,
+   "k2_ge": 1,
+   "k2_lt": 6,
+   "rel_same": 3,
+   "rel_diffstruct": 4,
+   "released": 6,
+   "released_passed": 0,
+   "released_lower_bic": 0,
+   "released_chosen": 0,
+   "default_off_chosen_changed": 0,
+   "default_off_state_changed": 0
+  },
+  "main42": {
+   "spectra": 42,
+   "c4_skips": 27,
+   "own_ge": 24,
+   "own_lt": 3,
+   "own_missing": 0,
+   "k2_total": 16,
+   "k2_ge": 16,
+   "k2_lt": 0,
+   "rel_same": 6,
+   "rel_diffstruct": 21,
+   "released": 3,
+   "released_passed": 0,
+   "released_lower_bic": 3,
+   "released_chosen": 0,
+   "default_off_chosen_changed": 0,
+   "default_off_state_changed": 2
+  },
+  "synth140": {
+   "spectra": 140,
+   "c4_skips": 80,
+   "own_ge": 41,
+   "own_lt": 39,
+   "own_missing": 0,
+   "k2_total": 79,
+   "k2_ge": 40,
+   "k2_lt": 39,
+   "rel_same": 47,
+   "rel_diffstruct": 33,
+   "released": 39,
+   "released_passed": 0,
+   "released_lower_bic": 0,
+   "released_chosen": 0,
+   "default_off_chosen_changed": 1,
+   "default_off_state_changed": 1
+  }
+ },
+ "total": {
+  "spectra": 210,
+  "c4_skips": 125,
+  "own_ge": 76,
+  "own_lt": 49,
+  "own_missing": 0,
+  "k2_total": 110,
+  "k2_ge": 65,
+  "k2_lt": 45,
+  "rel_same": 60,
+  "rel_diffstruct": 65,
+  "released": 49,
+  "released_passed": 0,
+  "released_lower_bic": 4,
+  "released_chosen": 0,
+  "default_off_chosen_changed": 1,
+  "default_off_state_changed": 3
+ },
+ "chosen_changed_due_to_c4_skip": [],
+ "chosen_changed_other": [
+  [
+   "synth:S068_arcRL_v7",
+   "V-K3-ZARC",
+   "P-arcRL",
+   -1235.6654,
+   -1242.8728
+  ]
+ ],
+ "state_changes": [
+  [
+   "moo3:MoO3-OER-1.1V",
+   "X-QSER-K2-ZARC-Ws",
+   "X-QSER-K2-ZARC-Ws",
+   "A",
+   "B"
+  ],
+  [
+   "moo3:MoO3-环氧化-1.1V",
+   "X-QSER-K2-ZARC-Ws",
+   "X-QSER-K2-ZARC-Ws",
+   "B",
+   "C"
+  ],
+  [
+   "synth:S068_arcRL_v7",
+   "V-K3-ZARC",
+   "P-arcRL",
+   "A",
+   "B"
+  ]
+ ],
+ "released": [
+  {
+   "group": "extra_real",
+   "key": "holdout:real:zenodo_15422339:ID05",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K3-ZARC",
+   "own_corr": 0.99865,
+   "off_bic": -652.4943,
+   "def_bic": -631.7531,
+   "off_passed": false,
+   "off_hard": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R2/R3/R4 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±458%（该电阻不可辨识）",
+    "R2 标准误 ±28424%（该电阻不可辨识）",
+    "R3 标准误 ±85495%（该电阻不可辨识）",
+    "R4 标准误 ±113182%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S051_K1L_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998803,
+   "off_bic": -199.961,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±8043%（该电阻不可辨识）",
+    "R2 标准误 ±9302%（该电阻不可辨识）",
+    "R3 标准误 ±3025%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S051_K1L_v0",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.99752,
+   "off_bic": -771.5737,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±81%（该电阻不可辨识）",
+    "R2 标准误 ±504%（该电阻不可辨识）",
+    "R3 标准误 ±335%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S051_K1L_v0",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998653,
+   "off_bic": -760.4417,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±2347%（该电阻不可辨识）",
+    "R2 标准误 ±2414%（该电阻不可辨识）",
+    "R3 标准误 ±673%（该电阻不可辨识）",
+    "R4 标准误 ±710%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S053_K1L_v2",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.970765,
+   "off_bic": -183.497,
+   "def_bic": -1395.8459,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±492%（该电阻不可辨识）",
+    "R2 标准误 ±442%（该电阻不可辨识）",
+    "R3 标准误 ±29648%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S053_K1L_v2",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.998695,
+   "off_bic": -1362.0762,
+   "def_bic": -1395.8459,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±317%（该电阻不可辨识）",
+    "R2 标准误 ±229%（该电阻不可辨识）",
+    "R3 标准误 ±245%（该电阻不可辨识）",
+    "多弧 τ 间距 0.43 dec 重合退化"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "holdout_synth",
+   "key": "holdout:synth:S084_nested1_v3",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.984527,
+   "off_bic": -1229.5254,
+   "def_bic": -1237.0119,
+   "off_passed": false,
+   "off_hard": [
+    "R2 标准误 ±158%（该电阻不可辨识）",
+    "R3 标准误 ±64%（该电阻不可辨识）"
+   ],
+   "off_chosen": "P-arcRL1"
+  },
+  {
+   "group": "main42",
+   "key": "real22:z15422339:ID01",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K3-ZARC",
+   "own_corr": 0.998292,
+   "off_bic": -642.7272,
+   "def_bic": -629.6846,
+   "off_passed": false,
+   "off_hard": [
+    "Q 贴界（对数空间）",
+    "R1/R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±27553%（该电阻不可辨识）",
+    "R2 标准误 ±50312%（该电阻不可辨识）",
+    "R3 标准误 ±77994%（该电阻不可辨识）",
+    "R4 标准误 ±483%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "main42",
+   "key": "real22:z15422339:ID30",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K3-ZARC",
+   "own_corr": 0.999113,
+   "off_bic": -648.0836,
+   "def_bic": -631.1548,
+   "off_passed": false,
+   "off_hard": [
+    "CPE 指数贴界",
+    "Q 贴界（对数空间）",
+    "R1/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±38159%（该电阻不可辨识）",
+    "R2 标准误 ±117249%（该电阻不可辨识）",
+    "R3 标准误 ±88595%（该电阻不可辨识）",
+    "R4 标准误 ±423%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "main42",
+   "key": "stress:21700-ID01",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K3-ZARC",
+   "own_corr": 0.998292,
+   "off_bic": -642.7272,
+   "def_bic": -629.6846,
+   "off_passed": false,
+   "off_hard": [
+    "Q 贴界（对数空间）",
+    "R1/R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±27553%（该电阻不可辨识）",
+    "R2 标准误 ±50312%（该电阻不可辨识）",
+    "R3 标准误 ±77994%（该电阻不可辨识）",
+    "R4 标准误 ±483%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S001_K1_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.99942,
+   "off_bic": -944.3599,
+   "def_bic": -966.1213,
+   "off_passed": false,
+   "off_hard": [
+    "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±661%（该电阻不可辨识）",
+    "R2 标准误 ±391%（该电阻不可辨识）",
+    "R3 标准误 ±89%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S002_K1_v1",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.999155,
+   "off_bic": -1079.7689,
+   "def_bic": -1100.0979,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±496%（该电阻不可辨识）",
+    "R2 标准误 ±458%（该电阻不可辨识）",
+    "R3 标准误 ±400%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S002_K1_v1",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.985464,
+   "off_bic": -1075.7165,
+   "def_bic": -1100.0979,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±527%（该电阻不可辨识）",
+    "R2 标准误 ±77%（该电阻不可辨识）",
+    "R3 标准误 ±366%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S003_K1_v2",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998585,
+   "off_bic": -1389.9676,
+   "def_bic": -1414.8526,
+   "off_passed": false,
+   "off_hard": [
+    "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±1276%（该电阻不可辨识）",
+    "R3 标准误 ±1121%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S004_K1_v3",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.996539,
+   "off_bic": -1087.2755,
+   "def_bic": -1114.0196,
+   "off_passed": false,
+   "off_hard": [
+    "CPE 指数贴界",
+    "R1 标准误 ±386%（该电阻不可辨识）",
+    "R2 标准误 ±114%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S005_K1_v4",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.991711,
+   "off_bic": -919.6057,
+   "def_bic": -943.8383,
+   "off_passed": false,
+   "off_hard": [
+    "R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R2 标准误 ±504%（该电阻不可辨识）",
+    "R3 标准误 ±922%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S007_K1_v6",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.999291,
+   "off_bic": -1386.2441,
+   "def_bic": -1405.6995,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±335%（该电阻不可辨识）",
+    "R2 标准误 ±236%（该电阻不可辨识）",
+    "多弧 τ 间距 0.46 dec 重合退化"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S008_K1_v7",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.997045,
+   "off_bic": -1373.639,
+   "def_bic": -1392.6534,
+   "off_passed": false,
+   "off_hard": [
+    "R2 标准误 ±316%（该电阻不可辨识）",
+    "R3 标准误 ±202%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S010_K1_v9",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.996244,
+   "off_bic": -1228.4052,
+   "def_bic": -1253.7065,
+   "off_passed": false,
+   "off_hard": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R2 标准误 ±316%（该电阻不可辨识）",
+    "R3 标准误 ±2815%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S051_K1L_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998803,
+   "off_bic": -199.961,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±8043%（该电阻不可辨识）",
+    "R2 标准误 ±9302%（该电阻不可辨识）",
+    "R3 标准误 ±3025%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S051_K1L_v0",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.99752,
+   "off_bic": -771.5737,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±81%（该电阻不可辨识）",
+    "R2 标准误 ±504%（该电阻不可辨识）",
+    "R3 标准误 ±335%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S051_K1L_v0",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998653,
+   "off_bic": -760.4417,
+   "def_bic": -792.5485,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±2347%（该电阻不可辨识）",
+    "R2 标准误 ±2414%（该电阻不可辨识）",
+    "R3 标准误 ±673%（该电阻不可辨识）",
+    "R4 标准误 ±710%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S052_K1L_v1",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.997335,
+   "off_bic": -206.5352,
+   "def_bic": -1227.5257,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±7428%（该电阻不可辨识）",
+    "R2 标准误 ±2428%（该电阻不可辨识）",
+    "R3 标准误 ±5901%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S053_K1L_v2",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.970765,
+   "off_bic": -183.497,
+   "def_bic": -1395.8459,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±492%（该电阻不可辨识）",
+    "R2 标准误 ±442%（该电阻不可辨识）",
+    "R3 标准误 ±29648%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S053_K1L_v2",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.998695,
+   "off_bic": -1362.0762,
+   "def_bic": -1395.8459,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R2/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±317%（该电阻不可辨识）",
+    "R2 标准误 ±229%（该电阻不可辨识）",
+    "R3 标准误 ±245%（该电阻不可辨识）",
+    "多弧 τ 间距 0.43 dec 重合退化"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S054_K1L_v3",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.989592,
+   "off_bic": -183.7045,
+   "def_bic": -1410.2561,
+   "off_passed": false,
+   "off_hard": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±1202%（该电阻不可辨识）",
+    "R2 标准误 ±636%（该电阻不可辨识）",
+    "R3 标准误 ±1984%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S054_K1L_v3",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.994009,
+   "off_bic": -1385.1524,
+   "def_bic": -1410.2561,
+   "off_passed": false,
+   "off_hard": [
+    "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±422%（该电阻不可辨识）",
+    "R2 标准误 ±92%（该电阻不可辨识）",
+    "R3 标准误 ±340%（该电阻不可辨识）",
+    "多弧 τ 间距 0.40 dec 重合退化"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S055_K1L_v4",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.988563,
+   "off_bic": -122.7875,
+   "def_bic": -934.3733,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±470%（该电阻不可辨识）",
+    "R2 标准误 ±1593%（该电阻不可辨识）",
+    "R3 标准误 ±3148%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S055_K1L_v4",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.993072,
+   "off_bic": -910.3773,
+   "def_bic": -934.3733,
+   "off_passed": false,
+   "off_hard": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±427%（该电阻不可辨识）",
+    "R3 标准误 ±362%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S057_K1L_v6",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.992406,
+   "off_bic": -1090.1838,
+   "def_bic": -1113.3024,
+   "off_passed": false,
+   "off_hard": [
+    "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±341%（该电阻不可辨识）",
+    "R2 标准误 ±931%（该电阻不可辨识）",
+    "R3 标准误 ±157%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S058_K1L_v7",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.995878,
+   "off_bic": -202.0385,
+   "def_bic": -1209.3905,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±1449%（该电阻不可辨识）",
+    "R2 标准误 ±1978%（该电阻不可辨识）",
+    "R3 标准误 ±3362%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S058_K1L_v7",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.995727,
+   "off_bic": -1185.618,
+   "def_bic": -1209.3905,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±504%（该电阻不可辨识）",
+    "R3 标准误 ±462%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S058_K1L_v7",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.987406,
+   "off_bic": -1183.6241,
+   "def_bic": -1209.3905,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±109%（该电阻不可辨识）",
+    "R2 标准误 ±149%（该电阻不可辨识）",
+    "R3 标准误 ±163%（该电阻不可辨识）",
+    "R4 标准误 ±170%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S059_K1L_v8",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.990958,
+   "off_bic": -705.3578,
+   "def_bic": -726.8901,
+   "off_passed": false,
+   "off_hard": [
+    "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "Rs 标准误 ±105%（该电阻不可辨识）",
+    "R1 标准误 ±539%（该电阻不可辨识）",
+    "R2 标准误 ±450%（该电阻不可辨识）",
+    "R3 标准误 ±127%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S060_K1L_v9",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.996222,
+   "off_bic": -229.5418,
+   "def_bic": -1249.1953,
+   "off_passed": false,
+   "off_hard": [
+    "Q 贴界（对数空间）",
+    "R1/R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±6016%（该电阻不可辨识）",
+    "R2 标准误 ±340075%（该电阻不可辨识）",
+    "R3 标准误 ±196%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-L"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S081_nested1_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.999321,
+   "off_bic": -705.5052,
+   "def_bic": -724.8602,
+   "off_passed": false,
+   "off_hard": [
+    "R2 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R2 标准误 ±211%（该电阻不可辨识）",
+    "R3 标准误 ±309%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S082_nested1_v1",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.9994,
+   "off_bic": -1091.3136,
+   "def_bic": -1119.4378,
+   "off_passed": false,
+   "off_hard": [
+    "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±6638%（该电阻不可辨识）",
+    "R2 标准误 ±1671%（该电阻不可辨识）",
+    "R3 标准误 ±124%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S084_nested1_v3",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.984527,
+   "off_bic": -1229.5254,
+   "def_bic": -1237.0119,
+   "off_passed": false,
+   "off_hard": [
+    "R2 标准误 ±158%（该电阻不可辨识）",
+    "R3 标准误 ±64%（该电阻不可辨识）"
+   ],
+   "off_chosen": "P-arcRL1"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S087_nested1_v6",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.987752,
+   "off_bic": -1095.0762,
+   "def_bic": -1120.7442,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±321%（该电阻不可辨识）",
+    "R3 标准误 ±299%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S088_nested1_v7",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998132,
+   "off_bic": -1212.9172,
+   "def_bic": -1234.7504,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±456%（该电阻不可辨识）",
+    "R2 标准误 ±511%（该电阻不可辨识）",
+    "R3 标准误 ±167%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S088_nested1_v7",
+   "model": "V-K3-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998104,
+   "off_bic": -1208.9975,
+   "def_bic": -1234.7504,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±444%（该电阻不可辨识）",
+    "R2 标准误 ±501%（该电阻不可辨识）",
+    "R3 标准误 ±160%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S092_p03_v1",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.9971,
+   "off_bic": -1089.2167,
+   "def_bic": -1110.2065,
+   "off_passed": false,
+   "off_hard": [
+    "R2 标准误 ±678%（该电阻不可辨识）",
+    "R3 标准误 ±258%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S093_p03_v2",
+   "model": "V-K4-ZARC-L",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.997655,
+   "off_bic": -1349.4864,
+   "def_bic": -1373.0824,
+   "off_passed": false,
+   "off_hard": [
+    "R4 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±6269%（该电阻不可辨识）",
+    "R2 标准误 ±1612%（该电阻不可辨识）",
+    "R3 标准误 ±74%（该电阻不可辨识）",
+    "R4 标准误 ±1336%（该电阻不可辨识）"
+   ],
+   "off_chosen": "N-nested1-Ws"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S095_p03_v4",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.999367,
+   "off_bic": -796.9634,
+   "def_bic": -820.4693,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±248%（该电阻不可辨识）",
+    "R2 标准误 ±865%（该电阻不可辨识）",
+    "R3 标准误 ±166%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S098_p03_v7",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.999313,
+   "off_bic": -1366.8934,
+   "def_bic": -1392.0525,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±498%（该电阻不可辨识）",
+    "R2 标准误 ±166%（该电阻不可辨识）",
+    "R3 标准误 ±370%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S111_p40_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.993466,
+   "off_bic": -729.7332,
+   "def_bic": -737.9236,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±111%（该电阻不可辨识）",
+    "R3 标准误 ±115%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-Ws"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S121_p3branch_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC",
+   "own_corr": 0.998305,
+   "off_bic": -880.2067,
+   "def_bic": -925.3157,
+   "off_passed": false,
+   "off_hard": [
+    "R1 标准误 ±83%（该电阻不可辨识）",
+    "R3 标准误 ±86%（该电阻不可辨识）"
+   ],
+   "off_chosen": "P-arcLpar"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S130_p3branch_v9",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.992227,
+   "off_bic": -943.2085,
+   "def_bic": -1254.9209,
+   "off_passed": false,
+   "off_hard": [
+    "R3 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R2 标准误 ±650%（该电阻不可辨识）",
+    "R3 标准误 ±1482%（该电阻不可辨识）"
+   ],
+   "off_chosen": "P-arcLpar"
+  },
+  {
+   "group": "synth140",
+   "key": "synth:S131_pads_v0",
+   "model": "V-K3-ZARC",
+   "trigger": "V-K2-ZARC-L",
+   "own_corr": 0.997735,
+   "off_bic": -828.0298,
+   "def_bic": -835.3999,
+   "off_passed": false,
+   "off_hard": [
+    "R1 贴下界（该弧退化成短路，参数不被数据需要）",
+    "R1 标准误 ±178%（该电阻不可辨识）",
+    "R2 标准误 ±67%（该电阻不可辨识）",
+    "R3 标准误 ±79%（该电阻不可辨识）"
+   ],
+   "off_chosen": "V-K1-ZARC-Ws"
+  }
+ ]
+}
